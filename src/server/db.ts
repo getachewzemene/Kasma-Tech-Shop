@@ -37,42 +37,82 @@ export class Database {
   public flashDeals: FlashDealNomination[] = [];
 
   private dbPath: string;
+  public ready: Promise<void>;
+  private usePostgres: boolean;
 
   constructor() {
     this.dbPath = path.join(process.cwd(), 'src', 'server', 'db.json');
-    this.initializeData();
-    this.hydrateFromCloudSql();
+    this.usePostgres = Boolean(process.env.DATABASE_URL || process.env.SQL_HOST);
+    if (!this.usePostgres) {
+      this.initializeData();
+      this.ready = Promise.resolve();
+    } else {
+      // Seed defaults in memory first, then hydrate/seed directly from PostgreSQL
+      this.products = [...INITIAL_PRODUCTS];
+      this.merchants = [...INITIAL_MERCHANTS];
+      this.stockLogs = [...INITIAL_STOCK_LOGS];
+      this.auditLogs = [...INITIAL_AUDIT_LOGS];
+      this.alerts = [...INITIAL_TELEGRAM_ALERTS];
+      this.flashDeals = [...INITIAL_FLASH_DEALS];
+      this.orders = [...INITIAL_ORDERS];
+      this.ready = this.hydrateFromCloudSql();
+    }
   }
 
   private async hydrateFromCloudSql() {
     try {
-      const sqlProducts = await CloudSqlProductService.getAllProducts();
-      if (sqlProducts && sqlProducts.length > 0) {
+      const [sqlProducts, sqlMerchants, sqlOrders, sqlStockLogs, sqlAuditLogs, sqlAlerts, sqlFlashDeals] = await Promise.all([
+        CloudSqlProductService.getAllProducts(),
+        CloudSqlProductService.getAllMerchants(),
+        CloudSqlProductService.getAllOrders(),
+        CloudSqlProductService.getAllStockLogs(),
+        CloudSqlProductService.getAllAuditLogs(),
+        CloudSqlProductService.getAllAlerts(),
+        CloudSqlProductService.getAllFlashDeals(),
+      ]);
+
+      if (sqlProducts.length > 0) {
         this.products = sqlProducts;
+      } else {
+        await Promise.all(this.products.map((p) => CloudSqlProductService.saveProduct(p)));
       }
-      const sqlMerchants = await CloudSqlProductService.getAllMerchants();
-      if (sqlMerchants && sqlMerchants.length > 0) {
+
+      if (sqlMerchants.length > 0) {
         this.merchants = sqlMerchants;
+      } else {
+        await Promise.all(this.merchants.map((m) => CloudSqlProductService.saveMerchant(m)));
       }
-      const sqlOrders = await CloudSqlProductService.getAllOrders();
-      if (sqlOrders && sqlOrders.length > 0) {
+
+      if (sqlOrders.length > 0) {
         this.orders = sqlOrders;
+      } else if (this.orders.length > 0) {
+        await Promise.all(this.orders.map((o) => CloudSqlProductService.saveOrder(o)));
       }
-      const sqlStockLogs = await CloudSqlProductService.getAllStockLogs();
-      if (sqlStockLogs && sqlStockLogs.length > 0) {
+
+      if (sqlStockLogs.length > 0) {
         this.stockLogs = sqlStockLogs;
       }
-      const sqlAuditLogs = await CloudSqlProductService.getAllAuditLogs();
-      if (sqlAuditLogs && sqlAuditLogs.length > 0) {
+
+      if (sqlAuditLogs.length > 0) {
         this.auditLogs = sqlAuditLogs;
       }
-      const sqlAlerts = await CloudSqlProductService.getAllAlerts();
-      if (sqlAlerts && sqlAlerts.length > 0) {
+
+      if (sqlAlerts.length > 0) {
         this.alerts = sqlAlerts;
       }
-      console.log(`[POSTGRES] Fully hydrated state from PostgreSQL: ${this.products.length} products, ${this.merchants.length} merchants, ${this.orders.length} orders.`);
+
+      if (sqlFlashDeals.length > 0) {
+        this.flashDeals = sqlFlashDeals;
+      } else {
+        await Promise.all(this.flashDeals.map((d) => CloudSqlProductService.saveFlashDeal(d)));
+      }
+
+      console.log(
+        `[POSTGRES] Hydrated from PostgreSQL: ${this.products.length} products, ${this.merchants.length} merchants, ${this.orders.length} orders, ${this.flashDeals.length} flash deals.`
+      );
     } catch (err) {
-      console.warn('[POSTGRES] Hydration warning:', err);
+      console.warn('[POSTGRES] Hydration warning, falling back to local db.json:', err);
+      this.initializeData();
     }
   }
 
@@ -203,6 +243,10 @@ export class Database {
   }
 
   public save() {
+    if (this.usePostgres) {
+      // PostgreSQL is the primary persistence store; skip writing local db.json on every mutation
+      return;
+    }
     try {
       const payload = {
         products: this.products,
@@ -257,6 +301,7 @@ export class Database {
       chatId
     };
     this.alerts.unshift(alert);
+    CloudSqlProductService.saveAlert(alert).catch((err) => console.error('[POSTGRES] saveAlert error:', err));
     this.save();
   }
 }
@@ -1454,6 +1499,7 @@ export class FlashDealService {
     db.flashDeals.forEach(d => {
       if (d.productId === product.id && d.status === 'ACTIVE') {
         d.status = 'EXPIRED';
+        CloudSqlProductService.saveFlashDeal(d).catch((err) => console.error('[POSTGRES] saveFlashDeal error:', err));
       }
     });
 
@@ -1483,6 +1529,7 @@ export class FlashDealService {
 
     db.flashDeals.unshift(newDeal);
     product.flashDeal = newDeal;
+    CloudSqlProductService.saveFlashDeal(newDeal).catch((err) => console.error('[POSTGRES] saveFlashDeal error:', err));
 
     if (!merchant.flashDealNominations) {
       merchant.flashDealNominations = [];
@@ -1505,6 +1552,7 @@ export class FlashDealService {
     if (!deal) return { success: false, error: 'Flash deal nomination not found' };
 
     deal.status = 'CANCELLED';
+    CloudSqlProductService.saveFlashDeal(deal).catch((err) => console.error('[POSTGRES] saveFlashDeal error:', err));
 
     const product = db.products.find(p => p.id === deal.productId);
     if (product && product.flashDeal?.id === deal.id) {
@@ -1527,6 +1575,7 @@ export class FlashDealService {
     if (!deal) return { success: false, error: 'Deal not found' };
 
     deal.status = 'ACTIVE';
+    CloudSqlProductService.saveFlashDeal(deal).catch((err) => console.error('[POSTGRES] saveFlashDeal error:', err));
     db.logAudit(
       'Kasma Marketing Desk',
       'FLASH_DEAL_APPROVED',

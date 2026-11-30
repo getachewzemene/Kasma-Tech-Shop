@@ -7,6 +7,7 @@ import {
 import { QRCodeSVG } from 'qrcode.react';
 import { CartItem, Order, PromoCode } from '../../types';
 import { SUB_CITIES } from '../../constants/locations';
+import { BUSINESS_BANK_ACCOUNTS } from '../../constants/bankAccounts';
 import { OrderCourierMiniMap } from '../OrderCourierMiniMap';
 import { generateWhatsAppCustomerWelcomeUrl } from '../../utils/whatsappNotifications';
 
@@ -56,7 +57,7 @@ interface CheckoutGatewayModalProps {
   handleUseDemoScreenshot: () => void;
   bankReference: string;
   setBankReference: (v: string) => void;
-  completeOrder: (status: 'PAID' | 'PENDING', ref?: string) => void;
+  completeOrder: (status?: Order['status'], ref?: string) => void;
   isProcessingPayment: boolean;
   handleVerifyPaymentApi: () => void;
   telebirrOtp: string;
@@ -941,19 +942,19 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                       <div className="flex items-center justify-between text-xs">
                         <div>
                           <span className="text-[9px] font-bold uppercase text-gray-400 block">
-                            {selectedBank === 'CBE' ? 'Commercial Bank of Ethiopia (CBE)' : selectedBank === 'BOA' ? 'Bank of Abyssinia' : 'Awash International Bank'}
+                            {BUSINESS_BANK_ACCOUNTS[selectedBank].bankName}
                           </span>
                           <span className="font-mono font-black text-sm text-gray-900 dark:text-white">
-                            {selectedBank === 'CBE' ? '1000123456789' : selectedBank === 'BOA' ? '88392019' : '01320495820100'}
+                            {BUSINESS_BANK_ACCOUNTS[selectedBank].accountNumber}
                           </span>
                           <span className="text-[10px] text-gray-500 dark:text-zinc-400 block">
-                            Account Holder: <strong className="text-gray-800 dark:text-zinc-200">Kasma Tech Shop Enterprise</strong>
+                            Account Holder: <strong className="text-gray-800 dark:text-zinc-200">{BUSINESS_BANK_ACCOUNTS[selectedBank].accountHolder}</strong>
                           </span>
                         </div>
                         <button
                           type="button"
                           onClick={() => {
-                            const acc = selectedBank === 'CBE' ? '1000123456789' : selectedBank === 'BOA' ? '88392019' : '01320495820100';
+                            const acc = BUSINESS_BANK_ACCOUNTS[selectedBank].accountNumber;
                             navigator.clipboard.writeText(acc);
                             showToast(language === 'en' ? `Account #${acc} copied to clipboard!` : `የሂሳብ ቁጥር ${acc} ተቀድቷል!`, 'success');
                           }}
@@ -1045,15 +1046,21 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                       )}
 
                       <div className="flex items-center justify-between pt-1">
-                        <button
-                          type="button"
-                          id="demo-attach-screenshot-btn"
-                          onClick={handleUseDemoScreenshot}
-                          className="text-[10px] font-bold text-[#0052FF] hover:underline flex items-center gap-1 cursor-pointer"
-                        >
-                          <Sparkles className="w-3 h-3 text-amber-500" />
-                          <span>{language === 'en' ? '⚡ 1-Click Attach Sample Receipt (Demo)' : '⚡ የናሙና ደረሰኝ በ1-ጠቅታ አያይዝ'}</span>
-                        </button>
+                        {import.meta.env.DEV ? (
+                          <button
+                            type="button"
+                            id="demo-attach-screenshot-btn"
+                            onClick={handleUseDemoScreenshot}
+                            className="text-[10px] font-bold text-[#0052FF] hover:underline flex items-center gap-1 cursor-pointer"
+                          >
+                            <Sparkles className="w-3 h-3 text-amber-500" />
+                            <span>{language === 'en' ? '⚡ 1-Click Attach Sample Receipt (Demo)' : '⚡ የናሙና ደረሰኝ በ1-ጠቅታ አያይዝ'}</span>
+                          </button>
+                        ) : (
+                          <span className="text-[10px] font-medium text-amber-600 dark:text-amber-400">
+                            {language === 'en' ? 'Admin verifies transfer slips before dispatch' : 'ከመላኩ በፊት ደረሰኝ በአስተዳዳሪ ይረጋገጣል'}
+                          </span>
+                        )}
                         <span className="text-[9px] text-gray-400">Min. 300x300px image</span>
                       </div>
                     </div>
@@ -1090,20 +1097,26 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                     id="submit-bank-payment-btn"
                     onClick={() => {
                       if (!paymentScreenshot) {
-                        handleUseDemoScreenshot();
+                        showToast(
+                          language === 'en'
+                            ? 'Please upload your bank transfer receipt screenshot first.'
+                            : 'እባክዎ መጀመሪያ የባንክ ደረሰኝ ስክሪንሾት ይጫኑ።',
+                          'error'
+                        );
+                        return;
                       }
-                      completeOrder('PAID', bankReference || `bank_ref_${Date.now().toString(36)}`);
+                      completeOrder('PENDING_VERIFICATION', bankReference.trim() || `bank_ref_${Date.now().toString(36)}`);
                       showToast(
                         language === 'en'
-                          ? 'Payment screenshot submitted! Order is confirmed and courier assigned.'
-                          : 'የክፍያ ደረሰኝ ተልኳል! ትዕዛዝዎ ተረጋግጦ መልዕክተኛ ተመድቧል።',
+                          ? 'Payment slip submitted! Your order is pending admin verification.'
+                          : 'የክፍያ ደረሰኝ ተልኳል! ትዕዛዝዎ በአስተዳዳሪ ማረጋገጫ ላይ ነው።',
                         'success'
                       );
                     }}
                     className="px-6 py-2.5 bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 hover:from-indigo-500 hover:to-blue-500 text-white rounded-full text-xs font-black flex items-center justify-center gap-2 cursor-pointer transition-all shadow-md active:scale-95"
                   >
                     <CheckCircle2 className="w-4 h-4 text-emerald-300" />
-                    <span>{language === 'en' ? 'Submit Screenshot & Confirm Order 🔒' : 'ደረሰኝ አረጋግጥ እና ትዕዛዝ አጠናቅቅ 🔒'}</span>
+                    <span>{language === 'en' ? 'Submit Slip for Verification 🔒' : 'ደረሰኝ ለማረጋገጫ ላክ 🔒'}</span>
                   </button>
                 ) : (
                   <button

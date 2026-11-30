@@ -235,10 +235,6 @@ export const CartPage: React.FC = () => {
 
             <button
               onClick={() => {
-                if (!isCustomerLoggedIn) {
-                  setIsAuthModalOpen(true);
-                  return;
-                }
                 navigate('/checkout');
               }}
               className="w-full py-3.5 px-4 rounded-xl bg-[#0052FF] hover:bg-blue-600 text-white font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"

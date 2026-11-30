@@ -35,6 +35,7 @@ export const merchants = pgTable('merchants', {
   telegramNotificationsEnabled: boolean('telegram_notifications_enabled').default(true),
   payoutHistory: json('payout_history').$type<any[]>().default([]),
   payouts: json('payouts').$type<any[]>().default([]),
+  savedBankAccounts: json('saved_bank_accounts').$type<any[]>().default([]),
   kyc: json('kyc').$type<any>(),
   createdAt: timestamp('created_at').defaultNow(),
 });
@@ -96,6 +97,16 @@ export const orders = pgTable('orders', {
   discountAmount: real('discount_amount').default(0),
   paymentReceipt: text('payment_receipt'),
   paymentReference: text('payment_reference'),
+  bankName: text('bank_name'),
+  merchantTelegramConfirmed: boolean('merchant_telegram_confirmed'),
+  handoverPin: text('handover_pin'),
+  deliveryPersonnel: json('delivery_personnel').$type<any>(),
+  fulfillment: json('fulfillment').$type<any>(),
+  deliveryDelay: json('delivery_delay').$type<any>(),
+  courierId: text('courier_id'),
+  courierName: text('courier_name'),
+  courierPhone: text('courier_phone'),
+  verifiedAt: text('verified_at'),
   createdAt: timestamp('created_at').defaultNow(),
 });
 
@@ -131,6 +142,31 @@ export const telegramAlerts = pgTable('telegram_alerts', {
   read: boolean('read').default(false).notNull(),
   orderId: text('order_id'),
   chatId: text('chat_id'),
+});
+
+// 8. Flash Deals Nominations Table
+export const flashDeals = pgTable('flash_deals', {
+  id: text('id').primaryKey(),
+  productId: text('product_id').notNull(),
+  merchantId: text('merchant_id').notNull(),
+  merchantName: text('merchant_name').notNull(),
+  productNameEn: text('product_name_en').notNull(),
+  productNameAm: text('product_name_am').notNull(),
+  productImage: text('product_image').notNull(),
+  category: text('category').notNull(),
+  originalPrice: real('original_price').notNull(),
+  discountPct: real('discount_pct').notNull(),
+  flashPrice: real('flash_price').notNull(),
+  dealStock: integer('deal_stock').notNull(),
+  claimedStock: integer('claimed_stock').default(0).notNull(),
+  durationHours: integer('duration_hours').default(48).notNull(),
+  startDate: text('start_date').notNull(),
+  endDate: text('end_date').notNull(),
+  status: text('status').default('ACTIVE').notNull(), // 'ACTIVE' | 'EXPIRED' | 'CANCELLED' | 'PENDING'
+  bannerTag: text('banner_tag'),
+  campaignTitle: text('campaign_title'),
+  notes: text('notes'),
+  createdAt: text('created_at').notNull(),
 });
 
 // Relationships

@@ -1,7 +1,7 @@
 import { db } from './index.ts';
-import { products, merchants, orders, stockLogs, auditLogs, telegramAlerts } from './schema.ts';
+import { products, merchants, orders, stockLogs, auditLogs, telegramAlerts, flashDeals } from './schema.ts';
 import { eq, desc } from 'drizzle-orm';
-import { Product, Merchant, Order, StockMovementLog, AuditLog, TelegramAlert } from '../types.ts';
+import { Product, Merchant, Order, StockMovementLog, AuditLog, TelegramAlert, FlashDealNomination } from '../types.ts';
 
 export class PostgresService {
   // 1. PRODUCTS
@@ -123,6 +123,7 @@ export class PostgresService {
         telegramNotificationsEnabled: r.telegramNotificationsEnabled ?? true,
         balance: r.balance,
         payouts: (r.payouts as any[]) || [],
+        savedBankAccounts: (r.savedBankAccounts as any[]) || [],
       }));
     } catch (error) {
       console.error('Error fetching merchants from PostgreSQL:', error);
@@ -151,6 +152,7 @@ export class PostgresService {
           telegramChatId: m.telegramChatId || null,
           telegramNotificationsEnabled: m.telegramNotificationsEnabled ?? true,
           payouts: m.payouts || [],
+          savedBankAccounts: m.savedBankAccounts || [],
         })
         .onConflictDoUpdate({
           target: merchants.id,
@@ -167,6 +169,7 @@ export class PostgresService {
             telegramChatId: m.telegramChatId || null,
             telegramNotificationsEnabled: m.telegramNotificationsEnabled ?? true,
             payouts: m.payouts || [],
+            savedBankAccounts: m.savedBankAccounts || [],
           },
         });
     } catch (error) {
@@ -198,6 +201,16 @@ export class PostgresService {
         discountAmount: r.discountAmount || 0,
         paymentReceipt: r.paymentReceipt || undefined,
         paymentReference: r.paymentReference || undefined,
+        bankName: (r.bankName as any) || undefined,
+        merchantTelegramConfirmed: r.merchantTelegramConfirmed ?? undefined,
+        handoverPin: r.handoverPin || undefined,
+        deliveryPersonnel: (r.deliveryPersonnel as any) || undefined,
+        fulfillment: (r.fulfillment as any) || undefined,
+        deliveryDelay: (r.deliveryDelay as any) || undefined,
+        courierId: r.courierId || undefined,
+        courierName: r.courierName || undefined,
+        courierPhone: r.courierPhone || undefined,
+        verifiedAt: r.verifiedAt || undefined,
         createdAt: r.createdAt ? new Date(r.createdAt).toISOString() : new Date().toISOString(),
       }));
     } catch (error) {
@@ -224,7 +237,7 @@ export class PostgresService {
           shippingFee: o.shippingFee || 0,
           totalAmountEtb: o.total,
           paymentMethod: o.paymentMethod,
-          paymentStatus: o.status === 'PAID' ? 'COMPLETED' : 'PENDING',
+          paymentStatus: o.status === 'PAID' || o.status === 'DELIVERED' ? 'COMPLETED' : 'PENDING',
           orderStatus: o.status || 'PROCESSING',
           txRef: o.paymentId || `TX-${o.id}`,
           channel: o.channel || 'WEB',
@@ -232,14 +245,34 @@ export class PostgresService {
           discountAmount: o.discountAmount || 0,
           paymentReceipt: o.paymentReceipt || null,
           paymentReference: o.paymentReference || null,
+          bankName: o.bankName || null,
+          merchantTelegramConfirmed: o.merchantTelegramConfirmed ?? null,
+          handoverPin: o.handoverPin || null,
+          deliveryPersonnel: o.deliveryPersonnel || null,
+          fulfillment: (o as any).fulfillment || null,
+          deliveryDelay: (o as any).deliveryDelay || null,
+          courierId: (o as any).courierId || null,
+          courierName: o.courierName || null,
+          courierPhone: o.courierPhone || null,
+          verifiedAt: (o as any).verifiedAt || null,
         })
         .onConflictDoUpdate({
           target: orders.id,
           set: {
             orderStatus: o.status || 'PROCESSING',
-            paymentStatus: o.status === 'PAID' ? 'COMPLETED' : 'PENDING',
+            paymentStatus: o.status === 'PAID' || o.status === 'DELIVERED' ? 'COMPLETED' : 'PENDING',
             paymentReceipt: o.paymentReceipt || null,
             paymentReference: o.paymentReference || null,
+            bankName: o.bankName || null,
+            merchantTelegramConfirmed: o.merchantTelegramConfirmed ?? null,
+            handoverPin: o.handoverPin || null,
+            deliveryPersonnel: o.deliveryPersonnel || null,
+            fulfillment: (o as any).fulfillment || null,
+            deliveryDelay: (o as any).deliveryDelay || null,
+            courierId: (o as any).courierId || null,
+            courierName: o.courierName || null,
+            courierPhone: o.courierPhone || null,
+            verifiedAt: (o as any).verifiedAt || null,
           },
         });
     } catch (error) {
@@ -270,17 +303,20 @@ export class PostgresService {
 
   public static async saveStockLog(log: StockMovementLog, productId: string): Promise<void> {
     try {
-      await db.insert(stockLogs).values({
-        id: log.id,
-        productId,
-        sku: log.sku,
-        change: log.difference,
-        previousQty: log.previousQty,
-        newQty: log.newQty,
-        reason: log.reason,
-        actor: log.actor,
-        timestamp: log.timestamp,
-      });
+      await db
+        .insert(stockLogs)
+        .values({
+          id: log.id,
+          productId,
+          sku: log.sku,
+          change: log.difference,
+          previousQty: log.previousQty,
+          newQty: log.newQty,
+          reason: log.reason,
+          actor: log.actor,
+          timestamp: log.timestamp,
+        })
+        .onConflictDoNothing();
     } catch (error) {
       console.error('Error saving stock log to PostgreSQL:', error);
     }
@@ -341,17 +377,107 @@ export class PostgresService {
 
   public static async saveAlert(alert: TelegramAlert): Promise<void> {
     try {
-      await db.insert(telegramAlerts).values({
-        id: alert.id,
-        type: alert.type,
-        message: alert.message,
-        timestamp: alert.timestamp,
-        read: alert.read,
-        orderId: alert.orderId || null,
-        chatId: alert.chatId || null,
-      });
+      await db
+        .insert(telegramAlerts)
+        .values({
+          id: alert.id,
+          type: alert.type,
+          message: alert.message,
+          timestamp: alert.timestamp,
+          read: alert.read,
+          orderId: alert.orderId || null,
+          chatId: alert.chatId || null,
+        })
+        .onConflictDoNothing();
     } catch (error) {
       console.error('Error saving alert to PostgreSQL:', error);
+    }
+  }
+
+  public static async markAlertRead(id: string): Promise<void> {
+    try {
+      await db.update(telegramAlerts).set({ read: true }).where(eq(telegramAlerts.id, id));
+    } catch (error) {
+      console.error('Error marking alert read in PostgreSQL:', error);
+    }
+  }
+
+  // 7. FLASH DEALS
+  public static async getAllFlashDeals(): Promise<FlashDealNomination[]> {
+    try {
+      const rows = await db.select().from(flashDeals);
+      return rows.map((r) => ({
+        id: r.id,
+        productId: r.productId,
+        merchantId: r.merchantId,
+        merchantName: r.merchantName,
+        productNameEn: r.productNameEn,
+        productNameAm: r.productNameAm,
+        productImage: r.productImage,
+        category: r.category,
+        originalPrice: r.originalPrice,
+        discountPct: r.discountPct,
+        flashPrice: r.flashPrice,
+        dealStock: r.dealStock,
+        claimedStock: r.claimedStock,
+        durationHours: r.durationHours,
+        startDate: r.startDate,
+        endDate: r.endDate,
+        status: r.status as any,
+        bannerTag: r.bannerTag || undefined,
+        campaignTitle: r.campaignTitle || undefined,
+        notes: r.notes || undefined,
+        createdAt: r.createdAt,
+      }));
+    } catch (error) {
+      console.error('Error fetching flash deals from PostgreSQL:', error);
+      return [];
+    }
+  }
+
+  public static async saveFlashDeal(deal: FlashDealNomination): Promise<void> {
+    try {
+      await db
+        .insert(flashDeals)
+        .values({
+          id: deal.id,
+          productId: deal.productId,
+          merchantId: deal.merchantId,
+          merchantName: deal.merchantName,
+          productNameEn: deal.productNameEn,
+          productNameAm: deal.productNameAm,
+          productImage: deal.productImage,
+          category: deal.category,
+          originalPrice: deal.originalPrice,
+          discountPct: deal.discountPct,
+          flashPrice: deal.flashPrice,
+          dealStock: deal.dealStock,
+          claimedStock: deal.claimedStock || 0,
+          durationHours: deal.durationHours || 48,
+          startDate: deal.startDate,
+          endDate: deal.endDate,
+          status: deal.status || 'ACTIVE',
+          bannerTag: deal.bannerTag || null,
+          campaignTitle: deal.campaignTitle || null,
+          notes: deal.notes || null,
+          createdAt: deal.createdAt,
+        })
+        .onConflictDoUpdate({
+          target: flashDeals.id,
+          set: {
+            discountPct: deal.discountPct,
+            flashPrice: deal.flashPrice,
+            dealStock: deal.dealStock,
+            claimedStock: deal.claimedStock || 0,
+            status: deal.status || 'ACTIVE',
+            endDate: deal.endDate,
+            bannerTag: deal.bannerTag || null,
+            campaignTitle: deal.campaignTitle || null,
+            notes: deal.notes || null,
+          },
+        });
+    } catch (error) {
+      console.error('Error saving flash deal to PostgreSQL:', error);
     }
   }
 }

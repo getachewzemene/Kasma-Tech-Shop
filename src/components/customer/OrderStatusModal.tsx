@@ -117,6 +117,9 @@ export const OrderStatusModal: React.FC<OrderStatusModalProps> = ({
                   if (isOfflinePending) {
                     progressPercent = 0;
                     stepName = language === 'en' ? 'Offline (Pending Sync)' : 'ከመስመር ውጭ (ለመመሳሰል በመጠባበቅ ላይ)';
+                  } else if (ord.status === 'PENDING_VERIFICATION') {
+                    progressPercent = 10;
+                    stepName = language === 'en' ? 'Pending Slip Verification' : 'የባንክ ደረሰኝ በማረጋገጥ ላይ';
                   } else if (['PENDING_PAYMENT', 'PAID'].includes(ord.status)) {
                     progressPercent = 15;
                     stepName = language === 'en' ? 'Processing (Addis Hub)' : 'በዝግጅት ላይ (አዲስ አበባ)';

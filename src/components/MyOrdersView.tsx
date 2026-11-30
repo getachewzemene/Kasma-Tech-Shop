@@ -545,8 +545,8 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                           <span className="hidden sm:inline">{language === 'en' ? 'Buy Again' : 'በድጋሚ እዘዝ'}</span>
                         </button>
 
-                        {/* Cancel Order Button (Available only for PENDING_PAYMENT or PROCESSING) */}
-                        {(ord.status === 'PENDING_PAYMENT' || ord.status === 'PROCESSING') && (
+                        {/* Cancel Order Button (Available only for PENDING_PAYMENT, PENDING_VERIFICATION or PROCESSING) */}
+                        {(ord.status === 'PENDING_PAYMENT' || ord.status === 'PENDING_VERIFICATION' || ord.status === 'PROCESSING') && (
                           <button
                             onClick={() => setCancellingOrder(ord)}
                             className="px-3 py-2 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/50 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-900/60 text-xs font-black uppercase tracking-wider rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs active:scale-95"

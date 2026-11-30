@@ -149,7 +149,7 @@ export interface Order {
   subtotal: number;
   shippingFee: number;
   total: number;
-  status: 'PENDING_PAYMENT' | 'PAID' | 'PROCESSING' | 'SHIPPED' | 'DELIVERED' | 'CANCELLED' | 'REFUNDED';
+  status: 'PENDING_PAYMENT' | 'PENDING_VERIFICATION' | 'PAID' | 'PROCESSING' | 'SHIPPED' | 'DELIVERED' | 'CANCELLED' | 'REFUNDED';
   paymentMethod: 'TELEBIRR' | 'CHAPA' | 'COD' | 'CBE_BIRR' | 'BANK_TRANSFER' | 'BANK';
   paymentId?: string;
   paymentReceipt?: string;

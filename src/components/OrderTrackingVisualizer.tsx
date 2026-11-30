@@ -109,6 +109,7 @@ export function OrderTrackingVisualizer({
     if (!status) return 0; // Default to Ordered
     switch (status) {
       case 'PENDING_PAYMENT':
+      case 'PENDING_VERIFICATION':
       case 'PAID':
         return 0; // Stage 0: Ordered (Yellow)
       case 'PROCESSING':

@@ -1534,11 +1534,7 @@ export default function CustomerWeb({
     setPaymentStep('FORM');
     setIsCartOpen(false);
     setSelectedProduct(null);
-    if (!isCustomerLoggedIn) {
-      setIsAuthModalOpen(true);
-    } else {
-      setIsCheckoutOpen(true);
-    }
+    setIsCheckoutOpen(true);
     showToast(
       language === 'en'
         ? '⚡ Instant checkout initiated! Complete your order details below.'
@@ -1887,11 +1883,7 @@ export default function CustomerWeb({
           text: language === 'en' ? `CHECKOUT • ${cartTotal.toLocaleString()} ETB` : `ወደ መክፈያ • ${cartTotal.toLocaleString()} ብር`,
           onClick: () => {
             setIsCartOpen(false);
-            if (!isCustomerLoggedIn) {
-              setIsAuthModalOpen(true);
-            } else {
-              setIsCheckoutOpen(true);
-            }
+            setIsCheckoutOpen(true);
           },
           color: '#0052FF'
         });
@@ -1984,6 +1976,8 @@ export default function CustomerWeb({
       channel: 'WEB',
       discountCode: appliedPromo ? appliedPromo.code : undefined,
       discountAmount: activeDiscount > 0 ? activeDiscount : undefined,
+      paymentReceipt: paymentScreenshot || undefined,
+      paymentReference: bankReference.trim() || undefined,
       paymentScreenshot: paymentScreenshot || undefined,
       bankName: paymentMethod === 'BANK' ? selectedBank : undefined,
       merchantTelegramConfirmed: paymentMethod === 'COD' ? true : undefined,
@@ -2610,11 +2604,7 @@ export default function CustomerWeb({
   onOpenShareCart={() => setIsShareCartModalOpen(true)}
   onOpenCheckout={() => {
     setIsCartOpen(false);
-    if (!isCustomerLoggedIn) {
-      setIsAuthModalOpen(true);
-    } else {
-      setIsCheckoutOpen(true);
-    }
+    setIsCheckoutOpen(true);
   }}
   cartSubtotal={cartSubtotal}
   cartTotal={cartTotal}

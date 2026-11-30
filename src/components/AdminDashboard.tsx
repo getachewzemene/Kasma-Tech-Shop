@@ -2321,6 +2321,24 @@ export default function AdminDashboard({
                             <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1">
                               <span className="text-sky-500">📲</span> Telegram Shipping Alerts:
                             </span>
+                            {order.status === 'PENDING_VERIFICATION' && (
+                              <div className="flex items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => onUpdateOrderStatus(order.id, 'PAID')}
+                                  className="px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase tracking-wider bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs cursor-pointer flex items-center gap-1"
+                                >
+                                  <span>✓ Verify &amp; Approve Slip</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => onUpdateOrderStatus(order.id, 'CANCELLED')}
+                                  className="px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase tracking-wider bg-rose-600 hover:bg-rose-500 text-white shadow-xs cursor-pointer flex items-center gap-1"
+                                >
+                                  <span>✕ Reject Slip</span>
+                                </button>
+                              </div>
+                            )}
                             {order.status === 'PENDING_PAYMENT' && (
                               <button
                                 type="button"
@@ -2332,7 +2350,7 @@ export default function AdminDashboard({
                             )}
                           </div>
                           <div className="flex flex-wrap items-center gap-1.5">
-                              {(['PENDING_PAYMENT', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'CANCELLED'] as const).map((st) => (
+                              {(['PENDING_PAYMENT', 'PENDING_VERIFICATION', 'PAID', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'CANCELLED'] as const).map((st) => (
                                 <button
                                   key={st}
                                   onClick={() => onUpdateOrderStatus(order.id, st)}

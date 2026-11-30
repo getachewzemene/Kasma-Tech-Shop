@@ -2,31 +2,33 @@ import express from 'express';
 import path from 'path';
 import { createServer as createViteServer } from 'vite';
 import { GoogleGenAI } from '@google/genai';
-import { 
-  db, 
-  ProductService, 
-  OrderService, 
+import {
+  db,
+  ProductService,
+  OrderService,
   MerchantService,
-  FlashDealService 
+  FlashDealService
 } from './src/server/db';
+import { CloudSqlProductService } from './src/db/products.ts';
 import { Product, Order, Merchant, DigitalWarrantyPass, WarrantyClaim, FlashDealNomination } from './src/types';
 import { createDigitalWarrantyPass, generateTamperProofHash } from './src/lib/warrantyService.ts';
 import { requireAuth, requireAdmin, requireMerchant, AuthRequest } from './src/middleware/auth.ts';
+import { authRateLimiter, otpRateLimiter, ordersRateLimiter } from './src/middleware/rateLimit.ts';
 import { generateToken, hashPassword, comparePassword } from './src/lib/jwt.ts';
 import { db as pgDb } from './src/db/index.ts';
 import { users as usersTable } from './src/db/schema.ts';
 import { eq, or } from 'drizzle-orm';
 import { getOrCreateUser } from './src/db/users.ts';
-import { 
-  initializeChapaTransaction, 
-  verifyChapaTransaction, 
-  verifyChapaWebhookSignature 
+import {
+  initializeChapaTransaction,
+  verifyChapaTransaction,
+  verifyChapaWebhookSignature
 } from './src/lib/chapa.ts';
-import { 
-  createAndSendOtp, 
-  verifyOtp, 
-  sendCodConfirmationSms, 
-  sendOrderShippedSms, 
+import {
+  createAndSendOtp,
+  verifyOtp,
+  sendCodConfirmationSms,
+  sendOrderShippedSms,
   sendOrderDeliveredSms,
   normalizeEthiopianPhone,
   sendSms
@@ -43,7 +45,7 @@ async function startServer() {
   // Security Headers for Production, CDN & Telegram WebApp Readiness
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
-    
+
     // Content-Security-Policy:
     // In development: include 'unsafe-eval' so Vite HMR and dev source-maps run cleanly without browser CSP warnings
     // In production: strict script-src without 'unsafe-eval' to prevent arbitrary string code injection
@@ -81,18 +83,18 @@ async function startServer() {
      ========================================================================= */
   app.use('/api', (req, res, next) => {
     const start = Date.now();
-    
+
     // Capture response payload to feed Developer logs
     const originalJson = res.json;
     let responseBody: any = undefined;
-    res.json = function(body) {
+    res.json = function (body) {
       responseBody = body;
       return originalJson.call(this, body);
     };
 
     res.on('finish', () => {
       const latencyMs = Date.now() - start;
-      
+
       // Filter out state polling to avoid visual noise in logger
       if (req.url === '/state') return;
 
@@ -136,6 +138,8 @@ async function startServer() {
   /* =========================================================================
      REAL JWT & ROLE-BASED AUTHENTICATION ENDPOINTS
      ========================================================================= */
+
+  app.use('/api/auth', authRateLimiter);
 
   // 1. Customer / User Registration
   app.post('/api/auth/register', async (req, res) => {
@@ -564,7 +568,7 @@ async function startServer() {
   });
 
   // 6. Ethiopian SMS Gateway: Send Phone Login / Registration OTP
-  app.post('/api/sms/send-otp', async (req, res) => {
+  app.post('/api/sms/send-otp', otpRateLimiter, async (req, res) => {
     try {
       const { phone } = req.body || {};
       if (!phone) {
@@ -598,7 +602,7 @@ async function startServer() {
       const { phone = '+251911223344', message } = req.body || {};
       const norm = normalizeEthiopianPhone(phone);
       if (!norm.valid) {
-        res.status(400).json({ 
+        res.status(400).json({
           error: 'Invalid Ethiopian phone number format.',
           hint: 'Accepted formats: 0911223344, 0711223344, +251911223344'
         });
@@ -756,7 +760,7 @@ async function startServer() {
 
     // Match past customer orders by Telegram ID, Telegram username, or Phone
     const cleanReqPhone = phone ? phone.replace(/[^\d]/g, '') : '';
-    const matchedOrders = db.orders.filter(o => 
+    const matchedOrders = db.orders.filter(o =>
       (o.telegramUserId && o.telegramUserId === user.id) ||
       (user.username && o.telegramUsername && o.telegramUsername.toLowerCase() === user.username.toLowerCase()) ||
       (cleanReqPhone && o.customerPhone && o.customerPhone.replace(/[^\d]/g, '') === cleanReqPhone)
@@ -1001,10 +1005,10 @@ Return STRICTLY a JSON object with this exact structure, without any markdown ba
       return;
     }
     const success = ProductService.adjustStock(
-      req.params.id, 
-      sku, 
-      parseInt(change), 
-      reason || 'Inventory audit adjustment', 
+      req.params.id,
+      sku,
+      parseInt(change),
+      reason || 'Inventory audit adjustment',
       actor || req.user?.name || 'System Control'
     );
     if (!success) {
@@ -1149,7 +1153,7 @@ Return STRICTLY a JSON object with this exact structure, without any markdown ba
           // Build 90 days of daily sales history (t from 1 to 90)
           const historyDays = 90;
           const dailySales: { day: number; date: string; sales: number }[] = [];
-          
+
           // Define base daily velocity based on category and sku seed
           const seed = getStringSeed(sku);
           let baseVelocity = 1.2; // default
@@ -1189,11 +1193,11 @@ Return STRICTLY a JSON object with this exact structure, without any markdown ba
               let seasonMultiplier = 1.0;
 
               if (month >= 5 && month <= 8) { // June - Sept (Kiremt rainy season)
-                seasonMultiplier = 0.85; 
+                seasonMultiplier = 0.85;
               } else if (month >= 9 || month <= 0) { // Oct - Jan (Bega harvest dry season)
-                seasonMultiplier = 1.45; 
+                seasonMultiplier = 1.45;
               } else { // Feb - May (Belg short rains)
-                seasonMultiplier = 1.10; 
+                seasonMultiplier = 1.10;
               }
 
               // Simple pseudo-random value based on a deterministic sinus wave + sku seed
@@ -1265,7 +1269,7 @@ Return STRICTLY a JSON object with this exact structure, without any markdown ba
             const projectedSales = Math.max(0, Math.round(trendVal * seasonMultiplier * 10) / 10);
 
             // Confidence Interval
-            const marginOfError = zScore * stdDev * (1 + (1 / n) + Math.pow(fDay - (n/2), 2) / sumXX);
+            const marginOfError = zScore * stdDev * (1 + (1 / n) + Math.pow(fDay - (n / 2), 2) / sumXX);
             const upperCI = Math.max(projectedSales, Math.round((projectedSales + marginOfError) * 10) / 10);
             const lowerCI = Math.max(0, Math.round((projectedSales - marginOfError) * 10) / 10);
 
@@ -1386,7 +1390,7 @@ Requirements:
         // Return high-fidelity local fallback insight
         const stockStatus = currentStock <= recommendedReorderPoint ? "CRITICAL" : "OPTIMAL";
         const recommendedQty = Math.round(averageDailyVelocity * 30 + calculatedSafetyStock);
-        const restockAction = currentStock <= recommendedReorderPoint 
+        const restockAction = currentStock <= recommendedReorderPoint
           ? `Therefore, we recommend executing an immediate replenishment batch of ${recommendedQty} units through your CBE trade lines to lock in container priority.`
           : `At the current rate, stock levels are projected to remain healthy, though we recommend pre-scheduling your next purchase order for approximately ${daysUntilStockout - leadTime > 0 ? daysUntilStockout - leadTime : 1} days from now to prevent delivery delays.`;
 
@@ -1428,10 +1432,10 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
       return;
     }
     const success = MerchantService.requestPayout(
-      req.params.id, 
-      parseFloat(amount), 
-      bank, 
-      account, 
+      req.params.id,
+      parseFloat(amount),
+      bank,
+      account,
       { accountHolderName, saveProfile: Boolean(saveProfile) }
     );
     if (!success) {
@@ -1466,11 +1470,11 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
       return;
     }
 
-    res.json({ 
-      success: true, 
-      message: 'Bank account profile saved successfully.', 
-      account: result.account, 
-      merchants: db.merchants 
+    res.json({
+      success: true,
+      message: 'Bank account profile saved successfully.',
+      account: result.account,
+      merchants: db.merchants
     });
   });
 
@@ -1480,10 +1484,10 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
       res.status(404).json({ error: result.error || 'Failed to set default account.' });
       return;
     }
-    res.json({ 
-      success: true, 
-      message: 'Default bank account updated.', 
-      merchants: db.merchants 
+    res.json({
+      success: true,
+      message: 'Default bank account updated.',
+      merchants: db.merchants
     });
   });
 
@@ -1493,10 +1497,10 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
       res.status(404).json({ error: result.error || 'Failed to delete bank account.' });
       return;
     }
-    res.json({ 
-      success: true, 
-      message: 'Bank account profile deleted.', 
-      merchants: db.merchants 
+    res.json({
+      success: true,
+      message: 'Bank account profile deleted.',
+      merchants: db.merchants
     });
   });
 
@@ -1610,12 +1614,12 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
 
   // Merchant Telegram Settings & Integration
   app.put('/api/merchants/:id/telegram', requireMerchant, (req: AuthRequest, res) => {
-    const { 
-      telegramUsername, 
-      telegramChatId, 
+    const {
+      telegramUsername,
+      telegramChatId,
       telegramNotificationsEnabled,
       telegramLowStockAlerts,
-      lowStockThreshold 
+      lowStockThreshold
     } = req.body || {};
     const merchant = db.merchants.find(m => m.id === req.params.id);
     if (!merchant) {
@@ -1655,7 +1659,7 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
       variants: [{ name: 'Standard Black' }]
     };
 
-    const testMsg = 
+    const testMsg =
       `🧪 TEST TELEGRAM ORDER ALERT - STORE: ${merchant.storeName.toUpperCase()}\n\n` +
       `Order ID: #ORD-TEST-${Math.floor(1000 + Math.random() * 9000)}\n` +
       `Customer: Abebe Kebede (📞 +251911223344)\n` +
@@ -1818,7 +1822,7 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
     const sampleVariant = sampleProduct.variants?.[0] || { sku: 'SAMPLE-SKU', name: 'Standard', onHand: 1 };
     const threshold = merchant.lowStockThreshold || 3;
 
-    const testMsg = 
+    const testMsg =
       `⚠️ TEST LOW-STOCK ALERT — ${merchant.storeName.toUpperCase()}\n\n` +
       `Product: ${sampleProduct.nameEn}\n` +
       `SKU: ${sampleVariant.sku} (${sampleVariant.name})\n` +
@@ -1872,9 +1876,9 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
     const chatId = merchant?.telegramChatId || '849201948';
     const threshold = product.lowStockThreshold || merchant?.lowStockThreshold || 3;
 
-    const alertMsg = 
+    const alertMsg =
       `⚠️ INVENTORY ALERT: SKU ${variant.sku} (${product.nameEn}) has ${variant.onHand} units remaining (Threshold is ${threshold}).`;
-    
+
     db.logTelegramAlert('LOW_STOCK', alertMsg, undefined, chatId);
     db.logAudit(
       req.user?.name || storeName,
@@ -1916,6 +1920,7 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
     try {
       const { status, actor, trackingNotes, courierName, courierPhone, reason } = req.body || {};
       const validStatuses: Order['status'][] = ['PENDING_PAYMENT', 'PAID', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'CANCELLED', 'REFUNDED'];
+      const validStatuses: Order['status'][] = ['PENDING_PAYMENT', 'PENDING_VERIFICATION', 'PAID', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'CANCELLED', 'REFUNDED'];
 
       if (!status || !validStatuses.includes(status)) {
         res.status(400).json({ error: `Valid order status (${validStatuses.join(', ')}) is required.` });
@@ -2017,7 +2022,7 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
 
       if (!lat || !lng) {
         // Fallback to sub-city coordinates from constants
-        const subCityMatch = SUB_CITIES.find(s => 
+        const subCityMatch = SUB_CITIES.find(s =>
           s.nameEn.toLowerCase() === (merchant?.subCity || 'Bole').toLowerCase() ||
           s.id.toLowerCase() === (merchant?.subCity || 'Bole').toLowerCase()
         ) || SUB_CITIES[0];
@@ -2198,10 +2203,10 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
 
       const expectedPin = order.handoverPin || order.codVerificationPin || '4819';
       if (!pin || pin.trim() !== expectedPin.trim()) {
-        res.status(400).json({ 
-          success: false, 
-          error: 'INVALID_PIN', 
-          message: 'Invalid 4-digit handover PIN. Customer should verify their PIN on the Kasma tracking page or SMS.' 
+        res.status(400).json({
+          success: false,
+          error: 'INVALID_PIN',
+          message: 'Invalid 4-digit handover PIN. Customer should verify their PIN on the Kasma tracking page or SMS.'
         });
         return;
       }
@@ -2338,14 +2343,14 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
     }
   });
 
-  app.post('/api/orders', (req, res) => {
+  app.post('/api/orders', ordersRateLimiter, (req, res) => {
     try {
       const orderData = req.body as Order;
       if (!orderData.id || !orderData.items || orderData.items.length === 0) {
         res.status(400).json({ error: 'Malformed checkout items array.' });
         return;
       }
-      
+
       // Process Transaction via service
       const processed = OrderService.processCheckout(orderData);
       res.status(201).json({
@@ -2382,7 +2387,7 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
 
       for (const ord of db.orders) {
         if (ord.warranties) {
-          const found = ord.warranties.find(w => 
+          const found = ord.warranties.find(w =>
             w.serialNumber.toUpperCase() === q ||
             (w.imei && w.imei === q) ||
             w.id.toUpperCase() === q ||
@@ -2408,8 +2413,8 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
 
       // If not in historic orders, provide certified registry verification for recognized brands/models
       if (!matchedWarranty) {
-        const matchingProduct = db.products.find(p => 
-          q.includes(p.brand.toUpperCase()) || 
+        const matchingProduct = db.products.find(p =>
+          q.includes(p.brand.toUpperCase()) ||
           p.variants.some(v => q.includes(v.sku.toUpperCase()))
         ) || db.products[0];
 
@@ -2448,8 +2453,8 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
         verified: true,
         warranty: matchedWarranty,
         orderId: matchedOrder?.id,
-        claims: matchedOrder?.warrantyClaims?.filter(c => 
-          c.serialNumber?.toUpperCase() === q || 
+        claims: matchedOrder?.warrantyClaims?.filter(c =>
+          c.serialNumber?.toUpperCase() === q ||
           c.warrantyId === matchedWarranty?.id
         ) || [],
         tamperProofHash: matchedWarranty.tamperProofHash,
@@ -2520,7 +2525,7 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
       );
 
       // Telegram alert to repair hub
-      const claimMsg = 
+      const claimMsg =
         `🛠️ NEW WARRANTY CLAIM SUBMITTED\n\n` +
         `Claim ID: #${claimId}\n` +
         `Device: ${productName}\n` +
@@ -2688,6 +2693,12 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
       } else {
         // Digital Rails: Chapa Unified Gateway (handles Telebirr, CBE Birr, Awash & Cards)
         const appUrl = process.env.APP_URL || 'http://localhost:3000';
+        const forwardedProto = (req.headers['x-forwarded-proto'] as string)?.split(',')[0]?.trim();
+        const appUrl = (
+          process.env.PUBLIC_APP_URL ||
+          process.env.APP_URL ||
+          (req.get('host') ? `${forwardedProto || req.protocol || 'https'}://${req.get('host')}` : 'http://localhost:3000')
+        ).replace(/\/$/, '');
         const chapaSession = await initializeChapaTransaction({
           amount,
           currency,
@@ -2707,8 +2718,8 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
           provider: paymentMethod === 'TELEBIRR'
             ? 'ethio telecom Telebirr (Chapa Official Rails)'
             : paymentMethod === 'CBE_BIRR'
-            ? 'Commercial Bank of Ethiopia (CBE Birr via Chapa)'
-            : 'Chapa Financial Technologies S.C.',
+              ? 'Commercial Bank of Ethiopia (CBE Birr via Chapa)'
+              : 'Chapa Financial Technologies S.C.',
           checkoutUrl: chapaSession.checkoutUrl,
           directPaymentUrl: chapaSession.checkoutUrl,
           qrPayload: chapaSession.checkoutUrl,
@@ -2718,8 +2729,8 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
           promptText: paymentMethod === 'TELEBIRR'
             ? 'Telebirr checkout initialized. Authorize via Telebirr or Chapa Hosted Portal.'
             : paymentMethod === 'CBE_BIRR'
-            ? 'CBE Birr session initialized. Authorize via CBE Birr App (*847#) or Chapa Hosted Portal.'
-            : 'Chapa unified checkout initialized. Complete payment via Telebirr, CBE Birr, Awash, or Card.'
+              ? 'CBE Birr session initialized. Authorize via CBE Birr App (*847#) or Chapa Hosted Portal.'
+              : 'Chapa unified checkout initialized. Complete payment via Telebirr, CBE Birr, Awash, or Card.'
         };
       }
 
@@ -2902,138 +2913,141 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
 
   // 4. Secured Chapa Webhook Receiver with HMAC Signature Validation (x-chapa-signature)
   app.post('/api/payment/webhook', (req: any, res) => {
-    try {
-      const signature = req.headers['x-chapa-signature'] as string | undefined;
-      const rawPayload = req.rawBody || JSON.stringify(req.body);
+    app.post('/api/payment/webhook', async (req: any, res) => {
+      try {
+        const signature = req.headers['x-chapa-signature'] as string | undefined;
+        const rawPayload = req.rawBody || JSON.stringify(req.body);
 
-      // Verify HMAC SHA256 Signature
-      const isSignatureValid = verifyChapaWebhookSignature(rawPayload, signature);
+        // Verify HMAC SHA256 Signature
+        const isSignatureValid = verifyChapaWebhookSignature(rawPayload, signature);
 
-      if (!isSignatureValid && process.env.NODE_ENV === 'production') {
-        db.logAudit(
-          'Chapa Webhook Security',
-          'WEBHOOK_SIGNATURE_REJECTED',
-          'Rejected incoming payment webhook due to invalid x-chapa-signature HMAC SHA256 header.',
-          'WARNING'
-        );
-        res.status(401).json({ error: 'Unauthorized: Invalid x-chapa-signature HMAC digest.' });
-        return;
-      }
+        if (!isSignatureValid && process.env.NODE_ENV === 'production') {
+          if (!isSignatureValid && (process.env.NODE_ENV === 'production' || Boolean(process.env.CHAPA_WEBHOOK_SECRET))) {
+            db.logAudit(
+              'Chapa Webhook Security',
+              'WEBHOOK_SIGNATURE_REJECTED',
+              'Rejected incoming payment webhook due to invalid x-chapa-signature HMAC SHA256 header.',
+              'WARNING'
+            );
+            res.status(401).json({ error: 'Unauthorized: Invalid x-chapa-signature HMAC digest.' });
+            return;
+          }
 
-      const { event, tx_ref, reference, status, amount } = req.body || {};
-      const refCode = tx_ref || reference;
+          const { event, tx_ref, reference, status, amount } = req.body || {};
+          const refCode = tx_ref || reference;
 
-      if (refCode) {
-        const order = db.orders.find(o => o.paymentId === refCode || o.id === refCode);
-        if (order && (status === 'success' || event === 'charge.complete')) {
-          order.status = 'PAID';
-          (order as any).paymentConfirmedAt = new Date().toISOString();
-          (order as any).webhookVerified = true;
-          db.save();
+          if (refCode) {
+            const order = db.orders.find(o => o.paymentId === refCode || o.id === refCode);
+            if (order && (status === 'success' || event === 'charge.complete')) {
+              order.status = 'PAID';
+              (order as any).paymentConfirmedAt = new Date().toISOString();
+              (order as any).webhookVerified = true;
+              db.save();
+              await CloudSqlProductService.saveOrder(order);
 
-          // Dispatch live fleet and merchant notifications upon confirmed electronic settlement
-          const merchant = db.merchants.find(m => m.id === (order.items[0]?.product?.merchantId));
-          const storeName = merchant?.storeName || 'Kasma Merchant';
-          sendDispatchGroupAlertToTelegram(order, storeName)
-            .catch(err => console.warn('[CHAPA WEBHOOK TELEGRAM ALERT ERROR]:', err));
+              // Dispatch live fleet and merchant notifications upon confirmed electronic settlement
+              const merchant = db.merchants.find(m => m.id === (order.items[0]?.product?.merchantId));
+              const storeName = merchant?.storeName || 'Kasma Merchant';
+              sendDispatchGroupAlertToTelegram(order, storeName)
+                .catch(err => console.warn('[CHAPA WEBHOOK TELEGRAM ALERT ERROR]:', err));
 
-          db.logAudit(
-            'Chapa Webhook Engine',
-            'WEBHOOK_IPN_CONFIRMED',
-            `HMAC-verified webhook confirmed payment settlement of ${amount || order.total} ETB for order #${order.id} (Ref: ${refCode}). Dispatched fleet notification.`,
-            'INFO'
-          );
-        }
-      }
-
-      res.status(200).json({
-        status: 'success',
-        received: true,
-        signatureVerified: isSignatureValid
-      });
-    } catch (err: any) {
-      console.error('Webhook processing error:', err);
-      res.status(400).json({ status: 'error', message: err?.message || 'Webhook acknowledged with parse error' });
-    }
-  });
-
-  // Batch WatermelonDB offline orders queue synchronization
-  app.post('/api/orders/sync', (req, res) => {
-    try {
-      const { queuedOrders } = req.body;
-      if (!queuedOrders || !Array.isArray(queuedOrders)) {
-        res.status(400).json({ error: 'Missing or malformed queue payload array.' });
-        return;
-      }
-      const syncResult = OrderService.reconcileOfflineSync(queuedOrders);
-      res.json({
-        success: true,
-        ...syncResult,
-        products: db.products,
-        merchants: db.merchants,
-        orders: db.orders
-      });
-    } catch (err: any) {
-      res.status(500).json({ error: err?.message || 'SQLite cache reconciliation crashed.' });
-    }
-  });
-
-  // AI-powered Category Sales Forecasting Endpoint
-  app.get('/api/predict/category-sales', async (req, res) => {
-    try {
-      const categoriesList = [
-        { id: 'computers', nameEn: 'Computer & Laptop', nameAm: 'ኮምፒውተር እና ላፕቶፕ', baseSales: [42, 51, 56] },
-        { id: 'smartwatches', nameEn: 'Smartwatches', nameAm: 'ስማርት ሰዓቶች', baseSales: [75, 92, 105] },
-        { id: 'gaming', nameEn: 'Gaming & Consoles', nameAm: 'የቪዲዮ ጌም ኮንሶሎች', baseSales: [28, 34, 40] },
-        { id: 'mobiles', nameEn: 'Mobile & Tablets', nameAm: 'ሞባይል እና ታብሌቶች', baseSales: [115, 130, 145] },
-        { id: 'headphones', nameEn: 'Headphones & Audio', nameAm: 'ጆሮ ማዳመጫ እና ኦዲዮ', baseSales: [140, 165, 185] },
-        { id: 'accessories', nameEn: 'Accessories', nameAm: 'መለዋወጫዎች', baseSales: [195, 215, 238] },
-        { id: 'cameras', nameEn: 'Cameras & Security', nameAm: 'ካሜራ እና ሴኪውሪቲ', baseSales: [22, 30, 35] },
-        { id: 'homeappliances', nameEn: 'Smart Home & Appliances', nameAm: 'ስማርት የቤት እቃዎች', baseSales: [15, 18, 22] },
-        { id: 'drones', nameEn: 'Drones & Robotics', nameAm: 'ድሮኖች እና ሮቦቲክስ', baseSales: [8, 12, 14] },
-        { id: 'networking', nameEn: 'Networking & Wi-Fi', nameAm: 'ኔትወርኪንግ እና ዋይ-ፋይ', baseSales: [32, 38, 44] }
-      ];
-
-      // Integrate real orders from db.orders
-      const realOrderQuantities: Record<string, number> = {};
-      db.orders.forEach(order => {
-        if (order.status !== 'CANCELLED' && order.status !== 'REFUNDED') {
-          order.items.forEach(item => {
-            const catId = item.product.category || 'accessories';
-            const qty = item.quantity || 1;
-            realOrderQuantities[catId] = (realOrderQuantities[catId] || 0) + qty;
-          });
-        }
-      });
-
-      const categoriesWithHistory = categoriesList.map(cat => {
-        const extraQty = realOrderQuantities[cat.id] || 0;
-        const historicalSales = [
-          cat.baseSales[0],
-          cat.baseSales[1],
-          cat.baseSales[2] + extraQty
-        ];
-        return {
-          id: cat.id,
-          nameEn: cat.nameEn,
-          nameAm: cat.nameAm,
-          historicalSales
-        };
-      });
-
-      const apiKey = process.env.GEMINI_API_KEY;
-
-      if (apiKey) {
-        const ai = new GoogleGenAI({
-          apiKey,
-          httpOptions: {
-            headers: {
-              'User-Agent': 'aistudio-build'
+              db.logAudit(
+                'Chapa Webhook Engine',
+                'WEBHOOK_IPN_CONFIRMED',
+                `HMAC-verified webhook confirmed payment settlement of ${amount || order.total} ETB for order #${order.id} (Ref: ${refCode}). Dispatched fleet notification.`,
+                'INFO'
+              );
             }
+          }
+
+          res.status(200).json({
+            status: 'success',
+            received: true,
+            signatureVerified: isSignatureValid
+          });
+        } catch (err: any) {
+          console.error('Webhook processing error:', err);
+          res.status(400).json({ status: 'error', message: err?.message || 'Webhook acknowledged with parse error' });
+        }
+      });
+
+    // Batch WatermelonDB offline orders queue synchronization
+    app.post('/api/orders/sync', (req, res) => {
+      try {
+        const { queuedOrders } = req.body;
+        if (!queuedOrders || !Array.isArray(queuedOrders)) {
+          res.status(400).json({ error: 'Missing or malformed queue payload array.' });
+          return;
+        }
+        const syncResult = OrderService.reconcileOfflineSync(queuedOrders);
+        res.json({
+          success: true,
+          ...syncResult,
+          products: db.products,
+          merchants: db.merchants,
+          orders: db.orders
+        });
+      } catch (err: any) {
+        res.status(500).json({ error: err?.message || 'SQLite cache reconciliation crashed.' });
+      }
+    });
+
+    // AI-powered Category Sales Forecasting Endpoint
+    app.get('/api/predict/category-sales', async (req, res) => {
+      try {
+        const categoriesList = [
+          { id: 'computers', nameEn: 'Computer & Laptop', nameAm: 'ኮምፒውተር እና ላፕቶፕ', baseSales: [42, 51, 56] },
+          { id: 'smartwatches', nameEn: 'Smartwatches', nameAm: 'ስማርት ሰዓቶች', baseSales: [75, 92, 105] },
+          { id: 'gaming', nameEn: 'Gaming & Consoles', nameAm: 'የቪዲዮ ጌም ኮንሶሎች', baseSales: [28, 34, 40] },
+          { id: 'mobiles', nameEn: 'Mobile & Tablets', nameAm: 'ሞባይል እና ታብሌቶች', baseSales: [115, 130, 145] },
+          { id: 'headphones', nameEn: 'Headphones & Audio', nameAm: 'ጆሮ ማዳመጫ እና ኦዲዮ', baseSales: [140, 165, 185] },
+          { id: 'accessories', nameEn: 'Accessories', nameAm: 'መለዋወጫዎች', baseSales: [195, 215, 238] },
+          { id: 'cameras', nameEn: 'Cameras & Security', nameAm: 'ካሜራ እና ሴኪውሪቲ', baseSales: [22, 30, 35] },
+          { id: 'homeappliances', nameEn: 'Smart Home & Appliances', nameAm: 'ስማርት የቤት እቃዎች', baseSales: [15, 18, 22] },
+          { id: 'drones', nameEn: 'Drones & Robotics', nameAm: 'ድሮኖች እና ሮቦቲክስ', baseSales: [8, 12, 14] },
+          { id: 'networking', nameEn: 'Networking & Wi-Fi', nameAm: 'ኔትወርኪንግ እና ዋይ-ፋይ', baseSales: [32, 38, 44] }
+        ];
+
+        // Integrate real orders from db.orders
+        const realOrderQuantities: Record<string, number> = {};
+        db.orders.forEach(order => {
+          if (order.status !== 'CANCELLED' && order.status !== 'REFUNDED') {
+            order.items.forEach(item => {
+              const catId = item.product.category || 'accessories';
+              const qty = item.quantity || 1;
+              realOrderQuantities[catId] = (realOrderQuantities[catId] || 0) + qty;
+            });
           }
         });
 
-        const prompt = `You are an expert Demand Forecasting AI Agent for KasmaShop, an Ethiopian electronic and tech e-commerce marketplace.
+        const categoriesWithHistory = categoriesList.map(cat => {
+          const extraQty = realOrderQuantities[cat.id] || 0;
+          const historicalSales = [
+            cat.baseSales[0],
+            cat.baseSales[1],
+            cat.baseSales[2] + extraQty
+          ];
+          return {
+            id: cat.id,
+            nameEn: cat.nameEn,
+            nameAm: cat.nameAm,
+            historicalSales
+          };
+        });
+
+        const apiKey = process.env.GEMINI_API_KEY;
+
+        if (apiKey) {
+          const ai = new GoogleGenAI({
+            apiKey,
+            httpOptions: {
+              headers: {
+                'User-Agent': 'aistudio-build'
+              }
+            }
+          });
+
+          const prompt = `You are an expert Demand Forecasting AI Agent for KasmaShop, an Ethiopian electronic and tech e-commerce marketplace.
 We have 10 top product categories. Here is their historical sales volume (unit quantity sold) for the last 3 months (Month -3, Month -2, Month -1, where Month -1 is the most recent month):
 ${JSON.stringify(categoriesWithHistory, null, 2)}
 
@@ -3059,101 +3073,101 @@ Your requirements:
   "agentInsight": "Overall market trend description..."
 }`;
 
-        const response = await ai.models.generateContent({
-          model: 'gemini-3.5-flash',
-          contents: prompt,
-          config: {
-            responseMimeType: 'application/json'
-          }
-        });
-
-        const responseText = response.text || '';
-        try {
-          const result = JSON.parse(responseText.trim());
-          res.json({
-            success: true,
-            source: 'ai_agent',
-            categories: result.categories,
-            agentInsight: result.agentInsight
-          });
-          return;
-        } catch (parseErr) {
-          console.error("Failed to parse Gemini response as JSON:", responseText, parseErr);
-        }
-      }
-
-      // High-fidelity fallback
-      const defaultRationales: Record<string, string> = {
-        computers: "High demand driven by back-to-school purchasing programs, corporate digital updates, and Telebirr-backed financing lines.",
-        smartwatches: "Spurred by growing consumer fitness awareness and the expansion of digital wellness programs in Addis Ababa.",
-        gaming: "Steady growth of local gaming centers and esports arenas in modern shopping plazas in Bole.",
-        mobiles: "Fuelled by the rapid rollout of high-speed 5G mobile networks and expanded Chapa checkout options.",
-        headphones: "Strong demand from local content creators, remote tech workers, and noise-cancelling requirements.",
-        accessories: "Continuous reliance on backup accessories like Anker power banks amid peak city power stabilization efforts.",
-        cameras: "Corporate offices and secure residential estates in Bole and Mekanisa installing remote CCTV solutions.",
-        homeappliances: "Rising adoption of small smart kitchen appliances in newly developed real estate developments.",
-        drones: "Increasing utilization in commercial farming mapping, real estate video production, and construction site monitoring.",
-        networking: "Substantial increase in fiber-to-the-home (FTTH) subscribers and modern office router upgrades."
-      };
-
-      const fallbackCategories = categoriesWithHistory.map(cat => {
-        const h3 = cat.historicalSales[2];
-        const h2 = cat.historicalSales[1];
-        const h1 = cat.historicalSales[0];
-
-        // Linear projection trend
-        const avgIncrement = ((h3 - h2) + (h2 - h1)) / 2;
-        const projectedSales = Math.max(1, Math.round(h3 + avgIncrement * 1.15 + 2));
-        const growthRate = Math.round(((projectedSales - h3) / h3) * 1000) / 10;
-
-        return {
-          id: cat.id,
-          nameEn: cat.nameEn,
-          nameAm: cat.nameAm,
-          historicalSales: cat.historicalSales,
-          projectedSales,
-          growthRate,
-          aiRationale: defaultRationales[cat.id] || "Consistent demand with positive momentum."
-        };
-      });
-
-      res.json({
-        success: true,
-        source: 'deterministic_engine',
-        categories: fallbackCategories,
-        agentInsight: "Overall marketplace activity shows robust tech-centric growth. Increased mobile transaction options and back-to-school surges are driving computers and accessories categories to peak levels, while corporate security investments maintain high camera and networking volumes."
-      });
-
-    } catch (err: any) {
-      console.error("Predictive Category Sales endpoint error:", err);
-      res.status(500).json({ error: err?.message || 'Server error generating forecasts.' });
-    }
-  });
-
-  // AI-powered Price Volatility Forecasting Endpoint for Top Electronics
-  app.get('/api/predict/price-volatility', async (req, res) => {
-    try {
-      const electronicsList = [
-        { id: 'macbook-m3', nameEn: 'MacBook Pro M3 Max', nameAm: 'ማክቡክ ፕሮ M3 Max', category: 'computers', currentPrice: 185000, baseVolatility: 14.8 },
-        { id: 'iphone-15-pro', nameEn: 'iPhone 15 Pro Max', nameAm: 'አይፎን 15 ፕሮ ማክስ', category: 'mobiles', currentPrice: 135000, baseVolatility: 18.2 },
-        { id: 'sony-xm5', nameEn: 'Sony WH-1000XM5', nameAm: 'ሶኒ WH-1000XM5 ጆሮ ማዳመጫ', category: 'headphones', currentPrice: 32000, baseVolatility: 8.5 },
-        { id: 'ps5-slim', nameEn: 'PlayStation 5 Slim', nameAm: 'ፕሌይስቴሽን 5 ስሊም', category: 'gaming', currentPrice: 58000, baseVolatility: 11.4 },
-        { id: 'apple-watch-s9', nameEn: 'Apple Watch Series 9', nameAm: 'አፕል ዋች ሲሪየስ 9', category: 'smartwatches', currentPrice: 28000, baseVolatility: 9.6 }
-      ];
-
-      const apiKey = process.env.GEMINI_API_KEY;
-
-      if (apiKey) {
-        const ai = new GoogleGenAI({
-          apiKey,
-          httpOptions: {
-            headers: {
-              'User-Agent': 'aistudio-build'
+          const response = await ai.models.generateContent({
+            model: 'gemini-3.5-flash',
+            contents: prompt,
+            config: {
+              responseMimeType: 'application/json'
             }
+          });
+
+          const responseText = response.text || '';
+          try {
+            const result = JSON.parse(responseText.trim());
+            res.json({
+              success: true,
+              source: 'ai_agent',
+              categories: result.categories,
+              agentInsight: result.agentInsight
+            });
+            return;
+          } catch (parseErr) {
+            console.error("Failed to parse Gemini response as JSON:", responseText, parseErr);
           }
+        }
+
+        // High-fidelity fallback
+        const defaultRationales: Record<string, string> = {
+          computers: "High demand driven by back-to-school purchasing programs, corporate digital updates, and Telebirr-backed financing lines.",
+          smartwatches: "Spurred by growing consumer fitness awareness and the expansion of digital wellness programs in Addis Ababa.",
+          gaming: "Steady growth of local gaming centers and esports arenas in modern shopping plazas in Bole.",
+          mobiles: "Fuelled by the rapid rollout of high-speed 5G mobile networks and expanded Chapa checkout options.",
+          headphones: "Strong demand from local content creators, remote tech workers, and noise-cancelling requirements.",
+          accessories: "Continuous reliance on backup accessories like Anker power banks amid peak city power stabilization efforts.",
+          cameras: "Corporate offices and secure residential estates in Bole and Mekanisa installing remote CCTV solutions.",
+          homeappliances: "Rising adoption of small smart kitchen appliances in newly developed real estate developments.",
+          drones: "Increasing utilization in commercial farming mapping, real estate video production, and construction site monitoring.",
+          networking: "Substantial increase in fiber-to-the-home (FTTH) subscribers and modern office router upgrades."
+        };
+
+        const fallbackCategories = categoriesWithHistory.map(cat => {
+          const h3 = cat.historicalSales[2];
+          const h2 = cat.historicalSales[1];
+          const h1 = cat.historicalSales[0];
+
+          // Linear projection trend
+          const avgIncrement = ((h3 - h2) + (h2 - h1)) / 2;
+          const projectedSales = Math.max(1, Math.round(h3 + avgIncrement * 1.15 + 2));
+          const growthRate = Math.round(((projectedSales - h3) / h3) * 1000) / 10;
+
+          return {
+            id: cat.id,
+            nameEn: cat.nameEn,
+            nameAm: cat.nameAm,
+            historicalSales: cat.historicalSales,
+            projectedSales,
+            growthRate,
+            aiRationale: defaultRationales[cat.id] || "Consistent demand with positive momentum."
+          };
         });
 
-        const prompt = `You are an expert financial and tech commodity market analyst specializing in the East African and Ethiopian electronic retail sector for KasmaShop.
+        res.json({
+          success: true,
+          source: 'deterministic_engine',
+          categories: fallbackCategories,
+          agentInsight: "Overall marketplace activity shows robust tech-centric growth. Increased mobile transaction options and back-to-school surges are driving computers and accessories categories to peak levels, while corporate security investments maintain high camera and networking volumes."
+        });
+
+      } catch (err: any) {
+        console.error("Predictive Category Sales endpoint error:", err);
+        res.status(500).json({ error: err?.message || 'Server error generating forecasts.' });
+      }
+    });
+
+    // AI-powered Price Volatility Forecasting Endpoint for Top Electronics
+    app.get('/api/predict/price-volatility', async (req, res) => {
+      try {
+        const electronicsList = [
+          { id: 'macbook-m3', nameEn: 'MacBook Pro M3 Max', nameAm: 'ማክቡክ ፕሮ M3 Max', category: 'computers', currentPrice: 185000, baseVolatility: 14.8 },
+          { id: 'iphone-15-pro', nameEn: 'iPhone 15 Pro Max', nameAm: 'አይፎን 15 ፕሮ ማክስ', category: 'mobiles', currentPrice: 135000, baseVolatility: 18.2 },
+          { id: 'sony-xm5', nameEn: 'Sony WH-1000XM5', nameAm: 'ሶኒ WH-1000XM5 ጆሮ ማዳመጫ', category: 'headphones', currentPrice: 32000, baseVolatility: 8.5 },
+          { id: 'ps5-slim', nameEn: 'PlayStation 5 Slim', nameAm: 'ፕሌይስቴሽን 5 ስሊም', category: 'gaming', currentPrice: 58000, baseVolatility: 11.4 },
+          { id: 'apple-watch-s9', nameEn: 'Apple Watch Series 9', nameAm: 'አፕል ዋች ሲሪየስ 9', category: 'smartwatches', currentPrice: 28000, baseVolatility: 9.6 }
+        ];
+
+        const apiKey = process.env.GEMINI_API_KEY;
+
+        if (apiKey) {
+          const ai = new GoogleGenAI({
+            apiKey,
+            httpOptions: {
+              headers: {
+                'User-Agent': 'aistudio-build'
+              }
+            }
+          });
+
+          const prompt = `You are an expert financial and tech commodity market analyst specializing in the East African and Ethiopian electronic retail sector for KasmaShop.
 We need price volatility forecasts for the following top-selling electronic products in ETB (Ethiopian Birr). The current retail prices are:
 ${JSON.stringify(electronicsList, null, 2)}
 
@@ -3181,177 +3195,180 @@ Your requirements:
   "marketSummary": "Overview of Ethiopian electronic price fluctuation drivers..."
 }`;
 
-        const response = await ai.models.generateContent({
-          model: 'gemini-3.5-flash',
-          contents: prompt,
-          config: {
-            responseMimeType: 'application/json'
+          const response = await ai.models.generateContent({
+            model: 'gemini-3.5-flash',
+            contents: prompt,
+            config: {
+              responseMimeType: 'application/json'
+            }
+          });
+
+          const responseText = response.text || '';
+          try {
+            const result = JSON.parse(responseText.trim());
+            res.json({
+              success: true,
+              source: 'ai_agent',
+              products: result.products,
+              marketSummary: result.marketSummary
+            });
+            return;
+          } catch (parseErr) {
+            console.error("Failed to parse Gemini price volatility response as JSON:", responseText, parseErr);
           }
+        }
+
+        // High-fidelity fallback
+        const fallbackProducts = [
+          {
+            id: 'macbook-m3',
+            nameEn: 'MacBook Pro M3 Max',
+            nameAm: 'ማክቡክ ፕሮ M3 Max',
+            category: 'computers',
+            currentPrice: 185000,
+            volatilityScore: 14.8,
+            priceHistory: [172000, 178000, 182000, 185000, 192000, 198000, 204000],
+            aiRationale: "High-end developer laptops are highly vulnerable to commercial foreign currency liberalization and custom duties at Bole cargo.",
+            aiRationaleAm: "ከፍተኛ የላፕቶፕ ምርቶች በውጭ ምንዛሬ ተመን መለዋወጥ እና በቦሌ ጉምሩክ ቀረጥ ምክንያት ዋጋቸው መለዋወጥ ያሳያል።"
+          },
+          {
+            id: 'iphone-15-pro',
+            nameEn: 'iPhone 15 Pro Max',
+            nameAm: 'አይፎን 15 ፕሮ ማክስ',
+            category: 'mobiles',
+            currentPrice: 135000,
+            volatilityScore: 18.2,
+            priceHistory: [115000, 122000, 128000, 135000, 142000, 149000, 155000],
+            aiRationale: "Premium smartphone pricing exhibits steep volatility due to rapid consumer adoption of digital banking and heavy parallel exchange premium variations.",
+            aiRationaleAm: "ፕሪሚየም ስልኮች በዲጂታል ባንኪንግ መስፋፋት እና በምንዛሬ ተመን ልዩነት ምክንያት ፈጣን የዋጋ መዋዠቅ ያሳያሉ።"
+          },
+          {
+            id: 'sony-xm5',
+            nameEn: 'Sony WH-1000XM5',
+            nameAm: 'ሶኒ WH-1000XM5 ጆሮ ማዳመጫ',
+            category: 'headphones',
+            currentPrice: 32000,
+            volatilityScore: 8.5,
+            priceHistory: [29500, 30500, 31200, 32000, 33100, 33800, 34500],
+            aiRationale: "Audio consumer items maintain relatively stable retail prices, with minor bumps reflecting transport freight rate hikes.",
+            aiRationaleAm: "የጆሮ ማዳመጫዎች ዋጋ በአንጻራዊነት የተረጋጋ ቢሆንም በጭነት ትራንስፖርት ዋጋ መጨመር ምክንያት መጠነኛ ጭማሪ ያሳያል።"
+          },
+          {
+            id: 'ps5-slim',
+            nameEn: 'PlayStation 5 Slim',
+            nameAm: 'ፕሌይስቴሽን 5 ስሊም',
+            category: 'gaming',
+            currentPrice: 58000,
+            volatilityScore: 11.4,
+            priceHistory: [54000, 56200, 57000, 58000, 60500, 62000, 63500],
+            aiRationale: "Console prices surge around local Ethiopian holidays and graduation seasons, heavily impacted by importer cash flow constraints.",
+            aiRationaleAm: "የጨዋታ ኮንሶሎች ዋጋ በበዓላት እና በምረቃ ወቅቶች በሚኖር ከፍተኛ ፍላጎት ምክንያት የዋጋ ጭማሪ ያሳያሉ።"
+          },
+          {
+            id: 'apple-watch-s9',
+            nameEn: 'Apple Watch Series 9',
+            nameAm: 'አፕል ዋች ሲሪየስ 9',
+            category: 'smartwatches',
+            currentPrice: 28000,
+            volatilityScore: 9.6,
+            priceHistory: [26200, 27000, 27500, 28000, 29100, 29800, 30500],
+            aiRationale: "Smartwatches see low volatility, but are susceptible to supply fluctuations at specialized custom corridors in Addis Ababa.",
+            aiRationaleAm: "የስማርት ሰዓቶች ዋጋ ዝቅተኛ መዋዠቅ የሚያሳይ ሲሆን በአዲስ አበባ ልዩ የጉምሩክ መተላለፊያዎች አቅርቦት ላይ ይመረኮዛል።"
+          }
+        ];
+
+        res.json({
+          success: true,
+          source: 'deterministic_engine',
+          products: fallbackProducts,
+          marketSummary: "The Ethiopian electronics marketplace continues to navigate exchange rate reforms. Import logistics via Djibouti port corridors and banking letter-of-credit (LC) clearing queues are the main drivers of price volatility across premium segments like laptops and smartphones."
         });
 
-        const responseText = response.text || '';
-        try {
-          const result = JSON.parse(responseText.trim());
-          res.json({
-            success: true,
-            source: 'ai_agent',
-            products: result.products,
-            marketSummary: result.marketSummary
-          });
-          return;
-        } catch (parseErr) {
-          console.error("Failed to parse Gemini price volatility response as JSON:", responseText, parseErr);
-        }
+      } catch (err: any) {
+        console.error("Predictive Price Volatility endpoint error:", err);
+        res.status(500).json({ error: err?.message || 'Server error generating price predictions.' });
       }
+    });
 
-      // High-fidelity fallback
-      const fallbackProducts = [
-        {
-          id: 'macbook-m3',
-          nameEn: 'MacBook Pro M3 Max',
-          nameAm: 'ማክቡክ ፕሮ M3 Max',
-          category: 'computers',
-          currentPrice: 185000,
-          volatilityScore: 14.8,
-          priceHistory: [172000, 178000, 182000, 185000, 192000, 198000, 204000],
-          aiRationale: "High-end developer laptops are highly vulnerable to commercial foreign currency liberalization and custom duties at Bole cargo.",
-          aiRationaleAm: "ከፍተኛ የላፕቶፕ ምርቶች በውጭ ምንዛሬ ተመን መለዋወጥ እና በቦሌ ጉምሩክ ቀረጥ ምክንያት ዋጋቸው መለዋወጥ ያሳያል።"
-        },
-        {
-          id: 'iphone-15-pro',
-          nameEn: 'iPhone 15 Pro Max',
-          nameAm: 'አይፎን 15 ፕሮ ማክስ',
-          category: 'mobiles',
-          currentPrice: 135000,
-          volatilityScore: 18.2,
-          priceHistory: [115000, 122000, 128000, 135000, 142000, 149000, 155000],
-          aiRationale: "Premium smartphone pricing exhibits steep volatility due to rapid consumer adoption of digital banking and heavy parallel exchange premium variations.",
-          aiRationaleAm: "ፕሪሚየም ስልኮች በዲጂታል ባንኪንግ መስፋፋት እና በምንዛሬ ተመን ልዩነት ምክንያት ፈጣን የዋጋ መዋዠቅ ያሳያሉ።"
-        },
-        {
-          id: 'sony-xm5',
-          nameEn: 'Sony WH-1000XM5',
-          nameAm: 'ሶኒ WH-1000XM5 ጆሮ ማዳመጫ',
-          category: 'headphones',
-          currentPrice: 32000,
-          volatilityScore: 8.5,
-          priceHistory: [29500, 30500, 31200, 32000, 33100, 33800, 34500],
-          aiRationale: "Audio consumer items maintain relatively stable retail prices, with minor bumps reflecting transport freight rate hikes.",
-          aiRationaleAm: "የጆሮ ማዳመጫዎች ዋጋ በአንጻራዊነት የተረጋጋ ቢሆንም በጭነት ትራንስፖርት ዋጋ መጨመር ምክንያት መጠነኛ ጭማሪ ያሳያል።"
-        },
-        {
-          id: 'ps5-slim',
-          nameEn: 'PlayStation 5 Slim',
-          nameAm: 'ፕሌይስቴሽን 5 ስሊም',
-          category: 'gaming',
-          currentPrice: 58000,
-          volatilityScore: 11.4,
-          priceHistory: [54000, 56200, 57000, 58000, 60500, 62000, 63500],
-          aiRationale: "Console prices surge around local Ethiopian holidays and graduation seasons, heavily impacted by importer cash flow constraints.",
-          aiRationaleAm: "የጨዋታ ኮንሶሎች ዋጋ በበዓላት እና በምረቃ ወቅቶች በሚኖር ከፍተኛ ፍላጎት ምክንያት የዋጋ ጭማሪ ያሳያሉ።"
-        },
-        {
-          id: 'apple-watch-s9',
-          nameEn: 'Apple Watch Series 9',
-          nameAm: 'አፕል ዋች ሲሪየስ 9',
-          category: 'smartwatches',
-          currentPrice: 28000,
-          volatilityScore: 9.6,
-          priceHistory: [26200, 27000, 27500, 28000, 29100, 29800, 30500],
-          aiRationale: "Smartwatches see low volatility, but are susceptible to supply fluctuations at specialized custom corridors in Addis Ababa.",
-          aiRationaleAm: "የስማርት ሰዓቶች ዋጋ ዝቅተኛ መዋዠቅ የሚያሳይ ሲሆን በአዲስ አበባ ልዩ የጉምሩክ መተላለፊያዎች አቅርቦት ላይ ይመረኮዛል።"
-        }
-      ];
+    // 5. Utility Logging Streams
+    app.get('/api/audit-logs', (req, res) => {
+      res.json(db.auditLogs);
+    });
 
-      res.json({
-        success: true,
-        source: 'deterministic_engine',
-        products: fallbackProducts,
-        marketSummary: "The Ethiopian electronics marketplace continues to navigate exchange rate reforms. Import logistics via Djibouti port corridors and banking letter-of-credit (LC) clearing queues are the main drivers of price volatility across premium segments like laptops and smartphones."
+    app.get('/api/stock-logs', (req, res) => {
+      res.json(db.stockLogs);
+    });
+
+    app.get('/api/telegram-alerts', (req, res) => {
+      res.json(db.alerts);
+    });
+
+    app.post('/api/telegram-alerts/:id/read', (req, res) => {
+      const alert = db.alerts.find(a => a.id === req.params.id);
+      if (alert) {
+        alert.read = true;
+        CloudSqlProductService.markAlertRead(alert.id).catch((err) => console.error('[POSTGRES] markAlertRead error:', err));
+        db.save();
+      }
+      res.json({ success: true, alerts: db.alerts });
+    });
+
+    app.get('/api/api-logs', (req, res) => {
+      res.json(db.apiLogs);
+    });
+
+    // Clear live traffic history to keep sandbox responsive
+    app.delete('/api/api-logs', requireAdmin, (req: AuthRequest, res) => {
+      db.apiLogs = [];
+      db.save();
+      res.json({ success: true, apiLogs: [] });
+    });
+
+    /* =========================================================================
+       FRONTEND ASSET ROUTING & VITE MIDDLEWARE
+       ========================================================================= */
+    if (process.env.NODE_ENV !== 'production') {
+      const vite = await createViteServer({
+        server: {
+          middlewareMode: true,
+          watch: {
+            ignored: ['**/src/server/**', '**/src/server/db.json', '**/db.json', '**/.git/**']
+          }
+        },
+        appType: 'spa',
+      });
+      app.use(vite.middlewares);
+    } else {
+      const distPath = path.join(process.cwd(), 'dist');
+      // 1. PWA Service Worker: strictly no-cache so mobile/tablet clients check for updates immediately
+      app.get('/sw.js', (_req, res) => {
+        res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+        res.setHeader('Content-Type', 'application/javascript');
+        res.sendFile(path.join(distPath, 'sw.js'));
       });
 
-    } catch (err: any) {
-      console.error("Predictive Price Volatility endpoint error:", err);
-      res.status(500).json({ error: err?.message || 'Server error generating price predictions.' });
+      // 2. Serve hashed production assets with 1-year immutable caching for CDN speed
+      app.use('/assets', express.static(path.join(distPath, 'assets'), {
+        maxAge: '1y',
+        immutable: true
+      }));
+      // 3. Serve public root assets (favicon, manifest, robots.txt) with 1-hour cache
+      app.use(express.static(distPath, {
+        maxAge: '1h'
+      }));
+      // 4. SPA fallback: index.html served with no-cache so newly deployed releases load immediately
+      app.get('*', (_req, res) => {
+        res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+        res.sendFile(path.join(distPath, 'index.html'));
+      });
     }
-  });
 
-  // 5. Utility Logging Streams
-  app.get('/api/audit-logs', (req, res) => {
-    res.json(db.auditLogs);
-  });
+    await db.ready;
 
-  app.get('/api/stock-logs', (req, res) => {
-    res.json(db.stockLogs);
-  });
-
-  app.get('/api/telegram-alerts', (req, res) => {
-    res.json(db.alerts);
-  });
-
-  app.post('/api/telegram-alerts/:id/read', (req, res) => {
-    const alert = db.alerts.find(a => a.id === req.params.id);
-    if (alert) {
-      alert.read = true;
-      db.save();
-    }
-    res.json({ success: true, alerts: db.alerts });
-  });
-
-  app.get('/api/api-logs', (req, res) => {
-    res.json(db.apiLogs);
-  });
-
-  // Clear live traffic history to keep sandbox responsive
-  app.delete('/api/api-logs', requireAdmin, (req: AuthRequest, res) => {
-    db.apiLogs = [];
-    db.save();
-    res.json({ success: true, apiLogs: [] });
-  });
-
-  /* =========================================================================
-     FRONTEND ASSET ROUTING & VITE MIDDLEWARE
-     ========================================================================= */
-  if (process.env.NODE_ENV !== 'production') {
-    const vite = await createViteServer({
-      server: { 
-        middlewareMode: true,
-        watch: {
-          ignored: ['**/src/server/**', '**/src/server/db.json', '**/db.json', '**/.git/**']
-        }
-      },
-      appType: 'spa',
-    });
-    app.use(vite.middlewares);
-  } else {
-    const distPath = path.join(process.cwd(), 'dist');
-    // 1. PWA Service Worker: strictly no-cache so mobile/tablet clients check for updates immediately
-    app.get('/sw.js', (_req, res) => {
-      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-      res.setHeader('Content-Type', 'application/javascript');
-      res.sendFile(path.join(distPath, 'sw.js'));
-    });
-
-    // 2. Serve hashed production assets with 1-year immutable caching for CDN speed
-    app.use('/assets', express.static(path.join(distPath, 'assets'), {
-      maxAge: '1y',
-      immutable: true
-    }));
-    // 3. Serve public root assets (favicon, manifest, robots.txt) with 1-hour cache
-    app.use(express.static(distPath, {
-      maxAge: '1h'
-    }));
-    // 4. SPA fallback: index.html served with no-cache so newly deployed releases load immediately
-    app.get('*', (_req, res) => {
-      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-      res.sendFile(path.join(distPath, 'index.html'));
+    // Bind to port 3000 on 0.0.0.0 (strictly required by sandbox control planes)
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`[KASMA API SERVER] Senior Core running on http://0.0.0.0:${PORT}`);
     });
   }
-
-  // Bind to port 3000 on 0.0.0.0 (strictly required by sandbox control planes)
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`[KASMA API SERVER] Senior Core running on http://0.0.0.0:${PORT}`);
-  });
-}
 
 startServer();
