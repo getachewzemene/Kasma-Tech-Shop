@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { 
   Smartphone, 
   Tablet, 
@@ -153,21 +153,21 @@ export const ResponsiveDeviceTester: React.FC = () => {
               <div className="p-2 rounded-xl bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200/50 dark:border-blue-900/40 text-center">
                 <Smartphone className="w-4 h-4 text-[#0052FF] mx-auto mb-1" />
                 <div className="text-[11px] font-bold text-slate-800 dark:text-slate-200">Mobile</div>
-                <div className="text-[9px] font-mono text-slate-500">360 - 430px</div>
+                <div className="text-[11px] font-mono text-slate-500">360 - 430px</div>
               </div>
 
               {/* Medium */}
               <div className="p-2 rounded-xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/50 dark:border-amber-900/40 text-center">
                 <Tablet className="w-4 h-4 text-amber-500 mx-auto mb-1" />
                 <div className="text-[11px] font-bold text-slate-800 dark:text-slate-200">Tablet</div>
-                <div className="text-[9px] font-mono text-slate-500">640 - 1024px</div>
+                <div className="text-[11px] font-mono text-slate-500">640 - 1024px</div>
               </div>
 
               {/* Large */}
               <div className="p-2 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/50 dark:border-emerald-900/40 text-center">
                 <Monitor className="w-4 h-4 text-emerald-500 mx-auto mb-1" />
                 <div className="text-[11px] font-bold text-slate-800 dark:text-slate-200">Desktop</div>
-                <div className="text-[9px] font-mono text-slate-500">&gt; 1024px</div>
+                <div className="text-[11px] font-mono text-slate-500">&gt; 1024px</div>
               </div>
             </div>
           </div>

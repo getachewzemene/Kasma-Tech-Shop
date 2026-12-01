@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Product } from '../../types';
 import { LazyImage } from '../LazyImage';
@@ -83,7 +83,7 @@ export const PromoBannersSection: React.FC<PromoBannersSectionProps> = ({
       {/* Small Banners Side Panel */}
       <div className="lg:col-span-5 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-2 gap-2 sm:gap-4 lg:gap-6">
         {/* Row 1: Power Bank */}
-        <div className="bg-gray-100 dark:bg-zinc-900 rounded-xl sm:rounded-2xl p-2.5 sm:p-5 flex justify-between items-center border border-gray-150 dark:border-zinc-800 min-h-[85px] sm:min-h-[100px] hover:border-gray-250 transition-all relative group overflow-hidden">
+        <div className="bg-gray-100 dark:bg-zinc-900 rounded-xl sm:rounded-2xl p-2.5 sm:p-5 flex justify-between items-center border border-slate-200 dark:border-zinc-800 min-h-[85px] sm:min-h-[100px] hover:border-slate-200 dark:border-zinc-700 transition-all relative group overflow-hidden">
           <div className="space-y-0.5 sm:space-y-1 text-left z-10 max-w-[62%] sm:max-w-[65%] min-w-0">
             <h4 className="text-xs sm:text-sm font-bold text-gray-900 dark:text-zinc-50 line-clamp-2 leading-tight">{language === 'en' ? 'Charger Power Bank' : 'ፖርቴብል ቻርጀር'}</h4>
             <p className="text-[11px] sm:text-xs text-gray-500 dark:text-zinc-400 font-medium line-clamp-1">{language === 'en' ? 'Starting at 2,400 ETB' : 'ዋጋው ከ 2,400 ብር ጀምሮ'}</p>
@@ -99,7 +99,7 @@ export const PromoBannersSection: React.FC<PromoBannersSectionProps> = ({
         </div>
 
         {/* Row 2: Controller for Switch */}
-        <div className="bg-gray-100 dark:bg-zinc-900 rounded-xl sm:rounded-2xl p-2.5 sm:p-5 flex justify-between items-center border border-gray-150 dark:border-zinc-800 min-h-[85px] sm:min-h-[100px] hover:border-gray-250 transition-all relative group overflow-hidden">
+        <div className="bg-gray-100 dark:bg-zinc-900 rounded-xl sm:rounded-2xl p-2.5 sm:p-5 flex justify-between items-center border border-slate-200 dark:border-zinc-800 min-h-[85px] sm:min-h-[100px] hover:border-slate-200 dark:border-zinc-700 transition-all relative group overflow-hidden">
           <div className="space-y-0.5 sm:space-y-1 text-left z-10 max-w-[62%] sm:max-w-[65%] min-w-0">
             <h4 className="text-xs sm:text-sm font-bold text-gray-900 dark:text-zinc-50 tracking-tight line-clamp-2 leading-tight">{language === 'en' ? 'Controller for Switch' : 'የስዊች ጌም መቆጣጠሪያ'}</h4>
             <p className="text-xs text-gray-400 font-bold line-clamp-1">{language === 'en' ? 'Discount 30% Off' : '30% ቅናሽ'}</p>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { 
   Download, 
   X, 
@@ -222,7 +222,7 @@ export const PwaInstallPrompt: React.FC<PwaInstallPromptProps> = ({ language = '
                     (e.target as HTMLImageElement).src = '/favicon.png';
                   }}
                 />
-                <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-[9px] text-white font-black shadow">
+                <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-[11px] text-white font-black shadow">
                   ⚡
                 </span>
               </div>

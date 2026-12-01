@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { LazyImage } from '../../components/LazyImage';
 import { useNavigate, Link } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
@@ -347,7 +347,7 @@ export const CheckoutPage: React.FC = () => {
 
   if (cart.length === 0) {
     return (
-      <div className="max-w-md mx-auto my-20 p-8 bg-white dark:bg-zinc-900 rounded-3xl border border-gray-150 dark:border-zinc-800 text-center space-y-4">
+      <div className="max-w-md mx-auto my-20 p-8 bg-white dark:bg-zinc-900 rounded-3xl border border-slate-200 dark:border-zinc-800 text-center space-y-4">
         <h2 className="text-lg font-black text-gray-900 dark:text-zinc-100">
           {language === 'en' ? 'Cart is Empty' : 'ጋሪው ባዶ ነው'}
         </h2>
@@ -543,7 +543,7 @@ export const CheckoutPage: React.FC = () => {
         {/* Left Column: If Not Logged In, Render Checkout Authentication Gate */}
         {!isCustomerLoggedIn ? (
           <div className="lg:col-span-7 space-y-6">
-            <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 shadow-sm space-y-6">
+            <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-sm space-y-6">
 
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/50 text-[#0052FF] flex items-center justify-center shrink-0 shadow-xs">
@@ -592,7 +592,7 @@ export const CheckoutPage: React.FC = () => {
                         <span className="font-black text-xs text-[#229ED9] dark:text-sky-400">
                           {language === 'en' ? '⚡ 1-Tap Continue with Telegram' : '⚡ በ1-ጠቅታ በቴሌግራም ቀጥል'}
                         </span>
-                        <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-sky-500/20 text-sky-700 dark:text-sky-300 font-extrabold uppercase">
+                        <span className="text-[11px] px-1.5 py-0.5 rounded-full bg-sky-500/20 text-sky-700 dark:text-sky-300 font-extrabold uppercase">
                           Verified
                         </span>
                       </div>
@@ -627,7 +627,7 @@ export const CheckoutPage: React.FC = () => {
                       <span className="font-black text-xs text-[#0052FF] dark:text-blue-400">
                         {language === 'en' ? '⚡ 1-Tap Fast Sign In as Abebe' : '⚡ በ1-ጠቅታ እንደ አበበ (ገዢ) ይግቡ'}
                       </span>
-                      <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-extrabold uppercase">
+                      <span className="text-[11px] px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-extrabold uppercase">
                         Buyer
                       </span>
                     </div>
@@ -656,7 +656,7 @@ export const CheckoutPage: React.FC = () => {
                     }
                   }}
                   disabled={isSubmitting}
-                  className="py-3 px-4 rounded-xl border border-gray-250 dark:border-zinc-750 hover:border-gray-400 dark:hover:border-zinc-600 bg-white dark:bg-zinc-850 hover:bg-gray-50 dark:hover:bg-zinc-800 text-gray-800 dark:text-zinc-100 font-bold text-xs flex items-center justify-center gap-2.5 transition-all cursor-pointer shadow-xs disabled:opacity-60"
+                  className="py-3 px-4 rounded-xl border border-slate-200 dark:border-zinc-700 dark:border-zinc-750 hover:border-gray-400 dark:hover:border-zinc-600 bg-white dark:bg-zinc-850 hover:bg-gray-50 dark:hover:bg-zinc-800 text-gray-800 dark:text-zinc-100 font-bold text-xs flex items-center justify-center gap-2.5 transition-all cursor-pointer shadow-xs disabled:opacity-60"
                 >
                   <GoogleIcon className="w-4.5 h-4.5 shrink-0" />
                   <span>{language === 'en' ? 'Continue with Google' : 'በጉግል (Google) ቀጥል'}</span>
@@ -748,7 +748,7 @@ export const CheckoutPage: React.FC = () => {
                             value={authPhone}
                             onChange={(e) => setAuthPhone(e.target.value)}
                             placeholder="+251 91 123 4567"
-                            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-250 dark:border-zinc-750 bg-gray-50/50 dark:bg-zinc-800/50 text-xs sm:text-sm font-mono font-bold text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+                            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 dark:border-zinc-750 bg-gray-50/50 dark:bg-zinc-800/50 text-xs sm:text-sm font-mono font-bold text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
                           />
                         </div>
                       </div>
@@ -792,7 +792,7 @@ export const CheckoutPage: React.FC = () => {
                           onChange={(e) => setAuthOtpInput(e.target.value)}
                           placeholder="123456"
                           autoFocus
-                          className="w-full text-center tracking-[0.5em] text-lg font-mono font-black py-2.5 rounded-xl border border-gray-250 dark:border-zinc-750 bg-white dark:bg-zinc-800 text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+                          className="w-full text-center tracking-[0.5em] text-lg font-mono font-black py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 dark:border-zinc-750 bg-white dark:bg-zinc-800 text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
                         />
                       </div>
 
@@ -837,7 +837,7 @@ export const CheckoutPage: React.FC = () => {
                         value={authEmail}
                         onChange={(e) => setAuthEmail(e.target.value)}
                         placeholder="customer@kasma.et or 0911234567"
-                        className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-gray-250 dark:border-zinc-750 bg-gray-50/50 dark:bg-zinc-800/50 text-xs sm:text-sm font-medium text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+                        className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 dark:border-zinc-750 bg-gray-50/50 dark:bg-zinc-800/50 text-xs sm:text-sm font-medium text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
                       />
                     </div>
                   </div>
@@ -853,7 +853,7 @@ export const CheckoutPage: React.FC = () => {
                         value={authPassword}
                         onChange={(e) => setAuthPassword(e.target.value)}
                         placeholder="••••••••"
-                        className="w-full pl-9 pr-10 py-2.5 rounded-xl border border-gray-250 dark:border-zinc-750 bg-gray-50/50 dark:bg-zinc-800/50 text-xs sm:text-sm font-medium text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+                        className="w-full pl-9 pr-10 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 dark:border-zinc-750 bg-gray-50/50 dark:bg-zinc-800/50 text-xs sm:text-sm font-medium text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
                       />
                       <button
                         type="button"
@@ -889,7 +889,7 @@ export const CheckoutPage: React.FC = () => {
                       value={authRegName}
                       onChange={(e) => setAuthRegName(e.target.value)}
                       placeholder="e.g. Abebe Bikila"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-250 dark:border-zinc-750 bg-gray-50/50 dark:bg-zinc-800/50 text-xs sm:text-sm font-medium text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 dark:border-zinc-750 bg-gray-50/50 dark:bg-zinc-800/50 text-xs sm:text-sm font-medium text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
                     />
                   </div>
 
@@ -902,7 +902,7 @@ export const CheckoutPage: React.FC = () => {
                       value={authRegPhone}
                       onChange={(e) => setAuthRegPhone(e.target.value)}
                       placeholder="+251 91 123 4567"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-250 dark:border-zinc-750 bg-gray-50/50 dark:bg-zinc-800/50 text-xs sm:text-sm font-mono font-medium text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 dark:border-zinc-750 bg-gray-50/50 dark:bg-zinc-800/50 text-xs sm:text-sm font-mono font-medium text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
                     />
                   </div>
 
@@ -915,7 +915,7 @@ export const CheckoutPage: React.FC = () => {
                       value={authRegEmail}
                       onChange={(e) => setAuthRegEmail(e.target.value)}
                       placeholder="abebe@example.et"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-250 dark:border-zinc-750 bg-gray-50/50 dark:bg-zinc-800/50 text-xs sm:text-sm font-medium text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 dark:border-zinc-750 bg-gray-50/50 dark:bg-zinc-800/50 text-xs sm:text-sm font-medium text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
                     />
                   </div>
 
@@ -928,7 +928,7 @@ export const CheckoutPage: React.FC = () => {
                       value={authRegPassword}
                       onChange={(e) => setAuthRegPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-250 dark:border-zinc-750 bg-gray-50/50 dark:bg-zinc-800/50 text-xs sm:text-sm font-medium text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 dark:border-zinc-750 bg-gray-50/50 dark:bg-zinc-800/50 text-xs sm:text-sm font-medium text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
                     />
                   </div>
 
@@ -944,7 +944,7 @@ export const CheckoutPage: React.FC = () => {
                 </div>
               )}
 
-              <div className="pt-2 border-t border-gray-150 dark:border-zinc-800 text-[10px] text-gray-400 flex items-center justify-center gap-3">
+              <div className="pt-2 border-t border-slate-200 dark:border-zinc-800 text-[10px] text-gray-400 flex items-center justify-center gap-3">
                 <span className="flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
                   <span>{language === 'en' ? '256-Bit SSL Encrypted' : 'ደህንነቱ የተጠበቀ'}</span>
@@ -986,7 +986,7 @@ export const CheckoutPage: React.FC = () => {
             </div>
 
             {/* Section 1: Customer Contact */}
-            <div className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 space-y-4 shadow-sm">
+            <div className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-4 shadow-sm">
               <div className="flex items-center gap-2">
                 <User className="w-4 h-4 text-[#0052FF]" />
                 <h2 className="text-xs font-bold text-gray-900 dark:text-zinc-100">
@@ -1026,7 +1026,7 @@ export const CheckoutPage: React.FC = () => {
             </div>
 
             {/* Section 2: Localized Addis Ababa Delivery with Visual Landmark Drop-Pin */}
-            <div className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 space-y-5 shadow-sm">
+            <div className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-5 shadow-sm">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <MapPin className="w-4 h-4 text-[#0052FF]" />
@@ -1100,7 +1100,7 @@ export const CheckoutPage: React.FC = () => {
             </div>
 
             {/* Section 3: Payment Method Selection */}
-            <div className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 space-y-4 shadow-sm">
+            <div className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-4 shadow-sm">
               <div className="flex items-center gap-2">
                 <CreditCard className="w-4 h-4 text-[#0052FF]" />
                 <h2 className="text-xs font-bold text-gray-900 dark:text-zinc-100">
@@ -1374,7 +1374,7 @@ export const CheckoutPage: React.FC = () => {
 
         {/* Right Column: Order Confirmation Summary */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 space-y-5 shadow-sm">
+          <div className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-5 shadow-sm">
             <h2 className="text-sm font-black uppercase tracking-wider text-gray-900 dark:text-zinc-100">
               {language === 'en' ? 'Checkout Summary' : 'የትዕዛዝ ማጠቃለያ'}
             </h2>
@@ -1397,7 +1397,7 @@ export const CheckoutPage: React.FC = () => {
               ))}
             </div>
 
-            <div className="border-t border-gray-150 dark:border-zinc-800 pt-4 space-y-2 text-xs">
+            <div className="border-t border-slate-200 dark:border-zinc-800 pt-4 space-y-2 text-xs">
               <div className="flex justify-between text-gray-600 dark:text-zinc-400">
                 <span>{language === 'en' ? 'Items Subtotal' : 'የእቃዎች ድምር'}</span>
                 <span className="font-bold text-gray-900 dark:text-zinc-100">{cartSubtotal.toLocaleString()} ETB</span>
@@ -1412,7 +1412,7 @@ export const CheckoutPage: React.FC = () => {
                   <span>-{discountAmount.toLocaleString()} ETB</span>
                 </div>
               )}
-              <div className="border-t border-gray-150 dark:border-zinc-800 pt-3 flex justify-between text-base font-black text-gray-900 dark:text-zinc-100">
+              <div className="border-t border-slate-200 dark:border-zinc-800 pt-3 flex justify-between text-base font-black text-gray-900 dark:text-zinc-100">
                 <span>{language === 'en' ? 'Final Total' : 'ጠቅላላ ክፍያ'}</span>
                 <span className="text-[#0052FF]">{orderTotal.toLocaleString()} ETB</span>
               </div>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { 
   Navigation, 
   MapPin, 
@@ -389,7 +389,7 @@ export const CourierRouteMap: React.FC<CourierRouteMapProps> = ({
                   {activeStop.order.customerName}
                 </span>
                 {activeStop.isCod && (
-                  <span className="text-[9px] font-black bg-amber-500/20 text-amber-300 px-1.5 py-0.2 rounded border border-amber-500/30 shrink-0">
+                  <span className="text-[11px] font-black bg-amber-500/20 text-amber-300 px-1.5 py-0.2 rounded border border-amber-500/30 shrink-0">
                     COD {activeStop.codAmount.toLocaleString()} ETB
                   </span>
                 )}
@@ -441,7 +441,7 @@ export const CourierRouteMap: React.FC<CourierRouteMapProps> = ({
           </div>
         </div>
 
-        <div className="text-slate-400 font-mono text-[9px] sm:text-[10px]">
+        <div className="text-slate-400 font-mono text-[11px] sm:text-[10px]">
           {stops.filter(s => s.status !== 'DELIVERED').length} {language === 'en' ? 'Stops Remaining' : 'የቀሩ ማድረሻዎች'}
         </div>
       </div>

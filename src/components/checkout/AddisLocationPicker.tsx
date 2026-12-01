@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useMemo } from 'react';
+﻿import React, { useEffect, useRef, useState, useMemo } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { 
@@ -537,7 +537,7 @@ export const AddisLocationPicker: React.FC<AddisLocationPickerProps> = ({
       </div>
 
       {/* Compound / Gate Identification Helper */}
-      <div className="space-y-2 pt-1 border-t border-gray-150 dark:border-zinc-800/80">
+      <div className="space-y-2 pt-1 border-t border-slate-200 dark:border-zinc-800/80">
         <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-500">
           {language === 'en' 
             ? 'Compound Gate & Building Cues (መለያ በር / ግቢ)' 

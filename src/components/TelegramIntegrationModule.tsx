@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { 
   Send, 
   CheckCircle2, 
@@ -175,8 +175,8 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
       </div>
 
       {/* BOT PAIRING & SETUP CARD */}
-      <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl p-5 sm:p-7 shadow-sm space-y-6">
-        <div className="flex items-center justify-between border-b border-gray-150 dark:border-zinc-800/80 pb-4">
+      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-5 sm:p-7 shadow-sm space-y-6">
+        <div className="flex items-center justify-between border-b border-slate-200 dark:border-zinc-800/80 pb-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-sky-100 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center border border-sky-200 dark:border-sky-800">
               <Bot className="w-5 h-5" />
@@ -438,8 +438,8 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
       </div>
 
       {/* AUTOMATED NOTIFICATION TOGGLES MATRIX */}
-      <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
-        <div className="flex items-center justify-between border-b border-gray-150 dark:border-zinc-800 pb-4">
+      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
+        <div className="flex items-center justify-between border-b border-slate-200 dark:border-zinc-800 pb-4">
           <div>
             <h3 className="font-bold text-base text-gray-900 dark:text-zinc-100 flex items-center gap-2">
               <Bell className="w-5 h-5 text-sky-500" />
@@ -566,7 +566,7 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
         </div>
 
         {/* TEST SUITE CONTROLS */}
-        <div className="pt-3 border-t border-gray-150 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
+        <div className="pt-3 border-t border-slate-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
           <span className="text-xs font-bold text-gray-500 dark:text-zinc-400 flex items-center gap-1.5">
             <Zap className="w-4 h-4 text-amber-500" />
             {isEn ? 'Interactive Bot Testing Sandbox:' : 'የቴሌግራም ቦት የሙከራ ሳጥን:'}
@@ -601,8 +601,8 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
       </div>
 
       {/* LIVE TELEGRAM MESSENGER LOGS & CHAT PREVIEW FEED */}
-      <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl p-5 sm:p-7 shadow-sm space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-150 dark:border-zinc-800 pb-4">
+      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-5 sm:p-7 shadow-sm space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-zinc-800 pb-4">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-sky-500 text-white flex items-center justify-center">
               <MessageSquare className="w-4 h-4" />

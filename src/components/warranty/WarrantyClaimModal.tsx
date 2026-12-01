@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { 
   Wrench, 
   X, 
@@ -124,7 +124,7 @@ export const WarrantyClaimModal: React.FC<WarrantyClaimModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}
-        <div className="p-4 sm:p-5 flex items-center justify-between border-b border-gray-150 dark:border-zinc-800 bg-gray-50/60 dark:bg-zinc-950/40">
+        <div className="p-4 sm:p-5 flex items-center justify-between border-b border-slate-200 dark:border-zinc-800 bg-gray-50/60 dark:bg-zinc-950/40">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center font-black">
               <Wrench className="w-5 h-5" />

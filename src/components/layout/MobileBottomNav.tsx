@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
 import {
@@ -132,7 +132,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             <div className="w-12 h-1.5 bg-gray-300 dark:bg-zinc-700 rounded-full mx-auto" />
 
             {/* Header */}
-            <div className="flex items-center justify-between pb-2 border-b border-gray-150 dark:border-zinc-800">
+            <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-zinc-800">
               <div className="flex items-center gap-2">
                 <LayoutGrid className="w-5 h-5 text-[#0052FF]" />
                 <h3 className="text-base font-black text-gray-950 dark:text-white">
@@ -276,7 +276,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           <div className="relative">
             <ShoppingBag className="w-5 h-5 mb-0.5 stroke-[2.2px]" />
             {cartCount > 0 && (
-              <span className="absolute -top-1.5 -right-2 bg-[#FF3B30] text-white text-[9px] font-mono font-black w-4 h-4 rounded-full flex items-center justify-center shadow-xs border border-white dark:border-zinc-900 animate-bounce">
+              <span className="absolute -top-1.5 -right-2 bg-[#FF3B30] text-white text-[11px] font-mono font-black w-4 h-4 rounded-full flex items-center justify-center shadow-xs border border-white dark:border-zinc-900 animate-bounce">
                 {cartCount > 99 ? '99+' : cartCount}
               </span>
             )}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Heart, Star, Eye, Flame, Tag, Zap, Sparkles, ShieldCheck } from 'lucide-react';
 import { Product, Variant } from '../types';
 import { LazyImage } from './LazyImage';
@@ -308,7 +308,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </div>
 
           {/* Pricing & CTA Action Section */}
-          <div className="pt-1.5 sm:pt-2 border-t border-gray-150 dark:border-zinc-800/80 flex flex-col gap-1.5 sm:gap-2">
+          <div className="pt-1.5 sm:pt-2 border-t border-slate-200 dark:border-zinc-800/80 flex flex-col gap-1.5 sm:gap-2">
             <div className="flex items-center justify-between gap-1 sm:gap-1.5">
               <div className="flex flex-col min-w-0 pr-0.5 sm:pr-1">
                 {/* Price: Dominant, larger, and bolder than anything else on the card */}
@@ -316,7 +316,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                   <span className="text-sm xs:text-base sm:text-lg lg:text-xl xl:text-2xl font-black font-mono text-gray-950 dark:text-white tracking-tight whitespace-nowrap">
                     {displayPrice.toLocaleString()}
                   </span>
-                  <span className="text-[9px] xs:text-[10px] sm:text-xs font-mono font-bold text-[#155EEF] dark:text-blue-400 uppercase whitespace-nowrap">
+                  <span className="text-[11px] xs:text-[10px] sm:text-xs font-mono font-bold text-[#155EEF] dark:text-blue-400 uppercase whitespace-nowrap">
                     ETB
                   </span>
                 </div>
@@ -362,7 +362,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             {/* Flash Deals Stock Remaining Progress Bar */}
             {isFlashCard && (
               <div className="w-full pt-1">
-                <div className="flex items-center justify-between text-[9px] xs:text-[10px] sm:text-xs mb-1 font-semibold gap-1 min-w-0">
+                <div className="flex items-center justify-between text-[11px] xs:text-[10px] sm:text-xs mb-1 font-semibold gap-1 min-w-0">
                   <span className={`truncate min-w-0 flex items-center gap-0.5 ${isOutOfStock
                     ? "text-zinc-400 font-bold"
                     : remainingQty !== undefined && remainingQty <= 3
@@ -379,7 +379,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     </span>
                   </span>
                   {claimedPct !== undefined && !isOutOfStock && (
-                    <span className="text-[9px] xs:text-[10px] sm:text-xs text-zinc-500 dark:text-zinc-400 font-mono font-medium shrink-0 whitespace-nowrap">
+                    <span className="text-[11px] xs:text-[10px] sm:text-xs text-zinc-500 dark:text-zinc-400 font-mono font-medium shrink-0 whitespace-nowrap">
                       {claimedPct}% {language === 'en' ? 'sold' : 'ተሽጧል'}
                     </span>
                   )}

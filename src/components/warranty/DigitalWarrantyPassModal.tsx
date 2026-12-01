@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { 
   ShieldCheck, 
@@ -77,7 +77,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
         <div className="h-2.5 bg-gradient-to-r from-[#0052FF] via-indigo-500 to-emerald-400" />
 
         {/* Modal Header */}
-        <div className="p-4 sm:p-5 flex items-center justify-between border-b border-gray-150 dark:border-zinc-800 bg-gray-50/60 dark:bg-zinc-950/40">
+        <div className="p-4 sm:p-5 flex items-center justify-between border-b border-slate-200 dark:border-zinc-800 bg-gray-50/60 dark:bg-zinc-950/40">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-[#0052FF]/10 text-[#0052FF] flex items-center justify-center font-black">
               <FileBadge className="w-5 h-5" />
@@ -114,7 +114,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
           <div className="relative rounded-2xl p-5 bg-gradient-to-br from-zinc-900 via-zinc-950 to-blue-950 text-white shadow-xl border border-zinc-800 overflow-hidden">
             {/* Background Decorative Watermark */}
             <div className="absolute -right-6 -bottom-6 w-36 h-36 rounded-full bg-[#0052FF]/10 blur-2xl pointer-events-none" />
-            <div className="absolute top-3 right-4 opacity-15 pointer-events-none font-mono text-[9px] uppercase tracking-widest text-right">
+            <div className="absolute top-3 right-4 opacity-15 pointer-events-none font-mono text-[11px] uppercase tracking-widest text-right">
               TAMPER-EVIDENT SEAL<br />
               ETHIOPIA COMMERCE PLC
             </div>
@@ -141,7 +141,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
                   level="M"
                   includeMargin={false}
                 />
-                <span className="text-[8px] font-mono text-zinc-500 font-bold mt-1 tracking-wider uppercase">
+                <span className="text-[11px] font-mono text-zinc-500 font-bold mt-1 tracking-wider uppercase">
                   SCAN TO VERIFY
                 </span>
               </div>

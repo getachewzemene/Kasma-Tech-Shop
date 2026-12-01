@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { Product, Variant, CartItem, Order, PriceAlert, PromoCode, DeliveryAddress, SavedPaymentMethod, KasmaPointsReward, KasmaPointsLog, FlashDealNomination, QAItem, Review } from '../types';
 import { ShoppingCart, Heart, Search, Eye, Sparkles, Check, ChevronRight, ChevronLeft, MapPin, Phone, ShieldCheck, CreditCard, RefreshCw, SlidersHorizontal, ArrowRight, Truck, Package, Clock, Star, MessageSquare, ThumbsUp, Bell, TrendingDown, GitCompare, Gamepad2, Laptop, Camera, Tv, Watch, Smartphone, Headphones, Cpu, ChevronDown, ChevronUp, Menu, Flame, Percent, User, Lock, Award, Plus, Zap, Scale, Box, Wifi, WifiOff, Database, Battery, QrCode, Copy, ExternalLink, Download, CheckCircle2, Home, Share2, Link2, Send, MessageCircle, RotateCcw, X, Layers, Filter, Tag, Printer, Activity, Info, BarChart2, Trash2, LogIn, UserPlus, Globe, Building2, Upload, HelpCircle } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
@@ -2737,7 +2737,7 @@ export default function CustomerWeb({
       {/* Floating Product Comparison Bar */}
       {
         comparedProductIds.length > 0 && (
-          <div className="fixed bottom-16 sm:bottom-6 left-1/2 -translate-x-1/2 bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 px-4 sm:px-5 py-3 sm:py-3.5 rounded-2xl shadow-2xl z-40 flex items-center gap-3 sm:gap-5 max-w-lg w-[calc(100%-2rem)] animate-in fade-in slide-in-from-bottom-4 duration-300">
+          <div className="fixed bottom-16 sm:bottom-6 left-1/2 -translate-x-1/2 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 px-4 sm:px-5 py-3 sm:py-3.5 rounded-2xl shadow-2xl z-40 flex items-center gap-3 sm:gap-5 max-w-lg w-[calc(100%-2rem)] animate-in fade-in slide-in-from-bottom-4 duration-300">
             <div className="flex items-center gap-2.5">
               <div className="bg-kasma-blue text-white p-2 rounded-xl shrink-0">
                 <GitCompare className="w-4 h-4" />
@@ -2763,7 +2763,7 @@ export default function CustomerWeb({
                     <img src={prod.image} alt={prod.nameEn} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
                     <button
                       onClick={() => setComparedProductIds(comparedProductIds.filter(id => id !== pId))}
-                      className="absolute inset-0 bg-rose-600/90 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-[8px] font-black cursor-pointer"
+                      className="absolute inset-0 bg-rose-600/90 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-[11px] font-black cursor-pointer"
                     >
                       ✕
                     </button>
@@ -2937,7 +2937,7 @@ export default function CustomerWeb({
 
               {/* Active Cart Items Badge */}
               {cart && cart.length > 0 && (
-                <span className="absolute -top-1 -right-1 bg-amber-400 text-black text-[9px] font-black w-4.5 h-4.5 rounded-full flex items-center justify-center border border-white dark:border-zinc-900 shadow-2xs z-20">
+                <span className="absolute -top-1 -right-1 bg-amber-400 text-black text-[11px] font-black w-4.5 h-4.5 rounded-full flex items-center justify-center border border-white dark:border-zinc-900 shadow-2xs z-20">
                   {cart.reduce((a, b) => a + b.quantity, 0)}
                 </span>
               )}

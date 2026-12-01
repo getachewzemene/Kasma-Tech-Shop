@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
 import { renderSocialIcon, getIconBadgeBg } from '../SocialFooterSection';
@@ -60,7 +60,7 @@ export const Footer: React.FC = () => {
     <footer className="bg-white dark:bg-[#0B0F17] border-t border-slate-200/80 dark:border-slate-850 py-8 sm:py-12 px-3.5 sm:px-6 md:px-8 shrink-0 text-slate-500 dark:text-slate-400 transition-colors">
       <div className="max-w-7xl mx-auto space-y-10 sm:space-y-12">
         {/* 1. TRUST INDICATORS GUARANTEE RIBBON */}
-        <div className="w-full border-b border-gray-150 dark:border-zinc-850 pb-6 mb-8 sm:mb-10">
+        <div className="w-full border-b border-slate-200 dark:border-zinc-800 pb-6 mb-8 sm:mb-10">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-4 lg:gap-6 bg-gray-50 dark:bg-zinc-900/80 border border-gray-200/80 dark:border-zinc-800 rounded-2xl lg:rounded-3xl p-4 sm:p-5 lg:p-6 shadow-2xs">
             
             <div className="flex items-center gap-3 sm:gap-3.5 p-1">
@@ -123,8 +123,8 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* 2. NEWSLETTER SUBSCRIPTION BANNER */}
-        <div className="w-full border-b border-gray-150 dark:border-zinc-850 pb-6 mb-8 sm:mb-10">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 bg-gray-50/70 dark:bg-zinc-900/40 p-5 sm:p-6 lg:p-7 rounded-2xl lg:rounded-3xl border border-gray-150 dark:border-zinc-800">
+        <div className="w-full border-b border-slate-200 dark:border-zinc-800 pb-6 mb-8 sm:mb-10">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 bg-gray-50/70 dark:bg-zinc-900/40 p-5 sm:p-6 lg:p-7 rounded-2xl lg:rounded-3xl border border-slate-200 dark:border-zinc-800">
             <div className="space-y-1 text-center md:text-left">
               <h3 className="text-sm sm:text-base lg:text-lg font-bold text-gray-900 dark:text-white">
                 {language === 'en' ? 'SUBSCRIBE TO NEWSLETTER' : 'ለልዩ ቅናሾች ይመዝገቡ'}
@@ -143,7 +143,7 @@ export const Footer: React.FC = () => {
                 value={newsletterEmail}
                 onChange={(e) => setNewsletterEmail(e.target.value)}
                 required
-                className="bg-white dark:bg-zinc-900 border border-gray-250 dark:border-zinc-700 rounded-xl sm:rounded-2xl px-4 py-2.5 text-xs sm:text-sm lg:text-[15px] w-full focus:outline-hidden focus:border-[#0052FF] text-gray-900 dark:text-zinc-100 h-11 sm:h-12 shadow-2xs"
+                className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 dark:border-zinc-700 rounded-xl sm:rounded-2xl px-4 py-2.5 text-xs sm:text-sm lg:text-[15px] w-full focus:outline-hidden focus:border-[#0052FF] text-gray-900 dark:text-zinc-100 h-11 sm:h-12 shadow-2xs"
               />
               <button 
                 type="submit" 
@@ -166,10 +166,10 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* 3. MOBILE VIEW (< md): Sleek Collapsible Accordions */}
-        <div className="md:hidden w-full space-y-3 pb-6 border-b border-gray-150 dark:border-zinc-850">
+        <div className="md:hidden w-full space-y-3 pb-6 border-b border-slate-200 dark:border-zinc-800">
           
           {/* Brand Card & Language Badge */}
-          <div className="bg-gray-50 dark:bg-zinc-900/60 p-4 rounded-2xl border border-gray-150 dark:border-zinc-800 space-y-3">
+          <div className="bg-gray-50 dark:bg-zinc-900/60 p-4 rounded-2xl border border-slate-200 dark:border-zinc-800 space-y-3">
             <span className="text-base font-bold text-[#0052FF] block">
               KASMA <span className="text-gray-950 dark:text-white font-light">SHOP</span>
             </span>
@@ -329,7 +329,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* 4. DESKTOP VIEW (>= md): Balanced 4-Column Grid (No cramped 5-column layout) */}
-        <div className="hidden md:grid w-full grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 text-xs sm:text-sm lg:text-[14px] leading-relaxed items-start pb-10 border-b border-gray-150 dark:border-zinc-850">
+        <div className="hidden md:grid w-full grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 text-xs sm:text-sm lg:text-[14px] leading-relaxed items-start pb-10 border-b border-slate-200 dark:border-zinc-800">
           
           {/* Column 1: Kasma Shop Identity, Location & Language */}
           <div className="space-y-4 text-left">
@@ -635,7 +635,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* 6. BOTTOM LEGAL & COPYRIGHT BAR */}
-        <div className="w-full pt-6 border-t border-gray-150 dark:border-zinc-850 flex flex-col md:flex-row justify-between items-center gap-4 text-xs sm:text-sm text-gray-500 dark:text-zinc-400 font-semibold px-1 sm:px-2">
+        <div className="w-full pt-6 border-t border-slate-200 dark:border-zinc-800 flex flex-col md:flex-row justify-between items-center gap-4 text-xs sm:text-sm text-gray-500 dark:text-zinc-400 font-semibold px-1 sm:px-2">
           
           {/* Quick Legal Links */}
           <div className="flex items-center gap-3 sm:gap-4 flex-wrap justify-center">
@@ -670,7 +670,7 @@ export const Footer: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
           <div className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl relative text-left max-h-[85vh] overflow-y-auto space-y-4">
             
-            <div className="flex items-center justify-between pb-3 border-b border-gray-150 dark:border-zinc-800">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-zinc-800">
               <h3 className="text-base font-bold text-gray-900 dark:text-white">
                 {activePolicyModal === 'privacy' && (language === 'en' ? 'Privacy Policy' : 'የግላዊነት ፖሊሲ')}
                 {activePolicyModal === 'terms' && (language === 'en' ? 'Terms of Service' : 'የአገልግሎት ውሎች')}
@@ -752,7 +752,7 @@ export const Footer: React.FC = () => {
               )}
             </div>
 
-            <div className="pt-3 border-t border-gray-150 dark:border-zinc-800 flex justify-end">
+            <div className="pt-3 border-t border-slate-200 dark:border-zinc-800 flex justify-end">
               <button
                 type="button"
                 onClick={() => setActivePolicyModal(null)}

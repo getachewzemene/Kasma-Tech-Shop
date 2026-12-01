@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+﻿import React, { useEffect } from 'react';
 import { Product } from '../../types';
 
 export interface SeoHeadProps {

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+﻿import React, { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
 import { ThemeToggle } from '../ThemeToggle';
@@ -267,7 +267,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                     KASMA <span className="text-amber-500 font-bold">SHOP</span>
                   </span>
                 </div>
-                <span className={`hidden sm:block text-[8px] sm:text-[9px] lg:text-[10px] text-slate-500 dark:text-zinc-500 tracking-wider font-extrabold uppercase leading-none transition-all duration-300 ${
+                <span className={`hidden sm:block text-[11px] sm:text-[11px] lg:text-[10px] text-slate-500 dark:text-zinc-500 tracking-wider font-extrabold uppercase leading-none transition-all duration-300 ${
                   isScrolled ? 'h-0 opacity-0 overflow-hidden m-0' : 'opacity-100 mt-1'
                 }`}>
                   {language === 'en' ? 'PREMIUM MARKETPLACE' : 'ፕሪሚየም የገበያ ቦታ'}
@@ -596,7 +596,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                 <div className="relative">
                   <ShoppingBag className="w-5 h-5" />
                   {cartCount > 0 && (
-                    <span className="absolute -top-1.5 -right-2 bg-[#0052FF] text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center">
+                    <span className="absolute -top-1.5 -right-2 bg-[#0052FF] text-white text-[11px] font-black w-4 h-4 rounded-full flex items-center justify-center">
                       {cartCount}
                     </span>
                   )}
@@ -613,7 +613,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                 <div className="relative">
                   <Heart className={`w-5 h-5 transition-transform ${favorites.length > 0 ? 'fill-rose-500/25 text-rose-500 dark:fill-rose-400/30 dark:text-rose-400 scale-105' : ''}`} />
                   {favorites.length > 0 && (
-                    <span className="absolute -top-1.5 -right-2 bg-rose-500 text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center">
+                    <span className="absolute -top-1.5 -right-2 bg-rose-500 text-white text-[11px] font-black w-4 h-4 rounded-full flex items-center justify-center">
                       {favorites.length}
                     </span>
                   )}
@@ -630,7 +630,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                 <div className="relative">
                   <Bell className="w-5 h-5" />
                   {priceAlerts.length > 0 && (
-                    <span className="absolute -top-1.5 -right-2 bg-amber-500 text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center">
+                    <span className="absolute -top-1.5 -right-2 bg-amber-500 text-white text-[11px] font-black w-4 h-4 rounded-full flex items-center justify-center">
                       {priceAlerts.length}
                     </span>
                   )}

@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { CheckCircle2, Clock, Gift, Trophy, Zap } from 'lucide-react';
 import { KasmaPointsLog, KasmaPointsReward } from '../../types';
 
@@ -118,7 +118,7 @@ export const UserPointsTab: React.FC<UserPointsTabProps> = ({
                 }`}
               >
                 <div className="space-y-0.5">
-                  <span className="text-[9px] font-mono font-bold uppercase px-2 py-0.2 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">
+                  <span className="text-[11px] font-mono font-bold uppercase px-2 py-0.2 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">
                     {rw.pointsCost} PTS
                   </span>
                   <h5 className="font-bold text-xs text-gray-900 dark:text-white">{rw.titleEn}</h5>

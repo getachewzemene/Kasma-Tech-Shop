@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Truck, MapPin, Navigation, Clock, ShieldCheck, Check, Sparkles, RefreshCw, Zap } from 'lucide-react';
 import {
   DELIVERY_LOCATION_OPTIONS,
@@ -91,7 +91,7 @@ export const DeliveryTimeEstimator: React.FC<DeliveryTimeEstimatorProps> = ({ la
           <div className="min-w-0">
             <h4 className="font-extrabold text-xs sm:text-sm text-gray-950 dark:text-white tracking-tight flex items-center gap-1.5 flex-wrap">
               <span>{language === 'en' ? 'Delivery Time Estimator' : 'የማድረሻ ጊዜ ገማች'}</span>
-              <span className="bg-emerald-600 text-white font-black text-[9px] px-1.5 py-0.5 rounded-full uppercase tracking-wider shrink-0">
+              <span className="bg-emerald-600 text-white font-black text-[11px] px-1.5 py-0.5 rounded-full uppercase tracking-wider shrink-0">
                 {language === 'en' ? 'Live' : 'ቀጥታ'}
               </span>
             </h4>
@@ -218,7 +218,7 @@ export const DeliveryTimeEstimator: React.FC<DeliveryTimeEstimatorProps> = ({ la
         </div>
 
         {/* Visual Route Distance Bar */}
-        <div className="mt-2.5 pt-2 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-[9px] sm:text-[10px] font-bold gap-1 min-w-0">
+        <div className="mt-2.5 pt-2 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-[11px] sm:text-[10px] font-bold gap-1 min-w-0">
           <div className="flex items-center gap-1 text-emerald-700 dark:text-emerald-400 shrink-0">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
             <span className="whitespace-nowrap">{language === 'en' ? 'Megenagna Hub' : 'መገናኛ'}</span>

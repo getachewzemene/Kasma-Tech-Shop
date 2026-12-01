@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { useShop } from '../../context/ShopContext';
 import CustomerWeb from '../../components/CustomerWeb';
 import { CustomerWebSkeleton } from '../../components/Skeletons';

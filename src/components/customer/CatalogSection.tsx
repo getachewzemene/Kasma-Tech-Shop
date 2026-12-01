@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import {
   Truck, SlidersHorizontal, ChevronDown, X, Trash2, Search, RotateCcw, RefreshCw
 } from 'lucide-react';
@@ -214,7 +214,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
             onClick={() => { setFilterSectionFocus('brand'); setIsAdvancedFilterOpen(true); }}
             className={`h-7.5 xs:h-8 sm:h-9 px-2.5 xs:px-3 rounded-full text-[11px] sm:text-xs font-semibold transition-all whitespace-nowrap cursor-pointer border flex items-center gap-1 shrink-0 active:scale-95 ${selectedBrands.length > 0
               ? 'bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-400 border-blue-200 dark:border-blue-900/60 font-bold shadow-2xs'
-              : 'bg-white dark:bg-zinc-900 text-gray-700 dark:text-zinc-200 border-gray-250 dark:border-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-800'
+              : 'bg-white dark:bg-zinc-900 text-gray-700 dark:text-zinc-200 border-slate-200 dark:border-zinc-700 dark:border-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-800'
               }`}
           >
             <span>{selectedBrands.length > 0 ? `Brand (${selectedBrands.length})` : (language === 'en' ? 'Brand' : 'ብራንድ')}</span>
@@ -226,7 +226,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
             onClick={() => { setFilterSectionFocus('price'); setIsAdvancedFilterOpen(true); }}
             className={`h-7.5 xs:h-8 sm:h-9 px-2.5 xs:px-3 rounded-full text-[11px] sm:text-xs font-semibold transition-all whitespace-nowrap cursor-pointer border flex items-center gap-1 shrink-0 active:scale-95 ${minPriceInput !== '' || maxPriceInput !== ''
               ? 'bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-400 border-blue-200 dark:border-blue-900/60 font-bold shadow-2xs'
-              : 'bg-white dark:bg-zinc-900 text-gray-700 dark:text-zinc-200 border-gray-250 dark:border-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-800'
+              : 'bg-white dark:bg-zinc-900 text-gray-700 dark:text-zinc-200 border-slate-200 dark:border-zinc-700 dark:border-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-800'
               }`}
           >
             <span>
@@ -242,7 +242,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
             onClick={() => { setFilterSectionFocus('rating'); setIsAdvancedFilterOpen(true); }}
             className={`h-7.5 xs:h-8 sm:h-9 px-2.5 xs:px-3 rounded-full text-[11px] sm:text-xs font-semibold transition-all whitespace-nowrap cursor-pointer border flex items-center gap-1 shrink-0 active:scale-95 ${selectedRatingFilter > 0
               ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-900/60 font-bold shadow-2xs'
-              : 'bg-white dark:bg-zinc-900 text-gray-700 dark:text-zinc-200 border-gray-250 dark:border-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-800'
+              : 'bg-white dark:bg-zinc-900 text-gray-700 dark:text-zinc-200 border-slate-200 dark:border-zinc-700 dark:border-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-800'
               }`}
           >
             <span>{selectedRatingFilter > 0 ? `Rating (${selectedRatingFilter}★+)` : (language === 'en' ? 'Rating' : 'ደረጃ')}</span>
@@ -254,7 +254,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
             onClick={() => { setFilterSectionFocus('availability'); setIsAdvancedFilterOpen(true); }}
             className={`h-7.5 xs:h-8 sm:h-9 px-2.5 xs:px-3 rounded-full text-[11px] sm:text-xs font-semibold transition-all whitespace-nowrap cursor-pointer border flex items-center gap-1 shrink-0 active:scale-95 ${availabilityFilter !== 'ALL'
               ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900/60 font-bold shadow-2xs'
-              : 'bg-white dark:bg-zinc-900 text-gray-700 dark:text-zinc-200 border-gray-250 dark:border-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-800'
+              : 'bg-white dark:bg-zinc-900 text-gray-700 dark:text-zinc-200 border-slate-200 dark:border-zinc-700 dark:border-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-800'
               }`}
           >
             <span>
@@ -266,7 +266,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
           <button
             type="button"
             onClick={() => { setFilterSectionFocus('features'); setIsAdvancedFilterOpen(true); }}
-            className="h-7.5 xs:h-8 sm:h-9 px-2.5 xs:px-3 rounded-full text-[11px] sm:text-xs font-semibold transition-all whitespace-nowrap cursor-pointer border flex items-center gap-1 shrink-0 bg-white dark:bg-zinc-900 text-gray-700 dark:text-zinc-200 border-gray-250 dark:border-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-800 active:scale-95"
+            className="h-7.5 xs:h-8 sm:h-9 px-2.5 xs:px-3 rounded-full text-[11px] sm:text-xs font-semibold transition-all whitespace-nowrap cursor-pointer border flex items-center gap-1 shrink-0 bg-white dark:bg-zinc-900 text-gray-700 dark:text-zinc-200 border-slate-200 dark:border-zinc-700 dark:border-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-800 active:scale-95"
           >
             <span>{language === 'en' ? 'Features' : 'ባህሪያት'}</span>
             <ChevronDown className="w-3 h-3 text-gray-400 shrink-0" />
@@ -388,11 +388,11 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: '100%', opacity: 0 }}
               transition={{ type: 'spring', damping: 26, stiffness: 300 }}
-              className="relative z-10 w-full max-w-lg bg-white dark:bg-zinc-900 rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[88vh] sm:max-h-[82vh] border border-gray-150 dark:border-zinc-800"
+              className="relative z-10 w-full max-w-lg bg-white dark:bg-zinc-900 rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[88vh] sm:max-h-[82vh] border border-slate-200 dark:border-zinc-800"
             >
               <div className="w-12 h-1.5 bg-gray-300 dark:bg-zinc-700 rounded-full mx-auto my-2.5 sm:hidden shrink-0" />
 
-              <div className="flex items-center justify-between px-5 sm:px-6 py-3.5 sm:py-4 border-b border-gray-150 dark:border-zinc-800 shrink-0">
+              <div className="flex items-center justify-between px-5 sm:px-6 py-3.5 sm:py-4 border-b border-slate-200 dark:border-zinc-800 shrink-0">
                 <div className="flex items-center gap-2.5">
                   <SlidersHorizontal className="w-4.5 h-4.5 text-[#0052FF]" />
                   <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white font-sans">
@@ -575,7 +575,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                 </div>
               </div>
 
-              <div className="p-4 sm:p-5 bg-gray-50 dark:bg-zinc-950 border-t border-gray-150 dark:border-zinc-800 flex items-center justify-between gap-3 shrink-0">
+              <div className="p-4 sm:p-5 bg-gray-50 dark:bg-zinc-950 border-t border-slate-200 dark:border-zinc-800 flex items-center justify-between gap-3 shrink-0">
                 <button
                   onClick={handleClearAllFilters}
                   className="px-5 py-3 rounded-2xl text-xs sm:text-sm font-extrabold text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200/60 dark:hover:bg-zinc-800 transition-all cursor-pointer"
@@ -606,7 +606,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
             ))}
           </div>
         ) : sortedAndFilteredProducts.length === 0 ? (
-          <div className="bg-white dark:bg-zinc-900 rounded-3xl p-12 sm:p-16 text-center border border-gray-150 dark:border-zinc-800 shadow-xs space-y-4">
+          <div className="bg-white dark:bg-zinc-900 rounded-3xl p-12 sm:p-16 text-center border border-slate-200 dark:border-zinc-800 shadow-xs space-y-4">
             <Search className="w-12 h-12 text-gray-300 dark:text-zinc-700 mx-auto" />
             <div className="space-y-1">
               <p className="text-gray-950 dark:text-white font-extrabold text-base sm:text-lg">

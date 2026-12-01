@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { useShop } from '../../context/ShopContext';
 import { Scale, ArrowRight, X, Trash2 } from 'lucide-react';
 

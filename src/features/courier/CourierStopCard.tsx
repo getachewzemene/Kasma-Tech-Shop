@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { 
   Phone, 
   MapPin, 
@@ -125,16 +125,16 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
                 <span className="font-mono text-xs font-black text-white">
                   {stop.order.id}
                 </span>
-                <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full border ${statusBadge.bg}`}>
+                <span className={`text-[11px] font-black uppercase px-2 py-0.5 rounded-full border ${statusBadge.bg}`}>
                   {language === 'en' ? statusBadge.textEn : statusBadge.textAm}
                 </span>
                 {stop.order.escrowStatus === 'RELEASED_TO_MERCHANT' ? (
-                  <span className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-0.5">
+                  <span className="text-[11px] font-black uppercase px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-0.5">
                     <ShieldCheck className="w-2.5 h-2.5" />
                     <span>{language === 'en' ? 'Escrow Released' : 'ክፍያ ተለቋል'}</span>
                   </span>
                 ) : (
-                  <span className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-0.5">
+                  <span className="text-[11px] font-black uppercase px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-0.5">
                     <Lock className="w-2.5 h-2.5" />
                     <span>{language === 'en' ? 'Handover PIN' : 'ፒን'}</span>
                   </span>
@@ -211,7 +211,7 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
             <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-2 text-xs">
               <Building className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
               <div>
-                <span className="text-[9px] font-black text-amber-300 uppercase tracking-wider block">
+                <span className="text-[11px] font-black text-amber-300 uppercase tracking-wider block">
                   {language === 'en' ? 'Compound Gate / Access Instructions' : 'የግቢው በር እና የመግቢያ ማስታወሻ'}
                 </span>
                 <p className="text-amber-100 font-medium text-[11px] leading-snug">
@@ -301,7 +301,7 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
                   <DollarSign className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-[9px] font-black text-amber-300 uppercase tracking-wider block">
+                  <span className="text-[11px] font-black text-amber-300 uppercase tracking-wider block">
                     {language === 'en' ? 'COD Payment To Collect' : 'የሚሰበሰብ ጥሬ ገንዘብ/ቴሌብር'}
                   </span>
                   <span className="text-sm font-black text-white">
@@ -312,7 +312,7 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
 
               {stop.order.codVerificationPin && (
                 <div className="text-right">
-                  <span className="text-[9px] text-amber-300 font-mono block">
+                  <span className="text-[11px] text-amber-300 font-mono block">
                     {language === 'en' ? 'Verification PIN' : 'የማረጋገጫ ፒን'}
                   </span>
                   <span className="font-mono font-black text-xs text-white bg-slate-900 px-2 py-0.5 rounded-lg border border-amber-500/30">

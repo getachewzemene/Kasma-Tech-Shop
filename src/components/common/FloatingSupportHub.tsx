@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+﻿import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MessageCircle, Send, Phone, X, Headphones, Sparkles, ChevronRight, CheckCircle2 } from 'lucide-react';
 import { useShop } from '../../context/ShopContext';
@@ -118,7 +118,7 @@ export const FloatingSupportHub: React.FC = () => {
                       <span className="text-xs font-black text-gray-900 dark:text-white">
                         WhatsApp Care
                       </span>
-                      <span className="text-[9px] bg-[#25D366] text-white font-bold px-1.5 py-0.2 rounded-full">
+                      <span className="text-[11px] bg-[#25D366] text-white font-bold px-1.5 py-0.2 rounded-full">
                         Fastest
                       </span>
                     </div>
@@ -147,7 +147,7 @@ export const FloatingSupportHub: React.FC = () => {
                       <span className="text-xs font-black text-gray-900 dark:text-white">
                         Telegram Official
                       </span>
-                      <span className="text-[9px] bg-[#229ED9] text-white font-bold px-1.5 py-0.2 rounded-full">
+                      <span className="text-[11px] bg-[#229ED9] text-white font-bold px-1.5 py-0.2 rounded-full">
                         Bot + Human
                       </span>
                     </div>
@@ -183,7 +183,7 @@ export const FloatingSupportHub: React.FC = () => {
               </a>
 
               {/* Suggested Questions */}
-              <div className="pt-1.5 border-t border-gray-150 dark:border-zinc-800">
+              <div className="pt-1.5 border-t border-slate-200 dark:border-zinc-800">
                 <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-zinc-500 block mb-1.5">
                   {isEn ? 'Common Inquiries' : 'ተደጋጋሚ ጥያቄዎች'}
                 </span>
@@ -239,7 +239,7 @@ export const FloatingSupportHub: React.FC = () => {
 
         {/* Cart Item Badge */}
         {totalCartCount > 0 && (
-          <span className="absolute -top-1.5 -left-1.5 bg-amber-400 text-black text-[9px] font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-white dark:border-zinc-900 shadow-xs">
+          <span className="absolute -top-1.5 -left-1.5 bg-amber-400 text-black text-[11px] font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-white dark:border-zinc-900 shadow-xs">
             {totalCartCount}
           </span>
         )}

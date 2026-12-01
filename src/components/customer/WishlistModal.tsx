@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Product, Variant, CartItem } from '../../types';
 import { Heart, ShoppingCart, X } from 'lucide-react';
 import { LazyImage } from '../LazyImage';
@@ -45,7 +45,7 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white dark:bg-zinc-900 w-full max-w-lg max-h-[90vh] sm:max-h-[85vh] rounded-3xl flex flex-col shadow-2xl relative animate-in zoom-in-95 duration-200 border border-gray-150 dark:border-zinc-800 text-gray-900 dark:text-zinc-100 overflow-hidden"
+        className="bg-white dark:bg-zinc-900 w-full max-w-lg max-h-[90vh] sm:max-h-[85vh] rounded-3xl flex flex-col shadow-2xl relative animate-in zoom-in-95 duration-200 border border-slate-200 dark:border-zinc-800 text-gray-900 dark:text-zinc-100 overflow-hidden"
       >
         <div className="p-4 sm:p-5 bg-white dark:bg-zinc-900 text-black dark:text-white border-b border-gray-100 dark:border-zinc-800 flex justify-between items-center shrink-0">
           <div className="flex items-center gap-2.5">
@@ -94,7 +94,7 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
                 return (
                   <div
                     key={product.id}
-                    className="bg-white dark:bg-zinc-850 p-3.5 sm:p-4 rounded-2xl border border-gray-150 dark:border-zinc-800 flex items-center gap-3 relative shadow-xs hover:border-gray-250 dark:hover:border-zinc-700 transition-all"
+                    className="bg-white dark:bg-zinc-850 p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-zinc-800 flex items-center gap-3 relative shadow-xs hover:border-slate-200 dark:border-zinc-700 dark:hover:border-zinc-700 transition-all"
                   >
                     {/* Thumbnail image container strictly bounded to prevent flex blowout */}
                     <div
@@ -102,7 +102,7 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
                         onClose();
                         onOpenProduct(product);
                       }}
-                      className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden shrink-0 border border-gray-150 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-900 cursor-pointer hover:opacity-90 transition-opacity"
+                      className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden shrink-0 border border-slate-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-900 cursor-pointer hover:opacity-90 transition-opacity"
                       title={language === 'en' ? 'View details' : 'ዝርዝር ይመልከቱ'}
                     >
                       <LazyImage
@@ -199,7 +199,7 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
         </div>
 
         {favorites.length > 0 && (
-          <div className="p-4 sm:p-5 bg-gray-50 dark:bg-zinc-950 border-t border-gray-150 dark:border-zinc-800 shrink-0">
+          <div className="p-4 sm:p-5 bg-gray-50 dark:bg-zinc-950 border-t border-slate-200 dark:border-zinc-800 shrink-0">
             <button
               type="button"
               onClick={() => {

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Order, CartItem, Product } from '../../types';
 import { useShop } from '../../context/ShopContext';
 import { 
@@ -125,11 +125,11 @@ export const PostDeliveryReviewModal: React.FC<PostDeliveryReviewModalProps> = (
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
       <div 
-        className="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-3xl border border-gray-150 dark:border-zinc-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+        className="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-3xl border border-slate-200 dark:border-zinc-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="p-5 border-b border-gray-150 dark:border-zinc-800 flex items-center justify-between bg-gray-50/50 dark:bg-zinc-900/50">
+        <div className="p-5 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between bg-gray-50/50 dark:bg-zinc-900/50">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center">
               <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
@@ -199,7 +199,7 @@ export const PostDeliveryReviewModal: React.FC<PostDeliveryReviewModalProps> = (
 
               {/* Product Info Preview */}
               {activeItem && (
-                <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-zinc-850/60 border border-gray-150 dark:border-zinc-800 flex items-center gap-3">
+                <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-zinc-850/60 border border-slate-200 dark:border-zinc-800 flex items-center gap-3">
                   <img
                     src={activeItem.product.image}
                     alt=""

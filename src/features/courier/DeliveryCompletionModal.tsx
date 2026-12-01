@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { 
   CheckCircle2, 
   X, 
@@ -196,10 +196,10 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
                   </div>
                 </div>
                 <div className="text-right">
-                  <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                  <span className="text-[11px] font-black uppercase px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">
                     {language === 'en' ? 'Held in Escrow' : 'በእግድ የተያዘ'}
                   </span>
-                  <p className="text-[9px] text-slate-400 mt-0.5">
+                  <p className="text-[11px] text-slate-400 mt-0.5">
                     {language === 'en' ? 'Release upon PIN match' : 'በፒን ማረጋገጫ የሚለቀቅ'}
                   </p>
                 </div>
@@ -311,7 +311,7 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
                       <span>{language === 'en' ? 'PIN Verified' : 'ፒን ተረጋግጧል'}</span>
                     </span>
                   ) : (
-                    <span className="text-[9px] font-mono text-slate-400">
+                    <span className="text-[11px] font-mono text-slate-400">
                       {language === 'en' ? 'From Customer Screen' : 'ከደንበኛው ስክሪን'}
                     </span>
                   )}

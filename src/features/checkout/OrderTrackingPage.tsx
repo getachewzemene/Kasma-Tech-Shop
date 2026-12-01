@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+﻿import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
 import { Order } from '../../types';
@@ -281,9 +281,9 @@ export const OrderTrackingPage: React.FC = () => {
 
       {/* Tracking Card Display */}
       {activeOrder && (
-        <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 space-y-8 shadow-sm">
+        <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-8 shadow-sm">
           {/* Header Summary */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-gray-150 dark:border-zinc-800 gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-200 dark:border-zinc-800 gap-4">
             <div>
               <div className="flex items-center gap-2.5 flex-wrap">
                 <span className="text-base font-black text-gray-900 dark:text-zinc-100 font-mono">
@@ -669,7 +669,7 @@ export const OrderTrackingPage: React.FC = () => {
           )}
 
           {/* Destination Details */}
-          <div className="p-4 rounded-2xl bg-gray-50 dark:bg-zinc-950 border border-gray-150 dark:border-zinc-850 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs">
+          <div className="p-4 rounded-2xl bg-gray-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs">
             <div className="flex items-center gap-3">
               <MapPin className="w-5 h-5 text-[#0052FF] shrink-0" />
               <div>
@@ -727,7 +727,7 @@ export const OrderTrackingPage: React.FC = () => {
                     </div>
 
                     {/* Tamper-Evident Warranty Pass Action Bar */}
-                    <div className="pt-2 border-t border-gray-150 dark:border-zinc-850 flex items-center justify-between gap-2 flex-wrap">
+                    <div className="pt-2 border-t border-slate-200 dark:border-zinc-800 flex items-center justify-between gap-2 flex-wrap">
                       <div className="flex items-center gap-1.5 text-[10.5px] font-mono text-gray-500">
                         <span className="font-bold text-gray-400">S/N:</span>
                         <span className="font-bold text-gray-800 dark:text-zinc-200 bg-white dark:bg-zinc-900 px-2 py-0.5 rounded-md border border-gray-200 dark:border-zinc-800">
@@ -808,7 +808,7 @@ export const OrderTrackingPage: React.FC = () => {
               </div>
             )}
 
-            <div className="pt-3 border-t border-gray-150 dark:border-zinc-800 space-y-1 text-xs">
+            <div className="pt-3 border-t border-slate-200 dark:border-zinc-800 space-y-1 text-xs">
               <div className="flex justify-between text-gray-500">
                 <span>{language === 'en' ? 'Subtotal' : 'የእቃ ዋጋ'}</span>
                 <span>{activeOrder.subtotal.toLocaleString()} ETB</span>

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { Product, TechSpecs } from '../../types';
 import { useShop } from '../../context/ShopContext';
 import { 
@@ -269,7 +269,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Top Header */}
-        <div className="px-6 py-4.5 border-b border-gray-150 dark:border-zinc-800 flex items-center justify-between shrink-0 bg-gray-50/70 dark:bg-zinc-850/60 backdrop-blur-sm">
+        <div className="px-6 py-4.5 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between shrink-0 bg-gray-50/70 dark:bg-zinc-850/60 backdrop-blur-sm">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#0052FF] to-blue-700 text-white flex items-center justify-center shadow-md shadow-blue-500/20">
               <Scale className="w-5 h-5" />
@@ -514,7 +514,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
               </span>
             </div>
 
-            <div className="divide-y divide-gray-150 dark:divide-zinc-800">
+            <div className="divide-y divide-slate-200 dark:divide-zinc-800">
               {displayedRows.map((row) => (
                 <div 
                   key={row.id} 
@@ -540,10 +540,10 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
                   </div>
 
                   {/* Device A Spec Value */}
-                  <div className={`md:col-span-4 p-2.5 rounded-2xl md:border-l border-gray-150 dark:border-zinc-800 font-medium ${
+                  <div className={`md:col-span-4 p-2.5 rounded-2xl md:border-l border-slate-200 dark:border-zinc-800 font-medium ${
                     row.highlightA ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-300 font-bold' : 'text-gray-800 dark:text-zinc-200'
                   }`}>
-                    <span className="md:hidden block text-[9px] uppercase font-bold text-gray-400 mb-0.5">
+                    <span className="md:hidden block text-[11px] uppercase font-bold text-gray-400 mb-0.5">
                       {productA ? productA.brand : 'Device 01'}:
                     </span>
                     <span className="leading-relaxed block">{row.valA}</span>
@@ -555,10 +555,10 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
                   </div>
 
                   {/* Device B Spec Value */}
-                  <div className={`md:col-span-4 p-2.5 rounded-2xl md:border-l border-gray-150 dark:border-zinc-800 font-medium ${
+                  <div className={`md:col-span-4 p-2.5 rounded-2xl md:border-l border-slate-200 dark:border-zinc-800 font-medium ${
                     row.highlightB ? 'bg-purple-50 dark:bg-purple-950/30 text-purple-900 dark:text-purple-300 font-bold' : 'text-gray-800 dark:text-zinc-200'
                   }`}>
-                    <span className="md:hidden block text-[9px] uppercase font-bold text-gray-400 mb-0.5">
+                    <span className="md:hidden block text-[11px] uppercase font-bold text-gray-400 mb-0.5">
                       {productB ? productB.brand : 'Device 02'}:
                     </span>
                     <span className="leading-relaxed block">{row.valB}</span>
@@ -575,7 +575,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
         </div>
 
         {/* Modal Footer */}
-        <div className="px-6 py-4 border-t border-gray-150 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-3 bg-gray-50/70 dark:bg-zinc-850/60 shrink-0">
+        <div className="px-6 py-4 border-t border-slate-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-3 bg-gray-50/70 dark:bg-zinc-850/60 shrink-0">
           <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-zinc-400">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
             <span>

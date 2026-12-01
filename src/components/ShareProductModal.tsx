@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Share2, Copy, Check, X, Send, Facebook, MessageCircle, ExternalLink } from 'lucide-react';
 import { Product } from '../types';
 
@@ -86,7 +86,7 @@ export const ShareProductModal: React.FC<ShareProductModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-150 dark:border-zinc-800 shadow-2xl max-w-sm w-full p-5 space-y-4 relative overflow-hidden text-left animate-in zoom-in-95 duration-150"
+        className="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-2xl max-w-sm w-full p-5 space-y-4 relative overflow-hidden text-left animate-in zoom-in-95 duration-150"
       >
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-zinc-800">

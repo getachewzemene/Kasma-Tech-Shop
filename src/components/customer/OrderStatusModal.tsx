@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Truck, Package, RefreshCw } from 'lucide-react';
 import { Order } from '../../types';
 import { OrderTrackingVisualizer } from '../OrderTrackingVisualizer';
@@ -40,7 +40,7 @@ export const OrderStatusModal: React.FC<OrderStatusModalProps> = ({
 
   return (
     <div className="order-status-modal fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6 text-left relative">
+      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6 text-left relative">
         {/* Close button */}
         <button
           onClick={onClose}
@@ -101,7 +101,7 @@ export const OrderStatusModal: React.FC<OrderStatusModalProps> = ({
                 <p className="text-xs font-semibold text-gray-500 dark:text-zinc-400">
                   {language === 'en' ? 'Your Order History' : 'የእርስዎ የትዕዛዝ ታሪክ'}
                 </p>
-                <span className="text-[9px] bg-blue-500/15 text-[#0052FF] px-2 py-0.5 rounded-full font-bold">
+                <span className="text-[11px] bg-blue-500/15 text-[#0052FF] px-2 py-0.5 rounded-full font-bold">
                   {allOrders.length} {language === 'en' ? 'Orders Found' : 'ትዕዛዞች'}
                 </span>
               </div>
@@ -145,7 +145,7 @@ export const OrderStatusModal: React.FC<OrderStatusModalProps> = ({
                       className={`w-full p-3.5 rounded-2xl text-left border transition-all space-y-3 cursor-pointer ${
                         isSelected
                           ? 'border-[#0052FF] bg-blue-500/[0.03] dark:bg-blue-500/[0.01] ring-1.5 ring-blue-500 shadow-sm'
-                          : 'border-gray-150 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-850/30 hover:border-gray-300 dark:hover:border-zinc-700 hover:bg-gray-50 dark:hover:bg-zinc-850/50'
+                          : 'border-slate-200 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-850/30 hover:border-gray-300 dark:hover:border-zinc-700 hover:bg-gray-50 dark:hover:bg-zinc-850/50'
                       }`}
                     >
                       <div className="flex justify-between items-start">
@@ -162,7 +162,7 @@ export const OrderStatusModal: React.FC<OrderStatusModalProps> = ({
                             />
                             {ord.id}
                           </p>
-                          <p className="text-[9px] text-gray-400 font-medium">
+                          <p className="text-[11px] text-gray-400 font-medium">
                             {new Date(ord.createdAt).toLocaleDateString(
                               language === 'en' ? 'en-US' : 'am-ET',
                               { month: 'short', day: 'numeric', year: 'numeric' }
@@ -174,7 +174,7 @@ export const OrderStatusModal: React.FC<OrderStatusModalProps> = ({
                             {ord.total.toLocaleString()} ETB
                           </p>
                           <span
-                            className={`text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-md ${
+                            className={`text-[11px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-md ${
                               isOfflinePending
                                 ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400'
                                 : ord.status === 'DELIVERED'
@@ -215,7 +215,7 @@ export const OrderStatusModal: React.FC<OrderStatusModalProps> = ({
 
                       {/* Simple Progress Bar step-tracker */}
                       <div className="space-y-1 pt-1">
-                        <div className="flex justify-between items-center text-[8px] font-bold uppercase tracking-wider text-gray-400">
+                        <div className="flex justify-between items-center text-[11px] font-bold uppercase tracking-wider text-gray-400">
                           <span>{language === 'en' ? 'Progress' : 'ሂደት'}</span>
                           <span className="text-[#0052FF] font-black font-mono">{stepName}</span>
                         </div>
@@ -241,11 +241,11 @@ export const OrderStatusModal: React.FC<OrderStatusModalProps> = ({
 
         {/* Results Section */}
         {hasSearchedOrder && (
-          <div className="border-t border-gray-150 dark:border-zinc-800 pt-5 space-y-6">
+          <div className="border-t border-slate-200 dark:border-zinc-800 pt-5 space-y-6">
             {trackedOrder ? (
               <div className="space-y-6">
                 {/* Compact Summary Cards */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 bg-gray-50/50 dark:bg-zinc-850 p-4 rounded-2xl border border-gray-150/40 dark:border-zinc-800/40 text-xs">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 bg-gray-50/50 dark:bg-zinc-850 p-4 rounded-2xl border border-slate-200 dark:border-zinc-800/40 dark:border-zinc-800/40 text-xs">
                   <div className="space-y-0.5">
                     <span className="text-xs text-gray-500 dark:text-zinc-400 font-medium">
                       {language === 'en' ? 'Recipient' : 'ተቀባይ'}
@@ -353,13 +353,13 @@ export const OrderStatusModal: React.FC<OrderStatusModalProps> = ({
                             {language === 'en' ? 'Live Courier Dispatch Status' : 'የቀጥታ መልዕክተኞች ሁኔታ'}
                           </span>
                         </h4>
-                        <span className="text-[9px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2.5 py-0.5 rounded-full font-extrabold uppercase tracking-widest flex items-center gap-1">
+                        <span className="text-[11px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2.5 py-0.5 rounded-full font-extrabold uppercase tracking-widest flex items-center gap-1">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                           <span>{language === 'en' ? 'Live Dispatch' : 'ገቢር'}</span>
                         </span>
                       </div>
 
-                      <div className="p-4 rounded-2xl bg-gray-50 dark:bg-zinc-950 border border-gray-150 dark:border-zinc-850 flex items-center justify-between text-xs">
+                      <div className="p-4 rounded-2xl bg-gray-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 flex items-center justify-between text-xs">
                         <div>
                           <p className="font-bold text-gray-900 dark:text-zinc-100">
                             {trackedOrder?.courierName ||
@@ -390,14 +390,14 @@ export const OrderStatusModal: React.FC<OrderStatusModalProps> = ({
                         {language === 'en' ? 'Real-Time Transit Progress' : 'የጭነት መከታተያ ሂደት'}
                       </h4>
 
-                      <div className="relative pl-6 border-l-2 border-gray-150 dark:border-zinc-800 space-y-6">
+                      <div className="relative pl-6 border-l-2 border-slate-200 dark:border-zinc-800 space-y-6">
                         {/* Step 1: Placed */}
                         <div className="relative">
                           <span className="absolute -left-[31px] top-0.5 w-4 h-4 rounded-full bg-green-500 border-4 border-white dark:border-zinc-900 flex items-center justify-center shadow-xs" />
                           <div className="space-y-1">
                             <p className="text-xs font-black text-gray-900 dark:text-white flex items-center gap-2">
                               <span>{language === 'en' ? 'Order Placed' : 'ትዕዛዝ ተመዝግቧል'}</span>
-                              <span className="bg-green-500/10 text-green-600 dark:text-green-400 text-[8px] font-bold uppercase tracking-widest px-2 py-0.5 rounded">
+                              <span className="bg-green-500/10 text-green-600 dark:text-green-400 text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 rounded">
                                 {language === 'en' ? 'Completed' : 'ተጠናቋል'}
                               </span>
                             </p>
@@ -406,7 +406,7 @@ export const OrderStatusModal: React.FC<OrderStatusModalProps> = ({
                                 ? 'Payment was successfully verified and order is queued for processing.'
                                 : 'ክፍያው ተረጋግጦ ትዕዛዙ ለመዘጋጀት ተመዝግቧል።'}
                             </p>
-                            <p className="text-[9px] text-gray-400/80 font-mono">
+                            <p className="text-[11px] text-gray-400/80 font-mono">
                               {new Date(trackedOrder.createdAt).toLocaleString()}
                             </p>
                           </div>
@@ -435,15 +435,15 @@ export const OrderStatusModal: React.FC<OrderStatusModalProps> = ({
                                     {language === 'en' ? 'Processing & Packaging' : 'ዝግጅት እና ማሸግ'}
                                   </span>
                                   {isCompleted ? (
-                                    <span className="bg-green-500/10 text-green-600 dark:text-green-400 text-[8px] font-bold uppercase tracking-widest px-2 py-0.5 rounded">
+                                    <span className="bg-green-500/10 text-green-600 dark:text-green-400 text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 rounded">
                                       {language === 'en' ? 'Completed' : 'ተጠናቋል'}
                                     </span>
                                   ) : isActive ? (
-                                    <span className="bg-blue-500/15 text-[#0052FF] dark:text-blue-400 text-[8px] font-bold uppercase tracking-widest px-2 py-0.5 rounded animate-pulse">
+                                    <span className="bg-blue-500/15 text-[#0052FF] dark:text-blue-400 text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 rounded animate-pulse">
                                       {language === 'en' ? 'In Progress' : 'በዝግጅት ላይ'}
                                     </span>
                                   ) : (
-                                    <span className="bg-gray-100 dark:bg-zinc-800 text-gray-400 text-[8px] font-bold uppercase tracking-widest px-2 py-0.5 rounded">
+                                    <span className="bg-gray-100 dark:bg-zinc-800 text-gray-400 text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 rounded">
                                       {language === 'en' ? 'Pending' : 'በጥበቃ ላይ'}
                                     </span>
                                   )}
@@ -477,15 +477,15 @@ export const OrderStatusModal: React.FC<OrderStatusModalProps> = ({
                                 <p className="text-xs font-black text-gray-900 dark:text-white flex items-center gap-2">
                                   <span>{language === 'en' ? 'Dispatched & In Transit' : 'በጉዞ ላይ'}</span>
                                   {isCompleted ? (
-                                    <span className="bg-green-500/10 text-green-600 dark:text-green-400 text-[8px] font-bold uppercase tracking-widest px-2 py-0.5 rounded">
+                                    <span className="bg-green-500/10 text-green-600 dark:text-green-400 text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 rounded">
                                       {language === 'en' ? 'Completed' : 'ተጠናቋል'}
                                     </span>
                                   ) : isActive ? (
-                                    <span className="bg-blue-500/15 text-[#0052FF] dark:text-blue-400 text-[8px] font-bold uppercase tracking-widest px-2 py-0.5 rounded animate-pulse">
+                                    <span className="bg-blue-500/15 text-[#0052FF] dark:text-blue-400 text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 rounded animate-pulse">
                                       {language === 'en' ? 'In Progress' : 'በጉዞ ላይ'}
                                     </span>
                                   ) : (
-                                    <span className="bg-gray-100 dark:bg-zinc-800 text-gray-400 text-[8px] font-bold uppercase tracking-widest px-2 py-0.5 rounded">
+                                    <span className="bg-gray-100 dark:bg-zinc-800 text-gray-400 text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 rounded">
                                       {language === 'en' ? 'Pending' : 'በጥበቃ ላይ'}
                                     </span>
                                   )}
@@ -521,15 +521,15 @@ export const OrderStatusModal: React.FC<OrderStatusModalProps> = ({
                                     {language === 'en' ? 'Safely Arrived & Delivered' : 'በስኬት ደርሷል'}
                                   </span>
                                   {isCompleted ? (
-                                    <span className="bg-green-500/10 text-green-600 dark:text-green-400 text-[8px] font-bold uppercase tracking-widest px-2 py-0.5 rounded">
+                                    <span className="bg-green-500/10 text-green-600 dark:text-green-400 text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 rounded">
                                       {language === 'en' ? 'Delivered' : 'ደርሷል'}
                                     </span>
                                   ) : isActive ? (
-                                    <span className="bg-blue-500/15 text-[#0052FF] dark:text-blue-400 text-[8px] font-bold uppercase tracking-widest px-2 py-0.5 rounded animate-pulse">
+                                    <span className="bg-blue-500/15 text-[#0052FF] dark:text-blue-400 text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 rounded animate-pulse">
                                       {language === 'en' ? 'Out For Delivery' : 'ለመድረስ ጥቂት ቀርቷል'}
                                     </span>
                                   ) : (
-                                    <span className="bg-gray-100 dark:bg-zinc-800 text-gray-400 text-[8px] font-bold uppercase tracking-widest px-2 py-0.5 rounded">
+                                    <span className="bg-gray-100 dark:bg-zinc-800 text-gray-400 text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 rounded">
                                       {language === 'en' ? 'Pending' : 'በጥበቃ ላይ'}
                                     </span>
                                   )}
@@ -553,7 +553,7 @@ export const OrderStatusModal: React.FC<OrderStatusModalProps> = ({
                   <h4 className="text-xs font-bold text-gray-500 dark:text-zinc-400">
                     {language === 'en' ? 'Items Ordered' : 'የታዘዙ ምርቶች ዝርዝር'}
                   </h4>
-                  <div className="border border-gray-150/55 dark:border-zinc-800/55 rounded-2xl divide-y divide-gray-150/40 dark:divide-zinc-800/40 overflow-hidden">
+                  <div className="border border-slate-200 dark:border-zinc-800/55 dark:border-zinc-800/55 rounded-2xl divide-y divide-slate-200 dark:divide-zinc-800/40 dark:divide-zinc-800/40 overflow-hidden">
                     {trackedOrder.items.map((item, idx) => (
                       <div
                         key={idx}

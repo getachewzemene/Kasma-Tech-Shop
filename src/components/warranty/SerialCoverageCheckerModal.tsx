@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { 
   ShieldCheck, 
   Search, 
@@ -143,7 +143,7 @@ export const SerialCoverageCheckerModal: React.FC<SerialCoverageCheckerModalProp
         <div className="h-2 bg-gradient-to-r from-blue-600 via-indigo-500 to-emerald-400" />
 
         {/* Modal Header */}
-        <div className="p-4 sm:p-5 flex items-center justify-between border-b border-gray-150 dark:border-zinc-800 bg-gray-50/60 dark:bg-zinc-950/40">
+        <div className="p-4 sm:p-5 flex items-center justify-between border-b border-slate-200 dark:border-zinc-800 bg-gray-50/60 dark:bg-zinc-950/40">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-[#0052FF]/10 text-[#0052FF] flex items-center justify-center font-black">
               <ShieldCheck className="w-5 h-5" />
@@ -297,7 +297,7 @@ export const SerialCoverageCheckerModal: React.FC<SerialCoverageCheckerModalProp
           )}
 
           {/* Authentic Guarantee Explainer */}
-          <div className="p-4 rounded-2xl bg-gray-50 dark:bg-zinc-950 border border-gray-150 dark:border-zinc-800 space-y-2 text-xs">
+          <div className="p-4 rounded-2xl bg-gray-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 space-y-2 text-xs">
             <h5 className="font-bold text-gray-900 dark:text-zinc-100 flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
               <span>{language === 'en' ? 'Why Serial & IMEI Verification Matters' : 'የመለያ ቁጥር እና IMEI ማረጋገጫ ለምን አስፈለገ?'}</span>

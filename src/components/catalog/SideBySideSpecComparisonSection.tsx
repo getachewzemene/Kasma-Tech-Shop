@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { Product } from '../../types';
 import { useShop } from '../../context/ShopContext';
 import { 
@@ -212,7 +212,7 @@ export const SideBySideSpecComparisonSection: React.FC<SideBySideSpecComparisonS
       </div>
 
       {/* Action Footer */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-gray-150 dark:border-zinc-800">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-slate-200 dark:border-zinc-800">
         <div className="text-xs text-gray-500 flex items-center gap-1.5">
           <Sparkles className="w-4 h-4 text-amber-500" />
           <span>

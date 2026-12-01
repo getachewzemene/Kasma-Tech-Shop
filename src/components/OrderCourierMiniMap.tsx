@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+﻿import React, { useState, useEffect, useMemo } from 'react';
 import { Truck, MapPin, Phone, Clock, Navigation, ShieldCheck, Sparkles, Send, ExternalLink, Zap } from 'lucide-react';
 import { SUB_CITIES } from '../constants/locations';
 
@@ -214,7 +214,7 @@ export const OrderCourierMiniMap: React.FC<OrderCourierMiniMapProps> = ({
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="bg-blue-500/20 text-blue-300 text-[9px] font-mono font-bold px-2 py-0.5 rounded-full border border-blue-500/30">
+          <span className="bg-blue-500/20 text-blue-300 text-[11px] font-mono font-bold px-2 py-0.5 rounded-full border border-blue-500/30">
             {destInfo.distanceKm} • {destInfo.etaMins}
           </span>
           {onOpenFullMap && (
@@ -358,7 +358,7 @@ export const OrderCourierMiniMap: React.FC<OrderCourierMiniMapProps> = ({
                 <span className="font-bold text-slate-100 text-[11px] truncate">
                   Amanuel Bekele
                 </span>
-                <span className="bg-emerald-500/20 text-emerald-400 text-[8px] font-extrabold uppercase px-1.5 py-0.2 rounded">
+                <span className="bg-emerald-500/20 text-emerald-400 text-[11px] font-extrabold uppercase px-1.5 py-0.2 rounded">
                   Express Courier
                 </span>
               </div>

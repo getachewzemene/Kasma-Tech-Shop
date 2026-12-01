@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Product, PriceAlert } from '../../types';
 import { Bell, Send, CheckCircle2, Zap, Sparkles } from 'lucide-react';
 import { LazyImage } from '../LazyImage';
@@ -47,10 +47,10 @@ export const PriceAlertsModal: React.FC<PriceAlertsModalProps> = ({
       {/* Modal Body */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-lg max-h-[90vh] sm:max-h-[85vh] bg-white dark:bg-zinc-900 rounded-3xl flex flex-col shadow-2xl border border-gray-150 dark:border-zinc-800 text-gray-900 dark:text-zinc-100 overflow-hidden transition-all"
+        className="relative w-full max-w-lg max-h-[90vh] sm:max-h-[85vh] bg-white dark:bg-zinc-900 rounded-3xl flex flex-col shadow-2xl border border-slate-200 dark:border-zinc-800 text-gray-900 dark:text-zinc-100 overflow-hidden transition-all"
       >
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-gray-150 dark:border-zinc-800 flex items-center justify-between bg-amber-500/[0.02] shrink-0">
+        <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between bg-amber-500/[0.02] shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="p-2 bg-amber-500/10 dark:bg-amber-500/5 text-amber-600 dark:text-amber-400 rounded-xl">
               <Bell className="w-4.5 h-4.5 animate-pulse" />
@@ -59,7 +59,7 @@ export const PriceAlertsModal: React.FC<PriceAlertsModalProps> = ({
               <h3 className="font-black text-xs uppercase tracking-widest text-gray-950 dark:text-white">
                 {language === 'en' ? 'Price Watch List' : 'የዋጋ ክትትል ዝርዝር'}
               </h3>
-              <p className="text-[9px] text-gray-400 dark:text-zinc-500 font-medium">
+              <p className="text-[11px] text-gray-400 dark:text-zinc-500 font-medium">
                 {language === 'en'
                   ? 'Monitored items with target prices'
                   : 'የተመረጡ እቃዎች ከዒላማ ዋጋ ጋር'}
@@ -166,11 +166,11 @@ export const PriceAlertsModal: React.FC<PriceAlertsModalProps> = ({
                 return (
                   <div
                     key={alert.productId}
-                    className="p-4 bg-gray-50/50 dark:bg-zinc-950/30 rounded-2xl border border-gray-150 dark:border-zinc-800/40 relative flex flex-col gap-3 group transition-all"
+                    className="p-4 bg-gray-50/50 dark:bg-zinc-950/30 rounded-2xl border border-slate-200 dark:border-zinc-800/40 relative flex flex-col gap-3 group transition-all"
                   >
                     <div className="flex gap-3">
                       {/* Product Image with Shimmer */}
-                      <div className="w-16 h-16 rounded-xl overflow-hidden bg-gray-100 dark:bg-zinc-800 border border-gray-150 dark:border-zinc-850 shrink-0">
+                      <div className="w-16 h-16 rounded-xl overflow-hidden bg-gray-100 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-800 shrink-0">
                         <LazyImage
                           src={product.image}
                           alt={product.nameEn}
@@ -191,7 +191,7 @@ export const PriceAlertsModal: React.FC<PriceAlertsModalProps> = ({
                         {/* Current vs Target Price Indicator */}
                         <div className="flex items-center gap-3 mt-1.5 flex-wrap">
                           <div>
-                            <span className="text-[8px] text-gray-400 dark:text-zinc-500 uppercase font-black tracking-wider block">
+                            <span className="text-[11px] text-gray-400 dark:text-zinc-500 uppercase font-black tracking-wider block">
                               {language === 'en' ? 'Current' : 'የአሁኑ'}
                             </span>
                             <span className="font-mono font-bold text-xs text-gray-900 dark:text-zinc-100">
@@ -200,7 +200,7 @@ export const PriceAlertsModal: React.FC<PriceAlertsModalProps> = ({
                           </div>
                           <div className="h-5 w-px bg-gray-200 dark:bg-zinc-800" />
                           <div>
-                            <span className="text-[8px] text-gray-400 dark:text-zinc-500 uppercase font-black tracking-wider block">
+                            <span className="text-[11px] text-gray-400 dark:text-zinc-500 uppercase font-black tracking-wider block">
                               {language === 'en' ? 'Threshold' : 'ገደብ ዋጋ'}
                             </span>
                             <span className="font-mono font-bold text-xs text-amber-600 dark:text-amber-400">
@@ -212,8 +212,8 @@ export const PriceAlertsModal: React.FC<PriceAlertsModalProps> = ({
                     </div>
 
                     {/* Interactive Slider */}
-                    <div className="pt-2 border-t border-gray-150 dark:border-zinc-800/60 space-y-1.5">
-                      <div className="flex justify-between text-[9px] font-bold text-gray-400 uppercase tracking-wider">
+                    <div className="pt-2 border-t border-slate-200 dark:border-zinc-800/60 space-y-1.5">
+                      <div className="flex justify-between text-[11px] font-bold text-gray-400 uppercase tracking-wider">
                         <span>{language === 'en' ? 'Adjust Target' : 'ዒላማ አስተካክል'}:</span>
                         <span className="font-mono text-amber-500">{percentOfBase}% of current</span>
                       </div>
@@ -233,12 +233,12 @@ export const PriceAlertsModal: React.FC<PriceAlertsModalProps> = ({
                     {/* Footer Status & Actions */}
                     <div className="flex justify-between items-center gap-2 pt-1">
                       {isBelowThreshold ? (
-                        <span className="bg-green-500/10 dark:bg-green-500/5 text-green-600 dark:text-green-400 text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-md flex items-center gap-1">
+                        <span className="bg-green-500/10 dark:bg-green-500/5 text-green-600 dark:text-green-400 text-[11px] font-extrabold uppercase px-2 py-0.5 rounded-md flex items-center gap-1">
                           <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-ping" />
                           {language === 'en' ? 'Price Met! 🎉' : 'ዋጋ ደርሷል! 🎉'}
                         </span>
                       ) : (
-                        <span className="bg-amber-500/10 dark:bg-amber-500/5 text-amber-600 dark:text-amber-400 text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-md flex items-center gap-1">
+                        <span className="bg-amber-500/10 dark:bg-amber-500/5 text-amber-600 dark:text-amber-400 text-[11px] font-extrabold uppercase px-2 py-0.5 rounded-md flex items-center gap-1">
                           <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
                           {language === 'en' ? 'Waiting for Drop' : 'ቅናሽ በመጠባበቅ ላይ'}
                         </span>
@@ -251,7 +251,7 @@ export const PriceAlertsModal: React.FC<PriceAlertsModalProps> = ({
                             onOpenProduct(product);
                             onClose();
                           }}
-                          className="px-2.5 py-1.5 bg-gray-950 hover:bg-black dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-black text-[9px] font-extrabold uppercase tracking-wider rounded-lg transition-all cursor-pointer"
+                          className="px-2.5 py-1.5 bg-gray-950 hover:bg-black dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-black text-[11px] font-extrabold uppercase tracking-wider rounded-lg transition-all cursor-pointer"
                         >
                           {language === 'en' ? 'View Details' : 'ዝርዝር እይ'}
                         </button>
@@ -259,7 +259,7 @@ export const PriceAlertsModal: React.FC<PriceAlertsModalProps> = ({
                         {/* Remove Alert */}
                         <button
                           onClick={() => onTogglePriceAlert(product)}
-                          className="p-1.5 bg-gray-100 hover:bg-rose-50 dark:bg-zinc-800 dark:hover:bg-rose-950/40 text-gray-400 hover:text-rose-500 dark:hover:text-rose-400 border border-gray-150 dark:border-zinc-700/60 rounded-lg transition-all cursor-pointer"
+                          className="p-1.5 bg-gray-100 hover:bg-rose-50 dark:bg-zinc-800 dark:hover:bg-rose-950/40 text-gray-400 hover:text-rose-500 dark:hover:text-rose-400 border border-slate-200 dark:border-zinc-800 dark:border-zinc-700/60 rounded-lg transition-all cursor-pointer"
                           title={language === 'en' ? 'Remove Alert' : 'ማንቂያ አስወግድ'}
                         >
                           ✕

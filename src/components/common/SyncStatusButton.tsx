@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { useShop } from '../../context/ShopContext';
 import { RefreshCw, WifiOff } from 'lucide-react';
 

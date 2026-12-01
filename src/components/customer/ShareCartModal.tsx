@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Share2, Copy, Check, Send, MessageCircle } from 'lucide-react';
 import { CartItem } from '../../types';
@@ -72,7 +72,7 @@ export const ShareCartModal: React.FC<ShareCartModalProps> = ({
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative space-y-5 text-gray-900 dark:text-zinc-100 overflow-hidden"
+            className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative space-y-5 text-gray-900 dark:text-zinc-100 overflow-hidden"
           >
             {/* Modal Header */}
             <div className="flex items-start justify-between">
@@ -167,14 +167,14 @@ export const ShareCartModal: React.FC<ShareCartModalProps> = ({
             </div>
 
             {/* Items Summary list preview */}
-            <div className="bg-gray-50 dark:bg-zinc-950 p-3.5 rounded-2xl border border-gray-150 dark:border-zinc-800/80 space-y-2 max-h-40 overflow-y-auto scrollbar-thin">
+            <div className="bg-gray-50 dark:bg-zinc-950 p-3.5 rounded-2xl border border-slate-200 dark:border-zinc-800/80 space-y-2 max-h-40 overflow-y-auto scrollbar-thin">
               <div className="flex justify-between items-center text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-zinc-500">
                 <span>{language === 'en' ? 'Cart Preview' : 'የጋሪ እቃዎች'}</span>
                 <span className="font-mono">{cart.reduce((a, b) => a + (b.price * b.quantity), 0).toLocaleString()} ETB</span>
               </div>
               <div className="space-y-1.5">
                 {cart.map((item) => (
-                  <div key={item.sku} className="flex items-center justify-between text-xs py-1 border-b border-gray-150 dark:border-zinc-850/60 last:border-0">
+                  <div key={item.sku} className="flex items-center justify-between text-xs py-1 border-b border-slate-200 dark:border-zinc-800/60 last:border-0">
                     <div className="flex items-center gap-2 min-w-0 pr-2">
                       <img src={item.product.image} alt={item.product.nameEn} className="w-7 h-7 object-cover rounded-lg shrink-0 border border-gray-200 dark:border-zinc-800" />
                       <span className="font-bold text-gray-900 dark:text-zinc-200 truncate">{language === 'en' ? item.product.nameEn : item.product.nameAm}</span>

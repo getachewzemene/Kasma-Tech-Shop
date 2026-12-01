@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Zap, Clock, ChevronRight } from 'lucide-react';
 import { Product, Variant, FlashDealNomination } from '../../types';
 import { SectionHeader } from '../SectionHeader';
@@ -139,11 +139,11 @@ export const FlashDealsSection: React.FC<FlashDealsSectionProps> = ({
                   <span className="bg-[#FFF7ED] dark:bg-zinc-900 text-[#EA580C] dark:text-orange-400 px-1 xs:px-1.5 py-0.5 rounded-md border border-orange-200/90 dark:border-orange-900/60 shadow-2xs leading-none">
                     {String(flashTimeLeft.hours).padStart(2, '0')}
                   </span>
-                  <span className="text-[#EA580C] font-bold text-[9px] sm:text-sm leading-none animate-pulse">:</span>
+                  <span className="text-[#EA580C] font-bold text-[11px] sm:text-sm leading-none animate-pulse">:</span>
                   <span className="bg-[#FFF7ED] dark:bg-zinc-900 text-[#EA580C] dark:text-orange-400 px-1 xs:px-1.5 py-0.5 rounded-md border border-orange-200/90 dark:border-orange-900/60 shadow-2xs leading-none">
                     {String(flashTimeLeft.minutes).padStart(2, '0')}
                   </span>
-                  <span className="text-[#EA580C] font-bold text-[9px] sm:text-sm leading-none animate-pulse">:</span>
+                  <span className="text-[#EA580C] font-bold text-[11px] sm:text-sm leading-none animate-pulse">:</span>
                   <span className="bg-[#FFF7ED] dark:bg-zinc-900 text-[#EA580C] dark:text-orange-400 px-1 xs:px-1.5 py-0.5 rounded-md border border-orange-200/90 dark:border-orange-900/60 shadow-2xs leading-none">
                     {String(flashTimeLeft.seconds).padStart(2, '0')}
                   </span>

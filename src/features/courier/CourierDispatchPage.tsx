@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useRef } from 'react';
+﻿import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
 import { 
@@ -614,7 +614,7 @@ export const CourierDispatchPage: React.FC = () => {
                     {activeStop.order.customerName}
                   </p>
                   {activeStop.isCod && (
-                    <span className="text-[9px] font-black bg-amber-500/20 text-amber-300 px-1.5 py-0.2 rounded border border-amber-500/30 shrink-0">
+                    <span className="text-[11px] font-black bg-amber-500/20 text-amber-300 px-1.5 py-0.2 rounded border border-amber-500/30 shrink-0">
                       COD {activeStop.codAmount.toLocaleString()} ETB
                     </span>
                   )}

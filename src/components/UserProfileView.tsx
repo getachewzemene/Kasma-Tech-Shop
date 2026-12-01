@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+﻿import React, { useState, useMemo, useEffect } from 'react';
 import { 
   User, 
   MapPin, 
@@ -1009,7 +1009,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                           onClose();
                         }
                       }}
-                      className="w-full py-2.5 px-3 rounded-xl border border-gray-250 dark:border-zinc-750 bg-white dark:bg-zinc-800 text-gray-800 dark:text-zinc-100 text-xs font-bold flex items-center justify-center gap-2.5 hover:bg-gray-50 dark:hover:bg-zinc-750 transition-colors cursor-pointer shadow-2xs"
+                      className="w-full py-2.5 px-3 rounded-xl border border-slate-200 dark:border-zinc-700 dark:border-zinc-750 bg-white dark:bg-zinc-800 text-gray-800 dark:text-zinc-100 text-xs font-bold flex items-center justify-center gap-2.5 hover:bg-gray-50 dark:hover:bg-zinc-750 transition-colors cursor-pointer shadow-2xs"
                     >
                       <GoogleIcon className="w-4.5 h-4.5" />
                       <span>{language === 'en' ? 'Continue with Google' : 'በጉግል (Google) ቀጥል'}</span>
@@ -1035,7 +1035,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
                   <div className="relative flex items-center justify-center">
                     <div className="border-t border-gray-200 dark:border-zinc-800 w-full" />
-                    <span className="bg-white dark:bg-zinc-900 px-2 text-[9px] font-black uppercase text-gray-400 tracking-wider absolute">
+                    <span className="bg-white dark:bg-zinc-900 px-2 text-[11px] font-black uppercase text-gray-400 tracking-wider absolute">
                       {language === 'en' ? 'or use phone / password' : 'ወይም በስልክ/ምስጢር ቃል'}
                     </span>
                   </div>
@@ -1286,7 +1286,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                           className="px-2.5 py-1.5 bg-white dark:bg-zinc-900 text-gray-700 dark:text-zinc-300 rounded-lg text-[10px] font-mono font-bold border border-gray-200 dark:border-zinc-700 hover:border-[#0052FF] cursor-pointer flex items-center justify-between transition-all"
                         >
                           <span>abebe.bikila</span>
-                          <span className="text-[9px] text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 px-1.5 py-0.2 rounded font-sans">Username</span>
+                          <span className="text-[11px] text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 px-1.5 py-0.2 rounded font-sans">Username</span>
                         </button>
 
                         <button
@@ -1298,7 +1298,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                           className="px-2.5 py-1.5 bg-white dark:bg-zinc-900 text-gray-700 dark:text-zinc-300 rounded-lg text-[10px] font-mono font-bold border border-gray-200 dark:border-zinc-700 hover:border-[#0052FF] cursor-pointer flex items-center justify-between transition-all"
                         >
                           <span>+251911223344</span>
-                          <span className="text-[9px] text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-1.5 py-0.2 rounded font-sans">Phone</span>
+                          <span className="text-[11px] text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-1.5 py-0.2 rounded font-sans">Phone</span>
                         </button>
                       </div>
                     </div>
@@ -1849,14 +1849,14 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                       <TabIcon className={`w-3.5 h-3.5 ${isSelected ? 'text-white' : 'text-gray-400'}`} />
                       <span>{language === 'en' ? tab.labelEn : tab.labelAm}</span>
                       {tab.badge && (
-                        <span className={`text-[9px] font-mono font-bold px-1.5 py-0.2 rounded-full ${
+                        <span className={`text-[11px] font-mono font-bold px-1.5 py-0.2 rounded-full ${
                           isSelected ? 'bg-amber-400 text-slate-950' : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
                         }`}>
                           {tab.badge}
                         </span>
                       )}
                       {tab.count !== undefined && (
-                        <span className={`text-[9px] font-mono px-1.5 py-0.2 rounded-full ${
+                        <span className={`text-[11px] font-mono px-1.5 py-0.2 rounded-full ${
                           isSelected ? 'bg-white/20 text-white' : 'bg-gray-200 dark:bg-zinc-800 text-gray-700 dark:text-zinc-300'
                         }`}>
                           {tab.count}
@@ -1894,11 +1894,11 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                               <Package className={`w-3.5 h-3.5 ${isSel ? 'text-white' : 'text-gray-400'}`} />
                               <span>#{ord.id.substring(0, 12)}</span>
                               {isSel && (
-                                <span className="bg-white text-[#0052FF] text-[9px] font-black uppercase px-1.5 py-0.2 rounded-full shadow-xs">
+                                <span className="bg-white text-[#0052FF] text-[11px] font-black uppercase px-1.5 py-0.2 rounded-full shadow-xs">
                                   ★ SELECTED
                                 </span>
                               )}
-                              <span className={`text-[9px] font-black uppercase px-1.5 py-0.2 rounded-full ${
+                              <span className={`text-[11px] font-black uppercase px-1.5 py-0.2 rounded-full ${
                                 isSel
                                   ? 'bg-white/20 text-white'
                                   : ord.status === 'DELIVERED' 
@@ -2181,7 +2181,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                           <div>
                             <p className="font-bold text-xs text-gray-950 dark:text-white">{pm.title}</p>
                             <p className="font-mono text-xs font-bold text-gray-700 dark:text-zinc-300">{pm.accountMasked}</p>
-                            <p className="text-[9px] font-mono text-gray-400 truncate">Token: {pm.encryptedToken}</p>
+                            <p className="text-[11px] font-mono text-gray-400 truncate">Token: {pm.encryptedToken}</p>
                           </div>
 
                           <div className="pt-1 flex items-center justify-between border-t border-gray-100 dark:border-zinc-800 text-[11px]">

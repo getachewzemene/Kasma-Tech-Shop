@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+﻿import React, { useState, useRef, useEffect } from 'react';
 import { 
   Package, 
   CheckCircle2, 
@@ -345,7 +345,7 @@ export function OrderTrackingVisualizer({
                       : 'bg-white dark:bg-zinc-850 border-gray-300 dark:border-zinc-700 text-gray-400 dark:text-zinc-500 hover:border-gray-400'
                   }`}>
                     {isSelected && (
-                      <span className="absolute -top-2 -right-1 bg-[#0052FF] text-white text-[9px] font-extrabold px-1.5 py-0.2 rounded-full shadow-md animate-bounce">
+                      <span className="absolute -top-2 -right-1 bg-[#0052FF] text-white text-[11px] font-extrabold px-1.5 py-0.2 rounded-full shadow-md animate-bounce">
                         ★
                       </span>
                     )}
@@ -358,7 +358,7 @@ export function OrderTrackingVisualizer({
 
                   {/* Stage Label & Number */}
                   <div className="mt-3 text-center space-y-0.5">
-                    <span className={`text-[9px] font-mono uppercase tracking-widest block ${
+                    <span className={`text-[11px] font-mono uppercase tracking-widest block ${
                       isSelected || isCurrent ? stgTheme.stepText : 'text-gray-400 dark:text-zinc-500 font-bold'
                     }`}>
                       {isSelected ? '★ SELECTED' : `Step 0${stg.stepNumber}`}
@@ -394,7 +394,7 @@ export function OrderTrackingVisualizer({
                 className={`px-3 py-1.5 rounded-xl text-[10px] font-extrabold uppercase tracking-wider transition-all cursor-pointer border ${
                   stages[currentStageIndex]?.key === stg.key
                     ? STAGE_COLOR_THEMES[stgIdx].simBtnActive
-                    : 'bg-white dark:bg-zinc-900 text-gray-800 dark:text-zinc-200 border-gray-250 dark:border-zinc-700 hover:bg-gray-100 dark:hover:bg-zinc-800'
+                    : 'bg-white dark:bg-zinc-900 text-gray-800 dark:text-zinc-200 border-slate-200 dark:border-zinc-700 dark:border-zinc-700 hover:bg-gray-100 dark:hover:bg-zinc-800'
                 }`}
               >
                 {stg.stepNumber}. {language === 'en' ? stg.titleEn : stg.titleAm}
@@ -429,7 +429,7 @@ export function OrderTrackingVisualizer({
                 <selectedStage.icon className="w-6 h-6" />
               </div>
               <div>
-                <span className={`text-[9px] font-mono font-black uppercase tracking-widest block ${activeStageTheme.cardHeaderLabel}`}>
+                <span className={`text-[11px] font-mono font-black uppercase tracking-widest block ${activeStageTheme.cardHeaderLabel}`}>
                   Active View
                 </span>
                 <h4 className="text-sm font-black text-gray-950 dark:text-white">
@@ -439,7 +439,7 @@ export function OrderTrackingVisualizer({
             </div>
 
             <div className="text-right bg-white/80 dark:bg-zinc-850 px-3 py-1.5 rounded-xl border border-black/5 dark:border-white/10">
-              <span className="text-[9px] text-gray-500 dark:text-zinc-400 uppercase font-black block">
+              <span className="text-[11px] text-gray-500 dark:text-zinc-400 uppercase font-black block">
                 {language === 'en' ? 'Timestamp' : 'ሰዓት'}
               </span>
               <span className="font-mono text-xs font-black text-gray-900 dark:text-zinc-100 flex items-center gap-1">
@@ -495,7 +495,7 @@ export function OrderTrackingVisualizer({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div className="bg-gray-50 dark:bg-zinc-850 p-3.5 rounded-2xl border border-gray-200 dark:border-zinc-800 space-y-1 text-xs">
-              <span className="text-[9px] font-black uppercase tracking-wider text-gray-500 dark:text-zinc-400 block">
+              <span className="text-[11px] font-black uppercase tracking-wider text-gray-500 dark:text-zinc-400 block">
                 {language === 'en' ? 'Recipient Details' : 'የተቀባይ መረጃ'}
               </span>
               <p className="font-bold text-gray-900 dark:text-zinc-100">{order.customerName}</p>
@@ -504,7 +504,7 @@ export function OrderTrackingVisualizer({
             </div>
 
             <div className="bg-gray-50 dark:bg-zinc-850 p-3.5 rounded-2xl border border-gray-200 dark:border-zinc-800 space-y-1 text-xs">
-              <span className="text-[9px] font-black uppercase tracking-wider text-gray-500 dark:text-zinc-400 block">
+              <span className="text-[11px] font-black uppercase tracking-wider text-gray-500 dark:text-zinc-400 block">
                 {language === 'en' ? 'Items in Shipment' : 'በትዕዛዙ ውስጥ የሚገኙ እቃዎች'}
               </span>
               <div className="space-y-1 max-h-24 overflow-y-auto custom-scrollbar pr-1">

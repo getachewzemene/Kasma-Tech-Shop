@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Product, Variant } from '../types';
 import { ProductCard } from './ProductCard';
 import { SectionHeader } from './SectionHeader';

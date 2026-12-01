@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { LazyImage } from '../../components/LazyImage';
 import { Link, useNavigate } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
@@ -100,7 +100,7 @@ export const CartPage: React.FC = () => {
           {cart.map((item) => (
             <div
               key={item.sku}
-              className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 flex items-center gap-4 transition-all"
+              className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex items-center gap-4 transition-all"
             >
               <LazyImage
                 src={item.product.image}
@@ -169,7 +169,7 @@ export const CartPage: React.FC = () => {
 
         {/* Order Summary Column */}
         <div className="lg:col-span-4 space-y-4">
-          <div className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 space-y-5 shadow-sm">
+          <div className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-5 shadow-sm">
             <h2 className="text-sm font-bold text-gray-900 dark:text-zinc-100">
               {language === 'en' ? 'Order Summary' : 'የትዕዛዝ ማጠቃለያ'}
             </h2>
@@ -212,7 +212,7 @@ export const CartPage: React.FC = () => {
               )}
             </form>
 
-            <div className="border-t border-gray-150 dark:border-zinc-800 pt-4 space-y-2 text-xs">
+            <div className="border-t border-slate-200 dark:border-zinc-800 pt-4 space-y-2 text-xs">
               <div className="flex justify-between text-gray-600 dark:text-zinc-400">
                 <span>{language === 'en' ? 'Subtotal' : 'ድምር'}</span>
                 <span className="font-bold text-gray-900 dark:text-zinc-100">{cartSubtotal.toLocaleString()} ETB</span>
@@ -227,7 +227,7 @@ export const CartPage: React.FC = () => {
                   <span>-{discountAmount.toLocaleString()} ETB</span>
                 </div>
               )}
-              <div className="border-t border-gray-150 dark:border-zinc-800 pt-3 flex justify-between text-sm font-black text-gray-900 dark:text-zinc-100">
+              <div className="border-t border-slate-200 dark:border-zinc-800 pt-3 flex justify-between text-sm font-black text-gray-900 dark:text-zinc-100">
                 <span>{language === 'en' ? 'Grand Total' : 'ጠቅላላ ድምር'}</span>
                 <span className="text-base text-[#0052FF]">{grandTotal.toLocaleString()} ETB</span>
               </div>

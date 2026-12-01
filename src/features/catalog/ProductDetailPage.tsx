@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+﻿import React, { useState, useMemo, useEffect } from 'react';
 import { LazyImage } from '../../components/LazyImage';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
@@ -316,7 +316,7 @@ export const ProductDetailPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Image Viewer */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="relative aspect-square rounded-3xl bg-gray-100 dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 overflow-hidden shadow-sm group">
+          <div className="relative aspect-square rounded-3xl bg-gray-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 overflow-hidden shadow-sm group">
             <LazyImage
               src={product.image}
               alt={product.nameEn}
@@ -345,7 +345,7 @@ export const ProductDetailPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsSerialCheckerOpen(true)}
-              className="p-3.5 rounded-2xl bg-gray-50 dark:bg-zinc-900/60 hover:bg-blue-50/70 dark:hover:bg-blue-950/40 border border-gray-150 dark:border-zinc-800/80 hover:border-blue-400 dark:hover:border-blue-800 flex items-center gap-2.5 text-left transition-all cursor-pointer group"
+              className="p-3.5 rounded-2xl bg-gray-50 dark:bg-zinc-900/60 hover:bg-blue-50/70 dark:hover:bg-blue-950/40 border border-slate-200 dark:border-zinc-800/80 hover:border-blue-400 dark:hover:border-blue-800 flex items-center gap-2.5 text-left transition-all cursor-pointer group"
             >
               <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                 <ShieldCheck className="w-5 h-5" />
@@ -361,7 +361,7 @@ export const ProductDetailPage: React.FC = () => {
               </div>
             </button>
 
-            <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-zinc-900/60 border border-gray-150 dark:border-zinc-800/80 flex items-center gap-2.5">
+            <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800/80 flex items-center gap-2.5">
               <Truck className="w-5 h-5 text-[#0052FF] shrink-0" />
               <div>
                 <p className="text-[11px] font-bold text-gray-900 dark:text-zinc-100">
@@ -444,7 +444,7 @@ export const ProductDetailPage: React.FC = () => {
           </div>
 
           {/* Pricing Box */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-gray-50 dark:bg-zinc-900/80 border border-gray-150 dark:border-zinc-800 space-y-1.5">
+          <div className="p-4 sm:p-5 rounded-2xl bg-gray-50 dark:bg-zinc-900/80 border border-slate-200 dark:border-zinc-800 space-y-1.5">
             <div className="flex items-baseline gap-2 flex-wrap">
               <div className="flex items-baseline gap-1.5 whitespace-nowrap">
                 <span className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-zinc-100 font-mono tracking-tight">
@@ -557,7 +557,7 @@ export const ProductDetailPage: React.FC = () => {
                   type="button"
                   onClick={handleAddToCart}
                   disabled={isOutOfStock}
-                  className="h-11 sm:h-12 flex-1 px-3 sm:px-4 rounded-xl bg-white dark:bg-zinc-850 hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-900 dark:text-zinc-100 text-xs sm:text-sm font-black uppercase tracking-wider border border-gray-250 dark:border-zinc-700 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 whitespace-nowrap shadow-xs active:scale-[0.98]"
+                  className="h-11 sm:h-12 flex-1 px-3 sm:px-4 rounded-xl bg-white dark:bg-zinc-850 hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-900 dark:text-zinc-100 text-xs sm:text-sm font-black uppercase tracking-wider border border-slate-200 dark:border-zinc-700 dark:border-zinc-700 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 whitespace-nowrap shadow-xs active:scale-[0.98]"
                 >
                   <ShoppingBag className="w-4 h-4 shrink-0 text-gray-700 dark:text-zinc-300" />
                   <span className="truncate">{language === 'en' ? 'Add to Cart' : 'ወደ ጋሪ ጨምር'}</span>
@@ -668,7 +668,7 @@ export const ProductDetailPage: React.FC = () => {
           </div>
 
           {/* Social Share Buttons */}
-          <div className="pt-4 border-t border-gray-150 dark:border-zinc-800/80 flex items-center gap-2">
+          <div className="pt-4 border-t border-slate-200 dark:border-zinc-800/80 flex items-center gap-2">
             <span className="text-xs text-gray-500 font-semibold mr-1">
               {language === 'en' ? 'Share Product:' : 'አጋራ፡'}
             </span>
@@ -696,7 +696,7 @@ export const ProductDetailPage: React.FC = () => {
           </div>
 
           {/* Merchant Store Info Card */}
-          <div className="p-4 rounded-2xl bg-gray-50 dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div className="p-4 rounded-2xl bg-gray-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center font-black shrink-0">
                 <Building2 className="w-5 h-5" />
@@ -720,7 +720,7 @@ export const ProductDetailPage: React.FC = () => {
                       {[merchant.building, merchant.shopNumber, merchant.subCity ? `${merchant.subCity}, Addis Ababa` : 'Addis Ababa'].filter(Boolean).join(', ')}
                     </span>
                     {merchant.allowCustomerPickup !== false && (
-                      <span className="bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 text-[9px] font-black px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">
+                      <span className="bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 text-[11px] font-black px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">
                         {language === 'en' ? 'Store Pickup' : 'በአካል መውሰድ'}
                       </span>
                     )}
