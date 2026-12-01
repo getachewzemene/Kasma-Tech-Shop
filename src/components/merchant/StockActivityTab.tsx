@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { Product, Merchant, StockMovementLog, Order } from '../../types';
 import {
   History,
@@ -356,7 +356,7 @@ export default function StockActivityTab({
     <div className="space-y-6">
       
       {/* Top Banner Header */}
-      <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl p-6 sm:p-7 shadow-xs">
+      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 sm:p-7 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
@@ -406,7 +406,7 @@ export default function StockActivityTab({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         
         {/* KPI 1: Total Movements */}
-        <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-zinc-500">
               {language === 'en' ? 'Total Audit Records' : 'ጠቅላላ የኦዲት መዝገብ'}
@@ -427,7 +427,7 @@ export default function StockActivityTab({
         </div>
 
         {/* KPI 2: Total Restock Inbound */}
-        <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-zinc-500">
               {language === 'en' ? 'Total Restock Additions (+)' : 'አጠቃላይ የተጨመረ ክምችት (+)'}
@@ -448,7 +448,7 @@ export default function StockActivityTab({
         </div>
 
         {/* KPI 3: Total Outbound Sales / Decrements */}
-        <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-zinc-500">
               {language === 'en' ? 'Total Sales Outbound (-)' : 'አጠቃላይ የተሸጠ / የተቀነሰ (-)'}
@@ -469,7 +469,7 @@ export default function StockActivityTab({
         </div>
 
         {/* KPI 4: Audit Integrity Status */}
-        <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-zinc-500">
               {language === 'en' ? 'Audit Ledger Health' : 'የኦዲት መዝገብ ሁኔታ'}
@@ -493,7 +493,7 @@ export default function StockActivityTab({
       </div>
 
       {/* Main Stock Activity Audit Table Container */}
-      <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl p-6 space-y-5 shadow-xs">
+      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 space-y-5 shadow-xs">
         
         {/* Table Filters & Toolbar */}
         <div className="space-y-4 border-b border-gray-100 dark:border-zinc-800 pb-5">
@@ -787,7 +787,7 @@ export default function StockActivityTab({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-gray-150 dark:border-zinc-800 text-[10px] font-black uppercase tracking-wider text-gray-400 dark:text-zinc-500">
+              <tr className="border-b border-slate-200 dark:border-zinc-800 text-[10px] font-black uppercase tracking-wider text-gray-400 dark:text-zinc-500">
                 <th className="py-3 px-3">{language === 'en' ? 'Timestamp & Date' : 'ቀን እና ሰዓት'}</th>
                 <th className="py-3 px-3">{language === 'en' ? 'Product & SKU' : 'ምርት እና SKU'}</th>
                 <th className="py-3 px-3">{language === 'en' ? 'Adjustment Type' : 'የማስተካከያ አይነት'}</th>
@@ -935,7 +935,7 @@ export default function StockActivityTab({
       {/* Audit Detail Modal */}
       {selectedLog && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl p-6 max-w-lg w-full space-y-5 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 max-w-lg w-full space-y-5 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between border-b border-gray-100 dark:border-zinc-800 pb-3">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-[#0052FF]" />
@@ -967,17 +967,17 @@ export default function StockActivityTab({
 
               <div className="grid grid-cols-3 gap-3 text-center">
                 <div className="bg-gray-50 dark:bg-zinc-950 p-3 rounded-2xl border border-gray-200/50 dark:border-zinc-800">
-                  <span className="text-[9px] font-extrabold uppercase text-gray-400 block">Previous Stock</span>
+                  <span className="text-[11px] font-extrabold uppercase text-gray-400 block">Previous Stock</span>
                   <span className="font-mono font-bold text-sm text-gray-900 dark:text-white">{selectedLog.previousQty} pcs</span>
                 </div>
                 <div className="bg-gray-50 dark:bg-zinc-950 p-3 rounded-2xl border border-gray-200/50 dark:border-zinc-800">
-                  <span className="text-[9px] font-extrabold uppercase text-gray-400 block">Quantity Delta</span>
+                  <span className="text-[11px] font-extrabold uppercase text-gray-400 block">Quantity Delta</span>
                   <span className={`font-mono font-black text-sm ${selectedLog.difference > 0 ? 'text-emerald-600' : 'text-red-600'}`}>
                     {selectedLog.difference > 0 ? `+${selectedLog.difference}` : selectedLog.difference} pcs
                   </span>
                 </div>
                 <div className="bg-gray-50 dark:bg-zinc-950 p-3 rounded-2xl border border-gray-200/50 dark:border-zinc-800">
-                  <span className="text-[9px] font-extrabold uppercase text-gray-400 block">New Ledger Stock</span>
+                  <span className="text-[11px] font-extrabold uppercase text-gray-400 block">New Ledger Stock</span>
                   <span className="font-mono font-bold text-sm text-gray-900 dark:text-white">{selectedLog.newQty} pcs</span>
                 </div>
               </div>
@@ -1013,7 +1013,7 @@ export default function StockActivityTab({
       {/* Manual Stock Adjustment Trigger Modal */}
       {isAdjustModalOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl p-6 max-w-lg w-full space-y-5 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 max-w-lg w-full space-y-5 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between border-b border-gray-100 dark:border-zinc-800 pb-3">
               <div className="flex items-center gap-2">
                 <PlusCircle className="w-5 h-5 text-[#0052FF]" />

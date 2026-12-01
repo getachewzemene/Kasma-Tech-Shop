@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { Product, Merchant, Order } from '../../types';
 import {
   BarChart3,
@@ -310,7 +310,7 @@ export default function PerformanceTab({
     <div className="space-y-6">
       
       {/* Top Banner Header */}
-      <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl p-6 sm:p-7 shadow-xs">
+      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 sm:p-7 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
@@ -385,7 +385,7 @@ export default function PerformanceTab({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         
         {/* Card 1: Total Revenue */}
-        <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden group">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden group">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-zinc-500">
               {language === 'en' ? '30-Day Store Revenue' : 'የ30 ቀን አጠቃላይ ገቢ'}
@@ -407,7 +407,7 @@ export default function PerformanceTab({
         </div>
 
         {/* Card 2: Total Units Sold */}
-        <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden group">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden group">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-zinc-500">
               {language === 'en' ? 'Total Volume Sold' : 'የተሸጠ አጠቃላይ ብዛት'}
@@ -428,7 +428,7 @@ export default function PerformanceTab({
         </div>
 
         {/* Card 3: Top Performing Product */}
-        <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden group">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden group">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-zinc-500">
               {language === 'en' ? 'Top SKU Leader' : 'ከፍተኛ ተፈላጊ ምርት'}
@@ -453,7 +453,7 @@ export default function PerformanceTab({
         </div>
 
         {/* Card 4: Avg Revenue Per Product */}
-        <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden group">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden group">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-zinc-500">
               {language === 'en' ? 'Avg Revenue / Product' : 'አማካይ ገቢ በምርት'}
@@ -481,7 +481,7 @@ export default function PerformanceTab({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         
         {/* Chart 1: 30-Day Sales Volume & Revenue Trend Timeline */}
-        <div className="lg:col-span-8 bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl p-6 space-y-5 shadow-xs">
+        <div className="lg:col-span-8 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 space-y-5 shadow-xs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gray-100 dark:border-zinc-800">
             <div>
               <h3 className="font-extrabold text-sm text-gray-900 dark:text-white flex items-center gap-2">
@@ -592,7 +592,7 @@ export default function PerformanceTab({
         </div>
 
         {/* Chart 2: Category Revenue Share PieChart */}
-        <div className="lg:col-span-4 bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl p-6 space-y-4 shadow-xs flex flex-col">
+        <div className="lg:col-span-4 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 space-y-4 shadow-xs flex flex-col">
           <div className="border-b border-gray-100 dark:border-zinc-800 pb-3">
             <h3 className="font-extrabold text-sm text-gray-900 dark:text-white flex items-center gap-2">
               <Layers className="w-4 h-4 text-purple-600" />
@@ -658,7 +658,7 @@ export default function PerformanceTab({
       </div>
 
       {/* Chart 3: Product Sales Volume vs Revenue Side-by-Side Comparison BarChart */}
-      <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl p-6 space-y-4 shadow-xs">
+      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 space-y-4 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-100 dark:border-zinc-800 pb-3">
           <div>
             <h3 className="font-extrabold text-sm text-gray-900 dark:text-white flex items-center gap-2">
@@ -719,7 +719,7 @@ export default function PerformanceTab({
       </div>
 
       {/* Product Performance Leaderboard Table */}
-      <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl p-6 space-y-5 shadow-xs">
+      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 space-y-5 shadow-xs">
         
         {/* Table Header Controls */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-100 dark:border-zinc-800 pb-4">
@@ -776,7 +776,7 @@ export default function PerformanceTab({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-gray-150 dark:border-zinc-800 text-[10px] font-black uppercase tracking-wider text-gray-400 dark:text-zinc-500">
+              <tr className="border-b border-slate-200 dark:border-zinc-800 text-[10px] font-black uppercase tracking-wider text-gray-400 dark:text-zinc-500">
                 <th className="py-3 px-3">{language === 'en' ? 'Rank & Product' : 'ደረጃ እና ምርት'}</th>
                 <th className="py-3 px-3">{language === 'en' ? 'Category' : 'ምድብ'}</th>
                 <th className="py-3 px-3 text-right">{language === 'en' ? 'Base Price' : 'ዋጋ'}</th>

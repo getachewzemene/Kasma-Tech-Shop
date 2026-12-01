@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { 
   QrCode, 
@@ -275,7 +275,7 @@ export const MerchantTelegramQrLogin: React.FC<MerchantTelegramQrLoginProps> = (
           ) : (
             <>
               {/* Interactive QR Display Card */}
-              <div className="relative p-3 bg-white rounded-2xl border-2 border-gray-150 dark:border-zinc-800 shadow-md group">
+              <div className="relative p-3 bg-white rounded-2xl border-2 border-slate-200 dark:border-zinc-800 shadow-md group">
                 <QRCodeSVG
                   value={telegramBotDeepLink}
                   size={160}
@@ -313,7 +313,7 @@ export const MerchantTelegramQrLogin: React.FC<MerchantTelegramQrLoginProps> = (
               </div>
 
               {/* Instructions */}
-              <div className="bg-gray-50 dark:bg-zinc-900/80 p-3 rounded-xl text-left text-[11px] space-y-1.5 border border-gray-150 dark:border-zinc-800 w-full">
+              <div className="bg-gray-50 dark:bg-zinc-900/80 p-3 rounded-xl text-left text-[11px] space-y-1.5 border border-slate-200 dark:border-zinc-800 w-full">
                 <p className="font-extrabold text-gray-900 dark:text-white flex items-center gap-1.5">
                   <Smartphone className="w-3.5 h-3.5 text-[#229ED9]" />
                   <span>{isEn ? 'How to Sign In:' : 'እንዴት መግባት እንደሚቻል:'}</span>
@@ -454,7 +454,7 @@ export const MerchantTelegramQrLogin: React.FC<MerchantTelegramQrLoginProps> = (
                       </p>
                     </div>
 
-                    <span className={`px-2 py-0.5 rounded-full text-[9px] font-black uppercase ${
+                    <span className={`px-2 py-0.5 rounded-full text-[11px] font-black uppercase ${
                       m.status === 'ACTIVE' 
                         ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' 
                         : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { Product, Merchant, Order, StockMovementLog } from '../../types';
 import MerchantInsightsWidget from './MerchantInsightsWidget';
 import SalesVelocityTrendWidget from './SalesVelocityTrendWidget';
@@ -321,7 +321,7 @@ export default function DashboardTab({
               {language === 'en' ? 'Orders (Slot)' : 'ትዕዛዞች (ሰዓት)'}: <span className="text-white font-bold">{data.ordersCount}</span>
             </p>
           </div>
-          <p className="text-[9px] text-zinc-300 bg-zinc-900/60 p-2 rounded border border-zinc-800/40 leading-relaxed font-semibold">
+          <p className="text-[11px] text-zinc-300 bg-zinc-900/60 p-2 rounded border border-zinc-800/40 leading-relaxed font-semibold">
             {recommendation}
           </p>
         </div>
@@ -344,7 +344,7 @@ export default function DashboardTab({
           <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[#0052FF]/10 to-transparent rounded-full blur-2xl group-hover:scale-125 transition-transform duration-500 pointer-events-none" />
           <div className="space-y-1">
             <div className="flex justify-between items-center gap-1">
-              <span className="text-[9px] sm:text-[10px] font-black text-gray-400 uppercase tracking-widest truncate">
+              <span className="text-[11px] sm:text-[10px] font-black text-gray-400 uppercase tracking-widest truncate">
                 {language === 'en' ? 'Escrow Wallet' : 'የነጋዴው የሂሳብ ቀሪ'}
               </span>
               <span className="p-1 sm:p-1.5 bg-zinc-900 border border-zinc-800 rounded-lg text-emerald-400 shrink-0">
@@ -356,13 +356,13 @@ export default function DashboardTab({
             </h3>
           </div>
           <div className="flex items-center justify-between border-t border-zinc-800/60 pt-2.5 mt-2 gap-1">
-            <span className="text-[8.5px] sm:text-[9px] text-gray-450 font-bold flex items-center gap-1 truncate">
+            <span className="text-[8.5px] sm:text-[11px] text-gray-450 font-bold flex items-center gap-1 truncate">
               <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse shrink-0" />
               <span className="truncate">{language === 'en' ? 'Settled' : 'ተረጋገጠ'}</span>
             </span>
             <button 
               onClick={() => onNavigateToTab('PAYOUT')}
-              className="text-[9px] sm:text-[9.5px] font-black text-[#0052FF] hover:text-blue-400 transition-colors uppercase tracking-wider flex items-center gap-0.5 cursor-pointer shrink-0"
+              className="text-[11px] sm:text-[9.5px] font-black text-[#0052FF] hover:text-blue-400 transition-colors uppercase tracking-wider flex items-center gap-0.5 cursor-pointer shrink-0"
             >
               {language === 'en' ? 'Withdraw' : 'ላክ'} →
             </button>
@@ -370,13 +370,13 @@ export default function DashboardTab({
         </div>
 
         {/* Catalog Health */}
-        <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 p-3.5 sm:p-5 rounded-xl sm:rounded-2xl shadow-xs flex flex-col justify-between min-h-[130px] sm:min-h-[140px]">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-3.5 sm:p-5 rounded-xl sm:rounded-2xl shadow-xs flex flex-col justify-between min-h-[130px] sm:min-h-[140px]">
           <div className="space-y-1">
             <div className="flex justify-between items-center gap-1">
-              <span className="text-[9px] sm:text-[10px] font-bold text-gray-400 uppercase tracking-widest truncate">
+              <span className="text-[11px] sm:text-[10px] font-bold text-gray-400 uppercase tracking-widest truncate">
                 {language === 'en' ? 'Catalog Health' : 'የካታሎግ ሁኔታ'}
               </span>
-              <span className="p-1 sm:p-1.5 bg-gray-50 dark:bg-zinc-800 border border-gray-150 dark:border-zinc-700/60 rounded-lg text-[#0052FF] shrink-0">
+              <span className="p-1 sm:p-1.5 bg-gray-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-800 dark:border-zinc-700/60 rounded-lg text-[#0052FF] shrink-0">
                 <Layers className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </span>
             </div>
@@ -391,7 +391,7 @@ export default function DashboardTab({
                 style={{ width: `${merchantProducts.length > 0 ? (merchantProducts.filter(p => p.status === 'APPROVED').length / merchantProducts.length) * 100 : 0}%` }}
               />
             </div>
-            <div className="flex justify-between text-[8.5px] sm:text-[9px] text-gray-400 font-bold uppercase gap-1">
+            <div className="flex justify-between text-[8.5px] sm:text-[11px] text-gray-400 font-bold uppercase gap-1">
               <span className="truncate">{language === 'en' ? 'Approved' : 'የፀደቁ'}</span>
               <span className="text-gray-900 dark:text-white font-mono shrink-0">
                 {merchantProducts.length > 0 ? Math.round((merchantProducts.filter(p => p.status === 'APPROVED').length / merchantProducts.length) * 100) : 0}%
@@ -401,13 +401,13 @@ export default function DashboardTab({
         </div>
 
         {/* SKU Volume */}
-        <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 p-3.5 sm:p-5 rounded-xl sm:rounded-2xl shadow-xs flex flex-col justify-between min-h-[130px] sm:min-h-[140px]">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-3.5 sm:p-5 rounded-xl sm:rounded-2xl shadow-xs flex flex-col justify-between min-h-[130px] sm:min-h-[140px]">
           <div className="space-y-1">
             <div className="flex justify-between items-center gap-1">
-              <span className="text-[9px] sm:text-[10px] font-bold text-gray-400 uppercase tracking-widest truncate">
+              <span className="text-[11px] sm:text-[10px] font-bold text-gray-400 uppercase tracking-widest truncate">
                 {language === 'en' ? 'SKU Inventory' : 'የክምችት መጠን'}
               </span>
-              <span className="p-1 sm:p-1.5 bg-gray-50 dark:bg-zinc-800 border border-gray-150 dark:border-zinc-700/60 rounded-lg text-[#C5A059] shrink-0">
+              <span className="p-1 sm:p-1.5 bg-gray-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-800 dark:border-zinc-700/60 rounded-lg text-[#C5A059] shrink-0">
                 <Activity className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </span>
             </div>
@@ -416,12 +416,12 @@ export default function DashboardTab({
             </h3>
           </div>
           <div className="flex items-center justify-between border-t border-gray-100 dark:border-zinc-800/60 pt-2.5 mt-2 gap-1">
-            <span className="text-[8.5px] sm:text-[9px] text-gray-400 font-medium truncate">
+            <span className="text-[8.5px] sm:text-[11px] text-gray-400 font-medium truncate">
               {language === 'en' ? 'Avg.' : 'አማካይ፡'} <strong className="text-gray-700 dark:text-zinc-300 font-mono">{merchantProducts.length > 0 ? Math.round(totalStockItems / merchantProducts.length) : 0}</strong>/item
             </span>
             <button 
               onClick={() => onNavigateToTab('STOCK')}
-              className="text-[9px] sm:text-[9.5px] font-black text-gray-900 dark:text-white hover:underline uppercase tracking-wider shrink-0 cursor-pointer"
+              className="text-[11px] sm:text-[9.5px] font-black text-gray-900 dark:text-white hover:underline uppercase tracking-wider shrink-0 cursor-pointer"
             >
               {language === 'en' ? 'Audit' : 'አዘምን'} →
             </button>
@@ -433,7 +433,7 @@ export default function DashboardTab({
           <div className="bg-red-50/40 dark:bg-red-950/10 border border-red-100 dark:border-red-950/40 p-3.5 sm:p-5 rounded-xl sm:rounded-2xl shadow-xs flex flex-col justify-between min-h-[130px] sm:min-h-[140px] animate-pulse">
             <div className="space-y-1">
               <div className="flex justify-between items-center gap-1">
-                <span className="text-[9px] sm:text-[10px] font-black text-red-700 dark:text-red-400 uppercase tracking-widest truncate">
+                <span className="text-[11px] sm:text-[10px] font-black text-red-700 dark:text-red-400 uppercase tracking-widest truncate">
                   {language === 'en' ? 'Urgent Alerts' : 'ማስጠንቀቂያዎች'}
                 </span>
                 <span className="p-1 sm:p-1.5 bg-red-100 dark:bg-red-950 rounded-lg text-red-600 dark:text-red-400 shrink-0">
@@ -483,7 +483,7 @@ export default function DashboardTab({
           <div className="bg-emerald-50/40 dark:bg-emerald-950/10 border border-emerald-100 dark:border-emerald-950/40 p-3.5 sm:p-5 rounded-xl sm:rounded-2xl shadow-xs flex flex-col justify-between min-h-[130px] sm:min-h-[140px]">
             <div className="space-y-1">
               <div className="flex justify-between items-center gap-1">
-                <span className="text-[9px] sm:text-[10px] font-black text-emerald-700 dark:text-emerald-400 uppercase tracking-widest truncate">
+                <span className="text-[11px] sm:text-[10px] font-black text-emerald-700 dark:text-emerald-400 uppercase tracking-widest truncate">
                   {language === 'en' ? 'Warehouse SLA' : 'የመጋዘን ሁኔታ'}
                 </span>
                 <span className="p-1 sm:p-1.5 bg-emerald-100 dark:bg-emerald-950 rounded-lg text-emerald-600 dark:text-emerald-400 shrink-0">
@@ -494,7 +494,7 @@ export default function DashboardTab({
                 {language === 'en' ? '100% Healthy' : '100% ጤናማ'}
               </h3>
             </div>
-            <div className="border-t border-emerald-100/60 dark:border-emerald-950/30 pt-2.5 mt-2 text-[8.5px] sm:text-[9px] text-emerald-700 dark:text-emerald-400 font-medium truncate">
+            <div className="border-t border-emerald-100/60 dark:border-emerald-950/30 pt-2.5 mt-2 text-[8.5px] sm:text-[11px] text-emerald-700 dark:text-emerald-400 font-medium truncate">
               ✓ {language === 'en' ? 'All quantities optimal.' : 'ሁሉም ክምችቶች ተስማሚ ናቸው።'}
             </div>
           </div>
@@ -540,7 +540,7 @@ export default function DashboardTab({
               <h3 className="font-extrabold text-xs uppercase tracking-wider text-gray-900 dark:text-white">
                 {language === 'en' ? 'Physical Storefront & Pickup Hub' : 'የአዲስ አበባ ሱቅ እና እቃ መውሰጃ ማዕከል'}
               </h3>
-              <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full ${
+              <span className={`text-[11px] font-black uppercase px-2 py-0.5 rounded-full ${
                 currentMerchant.allowCustomerPickup !== false 
                   ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300' 
                   : 'bg-amber-100 text-amber-700 dark:bg-amber-950/80 dark:text-amber-300'
@@ -584,7 +584,7 @@ export default function DashboardTab({
               <h3 className="font-extrabold text-xs uppercase tracking-wider text-gray-900 dark:text-white">
                 {language === 'en' ? 'Digital Warranty Desk & QR Pass Scanner' : 'ዲጂታል የዋስትና ዴስክ እና የQR ስካነር'}
               </h3>
-              <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300">
+              <span className="text-[11px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300">
                 {language === 'en' ? 'Live Verification' : 'የቀጥታ ማረጋገጫ'}
               </span>
             </div>
@@ -619,7 +619,7 @@ export default function DashboardTab({
       />
 
       {/* 7-Day Performance Charts Area */}
-      <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-6 space-y-6 shadow-xs">
+      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-6 space-y-6 shadow-xs">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-gray-100 dark:border-zinc-800/80 pb-5">
           <div>
             <h3 className="font-extrabold text-base text-gray-900 dark:text-white tracking-tight flex items-center gap-2">
@@ -665,9 +665,9 @@ export default function DashboardTab({
               {language === 'en' ? '7-Day Revenue' : 'የ7 ቀን አጠቃላይ ገቢ'}
             </p>
             <p className="text-xl font-extrabold text-[#0052FF] dark:text-white mt-1.5 font-mono">
-              {totalPeriodRevenue.toLocaleString()} <span className="text-xs text-gray-550 dark:text-zinc-400 font-normal">ETB</span>
+              {totalPeriodRevenue.toLocaleString()} <span className="text-xs text-slate-500 dark:text-zinc-400 font-normal">ETB</span>
             </p>
-            <p className="text-[9px] text-green-600 font-bold mt-1.5 flex items-center gap-1">
+            <p className="text-[11px] text-green-600 font-bold mt-1.5 flex items-center gap-1">
               <span>↑ 14.2%</span>
               <span className="text-gray-400 font-normal">{language === 'en' ? 'vs baseline week' : 'ከባለፈው ሳምንት'}</span>
             </p>
@@ -680,7 +680,7 @@ export default function DashboardTab({
             <p className="text-xl font-extrabold text-[#C5A059] mt-1.5 font-mono">
               {avgTurnoverRate}%
             </p>
-            <p className="text-[9px] text-gray-505 dark:text-zinc-450 mt-1.5">
+            <p className="text-[11px] text-gray-505 dark:text-zinc-450 mt-1.5">
               {language === 'en' ? 'Health Status: Optimal velocity' : 'የጤና ሁኔታ፡ እጅግ በጣም ጥሩ ፍጥነት'}
             </p>
           </div>
@@ -690,9 +690,9 @@ export default function DashboardTab({
               {language === 'en' ? 'Total Volume Sold' : 'በድምሩ የተሸጡ እቃዎች'}
             </p>
             <p className="text-xl font-extrabold text-gray-900 dark:text-white mt-1.5 font-mono">
-              {salesHistoryData.reduce((sum, item) => sum + item.unitsSold, 0)} <span className="text-xs text-gray-550 dark:text-zinc-400 font-normal">units</span>
+              {salesHistoryData.reduce((sum, item) => sum + item.unitsSold, 0)} <span className="text-xs text-slate-500 dark:text-zinc-400 font-normal">units</span>
             </p>
-            <p className="text-[9px] text-gray-450 mt-1.5">
+            <p className="text-[11px] text-gray-450 mt-1.5">
               {language === 'en' ? 'Tracked across all variant SKUs' : 'በሁሉም የምርት አይነቶች የተሸጡ'}
             </p>
           </div>
@@ -789,7 +789,7 @@ export default function DashboardTab({
       </div>
 
       {/* 30-Day Sales Trend & Order Volume Side by Side */}
-      <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-6 space-y-6 shadow-xs">
+      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-6 space-y-6 shadow-xs">
         <div className="border-b border-gray-100 dark:border-zinc-800/80 pb-5">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
@@ -816,7 +816,7 @@ export default function DashboardTab({
               {language === 'en' ? '30-Day Revenue' : 'የ30 ቀን ጠቅላላ ገቢ'}
             </p>
             <p className="text-lg font-extrabold text-[#0052FF] dark:text-white mt-1 font-mono">
-              {total30DayRevenue.toLocaleString()} <span className="text-xs text-gray-550 dark:text-zinc-400 font-normal">ETB</span>
+              {total30DayRevenue.toLocaleString()} <span className="text-xs text-slate-500 dark:text-zinc-400 font-normal">ETB</span>
             </p>
             <span className="text-[8.5px] text-gray-400 font-medium">
               {language === 'en' ? 'Daily Avg: ' : 'የእለት አማካይ፡ '}
@@ -831,7 +831,7 @@ export default function DashboardTab({
               {language === 'en' ? '30-Day Orders' : 'የ30 ቀን ጠቅላላ ትዕዛዞች'}
             </p>
             <p className="text-lg font-extrabold text-[#C5A059] mt-1 font-mono">
-              {total30DayOrders} <span className="text-xs text-gray-550 dark:text-zinc-400 font-normal">orders</span>
+              {total30DayOrders} <span className="text-xs text-slate-500 dark:text-zinc-400 font-normal">orders</span>
             </p>
             <span className="text-[8.5px] text-gray-400 font-medium">
               {language === 'en' ? 'Daily Volume: ' : 'የእለት መጠን፡ '}
@@ -846,7 +846,7 @@ export default function DashboardTab({
               {language === 'en' ? '30-Day Units Sold' : 'የተሸጡ እቃዎች ብዛት'}
             </p>
             <p className="text-lg font-extrabold text-gray-900 dark:text-white mt-1 font-mono">
-              {total30DayUnits} <span className="text-xs text-gray-550 dark:text-zinc-400 font-normal font-sans">units</span>
+              {total30DayUnits} <span className="text-xs text-slate-500 dark:text-zinc-400 font-normal font-sans">units</span>
             </p>
             <span className="text-[8.5px] text-gray-400 font-medium">
               {language === 'en' ? 'Avg Order Size: ' : 'አማካይ የትዕዛዝ መጠን፡ '}
@@ -861,7 +861,7 @@ export default function DashboardTab({
               {language === 'en' ? 'Avg Ticket Value' : 'አማካይ የትዕዛዝ ዋጋ'}
             </p>
             <p className="text-lg font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 font-mono">
-              {Math.round(total30DayRevenue / (total30DayOrders || 1)).toLocaleString()} <span className="text-xs text-gray-550 dark:text-zinc-400 font-normal font-sans">ETB</span>
+              {Math.round(total30DayRevenue / (total30DayOrders || 1)).toLocaleString()} <span className="text-xs text-slate-500 dark:text-zinc-400 font-normal font-sans">ETB</span>
             </p>
             <span className="text-[8.5px] text-gray-400 font-medium">
               {language === 'en' ? 'Per customer checkout' : 'በእያንዳንዱ ክፍያ'}
@@ -929,7 +929,7 @@ export default function DashboardTab({
             </div>
           </div>
 
-          <div className="bg-gray-50/20 dark:bg-zinc-850/10 border border-gray-150 dark:border-zinc-800/60 rounded-xl p-4 space-y-3">
+          <div className="bg-gray-50/20 dark:bg-zinc-850/10 border border-slate-200 dark:border-zinc-800/60 rounded-xl p-4 space-y-3">
             <div className="flex justify-between items-center pb-2 border-b border-gray-100/50 dark:border-zinc-800/40">
               <h4 className="text-xs font-bold text-gray-700 dark:text-zinc-350 tracking-tight flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-[#C5A059]" />
@@ -980,7 +980,7 @@ export default function DashboardTab({
       </div>
 
       {/* Weekly Inventory Turnover Heatmap */}
-      <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-6 space-y-6 shadow-xs">
+      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-6 space-y-6 shadow-xs">
         <div>
           <h3 className="font-extrabold text-base text-gray-900 dark:text-white tracking-tight flex items-center gap-2">
             <PackageCheck className="w-5 h-5 text-[#C5A059]" />
@@ -1065,7 +1065,7 @@ export default function DashboardTab({
       {/* Localized Active listings & Audit Logs preview */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
-        <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-5 space-y-4 shadow-xs">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-4 shadow-xs">
           <div className="border-b border-gray-100 dark:border-zinc-800/80 pb-2 flex justify-between items-center">
             <h4 className="font-bold text-gray-950 dark:text-white text-xs uppercase tracking-wider flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-[#0052FF]" />
@@ -1084,7 +1084,7 @@ export default function DashboardTab({
                 <div>
                   <p className="font-bold text-gray-900 dark:text-white">{language === 'en' ? p.nameEn : p.nameAm}</p>
                   <p className="text-[10px] text-gray-400 dark:text-zinc-500 mt-0.5">
-                    {p.price.toLocaleString()} ETB • Status: <span className={`font-black uppercase text-[9px] px-1.5 py-0.5 rounded ${p.status === 'APPROVED' ? 'bg-emerald-50 dark:bg-emerald-950/20 text-emerald-600 dark:text-emerald-400' : 'bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400'}`}>{p.status}</span>
+                    {p.price.toLocaleString()} ETB • Status: <span className={`font-black uppercase text-[11px] px-1.5 py-0.5 rounded ${p.status === 'APPROVED' ? 'bg-emerald-50 dark:bg-emerald-950/20 text-emerald-600 dark:text-emerald-400' : 'bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400'}`}>{p.status}</span>
                   </p>
                 </div>
                 <div className="text-right">
@@ -1099,7 +1099,7 @@ export default function DashboardTab({
           </div>
         </div>
 
-        <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-5 space-y-4 shadow-xs">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-4 shadow-xs">
           <div className="border-b border-gray-100 dark:border-zinc-800/80 pb-2 flex justify-between items-center">
             <h4 className="font-bold text-gray-950 dark:text-white text-xs uppercase tracking-wider flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-[#C5A059]" />
@@ -1115,12 +1115,12 @@ export default function DashboardTab({
           <div className="space-y-2 max-h-60 overflow-y-auto pr-1 font-mono text-[10px]">
             {activeStockLogs.map(log => (
               <div key={log.id} className="p-3 border-l-2 border-[#C5A059] bg-gray-50/50 dark:bg-zinc-850/20 rounded-r-xl space-y-1">
-                <div className="flex justify-between text-gray-450 text-[9px] font-bold">
+                <div className="flex justify-between text-gray-450 text-[11px] font-bold">
                   <span>SKU: {log.sku}</span>
                   <span>{new Date(log.timestamp).toLocaleTimeString()}</span>
                 </div>
                 <p className="text-gray-800 dark:text-zinc-200 font-sans text-xs font-semibold leading-relaxed">{log.reason}</p>
-                <div className="flex justify-between items-center text-[9px] font-sans text-gray-400">
+                <div className="flex justify-between items-center text-[11px] font-sans text-gray-400">
                   <span>Actor: {log.actor}</span>
                   <span className={`font-mono font-bold ${log.difference > 0 ? 'text-emerald-600' : 'text-red-500'}`}>
                     {log.difference > 0 ? `+${log.difference}` : log.difference} units

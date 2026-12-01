@@ -594,7 +594,7 @@ export default function CatalogTab({
         <div className="space-y-6">
           
           {/* Filter Toolbar */}
-          <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-5 space-y-4 shadow-xs">
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-4 shadow-xs">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="relative flex-1">
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
@@ -657,11 +657,11 @@ export default function CatalogTab({
           </div>
 
           {/* Interactive Products Table */}
-          <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-xs relative">
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-xs relative">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-gray-50/80 dark:bg-zinc-850/30 text-gray-400 font-bold uppercase tracking-wider text-[9px] border-b border-gray-200 dark:border-zinc-850">
+                  <tr className="bg-gray-50/80 dark:bg-zinc-850/30 text-gray-400 font-bold uppercase tracking-wider text-[11px] border-b border-gray-200 dark:border-zinc-850">
                     <th className="px-5 py-4 w-12 text-center">
                       <input
                         type="checkbox"
@@ -682,7 +682,7 @@ export default function CatalogTab({
                     <th className="px-5 py-4 text-right">{language === 'en' ? 'Actions' : 'ድርጊቶች'}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-150 dark:divide-zinc-850">
+                <tbody className="divide-y divide-slate-200 dark:divide-zinc-800">
                   {filteredProducts.map(p => {
                     const isSelected = selectedProductIds.includes(p.id);
                     const totalOnHand = p.variants.reduce((acc, v) => acc + v.onHand, 0);
@@ -726,7 +726,7 @@ export default function CatalogTab({
                                   {language === 'en' ? p.nameEn : p.nameAm}
                                 </p>
                                 {isLowStock && (
-                                  <span className="inline-flex items-center gap-1 bg-red-100 dark:bg-red-950/90 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900/60 text-[9px] font-black px-1.5 py-0.5 rounded-md uppercase tracking-wider animate-pulse shrink-0">
+                                  <span className="inline-flex items-center gap-1 bg-red-100 dark:bg-red-950/90 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900/60 text-[11px] font-black px-1.5 py-0.5 rounded-md uppercase tracking-wider animate-pulse shrink-0">
                                     <AlertTriangle className="w-3 h-3 text-red-600 dark:text-red-400" />
                                     {language === 'en' ? 'Low Stock' : 'ዝቅተኛ ክምችት'} ({totalOnHand})
                                   </span>
@@ -739,7 +739,7 @@ export default function CatalogTab({
                           </div>
                         </td>
                         <td className="px-5 py-4">
-                          <span className={`text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md ${
+                          <span className={`text-[11px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md ${
                             p.category === 'traditional'
                               ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/20 dark:text-amber-400'
                               : p.category === 'staples'
@@ -756,7 +756,7 @@ export default function CatalogTab({
                             <div className="inline-flex items-center gap-1.5 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 text-red-700 dark:text-red-300 px-2.5 py-1 rounded-xl text-xs font-bold font-mono shadow-xs">
                               <AlertTriangle className="w-3.5 h-3.5 text-red-600 dark:text-red-400 shrink-0" />
                               <span>{totalOnHand} units</span>
-                              <span className="text-[9px] font-sans font-extrabold uppercase bg-red-200/60 dark:bg-red-900/80 px-1.5 py-0.2 rounded text-red-800 dark:text-red-200">
+                              <span className="text-[11px] font-sans font-extrabold uppercase bg-red-200/60 dark:bg-red-900/80 px-1.5 py-0.2 rounded text-red-800 dark:text-red-200">
                                 &le; {p.lowStockThreshold} min
                               </span>
                             </div>
@@ -771,7 +771,7 @@ export default function CatalogTab({
                           {p.price.toLocaleString()} ETB
                         </td>
                         <td className="px-5 py-4 text-center">
-                          <span className={`text-[9px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded-md ${
+                          <span className={`text-[11px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded-md ${
                             p.status === 'APPROVED'
                               ? 'bg-green-100 text-green-800 dark:bg-green-950/30 dark:text-green-400'
                               : p.status === 'PENDING_APPROVAL'
@@ -798,7 +798,7 @@ export default function CatalogTab({
                             <button
                               onClick={() => setSelectedQrProduct(p)}
                               title={language === 'en' ? 'Generate QR Label' : 'የQR መለያ ፍጠር'}
-                              className="p-1.5 rounded-lg border border-gray-150 dark:border-zinc-800 text-[#0052FF] hover:text-blue-700 hover:bg-blue-50 dark:hover:bg-blue-950/20 cursor-pointer"
+                              className="p-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 text-[#0052FF] hover:text-blue-700 hover:bg-blue-50 dark:hover:bg-blue-950/20 cursor-pointer"
                             >
                               <QrCode className="w-3.5 h-3.5" />
                             </button>
@@ -808,7 +808,7 @@ export default function CatalogTab({
                                 handleBulkVisibilityChange(p.status === 'APPROVED' ? 'PENDING_APPROVAL' : 'APPROVED');
                               }}
                               title={p.status === 'APPROVED' ? 'Hide listing' : 'Publish listing'}
-                              className="p-1.5 rounded-lg border border-gray-150 dark:border-zinc-800 text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-zinc-800 cursor-pointer"
+                              className="p-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-zinc-800 cursor-pointer"
                             >
                               {p.status === 'APPROVED' ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                             </button>
@@ -860,7 +860,7 @@ export default function CatalogTab({
                     
                     {/* Change Visibility Actions */}
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[9px] text-zinc-500 font-bold uppercase tracking-wider hidden lg:inline">
+                      <span className="text-[11px] text-zinc-500 font-bold uppercase tracking-wider hidden lg:inline">
                         {language === 'en' ? 'Visibility' : 'ታይነት'}:
                       </span>
                       <button
@@ -883,7 +883,7 @@ export default function CatalogTab({
 
                     {/* Change Discounts Actions */}
                     <div className="flex items-center gap-1.5 sm:border-l border-zinc-800 sm:pl-3.5">
-                      <span className="text-[9px] text-zinc-500 font-bold uppercase tracking-wider hidden lg:inline">
+                      <span className="text-[11px] text-zinc-500 font-bold uppercase tracking-wider hidden lg:inline">
                         {language === 'en' ? 'Bulk Discount' : 'አጠቃላይ ቅናሽ'}:
                       </span>
                       
@@ -987,7 +987,7 @@ export default function CatalogTab({
           </div>
           
           {/* Core Product Details card */}
-          <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-6 space-y-4 shadow-xs">
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-6 space-y-4 shadow-xs">
             <div className="flex items-center gap-2 border-b border-gray-100 dark:border-zinc-800 pb-2">
               <Tag className="w-4 h-4 text-[#0052FF]" />
               <h4 className="font-bold text-xs text-gray-900 dark:text-white uppercase tracking-wider">
@@ -999,7 +999,7 @@ export default function CatalogTab({
               <div className="space-y-1.5">
                 <label className="text-[10px] font-bold text-gray-400 dark:text-zinc-500 uppercase tracking-widest flex items-center justify-between">
                   <span>Product Name (English) *</span>
-                  <span className="text-[9px] bg-blue-50 dark:bg-zinc-800 text-[#0052FF] px-1.5 py-0.5 rounded">Required</span>
+                  <span className="text-[11px] bg-blue-50 dark:bg-zinc-800 text-[#0052FF] px-1.5 py-0.5 rounded">Required</span>
                 </label>
                 <input
                   type="text"
@@ -1013,7 +1013,7 @@ export default function CatalogTab({
               <div className="space-y-1.5">
                 <label className="text-[10px] font-bold text-gray-400 dark:text-zinc-500 uppercase tracking-widest flex items-center justify-between">
                   <span>የምርት ስም (አማርኛ) *</span>
-                  <span className="text-[9px] bg-amber-50 dark:bg-zinc-800 text-[#C5A059] px-1.5 py-0.5 rounded">ግዴታ</span>
+                  <span className="text-[11px] bg-amber-50 dark:bg-zinc-800 text-[#C5A059] px-1.5 py-0.5 rounded">ግዴታ</span>
                 </label>
                 <input
                   type="text"
@@ -1055,7 +1055,7 @@ export default function CatalogTab({
           </div>
 
           {/* Pricing, Metrics, & Inventory Limits */}
-          <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-6 space-y-4 shadow-xs">
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-6 space-y-4 shadow-xs">
             <div className="flex items-center gap-2 border-b border-gray-100 dark:border-zinc-800 pb-2">
               <Tag className="w-4 h-4 text-[#C5A059]" />
               <h4 className="font-bold text-xs text-gray-900 dark:text-white uppercase tracking-wider">
@@ -1125,7 +1125,7 @@ export default function CatalogTab({
           </div>
 
           {/* Condition & Official Warranty Pass Section */}
-          <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-6 space-y-4 shadow-xs">
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-6 space-y-4 shadow-xs">
             <div className="flex items-center gap-2 border-b border-gray-100 dark:border-zinc-800 pb-2">
               <ShieldCheck className="w-4 h-4 text-emerald-500" />
               <h4 className="font-bold text-xs text-gray-900 dark:text-white uppercase tracking-wider">
@@ -1171,7 +1171,7 @@ export default function CatalogTab({
           </div>
 
           {/* Technical Specifications Accordion (Optional for Tech Hardware) */}
-          <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-6 space-y-4 shadow-xs">
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-6 space-y-4 shadow-xs">
             <div className="flex items-center justify-between border-b border-gray-100 dark:border-zinc-800 pb-2">
               <div className="flex items-center gap-2">
                 <Cpu className="w-4 h-4 text-indigo-500" />
@@ -1294,7 +1294,7 @@ export default function CatalogTab({
           </div>
 
           {/* Media & Upload Section */}
-          <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-6 space-y-4 shadow-xs">
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-6 space-y-4 shadow-xs">
             <div className="flex items-center gap-2 border-b border-gray-100 dark:border-zinc-800 pb-2">
               <UploadCloud className="w-4 h-4 text-sky-500" />
               <h4 className="font-bold text-xs text-gray-900 dark:text-white uppercase tracking-wider">
@@ -1366,8 +1366,8 @@ export default function CatalogTab({
 
               {/* Live Card Preview */}
               <div className="md:col-span-4 flex flex-col justify-center">
-                <div className="border border-gray-150 dark:border-zinc-800 rounded-2xl p-4 bg-gray-50/50 dark:bg-zinc-850/15 space-y-3 shadow-xs">
-                  <p className="text-[9px] font-black text-gray-400 dark:text-zinc-500 uppercase tracking-widest text-center border-b border-gray-100 dark:border-zinc-800 pb-1.5">
+                <div className="border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 bg-gray-50/50 dark:bg-zinc-850/15 space-y-3 shadow-xs">
+                  <p className="text-[11px] font-black text-gray-400 dark:text-zinc-500 uppercase tracking-widest text-center border-b border-gray-100 dark:border-zinc-800 pb-1.5">
                     Live Store Preview
                   </p>
                   <div className="bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 rounded-xl overflow-hidden shadow-xs">
@@ -1378,7 +1378,7 @@ export default function CatalogTab({
                         className="w-full h-full object-cover"
                         referrerPolicy="no-referrer"
                       />
-                      <span className="absolute top-2 right-2 bg-black/60 text-white font-extrabold text-[8px] uppercase tracking-wider px-2 py-0.5 rounded backdrop-blur-xs">
+                      <span className="absolute top-2 right-2 bg-black/60 text-white font-extrabold text-[11px] uppercase tracking-wider px-2 py-0.5 rounded backdrop-blur-xs">
                         {category}
                       </span>
                     </div>
@@ -1391,7 +1391,7 @@ export default function CatalogTab({
                       </p>
                       <div className="flex justify-between items-center pt-1 border-t border-gray-100/60 dark:border-zinc-850/40">
                         <span className="text-[#0052FF] font-black text-xs font-mono">{price.toLocaleString()} ETB</span>
-                        <span className="text-[9px] bg-amber-100/60 text-amber-800 dark:bg-amber-950/40 dark:text-amber-400 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">Draft</span>
+                        <span className="text-[11px] bg-amber-100/60 text-amber-800 dark:bg-amber-950/40 dark:text-amber-400 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">Draft</span>
                       </div>
                     </div>
                   </div>
@@ -1401,7 +1401,7 @@ export default function CatalogTab({
           </div>
 
           {/* Variants Generator Card */}
-          <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-6 space-y-4 shadow-xs">
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-6 space-y-4 shadow-xs">
             <div className="flex justify-between items-center border-b border-gray-100 dark:border-zinc-800 pb-2">
               <div className="flex items-center gap-2">
                 <Package className="w-4 h-4 text-emerald-500" />
@@ -1421,52 +1421,52 @@ export default function CatalogTab({
 
             <div className="space-y-3.5">
               {variantsList.map((row, idx) => (
-                <div key={idx} className="grid grid-cols-1 md:grid-cols-12 gap-3.5 p-4 bg-gray-50/50 dark:bg-zinc-850/10 rounded-2xl border border-gray-150 dark:border-zinc-800/80 items-end">
+                <div key={idx} className="grid grid-cols-1 md:grid-cols-12 gap-3.5 p-4 bg-gray-50/50 dark:bg-zinc-850/10 rounded-2xl border border-slate-200 dark:border-zinc-800/80 items-end">
                   
                   <div className="md:col-span-3 space-y-1">
-                    <span className="text-[9px] text-gray-400 dark:text-zinc-500 font-bold uppercase tracking-widest block">SKU Code (Unique) *</span>
+                    <span className="text-[11px] text-gray-400 dark:text-zinc-500 font-bold uppercase tracking-widest block">SKU Code (Unique) *</span>
                     <input
                       type="text"
                       required
                       placeholder="e.g. MBP16-M3M-SLV"
                       value={row.sku}
                       onChange={e => updateVariantRow(idx, 'sku', e.target.value)}
-                      className="w-full border border-gray-250 dark:border-zinc-700 bg-white dark:bg-zinc-900 rounded-xl px-3 py-2 text-xs uppercase font-mono font-bold text-gray-900 dark:text-white focus:outline-none focus:border-black"
+                      className="w-full border border-slate-200 dark:border-zinc-700 dark:border-zinc-700 bg-white dark:bg-zinc-900 rounded-xl px-3 py-2 text-xs uppercase font-mono font-bold text-gray-900 dark:text-white focus:outline-none focus:border-black"
                     />
                   </div>
 
                   <div className="md:col-span-4 space-y-1">
-                    <span className="text-[9px] text-gray-400 dark:text-zinc-500 font-bold uppercase tracking-widest block">Option Name</span>
+                    <span className="text-[11px] text-gray-400 dark:text-zinc-500 font-bold uppercase tracking-widest block">Option Name</span>
                     <input
                       type="text"
                       required
                       placeholder="e.g. Space Black 36GB / 1TB SSD"
                       value={row.name}
                       onChange={e => updateVariantRow(idx, 'name', e.target.value)}
-                      className="w-full border border-gray-250 dark:border-zinc-700 bg-white dark:bg-zinc-900 rounded-xl px-3 py-2 text-xs font-semibold text-gray-900 dark:text-white focus:outline-none focus:border-black"
+                      className="w-full border border-slate-200 dark:border-zinc-700 dark:border-zinc-700 bg-white dark:bg-zinc-900 rounded-xl px-3 py-2 text-xs font-semibold text-gray-900 dark:text-white focus:outline-none focus:border-black"
                     />
                   </div>
 
                   <div className="md:col-span-2 space-y-1">
-                    <span className="text-[9px] text-gray-400 dark:text-zinc-500 font-bold uppercase tracking-widest block">Price Offset (ETB)</span>
+                    <span className="text-[11px] text-gray-400 dark:text-zinc-500 font-bold uppercase tracking-widest block">Price Offset (ETB)</span>
                     <input
                       type="number"
                       placeholder="0"
                       value={row.priceOffset}
                       onChange={e => updateVariantRow(idx, 'priceOffset', Number(e.target.value))}
-                      className="w-full border border-gray-250 dark:border-zinc-700 bg-white dark:bg-zinc-900 rounded-xl px-3 py-2 text-xs font-mono text-gray-900 dark:text-white focus:outline-none focus:border-black"
+                      className="w-full border border-slate-200 dark:border-zinc-700 dark:border-zinc-700 bg-white dark:bg-zinc-900 rounded-xl px-3 py-2 text-xs font-mono text-gray-900 dark:text-white focus:outline-none focus:border-black"
                     />
                   </div>
 
                   <div className="md:col-span-2 space-y-1">
-                    <span className="text-[9px] text-gray-400 dark:text-zinc-500 font-bold uppercase tracking-widest block">Initial Inventory</span>
+                    <span className="text-[11px] text-gray-400 dark:text-zinc-500 font-bold uppercase tracking-widest block">Initial Inventory</span>
                     <input
                       type="number"
                       min="0"
                       placeholder="10"
                       value={row.onHand}
                       onChange={e => updateVariantRow(idx, 'onHand', Number(e.target.value))}
-                      className="w-full border border-gray-250 dark:border-zinc-700 bg-white dark:bg-zinc-900 rounded-xl px-3 py-2 text-xs font-mono text-gray-900 dark:text-white focus:outline-none focus:border-black"
+                      className="w-full border border-slate-200 dark:border-zinc-700 dark:border-zinc-700 bg-white dark:bg-zinc-900 rounded-xl px-3 py-2 text-xs font-mono text-gray-900 dark:text-white focus:outline-none focus:border-black"
                     />
                   </div>
 
@@ -1529,7 +1529,7 @@ export default function CatalogTab({
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl max-w-2xl w-full p-6 space-y-6 shadow-2xl relative text-left"
+              className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl max-w-2xl w-full p-6 space-y-6 shadow-2xl relative text-left"
             >
               <div className="flex justify-between items-center border-b border-gray-100 dark:border-zinc-800 pb-3">
                 <div className="flex items-center gap-2">
@@ -1567,7 +1567,7 @@ export default function CatalogTab({
                   return (
                     <div 
                       key={v.sku} 
-                      className="border border-gray-150 dark:border-zinc-800 rounded-2xl p-4 flex flex-col justify-between bg-gray-50/20 dark:bg-zinc-850/20 hover:shadow-md transition-all"
+                      className="border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 flex flex-col justify-between bg-gray-50/20 dark:bg-zinc-850/20 hover:shadow-md transition-all"
                     >
                       <div className="flex gap-3 text-left">
                         <div className="w-20 h-20 bg-white p-1.5 rounded-xl border border-gray-200 shrink-0 flex items-center justify-center relative group">
@@ -1591,7 +1591,7 @@ export default function CatalogTab({
                         <button
                           type="button"
                           onClick={() => setSelectedPrintVariant({ product: selectedQrProduct, variant: v })}
-                          className="flex-1 py-1.5 bg-white dark:bg-zinc-800 border border-gray-250 dark:border-zinc-700 hover:bg-gray-50 dark:hover:bg-zinc-700 text-gray-700 dark:text-gray-200 font-bold text-[10px] rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer"
+                          className="flex-1 py-1.5 bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 dark:border-zinc-700 hover:bg-gray-50 dark:hover:bg-zinc-700 text-gray-700 dark:text-gray-200 font-bold text-[10px] rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer"
                         >
                           <Printer className="w-3 h-3" />
                           <span>{language === 'en' ? 'Print' : 'አትም'}</span>
@@ -1660,7 +1660,7 @@ export default function CatalogTab({
               exit={{ opacity: 0, scale: 0.95 }}
               className="bg-white text-zinc-950 rounded-3xl max-w-sm w-full p-6 space-y-6 shadow-2xl relative text-left"
             >
-              <div className="flex justify-between items-center border-b border-gray-150 pb-3">
+              <div className="flex justify-between items-center border-b border-slate-200 dark:border-zinc-800 pb-3">
                 <h4 className="font-extrabold text-xs uppercase tracking-wider text-zinc-900">
                   {language === 'en' ? 'Rapid-Scan Stock Tag Print Label' : 'የክምችት መለያ ማተሚያ'}
                 </h4>
@@ -1674,12 +1674,12 @@ export default function CatalogTab({
 
               {/* Physical Print Ticket container */}
               <div id="catalog-physical-printed-label" className="border-4 border-dashed border-zinc-950 p-6 bg-white flex flex-col items-center text-center space-y-4 rounded-xl relative overflow-hidden">
-                <div className="absolute top-0 left-0 bg-zinc-950 text-white font-mono text-[8px] font-black tracking-widest px-2.5 py-0.5 uppercase rounded-br-lg">
+                <div className="absolute top-0 left-0 bg-zinc-950 text-white font-mono text-[11px] font-black tracking-widest px-2.5 py-0.5 uppercase rounded-br-lg">
                   KASMA VERIFIED SECURE
                 </div>
                 
                 <div className="pt-2">
-                  <p className="text-[9px] font-bold text-gray-400 uppercase tracking-widest">
+                  <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest">
                     {selectedPrintVariant.product.brand}
                   </p>
                   <h5 className="font-extrabold text-sm text-zinc-950 leading-tight">
@@ -1709,7 +1709,7 @@ export default function CatalogTab({
                   </p>
                 </div>
 
-                <div className="w-full border-t border-dashed border-zinc-400 pt-3 flex justify-between items-center text-[8px] font-mono text-gray-450">
+                <div className="w-full border-t border-dashed border-zinc-400 pt-3 flex justify-between items-center text-[11px] font-mono text-gray-450">
                   <span>DISPATCH: CBE EXCLUSIVE</span>
                   <span>VERIFIED ORIGINAL</span>
                 </div>
@@ -1757,7 +1757,7 @@ export default function CatalogTab({
                 <button
                   type="button"
                   onClick={() => setSelectedPrintVariant(null)}
-                  className="py-2.5 px-5 bg-gray-100 hover:bg-gray-250 text-gray-700 font-extrabold text-xs rounded-xl transition-all cursor-pointer"
+                  className="py-2.5 px-5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
                 >
                   {language === 'en' ? 'Cancel' : 'አቋርጥ'}
                 </button>
@@ -1778,7 +1778,7 @@ export default function CatalogTab({
               className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto my-auto"
             >
               {/* Modal Header */}
-              <div className="flex items-start justify-between border-b border-gray-150 dark:border-zinc-800 pb-5">
+              <div className="flex items-start justify-between border-b border-slate-200 dark:border-zinc-800 pb-5">
                 <div className="flex items-center gap-3">
                   <div className="p-3 bg-blue-50 dark:bg-blue-950/40 text-[#0052FF] rounded-2xl border border-blue-100 dark:border-blue-900/40">
                     <Edit3 className="w-6 h-6" />
@@ -2168,13 +2168,13 @@ export default function CatalogTab({
                 <div className="border border-gray-200 dark:border-zinc-800 rounded-2xl overflow-hidden max-h-48 overflow-y-auto">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
-                      <tr className="bg-gray-100/70 dark:bg-zinc-800/60 text-gray-500 dark:text-zinc-400 font-bold text-[9px] uppercase tracking-wider border-b border-gray-200 dark:border-zinc-800">
+                      <tr className="bg-gray-100/70 dark:bg-zinc-800/60 text-gray-500 dark:text-zinc-400 font-bold text-[11px] uppercase tracking-wider border-b border-gray-200 dark:border-zinc-800">
                         <th className="p-3">{language === 'en' ? 'Product Name' : 'የምርት ስም'}</th>
                         <th className="p-3 text-center">{language === 'en' ? 'Current Value' : 'የአሁኑ ዋጋ/ሁኔታ'}</th>
                         <th className="p-3 text-center">{language === 'en' ? 'Updated Expected' : 'አዲሱ ዋጋ/ሁኔታ'}</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-150 dark:divide-zinc-800">
+                    <tbody className="divide-y divide-slate-200 dark:divide-zinc-800">
                       {merchantProducts
                         .filter(p => selectedProductIds.includes(p.id))
                         .slice(0, 6)
@@ -2212,7 +2212,7 @@ export default function CatalogTab({
                                   <div className="flex items-center justify-center gap-1">
                                     <span>{nextPrice.toLocaleString()} ETB</span>
                                     {nextPrice !== p.price && (
-                                      <span className={`text-[9px] px-1 rounded font-bold ${nextPrice < p.price ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'}`}>
+                                      <span className={`text-[11px] px-1 rounded font-bold ${nextPrice < p.price ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'}`}>
                                         ({nextPrice < p.price ? '-' : '+'}{Math.abs(Math.round(((nextPrice - p.price) / p.price) * 100))}%)
                                       </span>
                                     )}
@@ -2228,7 +2228,7 @@ export default function CatalogTab({
               </div>
 
               {/* Modal Footer */}
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-150 dark:border-zinc-800">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200 dark:border-zinc-800">
                 <button
                   type="button"
                   onClick={() => setIsBulkModalOpen(false)}

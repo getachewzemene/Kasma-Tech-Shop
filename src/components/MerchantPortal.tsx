@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+﻿import React, { useState, useEffect, useMemo } from 'react';
 import { Product, Merchant, StockMovementLog, Order, FlashDealNomination } from '../types';
 import { jsPDF } from 'jspdf';
 import { 
@@ -524,7 +524,7 @@ export default function MerchantPortal({
     <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 flex flex-col lg:flex-row">
       
       {/* Desktop Sidebar Command Console */}
-      <aside className={`hidden lg:flex lg:flex-col ${isSidebarCollapsed ? 'lg:w-20' : 'lg:w-72'} bg-white dark:bg-zinc-950 border-r border-gray-150 dark:border-zinc-900 shrink-0 transition-all duration-300 ease-in-out`}>
+      <aside className={`hidden lg:flex lg:flex-col ${isSidebarCollapsed ? 'lg:w-20' : 'lg:w-72'} bg-white dark:bg-zinc-950 border-r border-slate-200 dark:border-zinc-800 dark:border-zinc-900 shrink-0 transition-all duration-300 ease-in-out`}>
         
         {/* Sidebar Header: Kasma Identity */}
         <div className={`p-4 border-b border-gray-100 dark:border-zinc-900 flex items-center ${isSidebarCollapsed ? 'justify-center flex-col gap-2' : 'justify-between'}`}>
@@ -537,7 +537,7 @@ export default function MerchantPortal({
                 <h1 className="font-black text-sm tracking-wider uppercase text-gray-950 dark:text-white">
                   KASMA<span className="text-[#0052FF]">Hub</span>
                 </h1>
-                <span className="text-[9px] font-black text-[#C5A059] uppercase tracking-widest block">
+                <span className="text-[11px] font-black text-[#C5A059] uppercase tracking-widest block">
                   {language === 'en' ? 'Merchant Portal' : 'የነጋዴዎች ማዕከል'}
                 </span>
               </div>
@@ -643,7 +643,7 @@ export default function MerchantPortal({
               {!isSidebarCollapsed && <span>{language === 'en' ? 'Flash Deals' : 'ፈጣን ቅናሾች'}</span>}
             </span>
             {!isSidebarCollapsed && (
-              <span className="bg-orange-500/10 text-orange-600 dark:text-orange-400 text-[8px] px-1.5 py-0.5 rounded font-black uppercase">
+              <span className="bg-orange-500/10 text-orange-600 dark:text-orange-400 text-[11px] px-1.5 py-0.5 rounded font-black uppercase">
                 15% OFF
               </span>
             )}
@@ -663,7 +663,7 @@ export default function MerchantPortal({
               {!isSidebarCollapsed && <span>{language === 'en' ? 'Store & Pickup Location' : 'የመደብር አድራሻ'}</span>}
             </span>
             {!isSidebarCollapsed && (
-              <span className="bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[8px] px-1.5 py-0.5 rounded font-black uppercase">
+              <span className="bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[11px] px-1.5 py-0.5 rounded font-black uppercase">
                 ADDIS
               </span>
             )}
@@ -683,7 +683,7 @@ export default function MerchantPortal({
               {!isSidebarCollapsed && <span>{language === 'en' ? 'Warranty & Claims' : 'ዋስትና & ክሌሞች'}</span>}
             </span>
             {!isSidebarCollapsed && (
-              <span className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[8px] px-1.5 py-0.5 rounded font-black uppercase">
+              <span className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[11px] px-1.5 py-0.5 rounded font-black uppercase">
                 CARE
               </span>
             )}
@@ -706,7 +706,7 @@ export default function MerchantPortal({
               isSidebarCollapsed ? (
                 <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full animate-ping" />
               ) : (
-                <span className="bg-red-500 text-white font-mono font-black text-[9px] px-2 py-0.5 rounded-full animate-bounce">
+                <span className="bg-red-500 text-white font-mono font-black text-[11px] px-2 py-0.5 rounded-full animate-bounce">
                   {lowStockItemsCount}
                 </span>
               )
@@ -727,7 +727,7 @@ export default function MerchantPortal({
               {!isSidebarCollapsed && <span>{language === 'en' ? 'Stock Activity' : 'የክምችት እንቅስቃሴ'}</span>}
             </span>
             {!isSidebarCollapsed && (
-              <span className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[8px] px-1.5 py-0.5 rounded font-black uppercase">
+              <span className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[11px] px-1.5 py-0.5 rounded font-black uppercase">
                 LOGS
               </span>
             )}
@@ -747,7 +747,7 @@ export default function MerchantPortal({
               {!isSidebarCollapsed && <span>{language === 'en' ? 'Reorder Forecast' : 'የመሙላት ትንበያ'}</span>}
             </span>
             {!isSidebarCollapsed && (
-              <span className="bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-[8px] px-1.5 py-0.5 rounded font-black">
+              <span className="bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-[11px] px-1.5 py-0.5 rounded font-black">
                 OLS
               </span>
             )}
@@ -767,7 +767,7 @@ export default function MerchantPortal({
               {!isSidebarCollapsed && <span>{language === 'en' ? 'Product Performance' : 'የምርት አፈጻጸም'}</span>}
             </span>
             {!isSidebarCollapsed && (
-              <span className="bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[8px] px-1.5 py-0.5 rounded font-black uppercase">
+              <span className="bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[11px] px-1.5 py-0.5 rounded font-black uppercase">
                 30D
               </span>
             )}
@@ -803,7 +803,7 @@ export default function MerchantPortal({
               {!isSidebarCollapsed && <span>{language === 'en' ? 'Seller Verification' : 'ነጋዴ ማረጋገጫ'}</span>}
             </span>
             {!isSidebarCollapsed && (
-              <span className={`text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded ${
+              <span className={`text-[11px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded ${
                 currentMerchant.kycStatus === 'APPROVED' ? 'bg-emerald-500/15 text-emerald-500' : 'bg-amber-500/15 text-amber-500 animate-pulse'
               }`}>
                 {currentMerchant.kycStatus}
@@ -837,7 +837,7 @@ export default function MerchantPortal({
       </aside>
 
       {/* Mobile Top Header & Navigation Bar */}
-      <div className="lg:hidden bg-white dark:bg-zinc-950 border-b border-gray-150 dark:border-zinc-900 sticky top-0 z-30 shrink-0">
+      <div className="lg:hidden bg-white dark:bg-zinc-950 border-b border-slate-200 dark:border-zinc-800 dark:border-zinc-900 sticky top-0 z-30 shrink-0">
         <div className="px-4 py-2.5 flex items-center justify-between border-b border-gray-100 dark:border-zinc-900">
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="p-1.5 bg-[#0052FF] text-white rounded-lg shadow-xs shrink-0">
@@ -955,7 +955,7 @@ export default function MerchantPortal({
             <ClipboardList className="w-3.5 h-3.5" />
             <span>{language === 'en' ? 'Stock Audit' : 'ክምችት'}</span>
             {lowStockItemsCount > 0 && (
-              <span className="bg-red-500 text-white font-mono text-[9px] px-1.5 py-0.2 rounded-full">
+              <span className="bg-red-500 text-white font-mono text-[11px] px-1.5 py-0.2 rounded-full">
                 {lowStockItemsCount}
               </span>
             )}
@@ -1003,7 +1003,7 @@ export default function MerchantPortal({
       <main className="flex-1 flex flex-col min-w-0">
         
         {/* Top Header Workspace Controls */}
-        <header className="sticky top-0 z-30 h-14 lg:h-16 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md border-b border-gray-150 dark:border-zinc-900 px-4 sm:px-8 flex items-center justify-between shrink-0 shadow-2xs">
+        <header className="sticky top-0 z-30 h-14 lg:h-16 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md border-b border-slate-200 dark:border-zinc-800 dark:border-zinc-900 px-4 sm:px-8 flex items-center justify-between shrink-0 shadow-2xs">
           
           {/* Desktop Toggle Button & Breadcrumbs / Profile summary */}
           <div className="flex items-center gap-3 text-xs font-bold text-gray-500">
@@ -1028,7 +1028,7 @@ export default function MerchantPortal({
             {/* Download summary button */}
             <button
               onClick={handleDownloadPDF}
-              className="px-4 py-2 border border-gray-250 dark:border-zinc-800 hover:border-black dark:hover:border-white rounded-xl text-xs font-bold transition-all text-gray-800 dark:text-zinc-200 flex items-center gap-1.5 cursor-pointer bg-white dark:bg-zinc-900"
+              className="px-4 py-2 border border-slate-200 dark:border-zinc-700 dark:border-zinc-800 hover:border-black dark:hover:border-white rounded-xl text-xs font-bold transition-all text-gray-800 dark:text-zinc-200 flex items-center gap-1.5 cursor-pointer bg-white dark:bg-zinc-900"
             >
               <Download className="w-4 h-4" />
               <span className="hidden sm:inline">
@@ -1044,7 +1044,7 @@ export default function MerchantPortal({
               >
                 <Bell className="w-4.5 h-4.5" />
                 {activeAlertsCount > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 bg-red-500 text-white font-black text-[8px] w-4.5 h-4.5 rounded-full flex items-center justify-center border-2 border-white dark:border-zinc-950">
+                  <span className="absolute -top-1.5 -right-1.5 bg-red-500 text-white font-black text-[11px] w-4.5 h-4.5 rounded-full flex items-center justify-center border-2 border-white dark:border-zinc-950">
                     {activeAlertsCount}
                   </span>
                 )}
@@ -1063,7 +1063,7 @@ export default function MerchantPortal({
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 10, scale: 0.95 }}
                       transition={{ duration: 0.15 }}
-                      className="absolute right-0 mt-2 w-80 bg-white dark:bg-zinc-950 border border-gray-150 dark:border-zinc-850 rounded-2xl shadow-xl z-50 overflow-hidden text-xs"
+                      className="absolute right-0 mt-2 w-80 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-xl z-50 overflow-hidden text-xs"
                     >
                       <div className="p-4 border-b border-gray-100 dark:border-zinc-900 flex justify-between items-center gap-2">
                         <h4 className="font-extrabold text-gray-900 dark:text-white uppercase tracking-wider text-[10px] shrink-0">
@@ -1103,10 +1103,10 @@ export default function MerchantPortal({
                         {activeAlerts.filter(a => !a.dismissed).map(alert => (
                           <div key={alert.id} className="p-3.5 space-y-1.5 hover:bg-gray-50/50 dark:hover:bg-zinc-900/40 transition-colors">
                             <div className="flex justify-between items-start">
-                              <span className="font-mono text-[9px] font-bold text-red-600 bg-red-50 dark:bg-red-950/20 px-1.5 py-0.5 rounded">
+                              <span className="font-mono text-[11px] font-bold text-red-600 bg-red-50 dark:bg-red-950/20 px-1.5 py-0.5 rounded">
                                 {alert.sku}
                               </span>
-                              <span className="text-[8px] text-gray-400 font-bold">{alert.timestamp}</span>
+                              <span className="text-[11px] text-gray-400 font-bold">{alert.timestamp}</span>
                             </div>
                             <p className="font-bold text-gray-800 dark:text-zinc-200 leading-normal">
                               {language === 'en' 
@@ -1138,7 +1138,7 @@ export default function MerchantPortal({
                                   onClick={() => {
                                     setActiveAlerts(prev => prev.map(a => a.id === alert.id ? { ...a, dismissed: true } : a));
                                   }}
-                                  className="text-[9px] font-bold text-gray-400 hover:text-gray-900 dark:hover:text-white"
+                                  className="text-[11px] font-bold text-gray-400 hover:text-gray-900 dark:hover:text-white"
                                 >
                                   {language === 'en' ? 'Mute' : 'ደብቅ'}
                                 </button>
@@ -1147,7 +1147,7 @@ export default function MerchantPortal({
                                     setIsNotificationOpen(false);
                                     setActiveTab('STOCK');
                                   }}
-                                  className="text-[9px] font-black text-[#0052FF]"
+                                  className="text-[11px] font-black text-[#0052FF]"
                                 >
                                   {language === 'en' ? 'Replenish' : 'ክምችት ሙላ'}
                                 </button>

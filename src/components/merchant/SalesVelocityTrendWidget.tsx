@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { Product, Merchant, Order, StockMovementLog } from '../../types';
 import {
   TrendingUp,
@@ -242,7 +242,7 @@ export default function SalesVelocityTrendWidget({
         <div className="bg-[#0A0D14] text-white p-3.5 border border-zinc-800 rounded-2xl shadow-2xl text-xs space-y-2.5 max-w-[260px] font-sans">
           <div className="flex justify-between items-center border-b border-zinc-800 pb-2">
             <span className="font-extrabold text-[#C5A059] font-mono">{label}</span>
-            <span className="bg-[#0052FF]/20 text-[#0052FF] text-[9px] font-mono font-black px-2 py-0.5 rounded">
+            <span className="bg-[#0052FF]/20 text-[#0052FF] text-[11px] font-mono font-black px-2 py-0.5 rounded">
               {data.velocityIndex}% Velocity
             </span>
           </div>
@@ -276,7 +276,7 @@ export default function SalesVelocityTrendWidget({
   };
 
   return (
-    <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl p-6 sm:p-7 space-y-6 shadow-sm transition-all">
+    <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 sm:p-7 space-y-6 shadow-sm transition-all">
       
       {/* Widget Header & Title Controls */}
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-gray-100 dark:border-zinc-800/80 pb-5">
@@ -369,7 +369,7 @@ export default function SalesVelocityTrendWidget({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         
         {/* Total Sales Revenue */}
-        <div className="bg-gray-50/70 dark:bg-zinc-950/40 border border-gray-150 dark:border-zinc-800/80 p-4.5 rounded-2xl space-y-2">
+        <div className="bg-gray-50/70 dark:bg-zinc-950/40 border border-slate-200 dark:border-zinc-800/80 p-4.5 rounded-2xl space-y-2">
           <div className="flex justify-between items-center text-gray-400">
             <span className="text-[10px] font-extrabold uppercase tracking-wider">
               {language === 'en' ? 'Period Sales Revenue' : 'የወቅቱ የሽያጭ ገቢ'}
@@ -388,7 +388,7 @@ export default function SalesVelocityTrendWidget({
         </div>
 
         {/* Daily Units Velocity */}
-        <div className="bg-gray-50/70 dark:bg-zinc-950/40 border border-gray-150 dark:border-zinc-800/80 p-4.5 rounded-2xl space-y-2">
+        <div className="bg-gray-50/70 dark:bg-zinc-950/40 border border-slate-200 dark:border-zinc-800/80 p-4.5 rounded-2xl space-y-2">
           <div className="flex justify-between items-center text-gray-400">
             <span className="text-[10px] font-extrabold uppercase tracking-wider">
               {language === 'en' ? 'Daily Outflow Velocity' : 'የእለት የሽያጭ ፍጥነት'}
@@ -413,7 +413,7 @@ export default function SalesVelocityTrendWidget({
         </div>
 
         {/* Stock Runway Remaining */}
-        <div className="bg-gray-50/70 dark:bg-zinc-950/40 border border-gray-150 dark:border-zinc-800/80 p-4.5 rounded-2xl space-y-2">
+        <div className="bg-gray-50/70 dark:bg-zinc-950/40 border border-slate-200 dark:border-zinc-800/80 p-4.5 rounded-2xl space-y-2">
           <div className="flex justify-between items-center text-gray-400">
             <span className="text-[10px] font-extrabold uppercase tracking-wider">
               {language === 'en' ? 'Estimated Stock Runway' : 'የክምችት ማቆያ ጊዜ'}
@@ -429,7 +429,7 @@ export default function SalesVelocityTrendWidget({
               {summaryMetrics.runwayDays} <span className="text-xs font-sans text-gray-500 font-medium">days left</span>
             </p>
             {summaryMetrics.runwayDays <= 7 && (
-              <span className="text-[9px] font-bold bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 px-1.5 py-0.5 rounded uppercase">
+              <span className="text-[11px] font-bold bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 px-1.5 py-0.5 rounded uppercase">
                 {language === 'en' ? 'Low Reserve' : 'ዝቅተኛ'}
               </span>
             )}
@@ -441,7 +441,7 @@ export default function SalesVelocityTrendWidget({
         </div>
 
         {/* Turnover Velocity Health */}
-        <div className="bg-gray-50/70 dark:bg-zinc-950/40 border border-gray-150 dark:border-zinc-800/80 p-4.5 rounded-2xl space-y-2">
+        <div className="bg-gray-50/70 dark:bg-zinc-950/40 border border-slate-200 dark:border-zinc-800/80 p-4.5 rounded-2xl space-y-2">
           <div className="flex justify-between items-center text-gray-400">
             <span className="text-[10px] font-extrabold uppercase tracking-wider">
               {language === 'en' ? 'Turnover Velocity Health' : 'የዝውውር ፍጥነት ጤና'}
@@ -495,7 +495,7 @@ export default function SalesVelocityTrendWidget({
           </div>
         </div>
 
-        <div className="h-[320px] w-full bg-gray-50/40 dark:bg-zinc-950/30 p-4 rounded-2xl border border-gray-150 dark:border-zinc-800/80">
+        <div className="h-[320px] w-full bg-gray-50/40 dark:bg-zinc-950/30 p-4 rounded-2xl border border-slate-200 dark:border-zinc-800/80">
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart
               data={dailyVelocityData}
@@ -568,7 +568,7 @@ export default function SalesVelocityTrendWidget({
       </div>
 
       {/* Decision Support & AI Insights Banner */}
-      <div className="bg-gray-50/80 dark:bg-zinc-950/60 border border-gray-150 dark:border-zinc-800 rounded-2xl p-5 space-y-3.5">
+      <div className="bg-gray-50/80 dark:bg-zinc-950/60 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-3.5">
         <div className="flex justify-between items-center">
           <h4 className="text-xs font-black uppercase tracking-wider text-gray-900 dark:text-white flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-amber-500" />

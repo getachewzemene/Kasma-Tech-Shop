@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { Product, Merchant, StockMovementLog, Order } from '../../types';
 import {
   TrendingUp,
@@ -174,7 +174,7 @@ export default function StockMovementTrendsWidget({
   };
 
   return (
-    <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl p-6 space-y-6 shadow-xs">
+    <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 space-y-6 shadow-xs">
       
       {/* Header Bar */}
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-gray-100 dark:border-zinc-800 pb-5">
@@ -311,7 +311,7 @@ export default function StockMovementTrendsWidget({
           </div>
         </div>
 
-        <div className="bg-gray-50 dark:bg-zinc-850/40 border border-gray-150 dark:border-zinc-800 p-4 rounded-2xl space-y-1">
+        <div className="bg-gray-50 dark:bg-zinc-850/40 border border-slate-200 dark:border-zinc-800 p-4 rounded-2xl space-y-1">
           <span className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-zinc-500 block">
             {language === 'en' ? 'Average Daily Outflow' : 'የእለት አማካይ ወጪ'}
           </span>
@@ -326,7 +326,7 @@ export default function StockMovementTrendsWidget({
       </div>
 
       {/* Main Recharts Line Chart Visualization */}
-      <div className="bg-gray-50/50 dark:bg-zinc-950/40 p-5 rounded-2xl border border-gray-150 dark:border-zinc-800 space-y-3">
+      <div className="bg-gray-50/50 dark:bg-zinc-950/40 p-5 rounded-2xl border border-slate-200 dark:border-zinc-800 space-y-3">
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-4 text-xs font-bold">
             <span className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">

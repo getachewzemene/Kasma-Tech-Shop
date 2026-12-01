@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { Order, Merchant } from '../../types';
 import { 
   Package, 
@@ -197,7 +197,7 @@ export default function OrdersTab({
   return (
     <div className="space-y-6">
       {/* Header & Stats Overview */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-gray-150 dark:border-zinc-850">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-zinc-800">
         <div>
           <h2 className="text-xl sm:text-2xl font-black text-gray-950 dark:text-white tracking-tight flex items-center gap-2">
             <Package className="w-6 h-6 text-[#0052FF]" />
@@ -269,7 +269,7 @@ export default function OrdersTab({
 
       {/* Orders List */}
       {filteredOrders.length === 0 ? (
-        <div className="p-12 text-center rounded-3xl bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 space-y-3">
+        <div className="p-12 text-center rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-3">
           <Package className="w-10 h-10 text-gray-300 mx-auto" />
           <h3 className="text-sm font-bold text-gray-900 dark:text-zinc-100">
             {language === 'en' ? 'No orders matching current filter' : 'ምንም ትዕዛዝ አልተገኘም'}
@@ -290,7 +290,7 @@ export default function OrdersTab({
             return (
               <div 
                 key={order.id}
-                className="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-850 hover:border-gray-300 dark:hover:border-zinc-750 transition-all shadow-xs space-y-4"
+                className="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-gray-300 dark:hover:border-zinc-750 transition-all shadow-xs space-y-4"
               >
                 {/* Top Row: Order ID, Status, Date */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-gray-100 dark:border-zinc-800 gap-2">
@@ -333,7 +333,7 @@ export default function OrdersTab({
                         title="View Attached Bank Receipt"
                       >
                         <span>🧾 {language === 'en' ? 'View Bank Receipt' : 'ደረሰኝ ተመልከት'}</span>
-                        {order.paymentReference && <span className="font-mono text-[9px] opacity-80">({order.paymentReference})</span>}
+                        {order.paymentReference && <span className="font-mono text-[11px] opacity-80">({order.paymentReference})</span>}
                       </button>
                     )}
                   </div>
@@ -556,7 +556,7 @@ export default function OrdersTab({
               exit={{ opacity: 0, scale: 0.95 }}
               className="w-full max-w-md bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-3xl p-6 shadow-2xl space-y-5"
             >
-              <div className="flex items-center justify-between border-b border-gray-150 dark:border-zinc-800 pb-3">
+              <div className="flex items-center justify-between border-b border-slate-200 dark:border-zinc-800 pb-3">
                 <div className="flex items-center gap-2">
                   <Truck className="w-5 h-5 text-[#0052FF]" />
                   <h3 className="text-sm font-black text-gray-950 dark:text-white uppercase tracking-wider">
@@ -621,7 +621,7 @@ export default function OrdersTab({
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-gray-150 dark:border-zinc-800">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-200 dark:border-zinc-800">
                 <button
                   type="button"
                   onClick={() => setSelectedOrderForShip(null)}
@@ -664,7 +664,7 @@ export default function OrdersTab({
               className="w-full max-w-lg bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-3xl p-6 shadow-2xl space-y-5"
             >
               {/* Header */}
-              <div className="flex items-center justify-between border-b border-gray-150 dark:border-zinc-850 pb-3">
+              <div className="flex items-center justify-between border-b border-slate-200 dark:border-zinc-800 pb-3">
                 <div className="flex items-center gap-2.5">
                   <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-500 text-white flex items-center justify-center shadow-xs">
                     <Navigation className="w-5 h-5" />
@@ -697,7 +697,7 @@ export default function OrdersTab({
                       <MapPin className="w-4 h-4 text-amber-600" />
                       <span>{language === 'en' ? '1. Your Store Pickup Hub & GPS Pin' : '1. የእርስዎ ሱቅ መውሰጃ እና ጂፒኤስ'}</span>
                     </span>
-                    <span className="bg-amber-500/20 text-amber-800 dark:text-amber-300 font-bold text-[9px] px-2 py-0.5 rounded-full uppercase">
+                    <span className="bg-amber-500/20 text-amber-800 dark:text-amber-300 font-bold text-[11px] px-2 py-0.5 rounded-full uppercase">
                       {currentMerchant.subCity || 'Bole'}
                     </span>
                   </div>
@@ -768,7 +768,7 @@ export default function OrdersTab({
               </div>
 
               {/* Action Buttons */}
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-gray-150 dark:border-zinc-800">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-200 dark:border-zinc-800">
                 <button
                   type="button"
                   onClick={() => setSelectedOrderForDispatch(null)}

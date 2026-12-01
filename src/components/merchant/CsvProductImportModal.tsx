@@ -505,7 +505,7 @@ export default function CsvProductImportModal({
           className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-3xl w-full max-w-5xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden"
         >
           {/* Header */}
-          <div className="p-6 border-b border-gray-150 dark:border-zinc-800 flex justify-between items-center bg-gray-50/50 dark:bg-zinc-900/80">
+          <div className="p-6 border-b border-slate-200 dark:border-zinc-800 flex justify-between items-center bg-gray-50/50 dark:bg-zinc-900/80">
             <div className="flex items-center gap-3">
               <span className="p-2.5 bg-[#0052FF]/10 text-[#0052FF] rounded-2xl">
                 <FileSpreadsheet className="w-6 h-6" />
@@ -644,7 +644,7 @@ export default function CsvProductImportModal({
               <div className="space-y-4">
                 
                 {/* Stats Summary & Filters */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gray-50 dark:bg-zinc-850/40 border border-gray-150 dark:border-zinc-800 p-4 rounded-2xl">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gray-50 dark:bg-zinc-850/40 border border-slate-200 dark:border-zinc-800 p-4 rounded-2xl">
                   <div className="flex items-center gap-3">
                     <span className="text-xs font-black text-gray-900 dark:text-white">
                       {language === 'en' ? 'Parsed CSV File:' : 'የተሰራው ፋይል:'}
@@ -700,7 +700,7 @@ export default function CsvProductImportModal({
                 {/* Preview Table */}
                 <div className="border border-gray-200 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-xs max-h-[380px] overflow-y-auto">
                   <table className="w-full text-left text-xs border-collapse">
-                    <thead className="sticky top-0 bg-gray-100 dark:bg-zinc-850 text-gray-500 dark:text-zinc-400 font-bold uppercase tracking-wider text-[9px] z-10 border-b border-gray-200 dark:border-zinc-700">
+                    <thead className="sticky top-0 bg-gray-100 dark:bg-zinc-850 text-gray-500 dark:text-zinc-400 font-bold uppercase tracking-wider text-[11px] z-10 border-b border-gray-200 dark:border-zinc-700">
                       <tr>
                         <th className="p-3 w-10 text-center">
                           <input
@@ -719,7 +719,7 @@ export default function CsvProductImportModal({
                         <th className="p-3 text-right">{language === 'en' ? 'Actions' : 'ድርጊት'}</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-150 dark:divide-zinc-800">
+                    <tbody className="divide-y divide-slate-200 dark:divide-zinc-800">
                       {displayRows.map((row) => {
                         const hasErrors = row.errors.length > 0;
                         const isEditing = editingRowId === row.id;
@@ -871,7 +871,7 @@ export default function CsvProductImportModal({
           </div>
 
           {/* Footer Bar */}
-          <div className="p-6 border-t border-gray-150 dark:border-zinc-800 bg-gray-50/80 dark:bg-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="p-6 border-t border-slate-200 dark:border-zinc-800 bg-gray-50/80 dark:bg-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="text-xs text-gray-500 dark:text-zinc-400 font-medium">
               {parsedRows.length > 0 ? (
                 <span>

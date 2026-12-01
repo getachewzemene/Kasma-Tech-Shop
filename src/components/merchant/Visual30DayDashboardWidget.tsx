@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { Product, Merchant, Order, StockMovementLog } from '../../types';
 import {
   TrendingUp,
@@ -208,7 +208,7 @@ export default function Visual30DayDashboardWidget({
   };
 
   return (
-    <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl p-6 space-y-7 shadow-xs">
+    <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 space-y-7 shadow-xs">
       
       {/* Header & Controls Bar */}
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-gray-100 dark:border-zinc-800 pb-5">
@@ -299,7 +299,7 @@ export default function Visual30DayDashboardWidget({
       {/* 30-Day Metric Summary Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         
-        <div className="bg-gray-50/70 dark:bg-zinc-850/40 border border-gray-150 dark:border-zinc-800 p-4 rounded-2xl space-y-1">
+        <div className="bg-gray-50/70 dark:bg-zinc-850/40 border border-slate-200 dark:border-zinc-800 p-4 rounded-2xl space-y-1">
           <span className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-zinc-500 block">
             {language === 'en' ? '30-Day Total Sales' : 'የ30 ቀን አጠቃላይ ሽያጭ'}
           </span>
@@ -312,7 +312,7 @@ export default function Visual30DayDashboardWidget({
           </div>
         </div>
 
-        <div className="bg-gray-50/70 dark:bg-zinc-850/40 border border-gray-150 dark:border-zinc-800 p-4 rounded-2xl space-y-1">
+        <div className="bg-gray-50/70 dark:bg-zinc-850/40 border border-slate-200 dark:border-zinc-800 p-4 rounded-2xl space-y-1">
           <span className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-zinc-500 block">
             {language === 'en' ? 'Daily Average Revenue' : 'የእለት አማካይ ገቢ'}
           </span>
@@ -324,7 +324,7 @@ export default function Visual30DayDashboardWidget({
           </p>
         </div>
 
-        <div className="bg-gray-50/70 dark:bg-zinc-850/40 border border-gray-150 dark:border-zinc-800 p-4 rounded-2xl space-y-1">
+        <div className="bg-gray-50/70 dark:bg-zinc-850/40 border border-slate-200 dark:border-zinc-800 p-4 rounded-2xl space-y-1">
           <span className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-zinc-500 block">
             {language === 'en' ? '30-Day Stock Velocity' : 'የ30 ቀን የእቃ ዝውውር'}
           </span>
@@ -337,7 +337,7 @@ export default function Visual30DayDashboardWidget({
           </div>
         </div>
 
-        <div className="bg-gray-50/70 dark:bg-zinc-850/40 border border-gray-150 dark:border-zinc-800 p-4 rounded-2xl space-y-1">
+        <div className="bg-gray-50/70 dark:bg-zinc-850/40 border border-slate-200 dark:border-zinc-800 p-4 rounded-2xl space-y-1">
           <span className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-zinc-500 block">
             {language === 'en' ? 'Peak Single Day Velocity' : 'ከፍተኛ የእለት ዝውውር'}
           </span>
@@ -353,7 +353,7 @@ export default function Visual30DayDashboardWidget({
 
       {/* Main Recharts Visualization Area */}
       {(activeChartView === 'BOTH' || activeChartView === 'LINE_SALES') && (
-        <div className="space-y-3 bg-gray-50/40 dark:bg-zinc-950/40 p-5 rounded-2xl border border-gray-150 dark:border-zinc-800/80">
+        <div className="space-y-3 bg-gray-50/40 dark:bg-zinc-950/40 p-5 rounded-2xl border border-slate-200 dark:border-zinc-800/80">
           <div className="flex justify-between items-center">
             <h4 className="text-xs font-black uppercase tracking-wider text-gray-900 dark:text-white flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#0052FF]" />
@@ -420,7 +420,7 @@ export default function Visual30DayDashboardWidget({
       )}
 
       {(activeChartView === 'BOTH' || activeChartView === 'BAR_VELOCITY') && (
-        <div className="space-y-3 bg-gray-50/40 dark:bg-zinc-950/40 p-5 rounded-2xl border border-gray-150 dark:border-zinc-800/80">
+        <div className="space-y-3 bg-gray-50/40 dark:bg-zinc-950/40 p-5 rounded-2xl border border-slate-200 dark:border-zinc-800/80">
           <div className="flex justify-between items-center">
             <h4 className="text-xs font-black uppercase tracking-wider text-gray-900 dark:text-white flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#C5A059]" />

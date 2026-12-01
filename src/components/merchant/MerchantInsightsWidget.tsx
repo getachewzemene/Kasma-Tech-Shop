@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { Product, Merchant, Order } from '../../types';
 import {
   TrendingUp,
@@ -305,7 +305,7 @@ export default function MerchantInsightsWidget({
   };
 
   return (
-    <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl p-6 space-y-6 shadow-sm relative overflow-hidden transition-all">
+    <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 space-y-6 shadow-sm relative overflow-hidden transition-all">
       
       {/* Decorative top ambient bar */}
       <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0052FF] via-emerald-500 to-[#C5A059]" />
@@ -403,7 +403,7 @@ export default function MerchantInsightsWidget({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         
         {/* Total Sales Volume Card */}
-        <div className="bg-gray-50/70 dark:bg-zinc-850/40 border border-gray-150 dark:border-zinc-800 p-4 rounded-2xl relative overflow-hidden space-y-2">
+        <div className="bg-gray-50/70 dark:bg-zinc-850/40 border border-slate-200 dark:border-zinc-800 p-4 rounded-2xl relative overflow-hidden space-y-2">
           <div className="flex justify-between items-center text-gray-400 dark:text-zinc-500">
             <span className="text-[10px] font-extrabold uppercase tracking-widest">
               {language === 'en' ? 'Monthly Sales Volume' : 'የወሩ አጠቃላይ የሽያጭ መጠን'}
@@ -428,7 +428,7 @@ export default function MerchantInsightsWidget({
         </div>
 
         {/* Monthly Gross Revenue Card */}
-        <div className="bg-gray-50/70 dark:bg-zinc-850/40 border border-gray-150 dark:border-zinc-800 p-4 rounded-2xl relative overflow-hidden space-y-2">
+        <div className="bg-gray-50/70 dark:bg-zinc-850/40 border border-slate-200 dark:border-zinc-800 p-4 rounded-2xl relative overflow-hidden space-y-2">
           <div className="flex justify-between items-center text-gray-400 dark:text-zinc-500">
             <span className="text-[10px] font-extrabold uppercase tracking-widest">
               {language === 'en' ? 'Monthly Gross Revenue' : 'የወሩ ጠቅላላ ገቢ'}
@@ -453,7 +453,7 @@ export default function MerchantInsightsWidget({
         </div>
 
         {/* Top SKU Highlight Card */}
-        <div className="bg-gray-50/70 dark:bg-zinc-850/40 border border-gray-150 dark:border-zinc-800 p-4 rounded-2xl relative overflow-hidden space-y-2">
+        <div className="bg-gray-50/70 dark:bg-zinc-850/40 border border-slate-200 dark:border-zinc-800 p-4 rounded-2xl relative overflow-hidden space-y-2">
           <div className="flex justify-between items-center text-gray-400 dark:text-zinc-500">
             <span className="text-[10px] font-extrabold uppercase tracking-widest">
               {language === 'en' ? 'Top SKU of Month' : 'የወሩ ከፍተኛ ተፈላጊ SKU'}
@@ -477,7 +477,7 @@ export default function MerchantInsightsWidget({
         </div>
 
         {/* Active Order Count Card */}
-        <div className="bg-gray-50/70 dark:bg-zinc-850/40 border border-gray-150 dark:border-zinc-800 p-4 rounded-2xl relative overflow-hidden space-y-2">
+        <div className="bg-gray-50/70 dark:bg-zinc-850/40 border border-slate-200 dark:border-zinc-800 p-4 rounded-2xl relative overflow-hidden space-y-2">
           <div className="flex justify-between items-center text-gray-400 dark:text-zinc-500">
             <span className="text-[10px] font-extrabold uppercase tracking-widest">
               {language === 'en' ? 'Completed Orders' : 'የተከናወኑ ትዕዛዞች'}
@@ -540,7 +540,7 @@ export default function MerchantInsightsWidget({
 
       {/* SECTION 1: DAILY SALES VOLUME CHART */}
       {(viewTab === 'ALL' || viewTab === 'DAILY_TREND') && (
-        <div className="bg-gray-50/50 dark:bg-zinc-850/20 border border-gray-150 dark:border-zinc-800/80 rounded-2xl p-5 space-y-4">
+        <div className="bg-gray-50/50 dark:bg-zinc-850/20 border border-slate-200 dark:border-zinc-800/80 rounded-2xl p-5 space-y-4">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
             <div>
               <h3 className="text-sm font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
@@ -664,7 +664,7 @@ export default function MerchantInsightsWidget({
           </div>
 
           {/* Horizontal Bar Chart representation of Top SKUs */}
-          <div className="bg-gray-50/50 dark:bg-zinc-850/20 border border-gray-150 dark:border-zinc-800/80 rounded-2xl p-4">
+          <div className="bg-gray-50/50 dark:bg-zinc-850/20 border border-slate-200 dark:border-zinc-800/80 rounded-2xl p-4">
             <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
               {language === 'en' ? 'Top 6 SKUs Monthly Volume Share' : 'የመጀመሪያዎቹ 6 SKUs የወሩ የሽያጭ ድርሻ'}
             </p>
@@ -709,10 +709,10 @@ export default function MerchantInsightsWidget({
           </div>
 
           {/* Leaderboard Table */}
-          <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-xs">
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-xs">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-gray-50 dark:bg-zinc-800/60 text-gray-500 dark:text-zinc-400 font-extrabold uppercase text-[10px] tracking-wider border-b border-gray-150 dark:border-zinc-800">
+                <thead className="bg-gray-50 dark:bg-zinc-800/60 text-gray-500 dark:text-zinc-400 font-extrabold uppercase text-[10px] tracking-wider border-b border-slate-200 dark:border-zinc-800">
                   <tr>
                     <th className="py-3 px-4 w-12 text-center">#</th>
                     <th className="py-3 px-4">SKU Code</th>

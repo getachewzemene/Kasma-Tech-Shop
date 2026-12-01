@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { Order, Merchant, DigitalWarrantyPass, WarrantyClaim } from '../../types';
 import { 
   ShieldCheck, 
@@ -205,7 +205,7 @@ export default function WarrantyDeskTab({
   return (
     <div className="space-y-6">
       {/* Header & Desk Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-gray-150 dark:border-zinc-850">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-zinc-800">
         <div>
           <h2 className="text-xl sm:text-2xl font-black text-gray-950 dark:text-white tracking-tight flex items-center gap-2.5">
             <ShieldCheck className="w-6 h-6 text-[#0052FF]" />
@@ -283,7 +283,7 @@ export default function WarrantyDeskTab({
       )}
 
       {/* Manual Search Bar & Quick Sample Serials */}
-      <div className="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 space-y-3 shadow-xs">
+      <div className="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-3 shadow-xs">
         <label className="block text-xs font-bold text-gray-700 dark:text-zinc-300">
           {language === 'en' ? 'Lookup by Serial Number, IMEI, or Certificate Pass ID' : 'በመለያ ቁጥር (S/N)፣ IMEI ወይም የዋስትና ቁጥር ይፈልጉ'}
         </label>
@@ -338,7 +338,7 @@ export default function WarrantyDeskTab({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: Verified Digital Warranty Pass Profile */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 shadow-sm space-y-5">
+            <div className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-sm space-y-5">
               
               {/* Status Header */}
               <div className="flex items-start justify-between gap-3 border-b border-gray-100 dark:border-zinc-800 pb-4">
@@ -464,7 +464,7 @@ export default function WarrantyDeskTab({
             </div>
 
             {/* Claims & Repair History Ledger for this Device */}
-            <div className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 shadow-sm space-y-4">
+            <div className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-sm space-y-4">
               <div className="flex items-center justify-between border-b border-gray-100 dark:border-zinc-800 pb-3">
                 <div className="flex items-center gap-2">
                   <Wrench className="w-4 h-4 text-[#0052FF]" />
@@ -481,11 +481,11 @@ export default function WarrantyDeskTab({
                 {existingClaims.map((claim) => (
                   <div 
                     key={claim.id}
-                    className="p-3 rounded-xl bg-gray-50 dark:bg-zinc-950 border border-gray-150 dark:border-zinc-850 space-y-1.5 text-xs"
+                    className="p-3 rounded-xl bg-gray-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 space-y-1.5 text-xs"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-mono font-bold text-[#0052FF]">#{claim.id}</span>
-                      <span className={`px-2 py-0.5 rounded-full text-[9px] font-black uppercase ${
+                      <span className={`px-2 py-0.5 rounded-full text-[11px] font-black uppercase ${
                         claim.status === 'APPROVED_REPAIR'
                           ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300'
                           : claim.status === 'APPROVED_REPLACEMENT'
@@ -529,7 +529,7 @@ export default function WarrantyDeskTab({
 
           {/* Right Column: Log Repair / Replacement Intake Form */}
           <div className="lg:col-span-5 space-y-4">
-            <form onSubmit={handleSubmitServiceAction} className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 shadow-sm space-y-4">
+            <form onSubmit={handleSubmitServiceAction} className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-sm space-y-4">
               <div className="flex items-center gap-2 border-b border-gray-100 dark:border-zinc-800 pb-3">
                 <Wrench className="w-4 h-4 text-[#0052FF]" />
                 <h4 className="text-xs font-black uppercase tracking-wider text-gray-950 dark:text-white">

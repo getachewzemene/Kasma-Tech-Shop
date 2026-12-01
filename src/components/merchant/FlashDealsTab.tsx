@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { 
   Flame, 
   Zap, 
@@ -260,7 +260,7 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
       </div>
 
       {/* Main Content: Filter and Deal Nominations List */}
-      <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-150 dark:border-zinc-800 p-4 sm:p-6 shadow-xs space-y-4">
+      <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 p-4 sm:p-6 shadow-xs space-y-4">
         
         {/* Sub-header with Tabs & Help Info */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-100 dark:border-zinc-800 pb-4">
@@ -355,7 +355,7 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
                 {/* Card Top: Badges & Status */}
                 <div className="p-3.5 sm:p-4 border-b border-gray-100 dark:border-zinc-850/80 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 min-w-0">
-                    <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-orange-500 text-white shadow-xs shrink-0 flex items-center gap-1">
+                    <span className="px-2 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-orange-500 text-white shadow-xs shrink-0 flex items-center gap-1">
                       <Zap className="w-2.5 h-2.5 fill-current" />
                       <span>{deal.bannerTag || `${deal.discountPct}% OFF`}</span>
                     </span>
@@ -364,7 +364,7 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
                     </span>
                   </div>
 
-                  <span className={`px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider shrink-0 flex items-center gap-1 ${
+                  <span className={`px-2 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider shrink-0 flex items-center gap-1 ${
                     isActive 
                       ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800'
                       : 'bg-gray-200 dark:bg-zinc-800 text-gray-500'
@@ -380,7 +380,7 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
                     <img 
                       src={deal.productImage} 
                       alt={deal.productNameEn} 
-                      className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover bg-gray-100 dark:bg-zinc-800 border border-gray-150 dark:border-zinc-800 shrink-0 shadow-xs" 
+                      className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover bg-gray-100 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-800 shrink-0 shadow-xs" 
                     />
                     <div className="min-w-0 flex-1">
                       <h4 className="font-black text-xs sm:text-sm text-gray-900 dark:text-white line-clamp-2 leading-snug">
@@ -412,7 +412,7 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
                       <span className="text-emerald-700 dark:text-emerald-400 font-bold">
                         {language === 'en' ? `Shopper Saves: ${savings.toLocaleString()} ETB` : `ገዢው የሚቆጥበው፡ ${savings.toLocaleString()} ብር`}
                       </span>
-                      <span className="bg-orange-500 text-white font-black text-[9px] px-1.5 py-0.2 rounded font-mono">
+                      <span className="bg-orange-500 text-white font-black text-[11px] px-1.5 py-0.2 rounded font-mono">
                         -{deal.discountPct}%
                       </span>
                     </div>
@@ -483,7 +483,7 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
-              className="bg-white dark:bg-zinc-900 rounded-3xl max-w-xl w-full p-4 sm:p-6 shadow-2xl border border-gray-150 dark:border-zinc-800 space-y-4 my-8"
+              className="bg-white dark:bg-zinc-900 rounded-3xl max-w-xl w-full p-4 sm:p-6 shadow-2xl border border-slate-200 dark:border-zinc-800 space-y-4 my-8"
             >
               {/* Modal Header */}
               <div className="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-zinc-800">

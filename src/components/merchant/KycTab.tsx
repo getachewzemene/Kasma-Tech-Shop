@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Merchant } from '../../types';
 import { 
   UserCheck, 
@@ -68,7 +68,7 @@ export default function KycTab({
     <div className="space-y-6 max-w-5xl">
       
       {/* Upper Progress tracker cards */}
-      <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-6 space-y-6 shadow-xs">
+      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-6 space-y-6 shadow-xs">
         <div className="border-b border-gray-100 dark:border-zinc-800 pb-3">
           <h4 className="font-extrabold text-sm text-gray-900 dark:text-white tracking-tight">
             {language === 'en' ? 'Seller Compliance & Corporate Registry' : 'የነጋዴ ማንነት እና የህግ ማረጋገጫ'}
@@ -101,7 +101,7 @@ export default function KycTab({
               ? 'bg-emerald-50/10 border-emerald-100/60 dark:border-emerald-950/40' 
               : isPending
                 ? 'bg-amber-50/20 border-amber-200 dark:border-amber-950/40 animate-pulse'
-                : 'bg-gray-50/50 border-gray-150 dark:bg-zinc-850/10 dark:border-zinc-800/40'
+                : 'bg-gray-50/50 border-slate-200 dark:border-zinc-800 dark:bg-zinc-850/10 dark:border-zinc-800/40'
           }`}>
             <span className={`w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${
               isApproved || isPending ? 'bg-[#0052FF] text-white' : 'bg-gray-200 dark:bg-zinc-800 text-gray-400'
@@ -123,7 +123,7 @@ export default function KycTab({
           <div className={`p-4 rounded-xl border flex gap-3 items-start relative ${
             isApproved 
               ? 'bg-emerald-50/10 border-emerald-100/60 dark:border-emerald-950/40' 
-              : 'bg-gray-50/50 border-gray-150 dark:bg-zinc-850/10 dark:border-zinc-800/40'
+              : 'bg-gray-50/50 border-slate-200 dark:border-zinc-800 dark:bg-zinc-850/10 dark:border-zinc-800/40'
           }`}>
             <span className={`w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${
               isApproved ? 'bg-[#0052FF] text-white' : 'bg-gray-200 dark:bg-zinc-800 text-gray-400'
@@ -146,7 +146,7 @@ export default function KycTab({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
         {/* Left Column: Form or Approved visual state */}
-        <div className="lg:col-span-7 bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-6 space-y-5 shadow-xs">
+        <div className="lg:col-span-7 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-6 space-y-5 shadow-xs">
           
           {isApproved ? (
             <div className="text-center py-10 space-y-4">
@@ -163,7 +163,7 @@ export default function KycTab({
                     : 'የፌደራል ንግድ ቢሮ የድርጅትዎን መረጃ አረጋግጧል። ሱቅዎ ያለምንም ገደብ ገንዘብ ማውጣት እና ሙሉ አገልግሎት መጠቀም ይችላል።'}
                 </p>
               </div>
-              <div className="bg-gray-50 dark:bg-zinc-850/20 p-4 rounded-xl border border-gray-150 dark:border-zinc-800 max-w-sm mx-auto text-left space-y-1 text-xs">
+              <div className="bg-gray-50 dark:bg-zinc-850/20 p-4 rounded-xl border border-slate-200 dark:border-zinc-800 max-w-sm mx-auto text-left space-y-1 text-xs">
                 <p className="text-gray-450 text-[10px] uppercase font-bold tracking-wider">Active Certificate Document:</p>
                 <p className="font-bold text-gray-800 dark:text-zinc-200 flex items-center gap-1.5">
                   <FileText className="w-4 h-4 text-[#C5A059]" />
@@ -186,7 +186,7 @@ export default function KycTab({
                     : 'የህግ ባለሙያዎች ያስገቡትን የTIN ሰነድ ከገቢዎች ሚኒስቴር ዳታቤዝ ጋር እያነጻጸሩት ነው። እስከ 4 ሰዓት ሊወስድ ይችላል።'}
                 </p>
               </div>
-              <div className="bg-gray-50/50 dark:bg-zinc-850/20 p-4 rounded-xl border border-gray-150 dark:border-zinc-800 max-w-sm mx-auto text-left space-y-1 text-xs">
+              <div className="bg-gray-50/50 dark:bg-zinc-850/20 p-4 rounded-xl border border-slate-200 dark:border-zinc-800 max-w-sm mx-auto text-left space-y-1 text-xs">
                 <p className="text-gray-450 text-[10px] uppercase font-bold tracking-wider">Submitted Document Under Audit:</p>
                 <p className="font-bold text-gray-800 dark:text-zinc-200 flex items-center gap-1.5">
                   <FileText className="w-4 h-4 text-[#0052FF]" />
@@ -214,7 +214,7 @@ export default function KycTab({
                     placeholder="e.g. 0039281938"
                     value={tin}
                     onChange={e => setTin(e.target.value)}
-                    className="w-full border border-gray-250 dark:border-zinc-700 bg-gray-50/50 dark:bg-zinc-850/20 rounded-xl px-3 py-2.5 text-xs text-gray-900 dark:text-white focus:outline-none focus:border-black font-mono font-bold"
+                    className="w-full border border-slate-200 dark:border-zinc-700 dark:border-zinc-700 bg-gray-50/50 dark:bg-zinc-850/20 rounded-xl px-3 py-2.5 text-xs text-gray-900 dark:text-white focus:outline-none focus:border-black font-mono font-bold"
                   />
                 </div>
 
@@ -225,7 +225,7 @@ export default function KycTab({
                   <select
                     value={businessType}
                     onChange={e => setBusinessType(e.target.value)}
-                    className="w-full border border-gray-250 dark:border-zinc-700 bg-gray-50/50 dark:bg-zinc-850/20 rounded-xl px-3 py-2.5 text-xs text-gray-950 dark:text-white focus:outline-none focus:border-black font-semibold"
+                    className="w-full border border-slate-200 dark:border-zinc-700 dark:border-zinc-700 bg-gray-50/50 dark:bg-zinc-850/20 rounded-xl px-3 py-2.5 text-xs text-gray-950 dark:text-white focus:outline-none focus:border-black font-semibold"
                   >
                     <option value="Sole Proprietorship">Sole Proprietorship</option>
                     <option value="Private Limited Company (PLC)">Private Limited Company (PLC)</option>
@@ -284,7 +284,7 @@ export default function KycTab({
                 ) : (
                   <div
                     onClick={() => document.getElementById('kyc-license-file-input')?.click()}
-                    className="border-2 border-dashed border-gray-200 dark:border-zinc-800 hover:border-[#0052FF] rounded-xl p-8 text-center bg-gray-55/20 dark:bg-zinc-850/5 space-y-2.5 cursor-pointer transition-all"
+                    className="border-2 border-dashed border-gray-200 dark:border-zinc-800 hover:border-[#0052FF] rounded-xl p-8 text-center bg-slate-50 dark:bg-zinc-800/40 dark:bg-zinc-850/5 space-y-2.5 cursor-pointer transition-all"
                   >
                     <UploadCloud className="w-10 h-10 text-gray-400 mx-auto" />
                     <div className="space-y-1">
@@ -298,7 +298,7 @@ export default function KycTab({
               {/* Presets (Development only) */}
               {import.meta.env.DEV && (
                 <div className="space-y-2">
-                  <p className="text-[9px] font-bold text-gray-400 uppercase tracking-widest">Or Click Preset File for immediate submission:</p>
+                  <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest">Or Click Preset File for immediate submission:</p>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     {tradeLicensesList.map(name => (
                       <button
@@ -344,7 +344,7 @@ export default function KycTab({
         </div>
 
         {/* Right Column: Regulations check list */}
-        <div className="lg:col-span-5 bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-5 space-y-4 shadow-xs">
+        <div className="lg:col-span-5 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-4 shadow-xs">
           <div className="border-b border-gray-100 dark:border-zinc-800 pb-2">
             <h4 className="font-bold text-xs text-gray-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
               <AlertTriangle className="w-4 h-4 text-[#C5A059]" />
