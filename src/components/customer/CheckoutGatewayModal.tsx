@@ -1255,22 +1255,30 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                         {language === 'en' ? 'Assigned Express Courier' : 'የተመደበ ፈጣን መልዕክተኛ'}
                       </span>
                       <h4 className="font-black text-sm text-gray-900 dark:text-white">
-                        {lastPlacedOrder?.deliveryPersonnel?.name || 'Dawit Bekele'}
+                        {lastPlacedOrder?.deliveryPersonnel?.name || lastPlacedOrder?.courierName || (language === 'en' ? 'Pending Courier Assignment' : 'መልዕክተኛ በመመደብ ላይ')}
                       </h4>
                     </div>
                   </div>
                   <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
-                    {language === 'en' ? '⚡ DISPATCH EN ROUTE' : '⚡ በመንገድ ላይ'}
+                    {lastPlacedOrder?.deliveryPersonnel || lastPlacedOrder?.courierName
+                      ? (language === 'en' ? '⚡ DISPATCH EN ROUTE' : '⚡ በመንገድ ላይ')
+                      : (language === 'en' ? '📲 ADMIN NOTIFIED' : '📲 አስተዳዳሪ ተነግሯል')}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-1">
                   <div className="p-2.5 rounded-xl bg-white/80 dark:bg-zinc-900/80 border border-emerald-200/60 dark:border-emerald-900/40 space-y-0.5">
                     <span className="text-[9px] text-gray-400 uppercase font-bold block">{language === 'en' ? 'Courier Mobile' : 'የመልዕክተኛ ስልክ'}</span>
-                    <a href={`tel:${lastPlacedOrder?.deliveryPersonnel?.phone || '+251911998877'}`} className="font-mono font-bold text-[#0052FF] hover:underline flex items-center gap-1">
-                      <Phone className="w-3 h-3" />
-                      <span>{lastPlacedOrder?.deliveryPersonnel?.phone || '+251 91 199 8877'}</span>
-                    </a>
+                    {(lastPlacedOrder?.deliveryPersonnel?.phone || lastPlacedOrder?.courierPhone) ? (
+                      <a href={`tel:${lastPlacedOrder?.deliveryPersonnel?.phone || lastPlacedOrder?.courierPhone}`} className="font-mono font-bold text-[#0052FF] hover:underline flex items-center gap-1">
+                        <Phone className="w-3 h-3" />
+                        <span>{lastPlacedOrder?.deliveryPersonnel?.phone || lastPlacedOrder?.courierPhone}</span>
+                      </a>
+                    ) : (
+                      <span className="font-semibold text-gray-500 dark:text-zinc-400">
+                        {language === 'en' ? 'Assigned via Telegram Dispatch' : 'በቴሌግራም ይመደባል'}
+                      </span>
+                    )}
                   </div>
                   <div className="p-2.5 rounded-xl bg-white/80 dark:bg-zinc-900/80 border border-emerald-200/60 dark:border-emerald-900/40 space-y-0.5">
                     <span className="text-[9px] text-gray-400 uppercase font-bold block">{language === 'en' ? 'Vehicle & Plate' : 'ተሽከርካሪ እና ታርጋ'}</span>

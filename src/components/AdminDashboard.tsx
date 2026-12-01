@@ -5,6 +5,8 @@ import ThirtyDaySalesTrendChart from './ThirtyDaySalesTrendChart';
 import { SeoGeoDashboard } from './SeoGeoDashboard';
 import { ProductCard } from './ProductCard';
 import { GridContainer } from './GridContainer';
+import { AdminPromotionsTab } from './admin/AdminPromotionsTab';
+import { AdminSecurityTab } from './admin/AdminSecurityTab';
 import {
   Shield,
   Sparkles,
@@ -247,7 +249,11 @@ interface AdminDashboardProps {
   promoCodes: PromoCode[];
   onAddPromoCode: (promo: PromoCode) => void;
   onRemovePromoCode: (code: string) => void;
-  onUpdateOrderStatus?: (orderId: string, status: Order['status']) => void;
+  onUpdateOrderStatus?: (
+    orderId: string,
+    status: Order['status'],
+    details?: { actor?: string; trackingNotes?: string; courierName?: string; courierPhone?: string }
+  ) => void;
   onLogout?: () => void;
 }
 
@@ -270,6 +276,7 @@ export default function AdminDashboard({
 }: AdminDashboardProps) {
   // Navigation Tabs matching Enterprise Systems
   const [adminTab, setAdminTab] = useState<'ANALYTICS' | 'PRODUCTS' | 'MERCHANTS' | 'ORDERS' | 'PROMOTIONS' | 'SECURITY' | 'CRM' | 'SEO_GEO'>('ANALYTICS');
+  const [courierDrafts, setCourierDrafts] = useState<Record<string, { name: string; phone: string; notes: string }>>({});
 
   // CRM Module State
   const [crmCustomers, setCrmCustomers] = useState<CustomerProfile[]>([
@@ -382,8 +389,6 @@ export default function AdminDashboard({
   const [productSearch, setProductSearch] = useState('');
   const [merchantSearch, setMerchantSearch] = useState('');
   const [orderSearch, setOrderSearch] = useState('');
-  const [logFilter, setLogFilter] = useState<'ALL' | 'CRITICAL' | 'WARNING' | 'INFO'>('ALL');
-  const [logSearch, setLogSearch] = useState('');
 
   // Custom Interaction States
   const [selectedKycMerchant, setSelectedKycMerchant] = useState<Merchant | null>(null);
@@ -407,16 +412,6 @@ export default function AdminDashboard({
   ]);
   const [isScanning, setIsScanning] = useState(false);
   const terminalBottomRef = useRef<HTMLDivElement>(null);
-
-  // New promo form state
-  const [newCode, setNewCode] = useState('');
-  const [newType, setNewType] = useState<'PERCENTAGE' | 'FLAT' | 'FREE_SHIPPING'>('PERCENTAGE');
-  const [newValue, setNewValue] = useState<number>(10);
-  const [newMinSubtotal, setNewMinSubtotal] = useState<string>('');
-  const [newDescEn, setNewDescEn] = useState('');
-  const [newDescAm, setNewDescAm] = useState('');
-  const [promoError, setPromoError] = useState('');
-  const [promoSuccess, setPromoSuccess] = useState('');
 
   // Toast System local triggers
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'info' | 'error' } | null>(null);
@@ -554,56 +549,6 @@ export default function AdminDashboard({
       terminalBottomRef.current.scrollIntoView({ behavior: 'smooth' });
     }
   }, [terminalLogs]);
-
-  const handleCreatePromo = (e: React.FormEvent) => {
-    e.preventDefault();
-    setPromoError('');
-    setPromoSuccess('');
-
-    const formattedCode = newCode.trim().toUpperCase();
-    if (!formattedCode) {
-      setPromoError('Promo code name is required.');
-      return;
-    }
-
-    if (promoCodes.some(p => p.code === formattedCode)) {
-      setPromoError(`A promo code with "${formattedCode}" already exists.`);
-      return;
-    }
-
-    if (newValue <= 0) {
-      setPromoError('Discount value must be greater than 0.');
-      return;
-    }
-
-    if (!newDescEn.trim() || !newDescAm.trim()) {
-      setPromoError('Please provide descriptions in both English and Amharic.');
-      return;
-    }
-
-    const minSub = newMinSubtotal.trim() ? parseInt(newMinSubtotal) : undefined;
-
-    const promo: PromoCode = {
-      code: formattedCode,
-      type: newType,
-      value: newValue,
-      minSubtotal: minSub,
-      descriptionEn: newDescEn.trim(),
-      descriptionAm: newDescAm.trim()
-    };
-
-    onAddPromoCode(promo);
-    setPromoSuccess(`Promo code "${formattedCode}" created successfully!`);
-    showToast(`Promo code "${formattedCode}" published successfully.`, 'success');
-
-    // Reset form
-    setNewCode('');
-    setNewType('PERCENTAGE');
-    setNewValue(10);
-    setNewMinSubtotal('');
-    setNewDescEn('');
-    setNewDescAm('');
-  };
 
   // Stats Calculations
   const totalGMV = orders.reduce((sum, o) => sum + o.total, 0);
@@ -2314,6 +2259,101 @@ export default function AdminDashboard({
                         </div>
                       </div>
 
+                      {/* Manual Courier Assignment & Telegram Dispatch */}
+                      {onUpdateOrderStatus && (
+                        <div className="p-3 bg-sky-50/40 rounded-xl border border-sky-200/70 space-y-2.5 text-xs">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-[10px] font-black uppercase tracking-wider text-sky-900 flex items-center gap-1.5">
+                              <span>🛵</span>
+                              <span>Manual Courier Assignment &amp; Telegram Dispatch</span>
+                            </span>
+                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${order.courierName
+                              ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                              : 'bg-amber-100 text-amber-800 border border-amber-200'
+                            }`}>
+                              {order.courierName
+                                ? `Assigned: ${order.courierName}${order.courierPhone ? ` (${order.courierPhone})` : ''}`
+                                : 'Unassigned'}
+                            </span>
+                          </div>
+                          {(() => {
+                            const draft = courierDrafts[order.id] || {
+                              name: order.courierName || '',
+                              phone: order.courierPhone || '',
+                              notes: order.trackingNotes || ''
+                            };
+                            const updateDraft = (patch: Partial<{ name: string; phone: string; notes: string }>) => {
+                              setCourierDrafts(prev => ({
+                                ...prev,
+                                [order.id]: { ...draft, ...patch }
+                              }));
+                            };
+                            const canDispatch = draft.name.trim().length > 0 && draft.phone.trim().length > 0;
+                            return (
+                              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 items-center">
+                                <input
+                                  type="text"
+                                  placeholder="Courier Name (e.g. Abebe K.)"
+                                  value={draft.name}
+                                  onChange={(e) => updateDraft({ name: e.target.value })}
+                                  className="px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-[11px] font-semibold text-zinc-900 focus:outline-none focus:border-sky-500"
+                                />
+                                <input
+                                  type="text"
+                                  placeholder="Courier Phone (+2519...)"
+                                  value={draft.phone}
+                                  onChange={(e) => updateDraft({ phone: e.target.value })}
+                                  className="px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-[11px] font-mono text-zinc-900 focus:outline-none focus:border-sky-500"
+                                />
+                                <input
+                                  type="text"
+                                  placeholder="Dispatch note (optional)"
+                                  value={draft.notes}
+                                  onChange={(e) => updateDraft({ notes: e.target.value })}
+                                  className="px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-[11px] text-zinc-900 focus:outline-none focus:border-sky-500"
+                                />
+                                <div className="flex items-center gap-1.5">
+                                  <button
+                                    type="button"
+                                    disabled={!canDispatch}
+                                    onClick={() => {
+                                      const nextStatus =
+                                        order.status === 'PENDING_PAYMENT' || order.status === 'PENDING_VERIFICATION' || order.status === 'PAID'
+                                          ? 'PROCESSING'
+                                          : order.status;
+                                      onUpdateOrderStatus(order.id, nextStatus, {
+                                        actor: 'Admin Dispatch',
+                                        courierName: draft.name.trim(),
+                                        courierPhone: draft.phone.trim(),
+                                        trackingNotes: draft.notes.trim() || undefined,
+                                      });
+                                    }}
+                                    className="flex-1 px-2.5 py-1.5 rounded-lg text-[10px] font-extrabold uppercase tracking-wider bg-[#0052FF] hover:bg-blue-600 text-white shadow-xs cursor-pointer disabled:opacity-40"
+                                  >
+                                    Assign &amp; Notify
+                                  </button>
+                                  <button
+                                    type="button"
+                                    disabled={!canDispatch}
+                                    onClick={() => {
+                                      onUpdateOrderStatus(order.id, 'SHIPPED', {
+                                        actor: 'Admin Dispatch',
+                                        courierName: draft.name.trim(),
+                                        courierPhone: draft.phone.trim(),
+                                        trackingNotes: draft.notes.trim() || undefined,
+                                      });
+                                    }}
+                                    className="px-2.5 py-1.5 rounded-lg text-[10px] font-extrabold uppercase tracking-wider bg-indigo-600 hover:bg-indigo-500 text-white shadow-xs cursor-pointer disabled:opacity-40"
+                                  >
+                                    Ship
+                                  </button>
+                                </div>
+                              </div>
+                            );
+                          })()}
+                        </div>
+                      )}
+
                       {/* Status Update & Telegram Alert Action Bar */}
                       {onUpdateOrderStatus && (
                         <div className="pt-2 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -2385,352 +2425,24 @@ export default function AdminDashboard({
           {/* TAB 5: PLATFORM PROMOTIONS & LOYALTY CAMPAIGNS HUB       */}
           {/* ======================================================== */}
           {adminTab === 'PROMOTIONS' && (
-            <div className="space-y-6 animate-in fade-in duration-300">
-
-              <div className="bg-white border border-gray-150 rounded-2xl p-5 shadow-xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                <div>
-                  <h3 className="font-extrabold text-sm text-zinc-900 uppercase tracking-wider">Platform Promotions & Loyalty Campaign Manager</h3>
-                  <p className="text-xs text-gray-400 mt-1">Deploy, activate, and review dynamic loyalty promo codes, set minimum subtotal requirements, and track overall savings.</p>
-                </div>
-                <span className="text-xs bg-emerald-50 text-emerald-700 font-bold border border-emerald-200 px-3 py-1 rounded-full uppercase tracking-wider">
-                  {promoCodes.length} Active Promos
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-                {/* Advanced Promo Generator Form */}
-                <div className="lg:col-span-1 bg-white border border-gray-150 rounded-2xl p-5 space-y-4 shadow-sm">
-                  <h4 className="font-extrabold text-xs uppercase text-zinc-900 flex items-center gap-1.5 border-b border-gray-100 pb-2.5">
-                    <Plus className="w-4 h-4 text-indigo-600" /> Create Promo Code
-                  </h4>
-
-                  {promoError && (
-                    <div className="p-3 bg-red-50 border border-red-200 text-red-600 text-xs rounded-xl flex items-center gap-1.5 font-bold">
-                      <AlertTriangle className="w-4 h-4 shrink-0" />
-                      <span>{promoError}</span>
-                    </div>
-                  )}
-
-                  {promoSuccess && (
-                    <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-600 text-xs rounded-xl flex items-center gap-1.5 font-bold">
-                      <CheckCircle className="w-4 h-4 shrink-0" />
-                      <span>{promoSuccess}</span>
-                    </div>
-                  )}
-
-                  <form onSubmit={handleCreatePromo} className="space-y-3.5">
-                    <div className="space-y-1">
-                      <label className="text-[9px] font-bold text-gray-400 uppercase tracking-wider">Promo Code String</label>
-                      <input
-                        type="text"
-                        required
-                        placeholder="e.g. KASMA30"
-                        value={newCode}
-                        onChange={(e) => setNewCode(e.target.value)}
-                        className="w-full border border-gray-250 bg-white rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-black font-bold uppercase text-zinc-900"
-                      />
-                    </div>
-
-                    <div className="space-y-1">
-                      <label className="text-[9px] font-bold text-gray-400 uppercase tracking-wider">Discount Mechanics</label>
-                      <select
-                        value={newType}
-                        onChange={(e) => {
-                          setNewType(e.target.value as any);
-                          setNewValue(e.target.value === 'PERCENTAGE' ? 10 : e.target.value === 'FLAT' ? 100 : 150);
-                        }}
-                        className="w-full border border-gray-250 bg-white rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-black font-bold text-zinc-900"
-                      >
-                        <option value="PERCENTAGE">Percentage (%)</option>
-                        <option value="FLAT">Flat Rate Discount (ETB)</option>
-                        <option value="FREE_SHIPPING">Free Shipping Discount</option>
-                      </select>
-                    </div>
-
-                    <div className="space-y-1">
-                      <label className="text-[9px] font-bold text-gray-400 uppercase tracking-wider">
-                        {newType === 'PERCENTAGE' ? 'Discount Percentage (%)' : newType === 'FLAT' ? 'Discount Value (ETB)' : 'Shipping Subsidy (ETB)'}
-                      </label>
-                      <input
-                        type="number"
-                        required
-                        disabled={newType === 'FREE_SHIPPING'}
-                        min={1}
-                        max={newType === 'PERCENTAGE' ? 100 : 50000}
-                        value={newValue}
-                        onChange={(e) => setNewValue(Math.max(1, parseInt(e.target.value) || 0))}
-                        className="w-full border border-gray-250 bg-white rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-black font-bold font-mono text-zinc-900"
-                      />
-                    </div>
-
-                    <div className="space-y-1">
-                      <label className="text-[9px] font-bold text-gray-400 uppercase tracking-wider">Min Subtotal Threshold (ETB - Optional)</label>
-                      <input
-                        type="number"
-                        placeholder="e.g. 1000 (leave blank for none)"
-                        value={newMinSubtotal}
-                        onChange={(e) => setNewMinSubtotal(e.target.value)}
-                        className="w-full border border-gray-250 bg-white rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-black font-bold font-mono text-zinc-900"
-                      />
-                    </div>
-
-                    <div className="space-y-1">
-                      <label className="text-[9px] font-bold text-gray-400 uppercase tracking-wider">English description text</label>
-                      <input
-                        type="text"
-                        required
-                        placeholder="e.g. 10% OFF on traditional dresses"
-                        value={newDescEn}
-                        onChange={(e) => setNewDescEn(e.target.value)}
-                        className="w-full border border-gray-250 bg-white rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-black text-zinc-900"
-                      />
-                    </div>
-
-                    <div className="space-y-1">
-                      <label className="text-[9px] font-bold text-gray-400 uppercase tracking-wider">Amharic translation copy</label>
-                      <input
-                        type="text"
-                        required
-                        placeholder="e.g. 10% የሀበሻ ባህላዊ ልብሶች ቅናሽ"
-                        value={newDescAm}
-                        onChange={(e) => setNewDescAm(e.target.value)}
-                        className="w-full border border-gray-250 bg-white rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-black text-zinc-900"
-                      />
-                    </div>
-
-                    <button
-                      type="submit"
-                      className="w-full bg-black hover:bg-zinc-800 text-white font-bold py-2.5 rounded-xl text-xs transition-all shadow-xs flex items-center justify-center gap-1.5 font-sans cursor-pointer"
-                    >
-                      <Plus className="w-4 h-4" /> Deploy Promo Code
-                    </button>
-                  </form>
-                </div>
-
-                {/* Active Promo registry registry */}
-                <div className="lg:col-span-2 bg-white border border-gray-150 rounded-2xl p-5 space-y-4 shadow-xs">
-                  <h4 className="font-extrabold text-xs uppercase text-zinc-900 border-b border-gray-100 pb-2">
-                    Active Coupon Registry
-                  </h4>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {promoCodes.map((promo) => (
-                      <div key={promo.code} className="border border-gray-150 p-4 rounded-2xl bg-zinc-50/20 flex flex-col justify-between hover:border-indigo-400 transition-all relative shadow-xs group">
-
-                        <div>
-                          <div className="flex justify-between items-start gap-2">
-                            <div>
-                              <span className="bg-black text-white font-mono text-xs font-black px-2.5 py-1 rounded-md tracking-wider">
-                                {promo.code}
-                              </span>
-                              <span className="ml-2 text-[10px] font-black uppercase text-indigo-600">
-                                {promo.type === 'PERCENTAGE' ? `${promo.value}% OFF` : promo.type === 'FLAT' ? `${promo.value.toLocaleString()} ETB OFF` : 'Free Shipping'}
-                              </span>
-                            </div>
-
-                            <button
-                              onClick={() => {
-                                onRemovePromoCode(promo.code);
-                                showToast(`Promo code "${promo.code}" deactivated.`, 'error');
-                              }}
-                              className="text-gray-300 hover:text-red-650 p-1 rounded-lg transition-colors cursor-pointer"
-                              title="Deactivate Promo"
-                            >
-                              <Trash2 className="w-4.5 h-4.5" />
-                            </button>
-                          </div>
-
-                          <div className="mt-4 space-y-1.5 text-xs">
-                            <p className="font-semibold text-zinc-800">{promo.descriptionEn}</p>
-                            <p className="text-[11px] text-gray-500 font-medium">{promo.descriptionAm}</p>
-
-                            {promo.minSubtotal && (
-                              <p className="text-[9px] font-bold text-amber-600 bg-amber-50 inline-block px-2 py-0.5 rounded border border-amber-200 uppercase tracking-wider mt-1 font-mono">
-                                Min Subtotal: {promo.minSubtotal.toLocaleString()} ETB
-                              </p>
-                            )}
-                          </div>
-                        </div>
-
-                        <div className="border-t border-gray-250/40 pt-2.5 mt-4 flex justify-between items-center text-[9px] text-gray-400 font-bold uppercase tracking-wider">
-                          <span>Ledger parity</span>
-                          <span className="text-emerald-500 font-bold">● ACTIVE ON STOREFRONT</span>
-                        </div>
-
-                      </div>
-                    ))}
-
-                    {promoCodes.length === 0 && (
-                      <div className="md:col-span-2 py-16 text-center border border-dashed border-gray-150 rounded-2xl bg-gray-50/10">
-                        <Tag className="w-8 h-8 text-zinc-300 mx-auto mb-3" />
-                        <p className="text-xs text-gray-500 font-bold uppercase tracking-wider">No Active Promo Codes</p>
-                        <p className="text-[10px] text-gray-400 mt-0.5">Deploy new campaign coupons using the creator form on the left.</p>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-              </div>
-
-            </div>
+            <AdminPromotionsTab
+              promoCodes={promoCodes}
+              onAddPromoCode={onAddPromoCode}
+              onRemovePromoCode={onRemovePromoCode}
+              showToast={showToast}
+            />
           )}
 
           {/* ======================================================== */}
           {/* TAB 6: INFRASTRUCTURE & SECURITY INTEGRITY LOGS AUDITING  */}
           {/* ======================================================== */}
           {adminTab === 'SECURITY' && (
-            <div className="space-y-6 animate-in fade-in duration-300">
-
-              <div className="bg-white border border-gray-150 rounded-2xl p-5 shadow-xs space-y-4">
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-gray-100 pb-4">
-                  <div>
-                    <h3 className="font-extrabold text-sm text-zinc-900 uppercase tracking-wider">System Security Audits & Integrity Console</h3>
-                    <p className="text-xs text-gray-400 mt-1">Inspect immutable, timestamped logs generated by payment webhooks, bank transfers, and listing revisions.</p>
-                  </div>
-
-                  {/* Log Filter by severity level */}
-                  <div className="flex items-center gap-2 bg-gray-55/10 p-1 rounded-xl border border-gray-250/40">
-                    {['ALL', 'CRITICAL', 'WARNING', 'INFO'].map((sev) => (
-                      <button
-                        key={sev}
-                        onClick={() => setLogFilter(sev as any)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase transition-all cursor-pointer ${logFilter === sev
-                            ? 'bg-zinc-950 text-white'
-                            : 'text-zinc-500 hover:text-zinc-950'
-                          }`}
-                      >
-                        {sev}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="relative">
-                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                  <input
-                    type="text"
-                    placeholder="Search logs by actor, action description or SHA-256 integrity signature..."
-                    value={logSearch}
-                    onChange={(e) => setLogSearch(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-xl text-xs focus:outline-none focus:border-black bg-white text-zinc-900"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-                {/* Rolling Security Console Logger (AWS/Stripe central terminal style) */}
-                <div className="lg:col-span-2 space-y-4">
-
-                  <div className="bg-zinc-950 p-5 rounded-2xl font-mono text-xs text-zinc-400 border border-zinc-900 shadow-2xl relative">
-                    <div className="flex items-center justify-between border-b border-zinc-900 pb-3 mb-3 text-zinc-500 text-[10px] uppercase font-bold tracking-wider">
-                      <span className="flex items-center gap-2">
-                        <Terminal className="w-4 h-4 text-indigo-400 shrink-0" />
-                        <span>Core Compliance Logging Engine</span>
-                      </span>
-                      <span className="text-emerald-400">Parity verified</span>
-                    </div>
-
-                    <div className="space-y-3 max-h-[360px] overflow-y-auto leading-relaxed scrollbar-thin">
-                      {auditLogs
-                        .filter(log => {
-                          if (logFilter === 'CRITICAL') return log.severity === 'CRITICAL';
-                          if (logFilter === 'WARNING') return log.severity === 'WARNING';
-                          if (logFilter === 'INFO') return log.severity === 'INFO';
-                          return true;
-                        })
-                        .filter(log => {
-                          const lower = logSearch.toLowerCase();
-                          return (
-                            log.action.toLowerCase().includes(lower) ||
-                            log.details.toLowerCase().includes(lower) ||
-                            log.actor.toLowerCase().includes(lower)
-                          );
-                        })
-                        .map((log) => (
-                          <div key={log.id} className="p-2.5 border-b border-zinc-900 hover:bg-zinc-900/30 transition-colors space-y-1">
-                            <div className="flex justify-between items-center text-[10px]">
-                              <span className={`font-bold px-2 py-0.5 rounded text-[8px] uppercase tracking-wider ${log.severity === 'CRITICAL' ? 'bg-red-950/80 text-red-400 border border-red-900/40' : log.severity === 'WARNING' ? 'bg-amber-950/80 text-amber-400 border border-amber-900/40' : 'bg-zinc-900 text-zinc-300'
-                                }`}>
-                                {log.severity} • {log.action}
-                              </span>
-                              <span className="text-zinc-600 text-[9px] font-bold font-mono">{log.timestamp}</span>
-                            </div>
-                            <p className="text-zinc-300 text-[11px] font-sans leading-relaxed">{log.details}</p>
-                            <div className="flex justify-between items-center text-[9.5px] text-zinc-600 pt-0.5">
-                              <span>Actor Node: {log.actor}</span>
-                              <span className="font-mono text-[8px]">SHA-256: 4f82d9...</span>
-                            </div>
-                          </div>
-                        ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* System Diagnostics Toolkit container */}
-                <div className="lg:col-span-1 bg-white border border-gray-150 rounded-2xl p-5 space-y-4 shadow-sm flex flex-col justify-between">
-                  <div className="space-y-4">
-                    <h4 className="font-extrabold text-xs uppercase text-zinc-900 border-b border-gray-100 pb-2">
-                      Governance Toolkit
-                    </h4>
-
-                    {/* Infrastructure Diagnostic tools */}
-                    <div className="space-y-3 text-xs">
-                      <div className="p-3 bg-zinc-50 border border-zinc-200/60 rounded-xl space-y-1">
-                        <strong className="text-[10px] text-zinc-800 uppercase font-bold block">Integrity checks</strong>
-                        <p className="text-[11px] text-gray-500 leading-relaxed">Trigger a manual SHA-256 hash inspection across the platform database to confirm accounting parity.</p>
-                        <button
-                          disabled={isScanning}
-                          onClick={handleSecuritySweep}
-                          className="w-full bg-black hover:bg-zinc-800 text-white font-bold py-1.5 rounded-lg text-[10px] uppercase mt-2.5 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                        >
-                          {isScanning ? (
-                            <>
-                              <RefreshCw className="w-3 h-3 animate-spin" />
-                              <span>Scanning Parity...</span>
-                            </>
-                          ) : (
-                            <>
-                              <Play className="w-3 h-3" />
-                              <span>Perform Integrity Sweep</span>
-                            </>
-                          )}
-                        </button>
-                      </div>
-
-                      <div className="p-3 bg-zinc-50 border border-zinc-200/60 rounded-xl space-y-1">
-                        <strong className="text-[10px] text-zinc-800 uppercase font-bold block">Encrypted Archives</strong>
-                        <p className="text-[11px] text-gray-500 leading-relaxed">Download complete cryptographically-sealed operational statement log history (.LOG.GZ).</p>
-                        <button
-                          onClick={() => {
-                            showToast("Encryption key authorized. GZIP compiled.", "success");
-                            alert('Encrypted operations logs saved securely to administrator node downloads folder.');
-                          }}
-                          className="w-full bg-white hover:bg-zinc-50 border border-gray-200 text-black font-bold py-1.5 rounded-lg text-[10px] uppercase mt-2.5 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                        >
-                          <Download className="w-3 h-3" />
-                          <span>Download Encrypted (.LOG.GZ)</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="border-t border-gray-100 pt-4 mt-4 space-y-2 text-[10px] text-gray-400">
-                    <div className="flex justify-between items-center">
-                      <span>Security Core</span>
-                      <span className="font-mono text-zinc-800 font-bold">SHA-256 Parity v4.1</span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span>Gateway handshakes</span>
-                      <span className="font-mono text-emerald-600 font-bold">100% SUCCESS</span>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-
-            </div>
+            <AdminSecurityTab
+              auditLogs={auditLogs}
+              isScanning={isScanning}
+              onSecuritySweep={handleSecuritySweep}
+              showToast={showToast}
+            />
           )}
 
           {/* ======================================================== */}

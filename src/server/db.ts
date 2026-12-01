@@ -798,13 +798,22 @@ export class OrderService {
     order.status = status;
     const now = new Date().toISOString();
 
+    if (details?.courierName) order.courierName = details.courierName;
+    if (details?.courierPhone) order.courierPhone = details.courierPhone;
+    if (details?.trackingNotes) order.trackingNotes = details.trackingNotes;
+    if (details?.courierName || details?.courierPhone) {
+      order.deliveryPersonnel = {
+        name: details.courierName || order.courierName || 'Kasma Express Driver',
+        phone: details.courierPhone || order.courierPhone || '+251 91 100 2233',
+        vehicle: order.deliveryPersonnel?.vehicle || 'Kasma Express Courier',
+        eta: order.deliveryPersonnel?.eta || '35-45 Minutes to Addis Ababa'
+      };
+    }
+
     if (status === 'PROCESSING') {
       order.packedAt = order.packedAt || now;
     } else if (status === 'SHIPPED') {
       order.shippedAt = order.shippedAt || now;
-      if (details?.courierName) order.courierName = details.courierName;
-      if (details?.courierPhone) order.courierPhone = details.courierPhone;
-      if (details?.trackingNotes) order.trackingNotes = details.trackingNotes;
     } else if (status === 'DELIVERED') {
       order.deliveredAt = order.deliveredAt || now;
       order.escrowStatus = 'RELEASED_TO_MERCHANT';
@@ -861,9 +870,29 @@ export class OrderService {
 
     db.logTelegramAlert(
       alertType,
-      `📋 ORDER UPDATE: Order #${order.id} is now ${status}. Handled by: ${actor}.`,
+      `📋 ORDER UPDATE: Order #${order.id} is now ${status}. Handled by: ${actor}.${order.courierName ? ` Courier: ${order.courierName} (${order.courierPhone || 'N/A'}).` : ''}`,
       order.id
     );
+
+    if (status === 'PROCESSING' || status === 'SHIPPED' || status === 'DELIVERED') {
+      const eventName = status === 'PROCESSING' ? 'PACKED' : (status as 'SHIPPED' | 'DELIVERED');
+      sendFulfillmentTelegramUpdate(
+        order,
+        eventName,
+        {
+          name: order.courierName,
+          phone: order.courierPhone,
+          notes: order.trackingNotes
+        }
+      ).catch(err => console.warn('Telegram admin fulfillment notification warning:', err));
+    }
+
+    if (details?.courierName || status === 'SHIPPED') {
+      const primaryMerchantId = order.items[0]?.product?.merchantId;
+      const merchantObj = db.merchants.find(m => m.id === primaryMerchantId);
+      sendDispatchGroupAlertToTelegram(order, merchantObj?.storeName || 'Kasma Electronics Hub')
+        .catch(err => console.warn('Telegram dispatch group alert warning:', err));
+    }
 
     return { success: true, order };
   }

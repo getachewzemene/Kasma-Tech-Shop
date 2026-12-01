@@ -1982,12 +1982,6 @@ export default function CustomerWeb({
       paymentScreenshot: paymentScreenshot || undefined,
       bankName: paymentMethod === 'BANK' ? selectedBank : undefined,
       merchantTelegramConfirmed: paymentMethod === 'COD' ? true : undefined,
-      deliveryPersonnel: {
-        name: 'Dawit Bekele',
-        phone: '+251 91 199 8877',
-        vehicle: 'TVS Apache Electric Scooter (Plate: AA-3-48192)',
-        eta: '35-45 Minutes to Addis Ababa'
-      },
       handoverPin: activePaymentSession?.verificationPin || '8492'
     };
 

@@ -1973,6 +1973,22 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
         return;
       }
 
+      if (result.order && result.order.customerPhone) {
+        if (status === 'SHIPPED') {
+          sendOrderShippedSms(
+            result.order.customerPhone,
+            result.order.id,
+            courierName || result.order.courierName || 'Kasma Express Driver',
+            courierPhone || result.order.courierPhone || '+251 91 100 2233'
+          ).catch(smsErr => console.warn('[SMS GATEWAY] Admin shipped SMS dispatch failed:', smsErr.message));
+        } else if (status === 'DELIVERED') {
+          sendOrderDeliveredSms(
+            result.order.customerPhone,
+            result.order.id
+          ).catch(smsErr => console.warn('[SMS GATEWAY] Admin delivered SMS dispatch failed:', smsErr.message));
+        }
+      }
+
       res.json({
         success: true,
         order: result.order,
