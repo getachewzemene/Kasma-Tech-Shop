@@ -126,27 +126,35 @@ export default function MerchantPortal({
   onCancelFlashDeal,
   onDeleteProduct
 }: MerchantPortalProps) {
-  // Active merchant (Default to authenticated session or first merchant)
+  // Active merchant (Strictly scoped to authenticated kasma_merchant_id; never falls back to another store)
   const [selectedMerchantId, setSelectedMerchantId] = useState<string>(() => {
-    return sessionStorage.getItem('kasma_merchant_id') || localStorage.getItem('kasma_merchant_id') || 'm3';
+    return sessionStorage.getItem('kasma_merchant_id') || localStorage.getItem('kasma_merchant_id') || '';
   });
 
   useEffect(() => {
-    const storedId = sessionStorage.getItem('kasma_merchant_id') || localStorage.getItem('kasma_merchant_id');
+    const storedId = sessionStorage.getItem('kasma_merchant_id') || localStorage.getItem('kasma_merchant_id') || '';
     if (storedId && storedId !== selectedMerchantId) {
       setSelectedMerchantId(storedId);
     }
   }, [merchants, selectedMerchantId]);
 
   const currentMerchant = useMemo(() => {
-    return merchants.find(m => m.id === selectedMerchantId) || merchants[0] || {
-      id: 'm-default',
+    const matched = selectedMerchantId ? merchants.find(m => m.id === selectedMerchantId) : undefined;
+    if (matched) return matched;
+
+    const isAdminPreview = localStorage.getItem('kasma_admin_auth') === 'true' && !!localStorage.getItem('kasma_admin_token');
+    if (isAdminPreview && !selectedMerchantId && merchants[0]) {
+      return merchants[0];
+    }
+
+    return {
+      id: selectedMerchantId || 'unassigned',
       storeName: 'Merchant Store',
       ownerName: 'Merchant',
-      email: 'merchant@kasma.et',
-      phone: '+251911000000',
+      email: '',
+      phone: '',
       status: 'ACTIVE',
-      kycStatus: 'APPROVED',
+      kycStatus: 'NOT_SUBMITTED',
       balance: 0,
       payouts: []
     } as Merchant;

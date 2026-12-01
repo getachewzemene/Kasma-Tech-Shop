@@ -23,11 +23,28 @@ export const MerchantPortalPage: React.FC = () => {
 
   const [stockLogs, setStockLogs] = useState<any[]>([]);
 
-  // Fetch real stock movement logs for merchant audit
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
+    const isMerch = localStorage.getItem('kasma_merchant_auth') === 'true' && !!localStorage.getItem('kasma_merchant_token');
+    const isAdmin = localStorage.getItem('kasma_admin_auth') === 'true' && !!localStorage.getItem('kasma_admin_token');
+    return isMerch || isAdmin;
+  });
+
+  // Fetch authenticated, merchant-scoped stock movement logs
   useEffect(() => {
+    if (!isAuthenticated) {
+      setStockLogs([]);
+      return;
+    }
     const fetchLogs = async () => {
       try {
-        const res = await fetch('/api/stock-logs');
+        const token =
+          localStorage.getItem('kasma_merchant_token') ||
+          localStorage.getItem('kasma_admin_token') ||
+          localStorage.getItem('kasma_auth_token');
+        if (!token) return;
+        const res = await fetch('/api/stock-logs', {
+          headers: { Authorization: `Bearer ${token}` }
+        });
         if (res.ok) {
           const data = await res.json();
           if (Array.isArray(data)) setStockLogs(data);
@@ -37,13 +54,7 @@ export const MerchantPortalPage: React.FC = () => {
       }
     };
     fetchLogs();
-  }, []);
-
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
-    const isMerch = localStorage.getItem('kasma_merchant_auth') === 'true' && !!localStorage.getItem('kasma_merchant_token');
-    const isAdmin = localStorage.getItem('kasma_admin_auth') === 'true' && !!localStorage.getItem('kasma_admin_token');
-    return isMerch || isAdmin;
-  });
+  }, [isAuthenticated]);
   const [tabMode, setTabMode] = useState<'LOGIN' | 'REGISTER'>('LOGIN');
   const [authMethod, setAuthMethod] = useState<'PASSWORD' | 'TELEGRAM_QR'>('PASSWORD');
   const [identifier, setIdentifier] = useState('');

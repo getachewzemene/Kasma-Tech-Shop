@@ -3346,8 +3346,18 @@ Your requirements:
     res.json(db.auditLogs);
   });
 
-  app.get('/api/stock-logs', (req, res) => {
-    res.json(db.stockLogs);
+  app.get('/api/stock-logs', requireMerchant, (req: AuthRequest, res) => {
+    if (req.user?.role === 'admin') {
+      res.json(db.stockLogs);
+      return;
+    }
+    const merchantId = (req.user as any)?.merchantId || req.user?.id;
+    const merchantSkus = new Set(
+      db.products
+        .filter(p => p.merchantId === merchantId)
+        .flatMap(p => p.variants.map(v => v.sku))
+    );
+    res.json(db.stockLogs.filter(log => merchantSkus.has(log.sku)));
   });
 
   app.get('/api/telegram-alerts', (req, res) => {
