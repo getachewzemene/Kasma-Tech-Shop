@@ -75,20 +75,20 @@ export const AdminPromotionsTab: React.FC<AdminPromotionsTabProps> = ({
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="bg-white border border-gray-150 rounded-2xl p-5 shadow-xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 shadow-xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h3 className="font-extrabold text-sm text-zinc-900 uppercase tracking-wider">Platform Promotions &amp; Loyalty Campaign Manager</h3>
-          <p className="text-xs text-gray-400 mt-1">Deploy, activate, and review dynamic loyalty promo codes, set minimum subtotal requirements, and track overall savings.</p>
+          <h3 className="font-bold text-sm sm:text-base text-slate-900 dark:text-zinc-100">Platform Promotions &amp; Loyalty Campaign Manager</h3>
+          <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">Deploy, activate, and review dynamic loyalty promo codes, set minimum subtotal requirements, and track overall savings.</p>
         </div>
-        <span className="text-xs bg-emerald-50 text-emerald-700 font-bold border border-emerald-200 px-3 py-1 rounded-full uppercase tracking-wider">
+        <span className="text-xs bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-200 dark:border-emerald-800 px-3 py-1 rounded-full">
           {promoCodes.length} Active Promos
         </span>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-1 bg-white border border-gray-150 rounded-2xl p-5 space-y-4 shadow-sm">
-          <h4 className="font-extrabold text-xs uppercase text-zinc-900 flex items-center gap-1.5 border-b border-gray-100 pb-2.5">
-            <Plus className="w-4 h-4 text-indigo-600" /> Create Promo Code
+        <div className="lg:col-span-1 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-4 shadow-xs">
+          <h4 className="font-bold text-xs uppercase tracking-wider text-slate-800 dark:text-zinc-200 flex items-center gap-1.5 border-b border-slate-100 dark:border-zinc-800 pb-2.5">
+            <Plus className="w-4 h-4 text-[#0052FF]" /> Create Promo Code
           </h4>
 
           {promoError && (
@@ -107,26 +107,26 @@ export const AdminPromotionsTab: React.FC<AdminPromotionsTabProps> = ({
 
           <form onSubmit={handleCreatePromo} className="space-y-3.5">
             <div className="space-y-1">
-              <label className="text-[9px] font-bold text-gray-400 uppercase tracking-wider">Promo Code String</label>
+              <label className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Promo Code String</label>
               <input
                 type="text"
                 required
                 placeholder="e.g. KASMA30"
                 value={newCode}
                 onChange={(e) => setNewCode(e.target.value)}
-                className="w-full border border-gray-250 bg-white rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-black font-bold uppercase text-zinc-900"
+                className="w-full border border-slate-200 dark:border-zinc-700 bg-white rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-black font-bold uppercase text-zinc-900"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-[9px] font-bold text-gray-400 uppercase tracking-wider">Discount Mechanics</label>
+              <label className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Discount Mechanics</label>
               <select
                 value={newType}
                 onChange={(e) => {
                   setNewType(e.target.value as any);
                   setNewValue(e.target.value === 'PERCENTAGE' ? 10 : e.target.value === 'FLAT' ? 100 : 150);
                 }}
-                className="w-full border border-gray-250 bg-white rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-black font-bold text-zinc-900"
+                className="w-full border border-slate-200 dark:border-zinc-700 bg-white rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-black font-bold text-zinc-900"
               >
                 <option value="PERCENTAGE">Percentage (%)</option>
                 <option value="FLAT">Flat Rate Discount (ETB)</option>
@@ -135,7 +135,7 @@ export const AdminPromotionsTab: React.FC<AdminPromotionsTabProps> = ({
             </div>
 
             <div className="space-y-1">
-              <label className="text-[9px] font-bold text-gray-400 uppercase tracking-wider">
+              <label className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">
                 {newType === 'PERCENTAGE' ? 'Discount Percentage (%)' : newType === 'FLAT' ? 'Discount Value (ETB)' : 'Shipping Subsidy (ETB)'}
               </label>
               <input
@@ -146,62 +146,62 @@ export const AdminPromotionsTab: React.FC<AdminPromotionsTabProps> = ({
                 max={newType === 'PERCENTAGE' ? 100 : 50000}
                 value={newValue}
                 onChange={(e) => setNewValue(Math.max(1, parseInt(e.target.value) || 0))}
-                className="w-full border border-gray-250 bg-white rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-black font-bold font-mono text-zinc-900"
+                className="w-full border border-slate-200 dark:border-zinc-700 bg-white rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-black font-bold font-mono text-zinc-900"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-[9px] font-bold text-gray-400 uppercase tracking-wider">Min Subtotal Threshold (ETB - Optional)</label>
+              <label className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Min Subtotal Threshold (ETB - Optional)</label>
               <input
                 type="number"
                 placeholder="e.g. 1000 (leave blank for none)"
                 value={newMinSubtotal}
                 onChange={(e) => setNewMinSubtotal(e.target.value)}
-                className="w-full border border-gray-250 bg-white rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-black font-bold font-mono text-zinc-900"
+                className="w-full border border-slate-200 dark:border-zinc-700 bg-white rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-black font-bold font-mono text-zinc-900"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-[9px] font-bold text-gray-400 uppercase tracking-wider">English description text</label>
+              <label className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">English description text</label>
               <input
                 type="text"
                 required
                 placeholder="e.g. 10% OFF on traditional dresses"
                 value={newDescEn}
                 onChange={(e) => setNewDescEn(e.target.value)}
-                className="w-full border border-gray-250 bg-white rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-black text-zinc-900"
+                className="w-full border border-slate-200 dark:border-zinc-700 bg-white rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-black text-zinc-900"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-[9px] font-bold text-gray-400 uppercase tracking-wider">Amharic translation copy</label>
+              <label className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Amharic translation copy</label>
               <input
                 type="text"
                 required
                 placeholder="e.g. 10% የሀበሻ ባህላዊ ልብሶች ቅናሽ"
                 value={newDescAm}
                 onChange={(e) => setNewDescAm(e.target.value)}
-                className="w-full border border-gray-250 bg-white rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-black text-zinc-900"
+                className="w-full border border-slate-200 dark:border-zinc-700 bg-white rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-black text-zinc-900"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full bg-black hover:bg-zinc-800 text-white font-bold py-2.5 rounded-xl text-xs transition-all shadow-xs flex items-center justify-center gap-1.5 font-sans cursor-pointer"
+              className="w-full h-10 bg-[#0052FF] hover:bg-blue-600 text-white font-semibold rounded-xl text-xs transition-colors shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Plus className="w-4 h-4" /> Deploy Promo Code
             </button>
           </form>
         </div>
 
-        <div className="lg:col-span-2 bg-white border border-gray-150 rounded-2xl p-5 space-y-4 shadow-xs">
-          <h4 className="font-extrabold text-xs uppercase text-zinc-900 border-b border-gray-100 pb-2">
+        <div className="lg:col-span-2 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-4 shadow-xs">
+          <h4 className="font-bold text-xs uppercase tracking-wider text-slate-800 dark:text-zinc-200 border-b border-slate-100 dark:border-zinc-800 pb-2">
             Active Coupon Registry
           </h4>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {promoCodes.map((promo) => (
-              <div key={promo.code} className="border border-gray-150 p-4 rounded-2xl bg-zinc-50/20 flex flex-col justify-between hover:border-indigo-400 transition-all relative shadow-xs group">
+              <div key={promo.code} className="border border-slate-200 dark:border-zinc-800 p-4 rounded-2xl bg-zinc-50/20 flex flex-col justify-between hover:border-indigo-400 transition-all relative shadow-xs group">
                 <div>
                   <div className="flex justify-between items-start gap-2">
                     <div>
@@ -218,7 +218,7 @@ export const AdminPromotionsTab: React.FC<AdminPromotionsTabProps> = ({
                         onRemovePromoCode(promo.code);
                         showToast(`Promo code "${promo.code}" deactivated.`, 'error');
                       }}
-                      className="text-gray-300 hover:text-red-650 p-1 rounded-lg transition-colors cursor-pointer"
+                      className="text-gray-300 hover:text-rose-600 p-1 rounded-lg transition-colors cursor-pointer"
                       title="Deactivate Promo"
                     >
                       <Trash2 className="w-4.5 h-4.5" />
@@ -230,14 +230,14 @@ export const AdminPromotionsTab: React.FC<AdminPromotionsTabProps> = ({
                     <p className="text-[11px] text-gray-500 font-medium">{promo.descriptionAm}</p>
 
                     {promo.minSubtotal && (
-                      <p className="text-[9px] font-bold text-amber-600 bg-amber-50 inline-block px-2 py-0.5 rounded border border-amber-200 uppercase tracking-wider mt-1 font-mono">
+                      <p className="text-[11px] font-bold text-amber-600 bg-amber-50 inline-block px-2 py-0.5 rounded border border-amber-200 uppercase tracking-wider mt-1 font-mono">
                         Min Subtotal: {promo.minSubtotal.toLocaleString()} ETB
                       </p>
                     )}
                   </div>
                 </div>
 
-                <div className="border-t border-gray-250/40 pt-2.5 mt-4 flex justify-between items-center text-[9px] text-gray-400 font-bold uppercase tracking-wider">
+                <div className="border-t border-slate-200/80 dark:border-zinc-800 pt-2.5 mt-4 flex justify-between items-center text-[11px] text-gray-400 font-bold uppercase tracking-wider">
                   <span>Ledger parity</span>
                   <span className="text-emerald-500 font-bold">● ACTIVE ON STOREFRONT</span>
                 </div>
@@ -245,7 +245,7 @@ export const AdminPromotionsTab: React.FC<AdminPromotionsTabProps> = ({
             ))}
 
             {promoCodes.length === 0 && (
-              <div className="md:col-span-2 py-16 text-center border border-dashed border-gray-150 rounded-2xl bg-gray-50/10">
+              <div className="md:col-span-2 py-16 text-center border border-dashed border-slate-200 dark:border-zinc-800 rounded-2xl bg-gray-50/10">
                 <Tag className="w-8 h-8 text-zinc-300 mx-auto mb-3" />
                 <p className="text-xs text-gray-500 font-bold uppercase tracking-wider">No Active Promo Codes</p>
                 <p className="text-[10px] text-gray-400 mt-0.5">Deploy new campaign coupons using the creator form on the left.</p>

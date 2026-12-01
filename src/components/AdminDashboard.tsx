@@ -80,7 +80,9 @@ import {
   ArrowRight,
   LogOut,
   ChevronLeft,
-  Bike
+  Bike,
+  Menu,
+  X
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SyncStatusButton } from './common/SyncStatusButton';
@@ -398,6 +400,7 @@ export default function AdminDashboard({
   const [isProcessingPayoutId, setIsProcessingPayoutId] = useState<string | null>(null);
   const [payoutSuccessMsg, setPayoutSuccessMsg] = useState('');
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const [currentTime, setCurrentTime] = useState(new Date());
 
   // QR Generation State
@@ -876,28 +879,108 @@ export default function AdminDashboard({
     showToast("Global Compliance Audit PDF compiled successfully!", "success");
   };
 
+  const adminNavItems = [
+    { id: 'ANALYTICS', label: 'Dashboard & BI', am: 'ዳሽቦርድ', icon: BarChart3, badge: null },
+    { id: 'PRODUCTS', label: 'Listing Approvals', am: 'የምርት ማረጋገጫ', icon: Layers, badge: pendingProducts.length },
+    { id: 'MERCHANTS', label: 'Merchant Auditing', am: 'ነጋዴዎች ኦዲት', icon: Building2, badge: pendingKycMerchants.length + pendingPayoutsCount },
+    { id: 'ORDERS', label: 'Customer Orders', am: 'የደንበኞች ትዕዛዞች', icon: Receipt, badge: orders.length },
+    { id: 'COURIER', label: 'Courier Dispatch', am: 'የአሽከርካሪ ስምሪት', icon: Bike, badge: 'Live', href: '/courier' },
+    { id: 'CRM', label: 'Customer CRM', am: 'የደንበኞች ግንኙነት (CRM)', icon: UserCheck, badge: crmCustomers.length },
+    { id: 'PROMOTIONS', label: 'Platform Coupons', am: 'የቅናሽ ኩፖኖች', icon: Tag, badge: promoCodes.length },
+    { id: 'SEO_GEO', label: 'SEO & GEO Engine', am: 'ኤስ.ኢ.ኦ (SEO) እና AI Engine', icon: Globe, badge: '98%' },
+    { id: 'SECURITY', label: 'Infrastructure SEC', am: 'ደህንነት እና ምዝግብ', icon: Terminal, badge: null }
+  ];
+
   return (
-    <div className="flex bg-slate-50 dark:bg-zinc-950 min-h-screen font-sans text-slate-900 dark:text-zinc-100 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-zinc-800 shadow-sm">
+    <div className="flex bg-slate-50 dark:bg-zinc-950 min-h-screen w-full font-sans text-slate-900 dark:text-zinc-100 lg:rounded-2xl overflow-x-hidden border-y lg:border border-slate-200/80 dark:border-zinc-800 shadow-sm">
 
       {/* Toast Alert Popup */}
       {toast && (
         <div
-          className={`fixed top-6 right-6 z-50 p-4 rounded-2xl shadow-2xl flex items-center gap-3 border text-xs max-w-sm transition-all duration-300 transform translate-y-0 scale-100 ${toast.type === 'success'
+          className={`fixed top-4 right-4 sm:top-6 sm:right-6 z-50 p-3.5 sm:p-4 rounded-xl shadow-xl flex items-center gap-3 border text-xs max-w-sm transition-all duration-300 ${toast.type === 'success'
               ? 'bg-slate-900 border-slate-800 text-white dark:bg-zinc-100 dark:text-zinc-950 dark:border-zinc-300'
               : toast.type === 'error'
                 ? 'bg-rose-50 border-rose-200 text-rose-800'
-                : 'bg-slate-100 border-slate-200 text-slate-900'
+                : 'bg-white border-slate-200 text-slate-900'
             }`}
         >
           {toast.type === 'success' && <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0" />}
           {toast.type === 'error' && <AlertTriangle className="w-4 h-4 text-rose-500 shrink-0" />}
-          {toast.type === 'info' && <RefreshCw className="w-4 h-4 text-indigo-500 shrink-0 animate-spin" />}
+          {toast.type === 'info' && <RefreshCw className="w-4 h-4 text-[#0052FF] shrink-0 animate-spin" />}
           <p className="font-semibold leading-relaxed">{toast.message}</p>
         </div>
       )}
 
-      {/* Enterprise Sidebar navigation */}
-      <aside className={`bg-slate-900 text-slate-400 transition-all duration-300 flex flex-col shrink-0 border-r border-slate-800/80 ${isSidebarCollapsed ? 'w-20' : 'w-72'}`}>
+      {/* Mobile Slide-Over Navigation Drawer */}
+      {isMobileNavOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden flex">
+          <div
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
+            onClick={() => setIsMobileNavOpen(false)}
+          />
+          <aside className="relative z-10 w-72 max-w-[85vw] bg-slate-900 text-slate-300 flex flex-col h-full shadow-2xl border-r border-slate-800">
+            <div className="h-16 px-4 flex items-center justify-between border-b border-slate-800">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="p-2 bg-[#0052FF] rounded-xl text-white shrink-0">
+                  <Shield className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <span className="font-bold text-sm text-white block truncate">KASMA ADMIN</span>
+                  <span className="text-[11px] text-slate-400 block truncate">Governance Console</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsMobileNavOpen(false)}
+                className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 min-w-[40px] min-h-[40px] flex items-center justify-center cursor-pointer"
+                aria-label="Close menu"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
+              {adminNavItems.map((item) => {
+                const IconComponent = item.icon;
+                const isActive = adminTab === item.id;
+                const badgeValue = item.badge;
+                const hasBadge = badgeValue !== null && (typeof badgeValue === 'string' || badgeValue > 0);
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      if ((item as any).href) {
+                        window.open((item as any).href, '_blank');
+                      } else {
+                        setAdminTab(item.id as any);
+                      }
+                      setIsMobileNavOpen(false);
+                    }}
+                    className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer min-h-[42px] ${
+                      isActive
+                        ? 'bg-[#0052FF] text-white shadow-xs'
+                        : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <IconComponent className="w-4 h-4 shrink-0" />
+                      <span className="truncate">{language === 'en' ? item.label : item.am}</span>
+                    </div>
+                    {hasBadge && (
+                      <span className={`text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-slate-800 text-slate-300'}`}>
+                        {badgeValue}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </nav>
+          </aside>
+        </div>
+      )}
+
+      {/* Desktop Enterprise Sidebar navigation */}
+      <aside className={`hidden lg:flex bg-slate-900 text-slate-400 transition-all duration-300 flex-col shrink-0 border-r border-slate-800/80 ${isSidebarCollapsed ? 'w-20' : 'w-64'}`}>
 
         {/* Sidebar Header Brand block */}
         <div className={`h-16 flex items-center ${isSidebarCollapsed ? 'justify-center px-2' : 'justify-between px-4'} border-b border-slate-800 bg-slate-900/90`}>
@@ -921,7 +1004,7 @@ export default function AdminDashboard({
                 </div>
                 <div className="leading-tight min-w-0">
                   <span className="font-black text-sm tracking-wide text-white font-sans block truncate">KASMA <span className="text-indigo-400 text-xs font-semibold">ENTERPRISE</span></span>
-                  <p className="text-[9px] text-slate-500 font-mono tracking-widest font-extrabold uppercase truncate">GOVERNANCE CONSOLE</p>
+                  <p className="text-[11px] text-slate-500 font-mono tracking-widest font-extrabold uppercase truncate">GOVERNANCE CONSOLE</p>
                 </div>
               </div>
               <button
@@ -956,7 +1039,7 @@ export default function AdminDashboard({
                 <span className="text-xs font-bold text-slate-200 block truncate">Kasma Administrator</span>
                 <div className="flex items-center gap-1.5 mt-0.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-[9px] font-mono uppercase tracking-widest font-bold text-emerald-400">Node Secure</span>
+                  <span className="text-[11px] font-mono uppercase tracking-widest font-bold text-emerald-400">Node Secure</span>
                 </div>
               </div>
             </div>
@@ -965,17 +1048,7 @@ export default function AdminDashboard({
 
         {/* Sidebar Main Operations Navigation List */}
         <nav className={`flex-1 ${isSidebarCollapsed ? 'p-2 space-y-2' : 'p-3 space-y-1'} overflow-y-auto`}>
-          {[
-            { id: 'ANALYTICS', label: 'Dashboard & BI', am: 'ዳሽቦርድ', icon: BarChart3, badge: null },
-            { id: 'PRODUCTS', label: 'Listing Approvals', am: 'የምርት ማረጋገጫ', icon: Layers, badge: pendingProducts.length },
-            { id: 'MERCHANTS', label: 'Merchant Auditing', am: 'ነጋዴዎች ኦዲት', icon: Building2, badge: pendingKycMerchants.length + pendingPayoutsCount },
-            { id: 'ORDERS', label: 'Customer Orders', am: 'የደንበኞች ትዕዛዞች', icon: Receipt, badge: orders.length },
-            { id: 'COURIER', label: 'Courier Dispatch', am: 'የአሽከርካሪ ስምሪት', icon: Bike, badge: 'Live', href: '/courier' },
-            { id: 'CRM', label: 'Customer CRM', am: 'የደንበኞች ግንኙነት (CRM)', icon: UserCheck, badge: crmCustomers.length },
-            { id: 'PROMOTIONS', label: 'Platform Coupons', am: 'የቅናሽ ኩፖኖች', icon: Tag, badge: promoCodes.length },
-            { id: 'SEO_GEO', label: 'SEO & GEO Engine', am: 'ኤስ.ኢ.ኦ (SEO) እና AI Engine', icon: Globe, badge: '98%' },
-            { id: 'SECURITY', label: 'Infrastructure SEC', am: 'ደህንነት እና ምዝግብ', icon: Terminal, badge: null }
-          ].map((item) => {
+          {adminNavItems.map((item) => {
             const IconComponent = item.icon;
             const isActive = adminTab === item.id;
             const badgeValue = item.badge;
@@ -1003,7 +1076,7 @@ export default function AdminDashboard({
 
                     {/* Badge Pill for Collapsed View */}
                     {hasBadge && (
-                      <span className={`absolute -top-1 -right-1 text-[9px] font-mono font-black px-1.5 py-0.2 rounded-full border border-slate-900 shadow-2xs ${isActive ? 'bg-amber-400 text-slate-950' : 'bg-indigo-500 text-white'
+                      <span className={`absolute -top-1 -right-1 text-[11px] font-mono font-black px-1.5 py-0.2 rounded-full border border-slate-900 shadow-2xs ${isActive ? 'bg-amber-400 text-slate-950' : 'bg-indigo-500 text-white'
                         }`}>
                         {badgeValue}
                       </span>
@@ -1065,7 +1138,7 @@ export default function AdminDashboard({
         ) : (
           <div className="p-4 border-t border-slate-800 bg-slate-950/60 space-y-3">
             <div className="space-y-1.5">
-              <div className="flex justify-between items-center text-[9px] font-mono text-slate-500">
+              <div className="flex justify-between items-center text-[11px] font-mono text-slate-500">
                 <span>API LATENCY</span>
                 <span className="text-emerald-400 font-bold">24ms (Optimal)</span>
               </div>
@@ -1074,8 +1147,8 @@ export default function AdminDashboard({
               </div>
             </div>
             <div className="space-y-1">
-              <span className="text-[9px] text-slate-500 font-bold block uppercase tracking-widest font-sans">REGULATORY COMPLIANCE</span>
-              <p className="text-[9px] text-slate-600 leading-relaxed font-sans">Clearing complies with CBE, Awash, and EthioTelecom frameworks.</p>
+              <span className="text-[11px] text-slate-500 font-bold block uppercase tracking-widest font-sans">REGULATORY COMPLIANCE</span>
+              <p className="text-[11px] text-slate-600 leading-relaxed font-sans">Clearing complies with CBE, Awash, and EthioTelecom frameworks.</p>
             </div>
           </div>
         )}
@@ -1085,73 +1158,106 @@ export default function AdminDashboard({
       <main className="flex-1 flex flex-col min-w-0 bg-slate-50/50 dark:bg-zinc-950 overflow-y-auto">
 
         {/* Main Workspace Header */}
-        <header className="sticky top-0 z-30 h-16 border-b border-slate-200/80 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md px-6 flex items-center justify-between shrink-0 shadow-2xs">
+        <header className="sticky top-0 z-30 h-16 border-b border-slate-200/80 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0">
 
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
-              <h2 className="font-black text-sm tracking-tight text-slate-900 dark:text-zinc-100 uppercase font-sans">
-                Platform Governance Console
+          <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
+            <button
+              type="button"
+              onClick={() => setIsMobileNavOpen(true)}
+              className="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-slate-50 min-w-[40px] min-h-[40px] flex items-center justify-center cursor-pointer shrink-0"
+              aria-label="Open admin menu"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+            <div className="flex items-center gap-2 min-w-0">
+              <ShieldCheck className="w-5 h-5 text-[#0052FF] dark:text-blue-400 shrink-0" />
+              <h2 className="font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-zinc-100 truncate">
+                Admin Console
               </h2>
             </div>
             <span className="hidden md:inline-block w-px h-4 bg-slate-200 dark:bg-zinc-800" />
-            <div className="hidden lg:flex items-center gap-2 text-xs text-slate-500 dark:text-zinc-400">
+            <div className="hidden xl:flex items-center gap-2 text-xs text-slate-500 dark:text-zinc-400">
               <Clock className="w-3.5 h-3.5 text-slate-400" />
-              <span className="font-mono text-slate-700 dark:text-zinc-300 font-medium">
+              <span className="font-mono text-slate-700 dark:text-zinc-300 font-medium tabular-nums">
                 {currentTime.toLocaleTimeString(language === 'en' ? 'en-US' : 'am-ET')}
-                <span className="text-slate-400 dark:text-zinc-500 ml-1">EAT (UTC+3)</span>
+                <span className="text-slate-400 dark:text-zinc-500 ml-1">EAT</span>
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             {/* Courier Dispatch Link */}
             <Link
               to="/courier"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 border border-amber-300/80 dark:border-amber-800/80 font-bold text-xs rounded-xl shadow-2xs transition-all duration-200 cursor-pointer"
+              className="h-9 inline-flex items-center gap-1.5 px-3 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/80 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
               title="Open Addis Courier Dispatch Control Engine"
             >
-              <Bike className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-              <span className="hidden sm:inline">Courier Dispatch</span>
+              <Bike className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+              <span className="hidden sm:inline">Courier</span>
             </Link>
 
             {/* Offline & Sync Telemetry Button */}
             <SyncStatusButton />
 
             {/* SLA Badge Indicator */}
-            <div className="hidden sm:flex items-center gap-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/80 px-3 py-1.5 rounded-xl text-[11px] font-mono text-emerald-800 dark:text-emerald-300">
+            <div className="hidden md:flex h-9 items-center gap-2 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/80 px-3 rounded-xl text-xs font-medium text-emerald-800 dark:text-emerald-300">
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span>SLA: <strong>98.8% Optimal</strong></span>
+              <span>SLA: <strong className="font-mono">98.8%</strong></span>
             </div>
 
             {/* Global system export */}
             <button
+              type="button"
               onClick={handleDownloadPlatformPDF}
-              className="flex items-center gap-1.5 px-3 py-1.5 border border-slate-200 dark:border-zinc-700 hover:border-slate-400 dark:hover:border-zinc-500 bg-white dark:bg-zinc-800 text-slate-800 dark:text-zinc-100 font-semibold text-xs rounded-xl shadow-2xs transition-all duration-200 cursor-pointer"
+              className="h-9 inline-flex items-center gap-1.5 px-3 border border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-100 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
               title="Export Global GMV and Audit PDF Summary"
             >
-              <FileSpreadsheet className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-              <span className="hidden sm:inline">Export Audit</span>
+              <FileSpreadsheet className="w-4 h-4 text-[#0052FF] dark:text-blue-400 shrink-0" />
+              <span className="hidden sm:inline">Export PDF</span>
             </button>
 
             {/* Admin Logout button */}
             {onLogout && (
               <button
+                type="button"
                 onClick={onLogout}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 font-bold text-xs rounded-xl transition-all duration-200 cursor-pointer"
+                className="h-9 inline-flex items-center gap-1.5 px-3 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
                 title="Log Out Admin Session"
               >
-                <LogOut className="w-3.5 h-3.5" />
+                <LogOut className="w-4 h-4 shrink-0" />
                 <span className="hidden sm:inline">Log Out</span>
               </button>
             )}
           </div>
         </header>
 
+        {/* Mobile Quick Tab Bar */}
+        <div className="lg:hidden border-b border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-2 overflow-x-auto flex items-center gap-2 shrink-0">
+          {adminNavItems.filter((item) => !(item as any).href).map((item) => {
+            const IconComponent = item.icon;
+            const isActive = adminTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setAdminTab(item.id as any)}
+                className={`h-9 px-3 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer ${
+                  isActive
+                    ? 'bg-[#0052FF] text-white shadow-xs'
+                    : 'bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-zinc-700'
+                }`}
+              >
+                <IconComponent className="w-3.5 h-3.5 shrink-0" />
+                <span>{language === 'en' ? item.label : item.am}</span>
+              </button>
+            );
+          })}
+        </div>
+
         {/* Workspace Panels and Tabs */}
-        <div className="p-6 md:p-8 space-y-8 flex-1">
+        <div className="p-4 sm:p-6 lg:p-8 space-y-6 flex-1">
 
           {/* ======================================================== */}
           {/* TAB 1: ADVANCED BUSINESS INTELLIGENCE & METRICS WORKSPACE */}
@@ -1169,11 +1275,11 @@ export default function AdminDashboard({
                 </div>
                 <div className="flex gap-2">
                   <div className="px-3.5 py-2 bg-white/5 rounded-xl border border-white/10 text-center">
-                    <span className="text-[9px] text-zinc-400 block font-bold uppercase tracking-wider">Active Stores</span>
+                    <span className="text-[11px] text-zinc-400 block font-bold uppercase tracking-wider">Active Stores</span>
                     <span className="font-mono text-sm font-bold">{merchants.length}</span>
                   </div>
                   <div className="px-3.5 py-2 bg-white/5 rounded-xl border border-white/10 text-center">
-                    <span className="text-[9px] text-zinc-400 block font-bold uppercase tracking-wider">Online Guests</span>
+                    <span className="text-[11px] text-zinc-400 block font-bold uppercase tracking-wider">Online Guests</span>
                     <span className="font-mono text-sm font-bold text-emerald-400">1,240</span>
                   </div>
                 </div>
@@ -1255,13 +1361,13 @@ export default function AdminDashboard({
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
                 {/* 1. Area Chart of Platform Sales Progression */}
-                <div className="lg:col-span-2 bg-white border border-gray-150 rounded-2xl p-5 space-y-4 shadow-xs">
+                <div className="lg:col-span-2 bg-white border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-4 shadow-xs">
                   <div className="flex justify-between items-center border-b border-gray-100 pb-3">
                     <div>
                       <h4 className="font-extrabold text-xs text-zinc-900 uppercase tracking-wider">Platform Gross Merchandise Volume (GMV) Trend</h4>
                       <p className="text-[11px] text-gray-400">Total transaction volumes calculated dynamically from multidevice checkouts.</p>
                     </div>
-                    <span className="text-[9px] bg-indigo-50 text-indigo-600 font-bold border border-indigo-200 px-2 py-0.5 rounded uppercase font-mono">Live</span>
+                    <span className="text-[11px] bg-indigo-50 text-indigo-600 font-bold border border-indigo-200 px-2 py-0.5 rounded uppercase font-mono">Live</span>
                   </div>
 
                   <div className="h-64 pt-2">
@@ -1287,7 +1393,7 @@ export default function AdminDashboard({
                 </div>
 
                 {/* 2. Customer Acquisition Channels Breakdown */}
-                <div className="bg-white border border-gray-150 rounded-2xl p-5 space-y-4 shadow-xs">
+                <div className="bg-white border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-4 shadow-xs">
                   <div className="flex justify-between items-center border-b border-gray-100 pb-3">
                     <div>
                       <h4 className="font-extrabold text-xs text-zinc-900 uppercase tracking-wider">Fulfillment Channel Sales</h4>
@@ -1339,7 +1445,7 @@ export default function AdminDashboard({
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
                 {/* Product Categories Listing Density */}
-                <div className="bg-white border border-gray-150 rounded-2xl p-5 space-y-4 shadow-xs">
+                <div className="bg-white border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-4 shadow-xs">
                   <h4 className="font-extrabold text-xs text-zinc-900 uppercase tracking-wider border-b border-gray-100 pb-3">
                     Active Catalog Category Distributions
                   </h4>
@@ -1365,7 +1471,7 @@ export default function AdminDashboard({
                 </div>
 
                 {/* Conversion Funnel Simulation Card */}
-                <div className="bg-white border border-gray-150 rounded-2xl p-5 space-y-4 shadow-xs">
+                <div className="bg-white border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-4 shadow-xs">
                   <div className="flex justify-between items-center border-b border-gray-100 pb-3">
                     <h4 className="font-extrabold text-xs text-zinc-900 uppercase tracking-wider">Order Funnel Conversion Telemetry</h4>
                     <span className="text-xs font-mono font-extrabold text-indigo-600">Avg. Rate: 4.2%</span>
@@ -1383,7 +1489,7 @@ export default function AdminDashboard({
                           <span className="font-medium">{step.label}</span>
                           <span className="font-mono font-bold text-black">{step.value} ({step.pct}%)</span>
                         </div>
-                        <div className="w-full h-2.5 bg-gray-100 border border-gray-150 rounded-full overflow-hidden">
+                        <div className="w-full h-2.5 bg-gray-100 border border-slate-200 dark:border-zinc-800 rounded-full overflow-hidden">
                           <div
                             className={`h-full ${step.color} rounded-full transition-all duration-500`}
                             style={{ width: `${step.pct}%` }}
@@ -1405,7 +1511,7 @@ export default function AdminDashboard({
           {adminTab === 'PRODUCTS' && (
             <div className="space-y-6 animate-in fade-in duration-300">
 
-              <div className="bg-white border border-gray-150 rounded-2xl p-5 shadow-xs space-y-4">
+              <div className="bg-white border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 shadow-xs space-y-4">
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-gray-100 pb-4">
                   <div>
                     <h3 className="font-extrabold text-sm text-zinc-900 uppercase tracking-wider">Catalog Compliance & Inspection</h3>
@@ -1413,7 +1519,7 @@ export default function AdminDashboard({
                   </div>
 
                   {/* Category and Query filter options */}
-                  <div className="flex flex-wrap items-center gap-1.5 bg-gray-55/10 p-1.5 rounded-xl border border-gray-200/40">
+                  <div className="flex flex-wrap items-center gap-1.5 bg-slate-100/80 dark:bg-zinc-800/60 p-1.5 rounded-xl border border-gray-200/40">
                     {[
                       { id: 'ALL', label: 'All Items' },
                       { id: 'PENDING', label: 'Pending' },
@@ -1482,11 +1588,11 @@ export default function AdminDashboard({
                   .map((p) => {
                     const seoScore = calculateProductSeoScore(p);
                     return (
-                      <div key={p.id} className="bg-white border border-gray-150 rounded-2xl p-5 shadow-xs hover:border-indigo-400 transition-colors flex flex-col md:flex-row gap-5">
+                      <div key={p.id} className="bg-white border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 shadow-xs hover:border-indigo-400 transition-colors flex flex-col md:flex-row gap-5">
 
                         <div className="w-24 h-24 md:w-32 md:h-32 rounded-xl overflow-hidden border border-gray-100 shrink-0 bg-gray-50 flex items-center justify-center relative">
                           <img src={p.image} alt="" className="w-full h-full object-cover" />
-                          <span className={`absolute top-2 left-2 px-2 py-0.5 rounded-full text-[8px] font-bold font-mono ${p.status === 'PENDING_APPROVAL' ? 'bg-amber-100 text-amber-700' : p.status === 'APPROVED' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'
+                          <span className={`absolute top-2 left-2 px-2 py-0.5 rounded-full text-[11px] font-bold font-mono ${p.status === 'PENDING_APPROVAL' ? 'bg-amber-100 text-amber-700' : p.status === 'APPROVED' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'
                             }`}>
                             {p.status}
                           </span>
@@ -1495,20 +1601,20 @@ export default function AdminDashboard({
                         <div className="flex-1 space-y-3.5">
                           <div className="space-y-1">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="bg-zinc-100 text-zinc-800 text-[9px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">
+                              <span className="bg-zinc-100 text-zinc-800 text-[11px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">
                                 Store: {p.merchantName}
                               </span>
-                              <span className="bg-zinc-100 text-zinc-800 text-[9px] font-bold px-2 py-0.5 rounded uppercase tracking-wider font-mono">
+                              <span className="bg-zinc-100 text-zinc-800 text-[11px] font-bold px-2 py-0.5 rounded uppercase tracking-wider font-mono">
                                 Brand: {p.brand}
                               </span>
-                              <span className="bg-indigo-50 text-indigo-600 text-[9px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">
+                              <span className="bg-indigo-50 text-indigo-600 text-[11px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">
                                 Category: {p.category}
                               </span>
 
                               {/* SEO Score Indicator Badge */}
                               <div className="flex items-center gap-1.5">
                                 <div
-                                  className={`flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[9px] font-mono font-bold border transition-all ${seoScore.score >= 80
+                                  className={`flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border transition-all ${seoScore.score >= 80
                                       ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
                                       : seoScore.score >= 65
                                         ? 'bg-amber-50 text-amber-800 border-amber-300'
@@ -1518,13 +1624,13 @@ export default function AdminDashboard({
                                 >
                                   <Sparkles className="w-3 h-3 text-current shrink-0" />
                                   <span>SEO SCORE: {seoScore.score}%</span>
-                                  <span className="font-extrabold px-1 rounded bg-black/10 text-[9px]">{seoScore.grade}</span>
+                                  <span className="font-extrabold px-1 rounded bg-black/10 text-[11px]">{seoScore.grade}</span>
                                 </div>
 
                                 <button
                                   onClick={() => handleTriggerQuickFix(p)}
                                   disabled={quickFixLoadingId === p.id}
-                                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9px] font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600 text-white shadow-2xs hover:from-indigo-500 hover:to-violet-500 transition-all cursor-pointer disabled:opacity-50 active:scale-95"
+                                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600 text-white shadow-2xs hover:from-indigo-500 hover:to-violet-500 transition-all cursor-pointer disabled:opacity-50 active:scale-95"
                                   title="Auto-optimize descriptions, Amharic translations & search tags with Gemini AI"
                                 >
                                   {quickFixLoadingId === p.id ? (
@@ -1548,11 +1654,11 @@ export default function AdminDashboard({
                           {/* Dual Language compliance inspector */}
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                             <div className="p-3 bg-gray-50/50 rounded-xl border border-gray-100/60 leading-relaxed">
-                              <strong className="text-[9px] text-gray-400 uppercase font-bold block mb-1">English Catalog Copy</strong>
+                              <strong className="text-[11px] text-gray-400 uppercase font-bold block mb-1">English Catalog Copy</strong>
                               <p className="text-zinc-700 text-[11px]">{p.descriptionEn}</p>
                             </div>
                             <div className="p-3 bg-gray-50/50 rounded-xl border border-gray-100/60 leading-relaxed">
-                              <strong className="text-[9px] text-gray-400 uppercase font-bold block mb-1">Amharic translation Check</strong>
+                              <strong className="text-[11px] text-gray-400 uppercase font-bold block mb-1">Amharic translation Check</strong>
                               <p className="text-zinc-700 text-[11px]">{p.descriptionAm}</p>
                             </div>
                           </div>
@@ -1575,7 +1681,7 @@ export default function AdminDashboard({
                                 <button
                                   onClick={() => handleTriggerQuickFix(p)}
                                   disabled={quickFixLoadingId === p.id}
-                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[9px] font-extrabold bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600 text-white shadow-xs hover:from-indigo-500 hover:to-violet-500 transition-all cursor-pointer disabled:opacity-50 active:scale-95"
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600 text-white shadow-xs hover:from-indigo-500 hover:to-violet-500 transition-all cursor-pointer disabled:opacity-50 active:scale-95"
                                 >
                                   {quickFixLoadingId === p.id ? (
                                     <>
@@ -1609,7 +1715,7 @@ export default function AdminDashboard({
                                 {seoScore.breakdown.descriptions.pass ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" /> : <AlertCircle className="w-3.5 h-3.5 text-rose-600 shrink-0 mt-0.5" />}
                                 <div>
                                   <span className="font-bold block">Descriptions ({seoScore.breakdown.descriptions.score}/{seoScore.breakdown.descriptions.max})</span>
-                                  <span className="text-[9px] opacity-80 leading-tight block">{seoScore.breakdown.descriptions.detail}</span>
+                                  <span className="text-[11px] opacity-80 leading-tight block">{seoScore.breakdown.descriptions.detail}</span>
                                 </div>
                               </div>
 
@@ -1619,7 +1725,7 @@ export default function AdminDashboard({
                                 {seoScore.breakdown.image.pass ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" /> : <AlertCircle className="w-3.5 h-3.5 text-rose-600 shrink-0 mt-0.5" />}
                                 <div>
                                   <span className="font-bold block">Clear Image ({seoScore.breakdown.image.score}/{seoScore.breakdown.image.max})</span>
-                                  <span className="text-[9px] opacity-80 leading-tight block">{seoScore.breakdown.image.detail}</span>
+                                  <span className="text-[11px] opacity-80 leading-tight block">{seoScore.breakdown.image.detail}</span>
                                 </div>
                               </div>
 
@@ -1629,7 +1735,7 @@ export default function AdminDashboard({
                                 {seoScore.breakdown.keywords.pass ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" /> : <AlertCircle className="w-3.5 h-3.5 text-rose-600 shrink-0 mt-0.5" />}
                                 <div>
                                   <span className="font-bold block">SEO Keywords ({seoScore.breakdown.keywords.score}/{seoScore.breakdown.keywords.max})</span>
-                                  <span className="text-[9px] opacity-80 leading-tight block">{seoScore.breakdown.keywords.detail}</span>
+                                  <span className="text-[11px] opacity-80 leading-tight block">{seoScore.breakdown.keywords.detail}</span>
                                 </div>
                               </div>
 
@@ -1639,13 +1745,13 @@ export default function AdminDashboard({
                                 {seoScore.breakdown.skus.pass ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" /> : <AlertCircle className="w-3.5 h-3.5 text-rose-600 shrink-0 mt-0.5" />}
                                 <div>
                                   <span className="font-bold block">Unique SKUs ({seoScore.breakdown.skus.score}/{seoScore.breakdown.skus.max})</span>
-                                  <span className="text-[9px] opacity-80 leading-tight block">{seoScore.breakdown.skus.detail}</span>
+                                  <span className="text-[11px] opacity-80 leading-tight block">{seoScore.breakdown.skus.detail}</span>
                                 </div>
                               </div>
                             </div>
 
                             {seoScore.tips.length > 0 && (
-                              <div className="text-[9px] text-amber-800 bg-amber-50/80 p-2 rounded-lg border border-amber-200/80 flex items-center gap-1.5">
+                              <div className="text-[11px] text-amber-800 bg-amber-50/80 p-2 rounded-lg border border-amber-200/80 flex items-center gap-1.5">
                                 <AlertTriangle className="w-3 h-3 text-amber-600 shrink-0" />
                                 <span><strong>Actionable SEO Recommendations:</strong> {seoScore.tips.join(' • ')}</span>
                               </div>
@@ -1655,10 +1761,10 @@ export default function AdminDashboard({
                           {/* SKUs and financial numbers */}
                           <div className="flex flex-wrap items-center justify-between gap-4 text-[10px] bg-zinc-50 p-3 rounded-xl border border-zinc-200/50 font-mono text-zinc-700">
                             <div className="flex flex-wrap gap-4">
-                              <p><strong className="font-sans text-gray-450 uppercase text-[9px] font-bold block">Base Price</strong> {p.price.toLocaleString()} ETB</p>
-                              <p><strong className="font-sans text-gray-450 uppercase text-[9px] font-bold block">Low Threshold</strong> {p.lowStockThreshold} Units</p>
+                              <p><strong className="font-sans text-gray-450 uppercase text-[11px] font-bold block">Base Price</strong> {p.price.toLocaleString()} ETB</p>
+                              <p><strong className="font-sans text-gray-450 uppercase text-[11px] font-bold block">Low Threshold</strong> {p.lowStockThreshold} Units</p>
                               <p>
-                                <strong className="font-sans text-gray-450 uppercase text-[9px] font-bold block">SKU & On Hand Quantity</strong>
+                                <strong className="font-sans text-gray-450 uppercase text-[11px] font-bold block">SKU & On Hand Quantity</strong>
                                 {p.variants.map(v => `${v.sku} (${v.onHand} pcs)`).join(', ')}
                               </p>
                             </div>
@@ -1677,7 +1783,7 @@ export default function AdminDashboard({
                                   }, targetMerchant?.phone, language);
                                   showToast(`Dispatched WhatsApp low stock alert to store ${p.merchantName}`, 'info');
                                 }}
-                                className="text-[9px] font-black bg-[#25D366] hover:bg-[#20bd5a] text-white px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-xs transition-all cursor-pointer shrink-0 font-sans"
+                                className="text-[11px] font-black bg-[#25D366] hover:bg-[#20bd5a] text-white px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-xs transition-all cursor-pointer shrink-0 font-sans"
                                 title="Send WhatsApp Low Stock Warning to Merchant"
                               >
                                 <MessageCircle className="w-3.5 h-3.5 fill-current shrink-0" />
@@ -1774,7 +1880,7 @@ export default function AdminDashboard({
               {/* Rejection Comments Dialog slide-over/modal */}
               {rejectionProductId && (
                 <div className="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center z-50 p-4">
-                  <div className="bg-white rounded-2xl border border-gray-150 p-6 max-w-md w-full space-y-4 shadow-2xl animate-in zoom-in duration-150">
+                  <div className="bg-white rounded-2xl border border-slate-200 dark:border-zinc-800 p-6 max-w-md w-full space-y-4 shadow-2xl animate-in zoom-in duration-150">
                     <div className="flex items-start gap-3">
                       <AlertTriangle className="w-6 h-6 text-red-600 shrink-0" />
                       <div>
@@ -1785,7 +1891,7 @@ export default function AdminDashboard({
 
                     <div className="space-y-3 pt-2">
                       <div className="space-y-1">
-                        <label className="text-[9px] text-gray-400 font-bold uppercase block">Standard Rejection Rule Code</label>
+                        <label className="text-[11px] text-gray-400 font-bold uppercase block">Standard Rejection Rule Code</label>
                         <select
                           value={rejectionReason}
                           onChange={(e) => setRejectionReason(e.target.value)}
@@ -1800,7 +1906,7 @@ export default function AdminDashboard({
                       </div>
 
                       <div className="space-y-1">
-                        <label className="text-[9px] text-gray-400 font-bold uppercase block">Administrative Feedback Notes (Optional)</label>
+                        <label className="text-[11px] text-gray-400 font-bold uppercase block">Administrative Feedback Notes (Optional)</label>
                         <textarea
                           placeholder="Provide specific notes so that the merchant can fix this catalog item quickly..."
                           value={rejectionCustomText}
@@ -1840,7 +1946,7 @@ export default function AdminDashboard({
           {adminTab === 'MERCHANTS' && (
             <div className="space-y-6 animate-in fade-in duration-300">
 
-              <div className="bg-white border border-gray-150 rounded-2xl p-5 shadow-xs space-y-4">
+              <div className="bg-white border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 shadow-xs space-y-4">
                 <div className="border-b border-gray-100 pb-3">
                   <h3 className="font-extrabold text-sm text-zinc-900 uppercase tracking-wider">Merchant CRM & License Verification Console</h3>
                   <p className="text-xs text-gray-400 mt-1">Audit onboarding businesses, verify regulatory business licenses, and clear secure bank payouts through simulated APIs.</p>
@@ -1873,16 +1979,16 @@ export default function AdminDashboard({
                   .map((m) => {
                     const isKycPending = m.kycStatus === 'PENDING_VERIFICATION';
                     return (
-                      <div key={m.id} className="bg-white border border-gray-150 rounded-2xl p-5 shadow-xs flex flex-col lg:flex-row justify-between gap-5">
+                      <div key={m.id} className="bg-white border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 shadow-xs flex flex-col lg:flex-row justify-between gap-5">
 
                         <div className="space-y-3.5 flex-1">
                           <div className="flex items-center gap-3">
                             <h4 className="font-extrabold text-sm text-zinc-900">{m.storeName}</h4>
-                            <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-mono font-bold border ${m.status === 'ACTIVE' ? 'bg-zinc-100 border-zinc-200 text-zinc-900' : 'bg-red-50 border-red-200 text-red-600'
+                            <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border ${m.status === 'ACTIVE' ? 'bg-zinc-100 border-zinc-200 text-zinc-900' : 'bg-red-50 border-red-200 text-red-600'
                               }`}>
                               STATUS: {m.status}
                             </span>
-                            <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-mono font-bold border ${m.kycStatus === 'APPROVED' ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-amber-50 border-amber-200 text-amber-700'
+                            <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border ${m.kycStatus === 'APPROVED' ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-amber-50 border-amber-200 text-amber-700'
                               }`}>
                               KYC: {m.kycStatus}
                             </span>
@@ -1890,12 +1996,12 @@ export default function AdminDashboard({
 
                           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-sans text-zinc-600">
                             <div>
-                              <strong className="text-[9px] uppercase tracking-wider text-gray-400 block mb-0.5">Primary Contact</strong>
+                              <strong className="text-[11px] uppercase tracking-wider text-gray-400 block mb-0.5">Primary Contact</strong>
                               <p className="text-zinc-800 font-semibold">{m.ownerName}</p>
                               <p>{m.email} • {m.phone}</p>
                             </div>
                             <div>
-                              <strong className="text-[9px] uppercase tracking-wider text-gray-400 block mb-0.5">Verification & Compliance</strong>
+                              <strong className="text-[11px] uppercase tracking-wider text-gray-400 block mb-0.5">Verification & Compliance</strong>
                               <p className="text-zinc-800">TIN Checked: <span className="font-mono bg-zinc-100 px-1 py-0.2 rounded text-[10px] text-zinc-700 font-bold">TIN-482019438</span></p>
                               {m.kycDocument && (
                                 <button
@@ -1907,9 +2013,9 @@ export default function AdminDashboard({
                               )}
                             </div>
                             <div>
-                              <strong className="text-[9px] uppercase tracking-wider text-gray-400 block mb-0.5">Clearing Account balance</strong>
+                              <strong className="text-[11px] uppercase tracking-wider text-gray-400 block mb-0.5">Clearing Account balance</strong>
                               <p className="text-black font-extrabold font-mono text-sm mt-0.5">{m.balance.toLocaleString()} ETB</p>
-                              <span className="text-[9px] text-gray-400">Available for subsequent payout withdrawals</span>
+                              <span className="text-[11px] text-gray-400">Available for subsequent payout withdrawals</span>
                             </div>
                           </div>
                         </div>
@@ -1958,7 +2064,7 @@ export default function AdminDashboard({
               </div>
 
               {/* Platform Escrow bank withdrawals settlement ledger (CBE Clearance) */}
-              <div className="bg-white border border-gray-150 rounded-2xl p-5 shadow-xs space-y-4">
+              <div className="bg-white border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 shadow-xs space-y-4">
                 <div className="border-b border-gray-100 pb-3">
                   <h4 className="font-extrabold text-xs text-zinc-900 uppercase tracking-wider flex items-center gap-2">
                     <DollarSign className="w-4 h-4 text-indigo-600" />
@@ -1973,23 +2079,23 @@ export default function AdminDashboard({
                   )
                     .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
                     .map((payout) => (
-                      <div key={payout.id} className="border border-gray-150 p-4 rounded-xl hover:border-gray-300 transition-colors bg-zinc-50/20 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                      <div key={payout.id} className="border border-slate-200 dark:border-zinc-800 p-4 rounded-xl hover:border-gray-300 transition-colors bg-zinc-50/20 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="bg-zinc-900 text-white font-mono text-[9px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">
+                            <span className="bg-zinc-900 text-white font-mono text-[11px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">
                               {payout.bankName}
                             </span>
                             <span className="text-xs font-bold text-gray-900">
                               {payout.amount.toLocaleString()} ETB
                             </span>
-                            <span className={`px-2 py-0.2 rounded text-[8px] font-mono font-bold ${payout.status === 'COMPLETED' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : payout.status === 'FAILED' ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-700 border border-amber-200'
+                            <span className={`px-2 py-0.2 rounded text-[11px] font-mono font-bold ${payout.status === 'COMPLETED' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : payout.status === 'FAILED' ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-700 border border-amber-200'
                               }`}>
                               {payout.status}
                             </span>
                           </div>
                           <div className="text-[10px] text-gray-500 mt-1.5 space-y-0.5">
                             <p><strong>Merchant Store:</strong> {payout.storeName} • <strong>Routing Account Number:</strong> <span className="font-mono text-zinc-900 font-bold">{payout.accountNumber}</span></p>
-                            <p className="text-[9px] text-gray-400">Created: {new Date(payout.createdAt).toLocaleString(language === 'en' ? 'en-US' : 'am-ET')}</p>
+                            <p className="text-[11px] text-gray-400">Created: {new Date(payout.createdAt).toLocaleString(language === 'en' ? 'en-US' : 'am-ET')}</p>
                           </div>
                         </div>
 
@@ -2023,7 +2129,7 @@ export default function AdminDashboard({
                     ))}
 
                   {merchants.flatMap(m => m.payouts).length === 0 && (
-                    <div className="py-12 text-center border border-dashed border-gray-150 rounded-2xl bg-zinc-50/10">
+                    <div className="py-12 text-center border border-dashed border-slate-200 dark:border-zinc-800 rounded-2xl bg-zinc-50/10">
                       <CheckCircle className="w-6 h-6 text-zinc-300 mx-auto mb-2" />
                       <p className="text-xs text-gray-500 font-bold uppercase tracking-wider">Clearance Ledger Empty</p>
                       <p className="text-[10px] text-gray-400 mt-0.5">There are no outstanding escrow payout requests registered on CBE clearance channels.</p>
@@ -2035,7 +2141,7 @@ export default function AdminDashboard({
               {/* Detailed Visual Certificate Inspect modal */}
               {selectedKycMerchant && (
                 <div className="fixed inset-0 bg-black/70 backdrop-blur-xs flex items-center justify-center z-50 p-4">
-                  <div className="bg-white rounded-2xl border border-gray-150 p-6 max-w-lg w-full space-y-4 shadow-2xl animate-in zoom-in duration-150 relative">
+                  <div className="bg-white rounded-2xl border border-slate-200 dark:border-zinc-800 p-6 max-w-lg w-full space-y-4 shadow-2xl animate-in zoom-in duration-150 relative">
 
                     <button
                       onClick={() => setSelectedKycMerchant(null)}
@@ -2061,38 +2167,38 @@ export default function AdminDashboard({
 
                       <div className="text-center border-b border-amber-600/30 pb-2.5">
                         <span className="text-[10px] font-extrabold text-amber-800 uppercase tracking-widest block">FEDERAL DEMOCRATIC REPUBLIC OF ETHIOPIA</span>
-                        <span className="text-[9px] font-bold text-gray-500 block uppercase mt-0.5">MINISTRY OF TRADE & INDUSTRY</span>
+                        <span className="text-[11px] font-bold text-gray-500 block uppercase mt-0.5">MINISTRY OF TRADE & INDUSTRY</span>
                         <span className="text-xs font-black text-amber-950 block mt-1.5 uppercase tracking-wide">COMMERCIAL TRADE LICENSE CERTIFICATE</span>
                       </div>
 
                       <div className="grid grid-cols-2 gap-3.5 text-[10px] text-zinc-800 font-sans leading-relaxed">
                         <div>
-                          <span className="text-gray-450 block uppercase text-[8px] font-bold">Registered Store Name</span>
+                          <span className="text-gray-450 block uppercase text-[11px] font-bold">Registered Store Name</span>
                           <strong className="text-zinc-900 uppercase text-[11px]">{selectedKycMerchant.storeName}</strong>
                         </div>
                         <div>
-                          <span className="text-gray-450 block uppercase text-[8px] font-bold">Primary Legal Signatory</span>
+                          <span className="text-gray-450 block uppercase text-[11px] font-bold">Primary Legal Signatory</span>
                           <strong className="text-zinc-900">{selectedKycMerchant.ownerName}</strong>
                         </div>
                         <div>
-                          <span className="text-gray-450 block uppercase text-[8px] font-bold">TIN (Taxpayer Identification No.)</span>
+                          <span className="text-gray-450 block uppercase text-[11px] font-bold">TIN (Taxpayer Identification No.)</span>
                           <strong className="text-zinc-900 font-mono text-[10.5px]">TIN-482019438</strong>
                         </div>
                         <div>
-                          <span className="text-gray-450 block uppercase text-[8px] font-bold">Registration Timestamp</span>
+                          <span className="text-gray-450 block uppercase text-[11px] font-bold">Registration Timestamp</span>
                           <strong className="text-zinc-900 font-mono">2026-07-19 (verified)</strong>
                         </div>
                         <div>
-                          <span className="text-gray-450 block uppercase text-[8px] font-bold">License Class & Category</span>
+                          <span className="text-gray-450 block uppercase text-[11px] font-bold">License Class & Category</span>
                           <strong className="text-zinc-900 uppercase">E-Commerce Retailing</strong>
                         </div>
                         <div>
-                          <span className="text-gray-450 block uppercase text-[8px] font-bold">Filing Registry Reference</span>
+                          <span className="text-gray-450 block uppercase text-[11px] font-bold">Filing Registry Reference</span>
                           <strong className="text-zinc-900 font-mono">{selectedKycMerchant.kycDocument}</strong>
                         </div>
                       </div>
 
-                      <div className="border-t border-amber-600/20 pt-2.5 flex justify-between items-center text-[8px] text-gray-400 font-bold uppercase tracking-wider font-mono">
+                      <div className="border-t border-amber-600/20 pt-2.5 flex justify-between items-center text-[11px] text-gray-400 font-bold uppercase tracking-wider font-mono">
                         <span>Status: STANDING_VALID</span>
                         <span className="text-amber-700">FEDERAL SEAL CONFIRMED</span>
                       </div>
@@ -2132,7 +2238,7 @@ export default function AdminDashboard({
           {adminTab === 'ORDERS' && (
             <div className="space-y-6 animate-in fade-in duration-300">
 
-              <div className="bg-white border border-gray-150 rounded-2xl p-5 shadow-xs space-y-4">
+              <div className="bg-white border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 shadow-xs space-y-4">
                 <div className="border-b border-gray-100 pb-3">
                   <h3 className="font-extrabold text-sm text-zinc-900 uppercase tracking-wider">Marketplace Customer Orders Registry</h3>
                   <p className="text-xs text-gray-400 mt-1">Audit complete buyer activities, check delivery fulfillment states, and track integrated payment gateways.</p>
@@ -2164,14 +2270,14 @@ export default function AdminDashboard({
                     );
                   })
                   .map((order) => (
-                    <div key={order.id} className="bg-white border border-gray-150 rounded-2xl p-5 shadow-xs hover:border-indigo-400 transition-colors space-y-4">
+                    <div key={order.id} className="bg-white border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 shadow-xs hover:border-indigo-400 transition-colors space-y-4">
 
                       {/* Top Row summary */}
                       <div className="flex flex-col md:flex-row justify-between gap-4 border-b border-gray-100 pb-3 text-xs">
                         <div className="space-y-0.5">
                           <div className="flex items-center gap-2">
                             <span className="font-extrabold text-zinc-900">Order #{order.id}</span>
-                            <span className={`px-2 py-0.2 rounded text-[8px] font-mono font-bold uppercase border ${order.status === 'DELIVERED' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : order.status === 'CANCELLED' || order.status === 'REFUNDED' ? 'bg-red-50 text-red-650' : 'bg-amber-50 text-amber-700 border-amber-200'
+                            <span className={`px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold uppercase border ${order.status === 'DELIVERED' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : order.status === 'CANCELLED' || order.status === 'REFUNDED' ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-amber-50 text-amber-700 border-amber-200'
                               }`}>
                               {order.status}
                             </span>
@@ -2180,10 +2286,10 @@ export default function AdminDashboard({
                         </div>
 
                         <div className="flex items-center gap-2 font-mono">
-                          <span className="bg-zinc-100 text-zinc-800 text-[9px] font-bold px-2 py-0.5 rounded tracking-wider uppercase">
+                          <span className="bg-zinc-100 text-zinc-800 text-[11px] font-bold px-2 py-0.5 rounded tracking-wider uppercase">
                             CHANNEL: {order.channel}
                           </span>
-                          <span className="bg-zinc-100 text-zinc-800 text-[9px] font-bold px-2 py-0.5 rounded tracking-wider uppercase">
+                          <span className="bg-zinc-100 text-zinc-800 text-[11px] font-bold px-2 py-0.5 rounded tracking-wider uppercase">
                             METHOD: {order.paymentMethod}
                           </span>
                           <span className="text-zinc-900 font-extrabold text-sm">{order.total.toLocaleString()} ETB</span>
@@ -2193,16 +2299,16 @@ export default function AdminDashboard({
                       {/* Customer and address metrics */}
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                         <div>
-                          <strong className="text-[9px] uppercase tracking-wider text-gray-400 block mb-0.5">Recipient Customer</strong>
+                          <strong className="text-[11px] uppercase tracking-wider text-gray-400 block mb-0.5">Recipient Customer</strong>
                           <p className="text-zinc-800 font-semibold">{order.customerName}</p>
                           <p className="text-zinc-500">{order.customerPhone}</p>
                         </div>
                         <div>
-                          <strong className="text-[9px] uppercase tracking-wider text-gray-400 block mb-0.5">Fulfillment Delivery Address</strong>
+                          <strong className="text-[11px] uppercase tracking-wider text-gray-400 block mb-0.5">Fulfillment Delivery Address</strong>
                           <p className="text-zinc-700 leading-relaxed">{order.shippingAddress}</p>
                         </div>
                         <div>
-                          <strong className="text-[9px] uppercase tracking-wider text-gray-400 block mb-0.5">Payment & Receipt Verification</strong>
+                          <strong className="text-[11px] uppercase tracking-wider text-gray-400 block mb-0.5">Payment & Receipt Verification</strong>
                           <div className="flex items-center gap-1.5 flex-wrap">
                             <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${order.paymentMethod === 'COD'
                                 ? 'bg-amber-100 text-amber-800 border border-amber-200'
@@ -2244,7 +2350,7 @@ export default function AdminDashboard({
 
                       {/* Content breakdown */}
                       <div className="p-3 bg-zinc-50/50 rounded-xl border border-zinc-200/40 text-xs">
-                        <strong className="text-[9px] uppercase tracking-wider text-gray-400 block mb-1.5">Itemized Checkout List</strong>
+                        <strong className="text-[11px] uppercase tracking-wider text-gray-400 block mb-1.5">Itemized Checkout List</strong>
                         <div className="space-y-1.5">
                           {order.items.map((item, index) => (
                             <div key={index} className="flex justify-between items-center text-zinc-700">
@@ -2328,7 +2434,7 @@ export default function AdminDashboard({
                                         trackingNotes: draft.notes.trim() || undefined,
                                       });
                                     }}
-                                    className="flex-1 px-2.5 py-1.5 rounded-lg text-[10px] font-extrabold uppercase tracking-wider bg-[#0052FF] hover:bg-blue-600 text-white shadow-xs cursor-pointer disabled:opacity-40"
+                                    className="flex-1 h-8 px-3 rounded-lg text-xs font-semibold bg-[#0052FF] hover:bg-blue-600 text-white shadow-xs cursor-pointer disabled:opacity-40 transition-colors"
                                   >
                                     Assign &amp; Notify
                                   </button>
@@ -2343,7 +2449,7 @@ export default function AdminDashboard({
                                         trackingNotes: draft.notes.trim() || undefined,
                                       });
                                     }}
-                                    className="px-2.5 py-1.5 rounded-lg text-[10px] font-extrabold uppercase tracking-wider bg-indigo-600 hover:bg-indigo-500 text-white shadow-xs cursor-pointer disabled:opacity-40"
+                                    className="h-8 px-3 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 dark:bg-zinc-100 dark:hover:bg-white dark:text-slate-900 text-white shadow-xs cursor-pointer disabled:opacity-40 transition-colors"
                                   >
                                     Ship
                                   </button>
@@ -2356,26 +2462,26 @@ export default function AdminDashboard({
 
                       {/* Status Update & Telegram Alert Action Bar */}
                       {onUpdateOrderStatus && (
-                        <div className="pt-2 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-xs">
-                          <div className="flex items-center gap-2">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1">
-                              <span className="text-sky-500">📲</span> Telegram Shipping Alerts:
+                        <div className="pt-3 border-t border-slate-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-xs font-semibold text-slate-500 dark:text-zinc-400 flex items-center gap-1">
+                              <span>Order Status:</span>
                             </span>
                             {order.status === 'PENDING_VERIFICATION' && (
                               <div className="flex items-center gap-1.5">
                                 <button
                                   type="button"
                                   onClick={() => onUpdateOrderStatus(order.id, 'PAID')}
-                                  className="px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase tracking-wider bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs cursor-pointer flex items-center gap-1"
+                                  className="h-8 px-3 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs cursor-pointer flex items-center gap-1 transition-colors"
                                 >
-                                  <span>✓ Verify &amp; Approve Slip</span>
+                                  <span>Verify &amp; Approve Slip</span>
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => onUpdateOrderStatus(order.id, 'CANCELLED')}
-                                  className="px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase tracking-wider bg-rose-600 hover:bg-rose-500 text-white shadow-xs cursor-pointer flex items-center gap-1"
+                                  className="h-8 px-3 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white shadow-xs cursor-pointer flex items-center gap-1 transition-colors"
                                 >
-                                  <span>✕ Reject Slip</span>
+                                  <span>Reject Slip</span>
                                 </button>
                               </div>
                             )}
@@ -2383,9 +2489,9 @@ export default function AdminDashboard({
                               <button
                                 type="button"
                                 onClick={() => onUpdateOrderStatus(order.id, 'PROCESSING')}
-                                className="px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase tracking-wider bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs cursor-pointer flex items-center gap-1"
+                                className="h-8 px-3 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs cursor-pointer flex items-center gap-1 transition-colors"
                               >
-                                <span>✓ Approve Payment</span>
+                                <span>Approve Payment</span>
                               </button>
                             )}
                           </div>
@@ -2394,12 +2500,12 @@ export default function AdminDashboard({
                                 <button
                                   key={st}
                                   onClick={() => onUpdateOrderStatus(order.id, st)}
-                                  className={`px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer ${order.status === st
-                                      ? 'bg-sky-500 text-white shadow-xs'
-                                      : 'bg-gray-100 hover:bg-sky-50 dark:bg-zinc-800 text-gray-700 dark:text-zinc-300 hover:text-sky-600'
+                                  className={`h-8 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${order.status === st
+                                      ? 'bg-[#0052FF] text-white shadow-xs'
+                                      : 'bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 dark:hover:bg-zinc-700'
                                     }`}
                                 >
-                                  {st}
+                                  {st.replace(/_/g, ' ')}
                                 </button>
                               ))}
                           </div>
@@ -2459,7 +2565,7 @@ export default function AdminDashboard({
                     <h3 className="text-lg font-extrabold tracking-tight">
                       {language === 'en' ? 'Customer Relationship Management (CRM)' : 'የደንበኞች ግንኙነት ማእከል (CRM)'}
                     </h3>
-                    <span className="bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 text-[9px] font-mono font-bold px-2 py-0.5 rounded-full uppercase">
+                    <span className="bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 text-[11px] font-mono font-bold px-2 py-0.5 rounded-full uppercase">
                       ENTERPRISE CRM v2.4
                     </span>
                   </div>
@@ -2496,7 +2602,7 @@ export default function AdminDashboard({
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
 
                 {/* Metric 1 */}
-                <div className="bg-white p-5 rounded-2xl border border-gray-150 shadow-xs space-y-3">
+                <div className="bg-white p-5 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-xs space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">
                       {language === 'en' ? 'Total Customers' : 'ጠቅላላ ደንበኞች'}
@@ -2515,7 +2621,7 @@ export default function AdminDashboard({
                 </div>
 
                 {/* Metric 2 */}
-                <div className="bg-white p-5 rounded-2xl border border-gray-150 shadow-xs space-y-3">
+                <div className="bg-white p-5 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-xs space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">
                       {language === 'en' ? 'VIP & Gold Loyalty' : 'የቪአይፒ እና ወርቅ አባላት'}
@@ -2535,7 +2641,7 @@ export default function AdminDashboard({
                 </div>
 
                 {/* Metric 3 */}
-                <div className="bg-white p-5 rounded-2xl border border-gray-150 shadow-xs space-y-3">
+                <div className="bg-white p-5 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-xs space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">
                       {language === 'en' ? 'Total CRM Lifetime Value' : 'ጠቅላላ የደንበኛ ግዢ'}
@@ -2555,7 +2661,7 @@ export default function AdminDashboard({
                 </div>
 
                 {/* Metric 4 */}
-                <div className="bg-white p-5 rounded-2xl border border-gray-150 shadow-xs space-y-3">
+                <div className="bg-white p-5 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-xs space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">
                       {language === 'en' ? 'Support SLA Status' : 'የደንበኛ አገልግሎት ሰዓት'}
@@ -2575,7 +2681,7 @@ export default function AdminDashboard({
               </div>
 
               {/* Customer Search, Segment Filter & Table */}
-              <div className="bg-white rounded-2xl border border-gray-150 shadow-xs overflow-hidden space-y-4 p-6">
+              <div className="bg-white rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-xs overflow-hidden space-y-4 p-6">
 
                 {/* Search & Tabs Toolbar */}
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-gray-100 pb-4">
@@ -2660,7 +2766,7 @@ export default function AdminDashboard({
                                     <h5 className="font-extrabold text-gray-900 group-hover:text-indigo-600 transition-colors">
                                       {cust.name}
                                     </h5>
-                                    <span className="text-[9px] font-mono text-gray-400 font-bold">({cust.id})</span>
+                                    <span className="text-[11px] font-mono text-gray-400 font-bold">({cust.id})</span>
                                   </div>
                                   <p className="text-[11px] text-gray-500">{cust.email}</p>
                                 </div>
@@ -2757,7 +2863,7 @@ export default function AdminDashboard({
               </div>
 
               {/* Customer Support & Inquiry Ledger Table */}
-              <div className="bg-white rounded-2xl border border-gray-150 shadow-xs p-6 space-y-4">
+              <div className="bg-white rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-xs p-6 space-y-4">
                 <div className="flex justify-between items-center border-b border-gray-100 pb-3">
                   <div className="flex items-center gap-2">
                     <MessageSquare className="w-4 h-4 text-indigo-600" />
@@ -2775,7 +2881,7 @@ export default function AdminDashboard({
                     <div key={tkt.id} className="border border-gray-200 rounded-2xl p-4 bg-gray-50/50 space-y-3 relative">
                       <div className="flex justify-between items-start">
                         <span className="text-[10px] font-mono font-bold text-gray-400">{tkt.id}</span>
-                        <span className={`px-2 py-0.5 rounded-full text-[9px] font-extrabold ${tkt.status === 'RESOLVED' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'
+                        <span className={`px-2 py-0.5 rounded-full text-[11px] font-extrabold ${tkt.status === 'RESOLVED' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'
                           }`}>
                           {tkt.status}
                         </span>
@@ -2859,7 +2965,7 @@ export default function AdminDashboard({
                 return (
                   <div
                     key={v.sku}
-                    className="border border-gray-150 rounded-2xl p-4 flex flex-col justify-between bg-gray-50/20 hover:shadow-md transition-all text-left"
+                    className="border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 flex flex-col justify-between bg-gray-50/20 hover:shadow-md transition-all text-left"
                   >
                     <div className="flex gap-3 text-left">
                       <div className="w-20 h-20 bg-white p-1.5 rounded-xl border border-gray-200 shrink-0 flex items-center justify-center relative group">
@@ -2883,7 +2989,7 @@ export default function AdminDashboard({
                       <button
                         type="button"
                         onClick={() => setSelectedPrintVariant({ product: selectedQrProduct, variant: v })}
-                        className="flex-1 py-1.5 bg-white border border-gray-250 hover:bg-gray-50 text-gray-700 font-bold text-[10px] rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer"
+                        className="flex-1 py-1.5 bg-white border border-slate-200 dark:border-zinc-700 hover:bg-gray-50 text-gray-700 font-bold text-[10px] rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer"
                       >
                         <Printer className="w-3 h-3" />
                         <span>Print Tag</span>
@@ -2935,7 +3041,7 @@ export default function AdminDashboard({
       {selectedPrintVariant && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
           <div className="bg-white text-zinc-950 rounded-3xl max-w-sm w-full p-6 space-y-6 shadow-2xl relative text-left">
-            <div className="flex justify-between items-center border-b border-gray-150 pb-3">
+            <div className="flex justify-between items-center border-b border-slate-200 dark:border-zinc-800 pb-3">
               <h4 className="font-extrabold text-xs uppercase tracking-wider text-zinc-900">
                 Rapid-Scan Stock Tag Print Label
               </h4>
@@ -2949,12 +3055,12 @@ export default function AdminDashboard({
 
             {/* Physical Print Ticket container */}
             <div id="admin-physical-printed-label" className="border-4 border-dashed border-zinc-950 p-6 bg-white flex flex-col items-center text-center space-y-4 rounded-xl relative overflow-hidden">
-              <div className="absolute top-0 left-0 bg-zinc-950 text-white font-mono text-[8px] font-black tracking-widest px-2.5 py-0.5 uppercase rounded-br-lg">
+              <div className="absolute top-0 left-0 bg-zinc-950 text-white font-mono text-[11px] font-black tracking-widest px-2.5 py-0.5 uppercase rounded-br-lg">
                 KASMA VERIFIED SECURE
               </div>
 
               <div className="pt-2">
-                <p className="text-[9px] font-bold text-gray-400 uppercase tracking-widest">
+                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest">
                   {selectedPrintVariant.product.brand}
                 </p>
                 <h5 className="font-extrabold text-sm text-zinc-950 leading-tight">
@@ -2984,7 +3090,7 @@ export default function AdminDashboard({
                 </p>
               </div>
 
-              <div className="w-full border-t border-dashed border-zinc-400 pt-3 flex justify-between items-center text-[8px] font-mono text-gray-450">
+              <div className="w-full border-t border-dashed border-zinc-400 pt-3 flex justify-between items-center text-[11px] font-mono text-gray-450">
                 <span>DISPATCH: CBE EXCLUSIVE</span>
                 <span>VERIFIED ORIGINAL</span>
               </div>
@@ -3032,7 +3138,7 @@ export default function AdminDashboard({
               <button
                 type="button"
                 onClick={() => setSelectedPrintVariant(null)}
-                className="py-2.5 px-5 bg-gray-100 hover:bg-gray-250 text-gray-700 font-extrabold text-xs rounded-xl transition-all cursor-pointer"
+                className="h-10 px-5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -3047,7 +3153,7 @@ export default function AdminDashboard({
           <div className="bg-white text-zinc-950 rounded-3xl max-w-2xl w-full p-6 space-y-6 shadow-2xl relative text-left max-h-[90vh] overflow-y-auto">
 
             {/* Modal Header */}
-            <div className="flex justify-between items-start border-b border-gray-150 pb-4">
+            <div className="flex justify-between items-start border-b border-slate-200 dark:border-zinc-800 pb-4">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-700 text-white font-black text-lg flex items-center justify-center shadow-md">
                   {selectedCrmCustomer.name.split(' ').map(n => n[0]).join('')}
@@ -3079,19 +3185,19 @@ export default function AdminDashboard({
             {/* Lifetime Overview Stats */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-gray-50 p-4 rounded-2xl border border-gray-200">
               <div>
-                <span className="text-[9px] font-mono text-gray-400 font-bold uppercase block">{language === 'en' ? 'Lifetime Spend' : 'ጠቅላላ ክፍያ'}</span>
+                <span className="text-[11px] font-mono text-gray-400 font-bold uppercase block">{language === 'en' ? 'Lifetime Spend' : 'ጠቅላላ ክፍያ'}</span>
                 <span className="font-black text-sm text-gray-900">{selectedCrmCustomer.totalSpend.toLocaleString()} ETB</span>
               </div>
               <div>
-                <span className="text-[9px] font-mono text-gray-400 font-bold uppercase block">{language === 'en' ? 'Total Orders' : 'ጠቅላላ ትዕዛዞች'}</span>
+                <span className="text-[11px] font-mono text-gray-400 font-bold uppercase block">{language === 'en' ? 'Total Orders' : 'ጠቅላላ ትዕዛዞች'}</span>
                 <span className="font-extrabold text-sm text-gray-900">{selectedCrmCustomer.totalOrders}</span>
               </div>
               <div>
-                <span className="text-[9px] font-mono text-gray-400 font-bold uppercase block">{language === 'en' ? 'Points Balance' : 'የነጥብ መጠን'}</span>
+                <span className="text-[11px] font-mono text-gray-400 font-bold uppercase block">{language === 'en' ? 'Points Balance' : 'የነጥብ መጠን'}</span>
                 <span className="font-mono font-black text-sm text-indigo-600">⭐ {selectedCrmCustomer.pointsBalance}</span>
               </div>
               <div>
-                <span className="text-[9px] font-mono text-gray-400 font-bold uppercase block">{language === 'en' ? 'Registered' : 'የተመዘገበበት'}</span>
+                <span className="text-[11px] font-mono text-gray-400 font-bold uppercase block">{language === 'en' ? 'Registered' : 'የተመዘገበበት'}</span>
                 <span className="font-bold text-xs text-gray-700">{selectedCrmCustomer.registeredAt}</span>
               </div>
             </div>
@@ -3108,7 +3214,7 @@ export default function AdminDashboard({
                 {selectedCrmCustomer.notes.map((note, idx) => (
                   <div key={idx} className="bg-amber-50/70 border border-amber-200/60 p-2.5 rounded-xl text-xs text-amber-950 flex justify-between items-center">
                     <span>📌 {note}</span>
-                    <span className="text-[9px] font-mono text-amber-700 font-bold">Log #{idx + 1}</span>
+                    <span className="text-[11px] font-mono text-amber-700 font-bold">Log #{idx + 1}</span>
                   </div>
                 ))}
               </div>
@@ -3139,7 +3245,7 @@ export default function AdminDashboard({
               </div>
 
               {/* Quick Points Grant Toolbar */}
-              <div className="pt-2 border-t border-gray-150 flex items-center justify-between">
+              <div className="pt-2 border-t border-slate-200 dark:border-zinc-800 flex items-center justify-between">
                 <span className="text-xs font-bold text-gray-700">{language === 'en' ? 'Award Bonus Loyalty Points:' : 'የነጥብ ስጦታ አበርክት፡'}</span>
                 <div className="flex gap-1.5">
                   {[50, 100, 250, 500].map(pts => (
@@ -3161,7 +3267,7 @@ export default function AdminDashboard({
             </div>
 
             {/* Order History Timeline for Customer */}
-            <div className="space-y-2 pt-2 border-t border-gray-150">
+            <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-zinc-800">
               <h5 className="font-extrabold text-xs text-gray-900 uppercase tracking-wider">
                 {language === 'en' ? 'Customer Order Timeline' : 'የደንበኛው የትዕዛዝ ታሪክ'}
               </h5>
@@ -3196,7 +3302,7 @@ export default function AdminDashboard({
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
           <div className="bg-white text-zinc-950 rounded-3xl max-w-lg w-full p-6 space-y-5 shadow-2xl relative text-left">
 
-            <div className="flex justify-between items-center border-b border-gray-150 pb-3">
+            <div className="flex justify-between items-center border-b border-slate-200 dark:border-zinc-800 pb-3">
               <div className="flex items-center gap-2">
                 <Send className="w-5 h-5 text-indigo-600" />
                 <h4 className="font-extrabold text-sm uppercase tracking-wider text-gray-900">
@@ -3334,7 +3440,7 @@ export default function AdminDashboard({
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="font-extrabold text-base text-zinc-900">Gemini AI SEO Quick-Fix</h3>
-                    <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-indigo-100 text-indigo-800 uppercase tracking-wider">
+                    <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800 uppercase tracking-wider">
                       Automated Copy & Metadata
                     </span>
                   </div>
@@ -3380,13 +3486,13 @@ export default function AdminDashboard({
                 </label>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                   <div className="p-3 bg-rose-50/50 border border-rose-200/80 rounded-xl space-y-1">
-                    <span className="text-[9px] font-bold text-rose-700 uppercase block">Before (Original)</span>
+                    <span className="text-[11px] font-bold text-rose-700 uppercase block">Before (Original)</span>
                     <p className="text-zinc-600 text-[11px] leading-relaxed line-through opacity-80">
                       {quickFixModalData.product.descriptionEn || 'No description provided'}
                     </p>
                   </div>
                   <div className="p-3 bg-emerald-50/80 border border-emerald-200 rounded-xl space-y-1 shadow-xs">
-                    <span className="text-[9px] font-bold text-emerald-800 uppercase flex items-center gap-1">
+                    <span className="text-[11px] font-bold text-emerald-800 uppercase flex items-center gap-1">
                       <Check className="w-3 h-3 text-emerald-600" /> After (AI Optimized)
                     </span>
                     <p className="text-emerald-950 font-medium text-[11px] leading-relaxed">
@@ -3404,13 +3510,13 @@ export default function AdminDashboard({
                 </label>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                   <div className="p-3 bg-rose-50/50 border border-rose-200/80 rounded-xl space-y-1">
-                    <span className="text-[9px] font-bold text-rose-700 uppercase block">Before (Original)</span>
+                    <span className="text-[11px] font-bold text-rose-700 uppercase block">Before (Original)</span>
                     <p className="text-zinc-600 text-[11px] leading-relaxed line-through opacity-80">
                       {quickFixModalData.product.descriptionAm || 'Missing Amharic copy'}
                     </p>
                   </div>
                   <div className="p-3 bg-emerald-50/80 border border-emerald-200 rounded-xl space-y-1 shadow-xs">
-                    <span className="text-[9px] font-bold text-emerald-800 uppercase flex items-center gap-1">
+                    <span className="text-[11px] font-bold text-emerald-800 uppercase flex items-center gap-1">
                       <Check className="w-3 h-3 text-emerald-600" /> After (AI Optimized)
                     </span>
                     <p className="text-emerald-950 font-medium text-[11px] leading-relaxed">

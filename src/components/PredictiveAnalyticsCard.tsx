@@ -203,7 +203,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
 
   if (loading) {
     return (
-      <div className="bg-white border border-gray-150 rounded-2xl p-8 shadow-xs flex flex-col items-center justify-center min-h-[400px]">
+      <div className="bg-white border border-slate-200 dark:border-zinc-800 rounded-2xl p-8 shadow-xs flex flex-col items-center justify-center min-h-[400px]">
         <div className="relative flex items-center justify-center">
           <div className="w-12 h-12 rounded-full border-4 border-indigo-100 border-t-indigo-600 animate-spin" />
           <Brain className="w-5 h-5 text-indigo-600 absolute animate-pulse" />
@@ -234,7 +234,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
   }
 
   return (
-    <div className="bg-white border border-gray-150 rounded-3xl p-6 shadow-xs hover:shadow-sm transition-all duration-300 space-y-6">
+    <div className="bg-white border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 shadow-xs hover:shadow-sm transition-all duration-300 space-y-6">
       
       {/* Card Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-gray-100 pb-4">
@@ -255,7 +255,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
         </div>
 
         <div className="flex items-center gap-2 self-stretch sm:self-auto justify-between sm:justify-start">
-          <span className={`text-[9px] px-2.5 py-1 rounded-full border font-bold uppercase tracking-wider ${
+          <span className={`text-[11px] px-2.5 py-1 rounded-full border font-bold uppercase tracking-wider ${
             source === 'ai_agent' 
               ? 'bg-indigo-50 text-indigo-700 border-indigo-200' 
               : 'bg-zinc-100 text-zinc-700 border-zinc-200'
@@ -322,7 +322,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
                       className={`w-full flex items-center justify-between p-3 rounded-2xl border text-left transition-all duration-200 cursor-pointer group ${
                         isSelected 
                           ? 'bg-indigo-600/5 border-indigo-600/30 text-indigo-950 font-semibold' 
-                          : 'bg-white hover:bg-gray-50/80 border-gray-150 text-zinc-700'
+                          : 'bg-white hover:bg-gray-50/80 border-slate-200 dark:border-zinc-800 text-zinc-700'
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
@@ -343,9 +343,9 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
                       <div className="flex items-center gap-2 text-right">
                         <div>
                           <span className="text-xs font-extrabold font-mono text-zinc-950 block">
-                            {forecast.projectedSales} <span className="text-[9px] font-normal text-gray-550">qty</span>
+                            {forecast.projectedSales} <span className="text-[11px] font-normal text-slate-500">qty</span>
                           </span>
-                          <span className={`inline-flex items-center gap-0.5 text-[9px] font-bold px-1.5 py-0.5 rounded border ${
+                          <span className={`inline-flex items-center gap-0.5 text-[11px] font-bold px-1.5 py-0.5 rounded border ${
                             isPositive 
                               ? 'bg-emerald-50 text-emerald-700 border-emerald-100' 
                               : 'bg-rose-50 text-rose-700 border-rose-100'
@@ -366,10 +366,10 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
               
               {/* Recharts Area Chart */}
               {activeCategory && (
-                <div className="bg-gray-50/50 border border-gray-150/80 rounded-2xl p-4 flex-1 flex flex-col justify-between">
+                <div className="bg-gray-50/50 border border-slate-200 dark:border-zinc-800/80 rounded-2xl p-4 flex-1 flex flex-col justify-between">
                   <div className="flex justify-between items-start mb-3">
                     <div>
-                      <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-indigo-600">
+                      <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-indigo-600">
                         {language === 'en' ? 'Trend Progression Vector' : 'የሽያጭ ሂደት ቬክተር'}
                       </span>
                       <h5 className="font-extrabold text-xs text-zinc-900 uppercase tracking-tight mt-0.5">
@@ -377,7 +377,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
                       </h5>
                     </div>
                     <div className="text-right">
-                      <span className="text-[9px] text-gray-400 block">
+                      <span className="text-[11px] text-gray-400 block">
                         {language === 'en' ? 'Next-Month Prediction' : 'የሚቀጥለው ወር ትንበያ'}
                       </span>
                       <span className="font-mono font-extrabold text-sm text-black">
@@ -448,7 +448,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
                   <div className="mt-3 bg-indigo-50/40 border border-indigo-100/50 rounded-xl p-3 flex gap-2.5 items-start">
                     <Lightbulb className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5 animate-pulse" />
                     <div className="space-y-0.5">
-                      <span className="text-[9px] font-bold text-indigo-700 uppercase tracking-wider block">
+                      <span className="text-[11px] font-bold text-indigo-700 uppercase tracking-wider block">
                         {language === 'en' ? 'AI Demand Agent Rationale' : 'የአይ ትንበያ ማብራሪያ'}
                       </span>
                       <p className="text-[11px] text-zinc-700 leading-relaxed italic">
@@ -474,7 +474,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
                     {language === 'en' ? 'Global Marketplace Demand Insight' : 'አጠቃላይ የገበያ ሁኔታ ትንበያ'}
                   </span>
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  <span className="text-[9px] text-zinc-550 font-mono uppercase tracking-widest font-black">Agent Online</span>
+                  <span className="text-[11px] text-zinc-550 font-mono uppercase tracking-widest font-black">Agent Online</span>
                 </div>
                 <p className="text-xs text-zinc-300 leading-relaxed font-sans">
                   {agentInsight}
@@ -507,7 +507,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
                       className={`w-full flex items-center justify-between p-3 rounded-2xl border text-left transition-all duration-200 cursor-pointer group ${
                         isSelected 
                           ? 'bg-indigo-600/5 border-indigo-600/30 text-indigo-950 font-semibold' 
-                          : 'bg-white hover:bg-gray-50/80 border-gray-150 text-zinc-700'
+                          : 'bg-white hover:bg-gray-50/80 border-slate-200 dark:border-zinc-800 text-zinc-700'
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
@@ -527,7 +527,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
 
                       <div className="flex items-center gap-2 text-right">
                         <div>
-                          <span className={`inline-flex items-center gap-0.5 text-[9px] font-bold px-1.5 py-0.5 rounded border ${
+                          <span className={`inline-flex items-center gap-0.5 text-[11px] font-bold px-1.5 py-0.5 rounded border ${
                             isHighVol 
                               ? 'bg-rose-50 text-rose-700 border-rose-100' 
                               : isLowVol
@@ -537,7 +537,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
                             <TrendingUp className="w-2.5 h-2.5" />
                             {product.volatilityScore}%
                           </span>
-                          <span className="text-[9px] text-gray-400 block mt-0.5 font-mono">
+                          <span className="text-[11px] text-gray-400 block mt-0.5 font-mono">
                             {isHighVol ? (language === 'en' ? 'High' : 'ከፍተኛ') : isLowVol ? (language === 'en' ? 'Low' : 'ዝቅተኛ') : (language === 'en' ? 'Medium' : 'መካከለኛ')}
                           </span>
                         </div>
@@ -552,10 +552,10 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
             <div className="lg:col-span-7 flex flex-col justify-between space-y-4">
               
               {activeVolProduct && (
-                <div className="bg-gray-50/50 border border-gray-150/80 rounded-2xl p-4 flex-1 flex flex-col justify-between">
+                <div className="bg-gray-50/50 border border-slate-200 dark:border-zinc-800/80 rounded-2xl p-4 flex-1 flex flex-col justify-between">
                   <div className="flex justify-between items-start mb-3">
                     <div>
-                      <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-indigo-600">
+                      <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-indigo-600">
                         {language === 'en' ? 'Market Volatility Vector (7-Month Horizon)' : 'የዋጋ መዋዠቅ ሂደት (7-ወራት)'}
                       </span>
                       <h5 className="font-extrabold text-xs text-zinc-900 uppercase tracking-tight mt-0.5">
@@ -563,7 +563,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
                       </h5>
                     </div>
                     <div className="text-right">
-                      <span className="text-[9px] text-gray-400 block">
+                      <span className="text-[11px] text-gray-400 block">
                         {language === 'en' ? 'Current Baseline Price' : 'ያሁኑ መሰረታዊ ዋጋ'}
                       </span>
                       <span className="font-mono font-extrabold text-sm text-black">
@@ -639,7 +639,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
                   <div className="mt-3 bg-indigo-50/40 border border-indigo-100/50 rounded-xl p-3 flex gap-2.5 items-start">
                     <Lightbulb className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5 animate-pulse" />
                     <div className="space-y-0.5">
-                      <span className="text-[9px] font-bold text-indigo-700 uppercase tracking-wider block">
+                      <span className="text-[11px] font-bold text-indigo-700 uppercase tracking-wider block">
                         {language === 'en' ? 'AI Volatility Rationale & LC Exposure' : 'የዋጋ መዋዠቅ ምክንያት እና የ LC ተጋላጭነት'}
                       </span>
                       <p className="text-[11px] text-zinc-700 leading-relaxed italic">
@@ -665,7 +665,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
                     {language === 'en' ? 'Macro-Economic Pricing Dynamics & Forex Report' : 'አጠቃላይ የገበያ ሁኔታ እና የምንዛሬ ተመን መግለጫ'}
                   </span>
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping" />
-                  <span className="text-[9px] text-zinc-550 font-mono uppercase tracking-widest font-black">Analytical Agent Online</span>
+                  <span className="text-[11px] text-zinc-550 font-mono uppercase tracking-widest font-black">Analytical Agent Online</span>
                 </div>
                 <p className="text-xs text-zinc-300 leading-relaxed font-sans">
                   {marketSummary}

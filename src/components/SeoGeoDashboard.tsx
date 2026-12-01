@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { 
   Globe, 
   Search, 
@@ -266,7 +266,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         
         {/* Metric 1: Global SEO Health Score */}
-        <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-5 shadow-xs space-y-3">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 dark:border-zinc-800 rounded-2xl p-5 shadow-xs space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-extrabold uppercase tracking-wider text-gray-500 dark:text-zinc-400">SEO Health Audit</span>
             <div className="p-2 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
@@ -283,7 +283,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
         </div>
 
         {/* Metric 2: AI Citation Index (GEO Score) */}
-        <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-5 shadow-xs space-y-3">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 dark:border-zinc-800 rounded-2xl p-5 shadow-xs space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-extrabold uppercase tracking-wider text-gray-500 dark:text-zinc-400">AI Engine Citation (GEO)</span>
             <div className="p-2 bg-indigo-50 dark:bg-indigo-950/40 rounded-xl text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
@@ -300,7 +300,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
         </div>
 
         {/* Metric 3: Organic Google Search Traffic */}
-        <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-5 shadow-xs space-y-3">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 dark:border-zinc-800 rounded-2xl p-5 shadow-xs space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-extrabold uppercase tracking-wider text-gray-500 dark:text-zinc-400">Organic Search Clicks</span>
             <div className="p-2 bg-blue-50 dark:bg-blue-950/40 rounded-xl text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800">
@@ -317,7 +317,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
         </div>
 
         {/* Metric 4: Ethiopian Geo Hub Coverage */}
-        <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-2xl p-5 shadow-xs space-y-3">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 dark:border-zinc-800 rounded-2xl p-5 shadow-xs space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-extrabold uppercase tracking-wider text-gray-500 dark:text-zinc-400">Regional Geo Hubs</span>
             <div className="p-2 bg-amber-50 dark:bg-amber-950/40 rounded-xl text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800">
@@ -351,7 +351,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
               className={`px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2 transition-all cursor-pointer shrink-0 ${
                 isActive
                   ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'bg-white dark:bg-zinc-900 text-gray-600 dark:text-zinc-400 border border-gray-150 dark:border-zinc-800 hover:text-gray-950 dark:hover:text-white'
+                  : 'bg-white dark:bg-zinc-900 text-gray-600 dark:text-zinc-400 border border-slate-200 dark:border-zinc-800 dark:border-zinc-800 hover:text-gray-950 dark:hover:text-white'
               }`}
             >
               <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-gray-400'}`} />
@@ -369,8 +369,8 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
           <div className="lg:col-span-2 space-y-6">
             
             {/* Meta Tags Form */}
-            <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-5">
-              <div className="flex items-center justify-between pb-3 border-b border-gray-150 dark:border-zinc-800">
+            <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-5">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-zinc-800 dark:border-zinc-800">
                 <div className="flex items-center gap-2">
                   <Globe className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                   <h3 className="text-base font-extrabold text-gray-900 dark:text-white uppercase tracking-wider">
@@ -489,14 +489,14 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
             </div>
 
             {/* Google Search Live Result Preview Widget */}
-            <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-3">
+            <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-3">
               <span className="text-xs font-extrabold uppercase tracking-wider text-gray-500 dark:text-zinc-400 block">
                 Google Search Result SERP Preview
               </span>
               
               <div className="p-4 rounded-2xl bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800/80 space-y-1 font-sans">
                 <div className="flex items-center gap-2 text-xs text-gray-600 dark:text-zinc-400">
-                  <div className="w-4 h-4 bg-indigo-600 rounded-full flex items-center justify-center text-white text-[9px] font-bold">K</div>
+                  <div className="w-4 h-4 bg-indigo-600 rounded-full flex items-center justify-center text-white text-[11px] font-bold">K</div>
                   <span className="truncate">{canonicalUrl}</span>
                   <span className="text-gray-400">› store</span>
                 </div>
@@ -514,8 +514,8 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
           <div className="space-y-6">
             
             {/* Robots.txt Editor */}
-            <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-gray-150 dark:border-zinc-800">
+            <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-zinc-800 dark:border-zinc-800">
                 <div className="flex items-center gap-2">
                   <FileCode className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                   <h3 className="text-sm font-extrabold text-gray-900 dark:text-white uppercase tracking-wider">
@@ -542,8 +542,8 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
             </div>
 
             {/* XML Sitemap Stats */}
-            <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-4">
-              <h3 className="text-sm font-extrabold text-gray-900 dark:text-white uppercase tracking-wider border-b border-gray-150 dark:border-zinc-800 pb-3">
+            <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-4">
+              <h3 className="text-sm font-extrabold text-gray-900 dark:text-white uppercase tracking-wider border-b border-slate-200 dark:border-zinc-800 dark:border-zinc-800 pb-3">
                 XML Sitemap Live Index
               </h3>
 
@@ -601,8 +601,8 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             
             {/* AI Bot Crawler Permissions Manager */}
-            <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-5">
-              <div className="flex items-center justify-between pb-3 border-b border-gray-150 dark:border-zinc-800">
+            <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-5">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-zinc-800 dark:border-zinc-800">
                 <div className="flex items-center gap-2">
                   <Cpu className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                   <h3 className="text-base font-extrabold text-gray-900 dark:text-white uppercase tracking-wider">
@@ -624,7 +624,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
                 ].map(crawler => {
                   const isEnabled = (aiCrawlers as any)[crawler.key];
                   return (
-                    <div key={crawler.key} className="flex items-center justify-between p-3.5 rounded-2xl border border-gray-150 dark:border-zinc-800/80 bg-gray-50/50 dark:bg-zinc-950/50">
+                    <div key={crawler.key} className="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 dark:border-zinc-800 dark:border-zinc-800/80 bg-gray-50/50 dark:bg-zinc-950/50">
                       <div className="space-y-0.5">
                         <span className="text-xs font-extrabold text-gray-900 dark:text-white block">{crawler.name}</span>
                         <span className="text-[10px] text-gray-500 dark:text-zinc-400 block">{crawler.desc}</span>
@@ -650,8 +650,8 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
             </div>
 
             {/* AI Answer Engine Simulator */}
-            <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-5">
-              <div className="flex items-center justify-between pb-3 border-b border-gray-150 dark:border-zinc-800">
+            <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-5">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-zinc-800 dark:border-zinc-800">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                   <h3 className="text-base font-extrabold text-gray-900 dark:text-white uppercase tracking-wider">
@@ -700,8 +700,8 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
           </div>
 
           {/* AI Knowledge Base FAQ Feed (Structured Schema Generator) */}
-          <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-gray-150 dark:border-zinc-800">
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-5">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-zinc-800 dark:border-zinc-800">
               <div>
                 <h3 className="text-base font-extrabold text-gray-900 dark:text-white uppercase tracking-wider">
                   AI Conversational Q&A Feed (FAQPage Schema)
@@ -715,7 +715,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
             {/* Existing FAQs list */}
             <div className="space-y-3">
               {faqs.map(item => (
-                <div key={item.id} className="p-4 rounded-2xl border border-gray-150 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950/50 flex items-start justify-between gap-4">
+                <div key={item.id} className="p-4 rounded-2xl border border-slate-200 dark:border-zinc-800 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950/50 flex items-start justify-between gap-4">
                   <div className="space-y-1.5 flex-1">
                     <div className="flex items-center gap-2">
                       <HelpCircle className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
@@ -774,8 +774,8 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
       {/* SUB-TAB 3: ETHIOPIAN GEO-LOCATION TARGETING */}
       {activeSubTab === 'LOCATION' && (
         <div className="space-y-6">
-          <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-gray-150 dark:border-zinc-800">
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-5">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-zinc-800 dark:border-zinc-800">
               <div>
                 <h3 className="text-base font-extrabold text-gray-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
                   <MapPin className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
@@ -796,7 +796,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
                 { city: 'Bahir Dar', region: 'ET-AM', traffic: '4%', status: 'Amhara Regional Hub' },
                 { city: 'Mekelle', region: 'ET-TI', traffic: '2%', status: 'Northern Distribution Hub' }
               ].map(hub => (
-                <div key={hub.city} className="p-4 rounded-2xl border border-gray-150 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950/50 space-y-2">
+                <div key={hub.city} className="p-4 rounded-2xl border border-slate-200 dark:border-zinc-800 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950/50 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-black text-gray-900 dark:text-white uppercase tracking-wider">{hub.city}</span>
                     <span className="text-[10px] font-mono font-bold text-indigo-600 bg-indigo-50 dark:bg-indigo-950 px-2 py-0.5 rounded-md border border-indigo-200 dark:border-indigo-800">
@@ -804,7 +804,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
                     </span>
                   </div>
                   <p className="text-[11px] text-gray-500 dark:text-zinc-400 leading-relaxed">{hub.status}</p>
-                  <div className="pt-2 flex items-center justify-between text-[11px] border-t border-gray-150 dark:border-zinc-800">
+                  <div className="pt-2 flex items-center justify-between text-[11px] border-t border-slate-200 dark:border-zinc-800 dark:border-zinc-800">
                     <span className="text-gray-400">Search Share:</span>
                     <span className="font-mono font-bold text-gray-900 dark:text-white">{hub.traffic}</span>
                   </div>
@@ -817,8 +817,8 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
 
       {/* SUB-TAB 4: SCHEMA.ORG JSON-LD VISUALIZER */}
       {activeSubTab === 'SCHEMA' && (
-        <div className="bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-gray-150 dark:border-zinc-800">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-zinc-800 dark:border-zinc-800">
             <div>
               <h3 className="text-base font-extrabold text-gray-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
                 <Code className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />

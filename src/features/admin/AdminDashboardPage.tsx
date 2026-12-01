@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useShop } from '../../context/ShopContext';
 import AdminDashboard from '../../components/AdminDashboard';
-import { Lock, CheckCircle, AlertCircle, ShieldCheck } from 'lucide-react';
+import { Lock, CheckCircle, AlertCircle, ShieldCheck, Eye, EyeOff } from 'lucide-react';
 
 export const AdminDashboardPage: React.FC = () => {
   const { 
@@ -24,6 +24,7 @@ export const AdminDashboardPage: React.FC = () => {
   });
   const [username, setUsername] = useState('kasma-admin');
   const [password, setPassword] = useState('kasma_admin123');
+  const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState('');
 
   const handleAdminLogin = async (e: React.FormEvent) => {
@@ -58,94 +59,107 @@ export const AdminDashboardPage: React.FC = () => {
 
   if (!isAdminAuthenticated) {
     return (
-      <div className="max-w-md mx-auto my-16 p-8 bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 rounded-3xl shadow-xl space-y-6">
-        <div className="text-center space-y-2">
-          <div className="w-12 h-12 bg-black dark:bg-zinc-800 text-white rounded-2xl flex items-center justify-center mx-auto shadow-md border border-gray-150 dark:border-zinc-700">
-            <Lock className="w-6 h-6" />
-          </div>
-          <h1 className="text-xl font-extrabold tracking-tight text-gray-900 dark:text-zinc-100">
-            {language === 'en' ? 'Administrator Authentication' : 'አስተዳዳሪ ማረጋገጫ'}
-          </h1>
-          <p className="text-xs text-gray-400">
-            {language === 'en'
-              ? 'Authorize access to CBE/Awash escrow wires, catalog listings, and merchant audits.'
-              : 'የCBE/አዋሽ ማስተላለፍያዎች፣ ካታሎጎች እና የስርዓት መቆጣጠሪያዎች ፍቃድ ማረጋገጫ።'}
-          </p>
-        </div>
-
-        {/* Demo Credentials Quick Fill Banner */}
-        {import.meta.env.DEV && (
-          <div className="bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60 rounded-2xl p-3 flex items-center justify-between text-xs gap-2">
-            <div className="space-y-0.5">
-              <div className="font-extrabold text-[#0052FF] dark:text-blue-400 text-[11px] uppercase tracking-wider">
-                Default Credentials:
-              </div>
-              <div className="font-mono text-[11px] text-gray-700 dark:text-zinc-300">
-                User: <span className="font-bold">kasma-admin</span> | Pass: <span className="font-bold">kasma_admin123</span>
-              </div>
+      <div className="min-h-[calc(100vh-8rem)] w-full flex items-center justify-center px-4 py-8 sm:py-12">
+        <div className="w-full max-w-md bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-lg p-6 sm:p-8 space-y-6">
+          <div className="text-center space-y-2.5">
+            <div className="w-12 h-12 bg-[#0052FF]/10 text-[#0052FF] dark:bg-blue-950/60 dark:text-blue-400 rounded-2xl flex items-center justify-center mx-auto border border-[#0052FF]/20">
+              <ShieldCheck className="w-6 h-6" />
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                setUsername('kasma-admin');
-                setPassword('kasma_admin123');
-                setAuthError('');
-              }}
-              className="px-3 py-1.5 bg-[#0052FF] hover:bg-blue-600 text-white font-extrabold rounded-xl shrink-0 cursor-pointer text-[11px] shadow-xs"
-            >
-              Auto-Fill
-            </button>
-          </div>
-        )}
-
-        <form onSubmit={handleAdminLogin} className="space-y-4">
-          <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1.5">
-              Administrator Username
-            </label>
-            <input
-              type="text"
-              value={username}
-              onChange={(e) => {
-                setUsername(e.target.value);
-                setAuthError('');
-              }}
-              className="w-full px-4 py-3 rounded-xl border border-gray-150 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-sm outline-none focus:ring-2 focus:ring-[#0052FF]"
-              required
-            />
+            <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">
+              {language === 'en' ? 'Administrator Sign In' : 'የአስተዳዳሪ መግቢያ'}
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 leading-relaxed">
+              {language === 'en'
+                ? 'Sign in to manage orders, payment verification, merchant KYC, and courier dispatch.'
+                : 'ትዕዛዞችን፣ ክፍያዎችን፣ ነጋዴዎችን እና መልዕክተኞችን ለማስተዳደር ይግቡ።'}
+            </p>
           </div>
 
-          <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1.5">
-              Password
-            </label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => {
-                setPassword(e.target.value);
-                setAuthError('');
-              }}
-              className="w-full px-4 py-3 rounded-xl border border-gray-150 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-sm font-mono outline-none focus:ring-2 focus:ring-[#0052FF]"
-              required
-            />
-          </div>
-
-          {authError && (
-            <div className="flex items-center gap-2 bg-red-50 text-red-600 text-xs px-3 py-2.5 rounded-xl">
-              <AlertCircle className="w-4 h-4 shrink-0" />
-              <span className="font-semibold">{authError}</span>
+          {/* Demo Credentials Quick Fill Banner */}
+          {import.meta.env.DEV && (
+            <div className="bg-slate-50 dark:bg-zinc-800/60 border border-slate-200 dark:border-zinc-700 rounded-xl p-3 flex items-center justify-between gap-3">
+              <div className="space-y-0.5 min-w-0">
+                <div className="font-semibold text-[#0052FF] dark:text-blue-400 text-xs">
+                  Dev Quick Fill
+                </div>
+                <div className="font-mono text-xs text-slate-600 dark:text-zinc-300 truncate">
+                  kasma-admin / kasma_admin123
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setUsername('kasma-admin');
+                  setPassword('kasma_admin123');
+                  setAuthError('');
+                }}
+                className="h-9 px-3.5 bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-800 dark:text-zinc-100 border border-slate-200 dark:border-zinc-700 font-semibold rounded-xl shrink-0 cursor-pointer text-xs transition-colors"
+              >
+                Auto-Fill
+              </button>
             </div>
           )}
 
-          <button
-            type="submit"
-            className="w-full py-3 bg-black hover:bg-zinc-900 dark:bg-white dark:text-black dark:hover:bg-zinc-100 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <CheckCircle className="w-4 h-4" />
-            <span>Authorize Access</span>
-          </button>
-        </form>
+          <form onSubmit={handleAdminLogin} className="space-y-4">
+            <div className="space-y-1.5">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-zinc-300">
+                {language === 'en' ? 'Administrator Username' : 'የአስተዳዳሪ ስም'}
+              </label>
+              <input
+                type="text"
+                value={username}
+                onChange={(e) => {
+                  setUsername(e.target.value);
+                  setAuthError('');
+                }}
+                placeholder="kasma-admin"
+                className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-sm text-slate-900 dark:text-zinc-100 outline-none focus:ring-2 focus:ring-[#0052FF]/25 focus:border-[#0052FF] transition-all"
+                required
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-zinc-300">
+                {language === 'en' ? 'Password' : 'የይለፍ ቃል'}
+              </label>
+              <div className="relative">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    setAuthError('');
+                  }}
+                  className="w-full h-11 pl-3.5 pr-11 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-sm font-mono text-slate-900 dark:text-zinc-100 outline-none focus:ring-2 focus:ring-[#0052FF]/25 focus:border-[#0052FF] transition-all"
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-zinc-200 rounded-lg cursor-pointer"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+            </div>
+
+            {authError && (
+              <div className="flex items-center gap-2 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-300 text-xs px-3.5 py-2.5 rounded-xl">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span className="font-medium">{authError}</span>
+              </div>
+            )}
+
+            <button
+              type="submit"
+              className="w-full h-11 bg-[#0052FF] hover:bg-blue-600 active:scale-[0.99] text-white font-semibold text-sm rounded-xl transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <Lock className="w-4 h-4" />
+              <span>{language === 'en' ? 'Sign In to Admin Console' : 'ወደ አስተዳዳሪ ገጽ ግባ'}</span>
+            </button>
+          </form>
+        </div>
       </div>
     );
   }
