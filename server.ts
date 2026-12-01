@@ -39,6 +39,7 @@ import { SUB_CITIES } from './src/constants/locations.ts';
 
 async function startServer() {
   const app = express();
+  app.set('trust proxy', 1);
   const PORT = parseInt(process.env.PORT || '3000', 10);
 
   const isDev = process.env.NODE_ENV !== 'production';
@@ -79,8 +80,11 @@ async function startServer() {
     }
   }));
 
-  // Serve local fallback media uploads (used only when R2/S3/Cloudinary env vars are unset)
-  app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
+  // Serve local fallback media uploads with long-lived caching (filenames are UUID-stamped)
+  app.use('/uploads', express.static(path.join(process.cwd(), 'uploads'), {
+    maxAge: '30d',
+    immutable: true
+  }));
 
   // Cloud Object Storage Media Upload Endpoint (R2 / S3 / Cloudinary with local /uploads fallback)
   app.post(
