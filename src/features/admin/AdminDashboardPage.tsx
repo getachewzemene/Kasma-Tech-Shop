@@ -16,14 +16,20 @@ export const AdminDashboardPage: React.FC = () => {
     toggleMerchantStatus, 
     approvePayout,
     updateOrderStatus,
-    showToast 
+    promoCodes,
+    addPromoCode,
+    deletePromoCode,
+    showToast
   } = useShop();
 
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState<boolean>(() => {
     return localStorage.getItem('kasma_admin_auth') === 'true' && !!localStorage.getItem('kasma_admin_token');
   });
-  const [username, setUsername] = useState('kasma-admin');
-  const [password, setPassword] = useState('kasma_admin123');
+  const [adminActor, setAdminActor] = useState<string>(() => {
+    return localStorage.getItem('kasma_admin_actor') || 'Kasma Administrator';
+  });
+  const [username, setUsername] = useState(import.meta.env.DEV ? 'kasma-admin' : '');
+  const [password, setPassword] = useState(import.meta.env.DEV ? 'kasma_admin123' : '');
   const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState('');
 
@@ -40,9 +46,12 @@ export const AdminDashboardPage: React.FC = () => {
       if (!res.ok || !data.success) {
         throw new Error(data.error || 'Invalid administrator credentials.');
       }
+      const resolvedActor = data.user?.name || data.user?.email || username.trim() || 'Kasma Administrator';
       localStorage.setItem('kasma_admin_token', data.token);
       localStorage.setItem('kasma_auth_token', data.token);
       localStorage.setItem('kasma_admin_auth', 'true');
+      localStorage.setItem('kasma_admin_actor', resolvedActor);
+      setAdminActor(resolvedActor);
       setIsAdminAuthenticated(true);
       showToast('Administrator session authenticated with JWT clearance', 'success');
     } catch (err: any) {
@@ -54,6 +63,7 @@ export const AdminDashboardPage: React.FC = () => {
     setIsAdminAuthenticated(false);
     localStorage.removeItem('kasma_admin_auth');
     localStorage.removeItem('kasma_admin_token');
+    localStorage.removeItem('kasma_admin_actor');
     showToast('Administrator logged out', 'info');
   };
 
@@ -177,10 +187,11 @@ export const AdminDashboardPage: React.FC = () => {
         onToggleMerchantStatus={toggleMerchantStatus}
         onApprovePayout={approvePayout}
         language={language}
-        promoCodes={[]}
-        onAddPromoCode={() => {}}
-        onRemovePromoCode={() => {}}
+        promoCodes={promoCodes}
+        onAddPromoCode={addPromoCode}
+        onRemovePromoCode={deletePromoCode}
         onUpdateOrderStatus={updateOrderStatus}
+        adminActor={adminActor}
         onLogout={handleAdminLogout}
       />
     </div>

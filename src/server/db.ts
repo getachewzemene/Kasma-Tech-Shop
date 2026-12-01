@@ -353,13 +353,13 @@ export class ProductService {
     return newProd;
   }
 
-  public static approveProduct(productId: string): Product | null {
+  public static approveProduct(productId: string, actor = 'System Administrator'): Product | null {
     const product = db.products.find(p => p.id === productId);
     if (!product) return null;
 
     product.status = 'APPROVED';
     db.logAudit(
-      'System Administrator',
+      actor,
       'PRODUCT_APPROVED',
       `Compliance approved product listing: "${product.nameEn}" submitted by ${product.merchantName}. Listing went Live.`,
       'INFO'
@@ -369,13 +369,13 @@ export class ProductService {
     return product;
   }
 
-  public static rejectProduct(productId: string): Product | null {
+  public static rejectProduct(productId: string, actor = 'System Administrator'): Product | null {
     const product = db.products.find(p => p.id === productId);
     if (!product) return null;
 
     product.status = 'REJECTED';
     db.logAudit(
-      'System Administrator',
+      actor,
       'PRODUCT_REJECTED',
       `Compliance rejected product listing: "${product.nameEn}" submitted by ${product.merchantName}. Status: Blocked.`,
       'WARNING'
@@ -1359,7 +1359,7 @@ export class MerchantService {
     return { success: true };
   }
 
-  public static approvePayout(merchantId: string, payoutId: string): boolean {
+  public static approvePayout(merchantId: string, payoutId: string, actor = 'Financial Risk Desk'): boolean {
     const merchant = db.merchants.find(m => m.id === merchantId);
     if (!merchant) return false;
 
@@ -1378,7 +1378,7 @@ export class MerchantService {
     payout.status = 'COMPLETED';
 
     db.logAudit(
-      'Financial Risk Desk',
+      actor,
       'PAYOUT_COMPLETED',
       `Authorized CBE/Awash wire payout of ${payout.amount.toLocaleString()} ETB for "${merchant.storeName}". Balance adjusted to ${merchant.balance.toLocaleString()} ETB.`,
       'INFO'
@@ -1408,13 +1408,13 @@ export class MerchantService {
     return true;
   }
 
-  public static approveKyc(merchantId: string): boolean {
+  public static approveKyc(merchantId: string, actor = 'Compliance Officer'): boolean {
     const merchant = db.merchants.find(m => m.id === merchantId);
     if (!merchant) return false;
 
     merchant.kycStatus = 'APPROVED';
     db.logAudit(
-      'Compliance Officer',
+      actor,
       'KYC_APPROVED',
       `Validated trust verification & commercial license registry for "${merchant.storeName}". Withdrawals unlocked.`,
       'INFO'

@@ -878,7 +878,8 @@ async function startServer() {
   });
 
   app.put('/api/products/:id/approve', requireAdmin, (req: AuthRequest, res) => {
-    const approved = ProductService.approveProduct(req.params.id);
+    const actor = req.body?.actor || req.user?.name || req.user?.email || 'System Administrator';
+    const approved = ProductService.approveProduct(req.params.id, actor);
     if (!approved) {
       res.status(404).json({ error: 'Product SKU not found.' });
       return;
@@ -887,7 +888,8 @@ async function startServer() {
   });
 
   app.put('/api/products/:id/reject', requireAdmin, (req: AuthRequest, res) => {
-    const rejected = ProductService.rejectProduct(req.params.id);
+    const actor = req.body?.actor || req.user?.name || req.user?.email || 'System Administrator';
+    const rejected = ProductService.rejectProduct(req.params.id, actor);
     if (!rejected) {
       res.status(404).json({ error: 'Product SKU not found.' });
       return;
@@ -1539,7 +1541,8 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
   });
 
   app.put('/api/merchants/:id/payout/:payoutId/approve', requireAdmin, (req: AuthRequest, res) => {
-    const success = MerchantService.approvePayout(req.params.id, req.params.payoutId);
+    const actor = req.body?.actor || req.user?.name || req.user?.email || 'Financial Risk Desk';
+    const success = MerchantService.approvePayout(req.params.id, req.params.payoutId, actor);
     if (!success) {
       res.status(400).json({ error: 'Failed to process wire payout validation.' });
       return;
@@ -1562,7 +1565,8 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
   });
 
   app.put('/api/merchants/:id/kyc/approve', requireAdmin, (req: AuthRequest, res) => {
-    const success = MerchantService.approveKyc(req.params.id);
+    const actor = req.body?.actor || req.user?.name || req.user?.email || 'Compliance Officer';
+    const success = MerchantService.approveKyc(req.params.id, actor);
     if (!success) {
       res.status(404).json({ error: 'Merchant registry match not found.' });
       return;

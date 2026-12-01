@@ -123,6 +123,8 @@ interface ShopContextType {
   appliedPromo: PromoCode | null;
   applyPromoCode: (codeStr: string) => boolean;
   removePromoCode: () => void;
+  addPromoCode: (promo: PromoCode) => void;
+  deletePromoCode: (code: string) => void;
   discountAmount: number;
 
   // Orders & Stock
@@ -187,11 +189,11 @@ interface ShopContextType {
   syncTelegramUserWithStore: (customPhone?: string) => Promise<boolean>;
 
   // Admin / Merchant Approvals
-  approveProduct: (id: string) => Promise<void>;
-  rejectProduct: (id: string) => Promise<void>;
-  approveMerchantKyc: (merchantId: string) => Promise<void>;
+  approveProduct: (id: string, actor?: string) => Promise<void>;
+  rejectProduct: (id: string, actor?: string) => Promise<void>;
+  approveMerchantKyc: (merchantId: string, actor?: string) => Promise<void>;
   toggleMerchantStatus: (merchantId: string) => Promise<void>;
-  approvePayout: (merchantId: string, payoutId: string) => Promise<void>;
+  approvePayout: (merchantId: string, payoutId: string, actor?: string) => Promise<void>;
 
   // Post-Delivery Reviews
   addProductReview: (params: {
@@ -339,32 +341,54 @@ export const ShopProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   }, [comparedProductIds]);
 
   // Promo Codes
-  const [promoCodes] = useState<PromoCode[]>([
-    {
-      code: 'KASMA2026',
-      type: 'PERCENTAGE',
-      value: 10,
-      minSubtotal: 2000,
-      descriptionEn: '10% off on orders above 2,000 ETB',
-      descriptionAm: 'ከ 2,000 ብር በላይ ትዕዛዞች ላይ 10% ቅናሽ'
-    },
-    {
-      code: 'FREESHIP',
-      type: 'FREE_SHIPPING',
-      value: 150,
-      minSubtotal: 3500,
-      descriptionEn: 'Free Express Shipping in Addis Ababa',
-      descriptionAm: 'በአዲስ አበባ ውስጥ ነፃ ፈጣን ማጓጓዣ'
-    },
-    {
-      code: 'TECH500',
-      type: 'FLAT',
-      value: 500,
-      minSubtotal: 15000,
-      descriptionEn: '500 ETB instant discount on flagship electronics',
-      descriptionAm: 'በከፍተኛ የኤሌክትሮኒክስ እቃዎች ላይ 500 ብር ቅናሽ'
-    }
-  ]);
+  const [promoCodes, setPromoCodes] = useState<PromoCode[]>(() => {
+    try {
+      const saved = localStorage.getItem('kasma_promo_codes');
+      if (saved) return JSON.parse(saved);
+    } catch {}
+    return [
+      {
+        code: 'KASMA2026',
+        type: 'PERCENTAGE',
+        value: 10,
+        minSubtotal: 2000,
+        descriptionEn: '10% off on orders above 2,000 ETB',
+        descriptionAm: 'ከ 2,000 ብር በላይ ትዕዛዞች ላይ 10% ቅናሽ'
+      },
+      {
+        code: 'FREESHIP',
+        type: 'FREE_SHIPPING',
+        value: 150,
+        minSubtotal: 3500,
+        descriptionEn: 'Free Express Shipping in Addis Ababa',
+        descriptionAm: 'በአዲስ አበባ ውስጥ ነፃ ፈጣን ማጓጓዣ'
+      },
+      {
+        code: 'TECH500',
+        type: 'FLAT',
+        value: 500,
+        minSubtotal: 15000,
+        descriptionEn: '500 ETB instant discount on flagship electronics',
+        descriptionAm: 'በከፍተኛ የኤሌክትሮኒክስ እቃዎች ላይ 500 ብር ቅናሽ'
+      }
+    ];
+  });
+
+  const addPromoCode = useCallback((promo: PromoCode) => {
+    setPromoCodes(prev => {
+      const next = [promo, ...prev.filter(p => p.code !== promo.code)];
+      try { localStorage.setItem('kasma_promo_codes', JSON.stringify(next)); } catch {}
+      return next;
+    });
+  }, []);
+
+  const deletePromoCode = useCallback((code: string) => {
+    setPromoCodes(prev => {
+      const next = prev.filter(p => p.code !== code);
+      try { localStorage.setItem('kasma_promo_codes', JSON.stringify(next)); } catch {}
+      return next;
+    });
+  }, []);
   const [appliedPromo, setAppliedPromo] = useState<PromoCode | null>(null);
 
   // User Profile
@@ -1209,12 +1233,16 @@ const redeemReward = useCallback((reward: KasmaPointsReward) => {
 }, [addPoints, appliedPromo, language, showToast]);
 
 // Admin Actions with RBAC Bearer Headers
-const approveProduct = useCallback(async (id: string) => {
+const approveProduct = useCallback(async (id: string, actor?: string) => {
   setProducts(prev => prev.map(p => p.id === id ? { ...p, status: 'APPROVED' } : p));
   try {
     const res = await fetch(`/api/products/${id}/approve`, {
       method: 'PUT',
-      headers: getAdminAuthHeaders()
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAdminAuthHeaders()
+      },
+      body: JSON.stringify({ actor })
     });
     if (res.ok) {
       showToast('Product listing approved', 'success');
@@ -1225,12 +1253,16 @@ const approveProduct = useCallback(async (id: string) => {
   } catch { }
 }, [getAdminAuthHeaders, showToast]);
 
-const rejectProduct = useCallback(async (id: string) => {
+const rejectProduct = useCallback(async (id: string, actor?: string) => {
   setProducts(prev => prev.map(p => p.id === id ? { ...p, status: 'REJECTED' } : p));
   try {
     const res = await fetch(`/api/products/${id}/reject`, {
       method: 'PUT',
-      headers: getAdminAuthHeaders()
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAdminAuthHeaders()
+      },
+      body: JSON.stringify({ actor })
     });
     if (res.ok) {
       showToast('Product listing rejected', 'info');
@@ -1266,12 +1298,16 @@ const deleteProduct = useCallback(async (id: string): Promise<boolean> => {
   }
 }, [showToast, refreshState]);
 
-const approveMerchantKyc = useCallback(async (merchantId: string) => {
+const approveMerchantKyc = useCallback(async (merchantId: string, actor?: string) => {
   setMerchants(prev => prev.map(m => m.id === merchantId ? { ...m, kycStatus: 'APPROVED', status: 'ACTIVE' } : m));
   try {
     const res = await fetch(`/api/merchants/${merchantId}/kyc/approve`, {
       method: 'PUT',
-      headers: getAdminAuthHeaders()
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAdminAuthHeaders()
+      },
+      body: JSON.stringify({ actor })
     });
     if (res.ok) {
       showToast('Merchant KYC approved', 'success');
@@ -1301,7 +1337,7 @@ const toggleMerchantStatus = useCallback(async (merchantId: string) => {
   } catch { }
 }, [getAdminAuthHeaders]);
 
-const approvePayout = useCallback(async (merchantId: string, payoutId: string) => {
+const approvePayout = useCallback(async (merchantId: string, payoutId: string, actor?: string) => {
   setMerchants(prev => prev.map(m => {
     if (m.id !== merchantId) return m;
     return {
@@ -1312,7 +1348,11 @@ const approvePayout = useCallback(async (merchantId: string, payoutId: string) =
   try {
     const res = await fetch(`/api/merchants/${merchantId}/payout/${payoutId}/approve`, {
       method: 'PUT',
-      headers: getAdminAuthHeaders()
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAdminAuthHeaders()
+      },
+      body: JSON.stringify({ actor })
     });
     if (res.ok) {
       showToast('Payout approved and wire settlement confirmed', 'success');
@@ -1651,6 +1691,8 @@ return (
       appliedPromo,
       applyPromoCode,
       removePromoCode,
+      addPromoCode,
+      deletePromoCode,
       discountAmount,
 
       addOrder,

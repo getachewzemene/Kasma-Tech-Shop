@@ -217,7 +217,7 @@ export interface CustomerProfile {
   pointsBalance: number;
   lastActive: string;
   status: 'ACTIVE' | 'INACTIVE' | 'AT_RISK';
-  preferredPayment: 'TELEBIRR' | 'CHAPA' | 'CBE_BIRR';
+  preferredPayment: Order['paymentMethod'];
   notes: string[];
 }
 import { jsPDF } from 'jspdf';
@@ -242,11 +242,11 @@ interface AdminDashboardProps {
   merchants: Merchant[];
   orders: Order[];
   auditLogs: AuditLog[];
-  onApproveProduct: (productId: string) => void;
-  onRejectProduct: (productId: string) => void;
-  onApproveMerchantKyc: (merchantId: string) => void;
+  onApproveProduct: (productId: string, actor?: string) => void;
+  onRejectProduct: (productId: string, actor?: string) => void;
+  onApproveMerchantKyc: (merchantId: string, actor?: string) => void;
   onToggleMerchantStatus: (merchantId: string, status: 'ACTIVE' | 'SUSPENDED') => void;
-  onApprovePayout: (merchantId: string, payoutId: string) => void;
+  onApprovePayout: (merchantId: string, payoutId: string, actor?: string) => void;
   language: 'en' | 'am';
   promoCodes: PromoCode[];
   onAddPromoCode: (promo: PromoCode) => void;
@@ -256,6 +256,7 @@ interface AdminDashboardProps {
     status: Order['status'],
     details?: { actor?: string; trackingNotes?: string; courierName?: string; courierPhone?: string }
   ) => void;
+  adminActor?: string;
   onLogout?: () => void;
 }
 
@@ -274,95 +275,60 @@ export default function AdminDashboard({
   onAddPromoCode,
   onRemovePromoCode,
   onUpdateOrderStatus,
+  adminActor = 'Kasma Administrator',
   onLogout
 }: AdminDashboardProps) {
   // Navigation Tabs matching Enterprise Systems
   const [adminTab, setAdminTab] = useState<'ANALYTICS' | 'PRODUCTS' | 'MERCHANTS' | 'ORDERS' | 'PROMOTIONS' | 'SECURITY' | 'CRM' | 'SEO_GEO'>('ANALYTICS');
   const [courierDrafts, setCourierDrafts] = useState<Record<string, { name: string; phone: string; notes: string }>>({});
 
-  // CRM Module State
-  const [crmCustomers, setCrmCustomers] = useState<CustomerProfile[]>([
-    {
-      id: 'CUST-101',
-      name: 'Getachew Zeleke',
-      email: 'getchze1221@gmail.com',
-      phone: '+251 91 123 4567',
-      location: 'Bole Atlas, Addis Ababa',
-      registeredAt: '2025-01-15',
-      loyaltyTier: 'VIP Platinum',
-      totalSpend: 148500,
-      totalOrders: 14,
-      pointsBalance: 1250,
-      lastActive: '2026-07-30',
-      status: 'ACTIVE',
-      preferredPayment: 'TELEBIRR',
-      notes: ['VIP Customer - High electronics buyer', 'Prefers express delivery via Kasma Courier']
-    },
-    {
-      id: 'CUST-102',
-      name: 'Bethlehem Tadesse',
-      email: 'betti.t@ethionet.et',
-      phone: '+251 92 888 7766',
-      location: 'Kazanchis, Addis Ababa',
-      registeredAt: '2025-03-20',
-      loyaltyTier: 'Gold',
-      totalSpend: 86400,
-      totalOrders: 8,
-      pointsBalance: 680,
-      lastActive: '2026-07-28',
-      status: 'ACTIVE',
-      preferredPayment: 'CHAPA',
-      notes: ['Frequent fashion & lifestyle accessories purchaser']
-    },
-    {
-      id: 'CUST-103',
-      name: 'Dawit Solomon',
-      email: 'dawit.sol@gmail.com',
-      phone: '+251 94 555 1212',
-      location: 'Hawassa Industrial Zone',
-      registeredAt: '2025-05-10',
-      loyaltyTier: 'Gold',
-      totalSpend: 62000,
-      totalOrders: 6,
-      pointsBalance: 420,
-      lastActive: '2026-07-25',
-      status: 'ACTIVE',
-      preferredPayment: 'TELEBIRR',
-      notes: ['Requested Telebirr bulk QR invoicing for business orders']
-    },
-    {
-      id: 'CUST-104',
-      name: 'Selamawit Alemu',
-      email: 'selam.alemu@yahoo.com',
-      phone: '+251 91 999 3344',
-      location: 'Piassa, Addis Ababa',
-      registeredAt: '2025-08-01',
-      loyaltyTier: 'Silver',
-      totalSpend: 24500,
-      totalOrders: 3,
-      pointsBalance: 190,
-      lastActive: '2026-06-12',
-      status: 'AT_RISK',
-      preferredPayment: 'CBE_BIRR',
-      notes: ['Inactive over 45 days. Candidate for re-engagement promo']
-    },
-    {
-      id: 'CUST-105',
-      name: 'Yared Berhanu',
-      email: 'yared.b@gmail.com',
-      phone: '+251 93 777 8899',
-      location: 'CMC Michael, Addis Ababa',
-      registeredAt: '2026-02-14',
-      loyaltyTier: 'Bronze',
-      totalSpend: 16500,
-      totalOrders: 2,
-      pointsBalance: 110,
-      lastActive: '2026-07-29',
-      status: 'ACTIVE',
-      preferredPayment: 'TELEBIRR',
-      notes: ['New customer - purchased Marshall Stanmore Speaker']
-    }
-  ]);
+  // CRM Module State derived from real marketplace orders
+  const [crmCustomers, setCrmCustomers] = useState<CustomerProfile[]>([]);
+
+  useEffect(() => {
+    setCrmCustomers(prev => {
+      const prevMap = new Map<string, CustomerProfile>(prev.map(c => [c.phone, c]));
+      const byPhone = new Map<string, CustomerProfile>();
+      orders.forEach(ord => {
+        const key = (ord.customerPhone || ord.customerName || ord.id).trim();
+        const existing = byPhone.get(key);
+        const prevSaved = prevMap.get(key);
+        if (existing) {
+          existing.totalSpend += ord.total;
+          existing.totalOrders += 1;
+          if (ord.createdAt > existing.lastActive) {
+            existing.lastActive = ord.createdAt.split('T')[0];
+          }
+          existing.loyaltyTier =
+            existing.totalSpend >= 100000 ? 'VIP Platinum' :
+              existing.totalSpend >= 50000 ? 'Gold' :
+                existing.totalSpend >= 20000 ? 'Silver' : 'Bronze';
+        } else {
+          const spend = ord.total;
+          byPhone.set(key, {
+            id: ord.customerId || `CUST-${key.slice(-4)}`,
+            name: ord.customerName || 'Guest Customer',
+            email: '',
+            phone: ord.customerPhone || 'N/A',
+            location: ord.subCity || ord.shippingAddress || 'Addis Ababa',
+            registeredAt: (ord.createdAt || new Date().toISOString()).split('T')[0],
+            loyaltyTier:
+              spend >= 100000 ? 'VIP Platinum' :
+                spend >= 50000 ? 'Gold' :
+                  spend >= 20000 ? 'Silver' : 'Bronze',
+            totalSpend: spend,
+            totalOrders: 1,
+            pointsBalance: prevSaved?.pointsBalance ?? Math.floor(spend / 100),
+            lastActive: (ord.createdAt || new Date().toISOString()).split('T')[0],
+            status: 'ACTIVE',
+            preferredPayment: ord.paymentMethod || 'COD',
+            notes: prevSaved?.notes ?? []
+          });
+        }
+      });
+      return Array.from(byPhone.values()).sort((a, b) => b.totalSpend - a.totalSpend);
+    });
+  }, [orders]);
 
   const [crmSearch, setCrmSearch] = useState('');
   const [crmSegmentFilter, setCrmSegmentFilter] = useState<'ALL' | 'VIP' | 'HIGH_SPENDER' | 'REGULAR' | 'AT_RISK'>('ALL');
@@ -391,6 +357,7 @@ export default function AdminDashboard({
   const [productSearch, setProductSearch] = useState('');
   const [merchantSearch, setMerchantSearch] = useState('');
   const [orderSearch, setOrderSearch] = useState('');
+  const [orderStatusFilter, setOrderStatusFilter] = useState<'ALL' | 'PENDING_VERIFICATION' | 'COD' | 'PROCESSING' | 'SHIPPED'>('ALL');
 
   // Custom Interaction States
   const [selectedKycMerchant, setSelectedKycMerchant] = useState<Merchant | null>(null);
@@ -645,7 +612,7 @@ export default function AdminDashboard({
     showToast(`Authorizing CBE settlement gateway: ${amount.toLocaleString()} ETB...`, 'info');
 
     setTimeout(() => {
-      onApprovePayout(merchantId, payoutId);
+      onApprovePayout(merchantId, payoutId, adminActor);
       setIsProcessingPayoutId(null);
       showToast(`Settlement approved. Cash transfer committed to CBE network.`, 'success');
     }, 2000);
@@ -653,7 +620,7 @@ export default function AdminDashboard({
 
   // Advanced Rejection Submission
   const submitRejection = (productId: string) => {
-    onRejectProduct(productId);
+    onRejectProduct(productId, adminActor);
     setRejectionProductId(null);
     showToast(`Product rejected and feedback dispatched to merchant console.`, 'error');
   };
@@ -898,10 +865,10 @@ export default function AdminDashboard({
       {toast && (
         <div
           className={`fixed top-4 right-4 sm:top-6 sm:right-6 z-50 p-3.5 sm:p-4 rounded-xl shadow-xl flex items-center gap-3 border text-xs max-w-sm transition-all duration-300 ${toast.type === 'success'
-              ? 'bg-slate-900 border-slate-800 text-white dark:bg-zinc-100 dark:text-zinc-950 dark:border-zinc-300'
-              : toast.type === 'error'
-                ? 'bg-rose-50 border-rose-200 text-rose-800'
-                : 'bg-white border-slate-200 text-slate-900'
+            ? 'bg-slate-900 border-slate-800 text-white dark:bg-zinc-100 dark:text-zinc-950 dark:border-zinc-300'
+            : toast.type === 'error'
+              ? 'bg-rose-50 border-rose-200 text-rose-800'
+              : 'bg-white border-slate-200 text-slate-900'
             }`}
         >
           {toast.type === 'success' && <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0" />}
@@ -956,11 +923,10 @@ export default function AdminDashboard({
                       }
                       setIsMobileNavOpen(false);
                     }}
-                    className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer min-h-[42px] ${
-                      isActive
-                        ? 'bg-[#0052FF] text-white shadow-xs'
-                        : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                    }`}
+                    className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer min-h-[42px] ${isActive
+                      ? 'bg-[#0052FF] text-white shadow-xs'
+                      : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                      }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <IconComponent className="w-4 h-4 shrink-0" />
@@ -1036,7 +1002,7 @@ export default function AdminDashboard({
                 AD
               </div>
               <div className="min-w-0 flex-1">
-                <span className="text-xs font-bold text-slate-200 block truncate">Kasma Administrator</span>
+                <span className="text-xs font-bold text-slate-200 block truncate">{adminActor}</span>
                 <div className="flex items-center gap-1.5 mt-0.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                   <span className="text-[11px] font-mono uppercase tracking-widest font-bold text-emerald-400">Node Secure</span>
@@ -1068,8 +1034,8 @@ export default function AdminDashboard({
                     type="button"
                     onClick={handleItemClick}
                     className={`w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-200 cursor-pointer relative ${isActive
-                        ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30 font-bold scale-105'
-                        : 'text-slate-400 hover:bg-slate-800 hover:text-slate-100'
+                      ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30 font-bold scale-105'
+                      : 'text-slate-400 hover:bg-slate-800 hover:text-slate-100'
                       }`}
                   >
                     <IconComponent className={`w-5 h-5 shrink-0 ${isActive ? 'text-white' : 'text-slate-400 group-hover:text-slate-100'}`} />
@@ -1102,8 +1068,8 @@ export default function AdminDashboard({
                 type="button"
                 onClick={handleItemClick}
                 className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl transition-all duration-200 font-sans cursor-pointer group ${isActive
-                    ? 'bg-indigo-600 text-white font-semibold shadow-xs border-l-2 border-indigo-300'
-                    : 'text-slate-400 hover:bg-slate-800/80 hover:text-slate-100'
+                  ? 'bg-indigo-600 text-white font-semibold shadow-xs border-l-2 border-indigo-300'
+                  : 'text-slate-400 hover:bg-slate-800/80 hover:text-slate-100'
                   }`}
                 title={item.label}
               >
@@ -1243,11 +1209,10 @@ export default function AdminDashboard({
                 key={item.id}
                 type="button"
                 onClick={() => setAdminTab(item.id as any)}
-                className={`h-9 px-3 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer ${
-                  isActive
-                    ? 'bg-[#0052FF] text-white shadow-xs'
-                    : 'bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-zinc-700'
-                }`}
+                className={`h-9 px-3 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer ${isActive
+                  ? 'bg-[#0052FF] text-white shadow-xs'
+                  : 'bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-zinc-700'
+                  }`}
               >
                 <IconComponent className="w-3.5 h-3.5 shrink-0" />
                 <span>{language === 'en' ? item.label : item.am}</span>
@@ -1279,8 +1244,8 @@ export default function AdminDashboard({
                     <span className="font-mono text-sm font-bold">{merchants.length}</span>
                   </div>
                   <div className="px-3.5 py-2 bg-white/5 rounded-xl border border-white/10 text-center">
-                    <span className="text-[11px] text-zinc-400 block font-bold uppercase tracking-wider">Online Guests</span>
-                    <span className="font-mono text-sm font-bold text-emerald-400">1,240</span>
+                    <span className="text-[11px] text-zinc-400 block font-bold uppercase tracking-wider">Pending Slips</span>
+                    <span className="font-mono text-sm font-bold text-amber-400">{orders.filter(o => o.status === 'PENDING_VERIFICATION').length}</span>
                   </div>
                 </div>
               </div>
@@ -1532,8 +1497,8 @@ export default function AdminDashboard({
                         key={filterOpt.id}
                         onClick={() => setProductFilter(filterOpt.id as any)}
                         className={`px-2.5 py-1.5 rounded-lg text-xs font-bold uppercase transition-colors cursor-pointer ${productFilter === filterOpt.id
-                            ? 'bg-zinc-950 text-white'
-                            : 'text-zinc-500 hover:text-zinc-950'
+                          ? 'bg-zinc-950 text-white'
+                          : 'text-zinc-500 hover:text-zinc-950'
                           }`}
                       >
                         {filterOpt.label}
@@ -1615,10 +1580,10 @@ export default function AdminDashboard({
                               <div className="flex items-center gap-1.5">
                                 <div
                                   className={`flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border transition-all ${seoScore.score >= 80
-                                      ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
-                                      : seoScore.score >= 65
-                                        ? 'bg-amber-50 text-amber-800 border-amber-300'
-                                        : 'bg-rose-50 text-rose-800 border-rose-300'
+                                    ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
+                                    : seoScore.score >= 65
+                                      ? 'bg-amber-50 text-amber-800 border-amber-300'
+                                      : 'bg-rose-50 text-rose-800 border-rose-300'
                                     }`}
                                   title={`SEO Score: ${seoScore.score}% (${seoScore.grade})\n• Descriptions: ${seoScore.breakdown.descriptions.detail}\n• Image Asset: ${seoScore.breakdown.image.detail}\n• Search Keywords: ${seoScore.breakdown.keywords.detail}\n• SKUs: ${seoScore.breakdown.skus.detail}`}
                                 >
@@ -1799,7 +1764,7 @@ export default function AdminDashboard({
                             <>
                               <button
                                 onClick={() => {
-                                  onApproveProduct(p.id);
+                                  onApproveProduct(p.id, adminActor);
                                   showToast(`Approved "${p.nameEn}" Listing. Dispatched to Web storefront.`, 'success');
                                 }}
                                 className="bg-black hover:bg-zinc-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer"
@@ -2025,7 +1990,7 @@ export default function AdminDashboard({
                           {(isKycPending || m.status === 'PENDING_APPROVAL') && (
                             <button
                               onClick={() => {
-                                onApproveMerchantKyc(m.id);
+                                onApproveMerchantKyc(m.id, adminActor);
                                 onToggleMerchantStatus(m.id, 'ACTIVE');
                                 showToast(`Approved & Activated store "${m.storeName}". Merchant can now log in!`, 'success');
                               }}
@@ -2214,7 +2179,7 @@ export default function AdminDashboard({
                       {selectedKycMerchant.kycStatus === 'PENDING_VERIFICATION' && (
                         <button
                           onClick={() => {
-                            onApproveMerchantKyc(selectedKycMerchant.id);
+                            onApproveMerchantKyc(selectedKycMerchant.id, adminActor);
                             setSelectedKycMerchant(null);
                             showToast(`Approved KYC for "${selectedKycMerchant.storeName}" successfully!`, 'success');
                           }}
@@ -2244,22 +2209,49 @@ export default function AdminDashboard({
                   <p className="text-xs text-gray-400 mt-1">Audit complete buyer activities, check delivery fulfillment states, and track integrated payment gateways.</p>
                 </div>
 
-                <div className="relative">
-                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                  <input
-                    type="text"
-                    placeholder="Search orders by customer name, phone, transaction ID or address..."
-                    value={orderSearch}
-                    onChange={(e) => setOrderSearch(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-xl text-xs focus:outline-none focus:border-black bg-white text-zinc-900"
-                  />
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <div className="relative flex-1">
+                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                    <input
+                      type="text"
+                      placeholder="Search orders by customer name, phone, transaction ID or address..."
+                      value={orderSearch}
+                      onChange={(e) => setOrderSearch(e.target.value)}
+                      className="w-full h-10 pl-10 pr-4 border border-slate-200 dark:border-zinc-700 rounded-xl text-xs focus:outline-none focus:border-[#0052FF] bg-white dark:bg-zinc-950 text-slate-900 dark:text-zinc-100"
+                    />
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {([
+                      { id: 'ALL', label: 'All' },
+                      { id: 'PENDING_VERIFICATION', label: `Pending Slip Verification (${orders.filter(o => o.status === 'PENDING_VERIFICATION').length})` },
+                      { id: 'COD', label: 'COD' },
+                      { id: 'PROCESSING', label: 'Processing' },
+                      { id: 'SHIPPED', label: 'Shipped' }
+                    ] as const).map((f) => (
+                      <button
+                        key={f.id}
+                        type="button"
+                        onClick={() => setOrderStatusFilter(f.id)}
+                        className={`h-10 px-3 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${orderStatusFilter === f.id
+                          ? 'bg-[#0052FF] text-white'
+                          : 'bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-zinc-700'
+                          }`}
+                      >
+                        {f.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              {/* List of Platform Orders */}
+              {/* List of Platform Orders (Pending Slip Verification sorted first) */}
               <div className="space-y-4">
                 {orders
                   .filter(order => {
+                    if (orderStatusFilter === 'PENDING_VERIFICATION' && order.status !== 'PENDING_VERIFICATION') return false;
+                    if (orderStatusFilter === 'COD' && order.paymentMethod !== 'COD') return false;
+                    if (orderStatusFilter === 'PROCESSING' && order.status !== 'PROCESSING') return false;
+                    if (orderStatusFilter === 'SHIPPED' && order.status !== 'SHIPPED') return false;
                     const searchLower = orderSearch.toLowerCase();
                     return (
                       order.customerName.toLowerCase().includes(searchLower) ||
@@ -2269,6 +2261,7 @@ export default function AdminDashboard({
                       (order.paymentId && order.paymentId.toLowerCase().includes(searchLower))
                     );
                   })
+                  .sort((a, b) => (a.status === 'PENDING_VERIFICATION' ? -1 : 0) - (b.status === 'PENDING_VERIFICATION' ? -1 : 0))
                   .map((order) => (
                     <div key={order.id} className="bg-white border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 shadow-xs hover:border-indigo-400 transition-colors space-y-4">
 
@@ -2311,8 +2304,8 @@ export default function AdminDashboard({
                           <strong className="text-[11px] uppercase tracking-wider text-gray-400 block mb-0.5">Payment & Receipt Verification</strong>
                           <div className="flex items-center gap-1.5 flex-wrap">
                             <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${order.paymentMethod === 'COD'
-                                ? 'bg-amber-100 text-amber-800 border border-amber-200'
-                                : 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                              ? 'bg-amber-100 text-amber-800 border border-amber-200'
+                              : 'bg-emerald-100 text-emerald-800 border border-emerald-200'
                               }`}>
                               {order.paymentMethod === 'COD' ? '💵 Cash on Delivery (COD)' : `🏦 ${order.paymentMethod || 'Bank Transfer'}`}
                             </span>
@@ -2376,7 +2369,7 @@ export default function AdminDashboard({
                             <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${order.courierName
                               ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
                               : 'bg-amber-100 text-amber-800 border border-amber-200'
-                            }`}>
+                              }`}>
                               {order.courierName
                                 ? `Assigned: ${order.courierName}${order.courierPhone ? ` (${order.courierPhone})` : ''}`
                                 : 'Unassigned'}
@@ -2428,7 +2421,7 @@ export default function AdminDashboard({
                                           ? 'PROCESSING'
                                           : order.status;
                                       onUpdateOrderStatus(order.id, nextStatus, {
-                                        actor: 'Admin Dispatch',
+                                        actor: adminActor,
                                         courierName: draft.name.trim(),
                                         courierPhone: draft.phone.trim(),
                                         trackingNotes: draft.notes.trim() || undefined,
@@ -2443,7 +2436,7 @@ export default function AdminDashboard({
                                     disabled={!canDispatch}
                                     onClick={() => {
                                       onUpdateOrderStatus(order.id, 'SHIPPED', {
-                                        actor: 'Admin Dispatch',
+                                        actor: adminActor,
                                         courierName: draft.name.trim(),
                                         courierPhone: draft.phone.trim(),
                                         trackingNotes: draft.notes.trim() || undefined,
@@ -2471,14 +2464,14 @@ export default function AdminDashboard({
                               <div className="flex items-center gap-1.5">
                                 <button
                                   type="button"
-                                  onClick={() => onUpdateOrderStatus(order.id, 'PAID')}
+                                  onClick={() => onUpdateOrderStatus(order.id, 'PAID', { actor: adminActor })}
                                   className="h-8 px-3 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs cursor-pointer flex items-center gap-1 transition-colors"
                                 >
                                   <span>Verify &amp; Approve Slip</span>
                                 </button>
                                 <button
                                   type="button"
-                                  onClick={() => onUpdateOrderStatus(order.id, 'CANCELLED')}
+                                  onClick={() => onUpdateOrderStatus(order.id, 'CANCELLED', { actor: adminActor })}
                                   className="h-8 px-3 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white shadow-xs cursor-pointer flex items-center gap-1 transition-colors"
                                 >
                                   <span>Reject Slip</span>
@@ -2488,7 +2481,7 @@ export default function AdminDashboard({
                             {order.status === 'PENDING_PAYMENT' && (
                               <button
                                 type="button"
-                                onClick={() => onUpdateOrderStatus(order.id, 'PROCESSING')}
+                                onClick={() => onUpdateOrderStatus(order.id, 'PROCESSING', { actor: adminActor })}
                                 className="h-8 px-3 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs cursor-pointer flex items-center gap-1 transition-colors"
                               >
                                 <span>Approve Payment</span>
@@ -2496,18 +2489,18 @@ export default function AdminDashboard({
                             )}
                           </div>
                           <div className="flex flex-wrap items-center gap-1.5">
-                              {(['PENDING_PAYMENT', 'PENDING_VERIFICATION', 'PAID', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'CANCELLED'] as const).map((st) => (
-                                <button
-                                  key={st}
-                                  onClick={() => onUpdateOrderStatus(order.id, st)}
-                                  className={`h-8 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${order.status === st
-                                      ? 'bg-[#0052FF] text-white shadow-xs'
-                                      : 'bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 dark:hover:bg-zinc-700'
-                                    }`}
-                                >
-                                  {st.replace(/_/g, ' ')}
-                                </button>
-                              ))}
+                            {(['PENDING_PAYMENT', 'PENDING_VERIFICATION', 'PAID', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'CANCELLED'] as const).map((st) => (
+                              <button
+                                key={st}
+                                onClick={() => onUpdateOrderStatus(order.id, st, { actor: adminActor })}
+                                className={`h-8 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${order.status === st
+                                  ? 'bg-[#0052FF] text-white shadow-xs'
+                                  : 'bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 dark:hover:bg-zinc-700'
+                                  }`}
+                              >
+                                {st.replace(/_/g, ' ')}
+                              </button>
+                            ))}
                           </div>
                         </div>
                       )}
@@ -2699,8 +2692,8 @@ export default function AdminDashboard({
                         type="button"
                         onClick={() => setCrmSegmentFilter(tab.id as any)}
                         className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${crmSegmentFilter === tab.id
-                            ? 'bg-indigo-600 text-white shadow-xs font-black'
-                            : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                          ? 'bg-indigo-600 text-white shadow-xs font-black'
+                          : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                           }`}
                       >
                         {language === 'en' ? tab.label : tab.am}
@@ -2782,12 +2775,12 @@ export default function AdminDashboard({
                             {/* Loyalty Tier */}
                             <td className="py-3.5 px-4 whitespace-nowrap">
                               <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black uppercase ${cust.loyaltyTier === 'VIP Platinum'
-                                  ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-2xs'
-                                  : cust.loyaltyTier === 'Gold'
-                                    ? 'bg-amber-100 text-amber-900 border border-amber-300'
-                                    : cust.loyaltyTier === 'Silver'
-                                      ? 'bg-slate-100 text-slate-800 border border-slate-300'
-                                      : 'bg-orange-50 text-orange-800 border border-orange-200'
+                                ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-2xs'
+                                : cust.loyaltyTier === 'Gold'
+                                  ? 'bg-amber-100 text-amber-900 border border-amber-300'
+                                  : cust.loyaltyTier === 'Silver'
+                                    ? 'bg-slate-100 text-slate-800 border border-slate-300'
+                                    : 'bg-orange-50 text-orange-800 border border-orange-200'
                                 }`}>
                                 <Award className="w-3 h-3" />
                                 <span>{cust.loyaltyTier}</span>
@@ -2797,10 +2790,10 @@ export default function AdminDashboard({
                             {/* Preferred Payment */}
                             <td className="py-3.5 px-4 whitespace-nowrap">
                               <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold font-mono ${cust.preferredPayment === 'TELEBIRR'
-                                  ? 'bg-blue-50 text-blue-700 border border-blue-200'
-                                  : cust.preferredPayment === 'CHAPA'
-                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                    : 'bg-purple-50 text-purple-700 border border-purple-200'
+                                ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                                : cust.preferredPayment === 'CHAPA'
+                                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                  : 'bg-purple-50 text-purple-700 border border-purple-200'
                                 }`}>
                                 {cust.preferredPayment}
                               </span>
@@ -2822,8 +2815,8 @@ export default function AdminDashboard({
                             {/* Status */}
                             <td className="py-3.5 px-4 text-center whitespace-nowrap">
                               <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${cust.status === 'ACTIVE'
-                                  ? 'bg-emerald-100 text-emerald-800'
-                                  : 'bg-rose-100 text-rose-800 animate-pulse'
+                                ? 'bg-emerald-100 text-emerald-800'
+                                : 'bg-rose-100 text-rose-800 animate-pulse'
                                 }`}>
                                 {cust.status}
                               </span>
