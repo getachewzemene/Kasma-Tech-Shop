@@ -6,6 +6,7 @@ import { CheckoutAuthModal } from './checkout/CheckoutAuthModal';
 import { CatalogCacheMeta } from '../utils/offlineCatalogCache';
 import { generateShareableCartUrl } from '../utils/cartSharing';
 import { generateWhatsAppCustomerWelcomeUrl } from '../utils/whatsappNotifications';
+import { uploadMediaFile } from '../utils/mediaUpload';
 import { QRCodeSVG } from 'qrcode.react';
 import { motion, AnimatePresence } from 'motion/react';
 import { OrderCourierMiniMap } from './OrderCourierMiniMap';
@@ -503,7 +504,7 @@ export default function CustomerWeb({
   const [copiedQrLink, setCopiedQrLink] = useState(false);
   const [qrReferenceTx, setQrReferenceTx] = useState(() => `KS-QR-${Math.random().toString(36).substring(2, 8).toUpperCase()}`);
 
-  const handleScreenshotFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleScreenshotFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     if (!file.type.startsWith('image/')) {
@@ -511,13 +512,13 @@ export default function CustomerWeb({
       return;
     }
     setPaymentScreenshotName(file.name);
-    const reader = new FileReader();
-    reader.onload = (uploadEvent) => {
-      const result = uploadEvent.target?.result as string;
-      setPaymentScreenshot(result);
+    try {
+      const uploaded = await uploadMediaFile(file, 'receipts');
+      setPaymentScreenshot(uploaded.url);
       showToast(language === 'en' ? 'Payment screenshot uploaded successfully!' : 'የክፍያ ደረሰኝ ስክሪንሾት በተሳካ ሁኔታ ተጭኗል!', 'success');
-    };
-    reader.readAsDataURL(file);
+    } catch (err: any) {
+      showToast(err?.message || (language === 'en' ? 'Failed to upload receipt.' : 'ደረሰኙን መጫን አልተቻለም።'), 'warning');
+    }
   };
 
   const handleUseDemoScreenshot = () => {
@@ -2347,109 +2348,109 @@ export default function CustomerWeb({
       {/* 5. DYNAMIC SPOTLIGHT & DEALS HUBS - 4 AUTO-SCROLL CAROUSELS */}
       <div id="spotlight-carousels-section" className="max-w-[1440px] mx-auto w-full px-2.5 xs:px-3 sm:px-6 lg:px-8 mt-12 lg:mt-16 space-y-12 lg:space-y-16">
 
-  {/* Carousel 1: Trending Tech & Editor's Choice */}
-  <AutoCarousel
-    titleEn="Trending Tech & Editor's Choice"
-    titleAm="ተወዳጅ የቴክኖሎጂ ምርጫዎች"
-    subtitleEn="Hand-picked premium electronics and top-rated gadgets highly recommended by our specialists."
-    subtitleAm="በባለሙያዎቻችን በከፍተኛ ሁኔታ የተመከሩ እና ተወዳጅነት ያተረፉ ዘመናዊ መሣሪያዎች።"
-    products={approvedProducts.filter(p => ['p2', 'p3', 'p8', 'p5'].includes(p.id))}
-    badgeColor="indigo"
-    badgeTextEn="TRENDING"
-    badgeTextAm="ተወዳጅ"
-    onProductClick={handleOpenQuickBuy}
-    favorites={favorites}
-    onToggleFavorite={handleToggleFavorite}
-    comparedProductIds={comparedProductIds}
-    onToggleCompare={handleToggleCompare}
-    language={language}
-    autoScrollInterval={6500}
-    onAddToCart={addToCart}
-    showToast={showToast}
-    onViewAll={() => {
-      setSelectedCategory('all');
-      const el = document.getElementById('products-grid-section');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }}
-  />
+        {/* Carousel 1: Trending Tech & Editor's Choice */}
+        <AutoCarousel
+          titleEn="Trending Tech & Editor's Choice"
+          titleAm="ተወዳጅ የቴክኖሎጂ ምርጫዎች"
+          subtitleEn="Hand-picked premium electronics and top-rated gadgets highly recommended by our specialists."
+          subtitleAm="በባለሙያዎቻችን በከፍተኛ ሁኔታ የተመከሩ እና ተወዳጅነት ያተረፉ ዘመናዊ መሣሪያዎች።"
+          products={approvedProducts.filter(p => ['p2', 'p3', 'p8', 'p5'].includes(p.id))}
+          badgeColor="indigo"
+          badgeTextEn="TRENDING"
+          badgeTextAm="ተወዳጅ"
+          onProductClick={handleOpenQuickBuy}
+          favorites={favorites}
+          onToggleFavorite={handleToggleFavorite}
+          comparedProductIds={comparedProductIds}
+          onToggleCompare={handleToggleCompare}
+          language={language}
+          autoScrollInterval={6500}
+          onAddToCart={addToCart}
+          showToast={showToast}
+          onViewAll={() => {
+            setSelectedCategory('all');
+            const el = document.getElementById('products-grid-section');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }}
+        />
 
-  {/* Carousel 2: New Items */}
-  <AutoCarousel
-    titleEn="Just Arrived / New Items"
-    titleAm="አዲስ የገቡ ምርቶች"
-    subtitleEn="Explore the absolute latest arrivals in our high-fidelity electronics catalog."
-    subtitleAm="በቅርቡ የገቡ ዘመናዊ የቴክኖሎጂ ምርቶችን እና እቃዎችን ይመርምሩ።"
-    products={approvedProducts.filter(p => ['p4', 'p6', 'p9', 'p5'].includes(p.id))}
-    badgeColor="indigo"
-    badgeTextEn="NEW"
-    badgeTextAm="አዲስ"
-    onProductClick={handleOpenQuickBuy}
-    favorites={favorites}
-    onToggleFavorite={handleToggleFavorite}
-    comparedProductIds={comparedProductIds}
-    onToggleCompare={handleToggleCompare}
-    language={language}
-    autoScrollInterval={7000}
-    onAddToCart={addToCart}
-    showToast={showToast}
-    onViewAll={() => {
-      setSelectedCategory('all');
-      setSortBy('newest');
-      const el = document.getElementById('products-grid-section');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }}
-  />
+        {/* Carousel 2: New Items */}
+        <AutoCarousel
+          titleEn="Just Arrived / New Items"
+          titleAm="አዲስ የገቡ ምርቶች"
+          subtitleEn="Explore the absolute latest arrivals in our high-fidelity electronics catalog."
+          subtitleAm="በቅርቡ የገቡ ዘመናዊ የቴክኖሎጂ ምርቶችን እና እቃዎችን ይመርምሩ።"
+          products={approvedProducts.filter(p => ['p4', 'p6', 'p9', 'p5'].includes(p.id))}
+          badgeColor="indigo"
+          badgeTextEn="NEW"
+          badgeTextAm="አዲስ"
+          onProductClick={handleOpenQuickBuy}
+          favorites={favorites}
+          onToggleFavorite={handleToggleFavorite}
+          comparedProductIds={comparedProductIds}
+          onToggleCompare={handleToggleCompare}
+          language={language}
+          autoScrollInterval={7000}
+          onAddToCart={addToCart}
+          showToast={showToast}
+          onViewAll={() => {
+            setSelectedCategory('all');
+            setSortBy('newest');
+            const el = document.getElementById('products-grid-section');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }}
+        />
 
-  {/* Carousel 3: Weekly Deals */}
-  <AutoCarousel
-    titleEn="Amazing Weekly Specials"
-    titleAm="የሳምንቱ ምርጥ ቅናሾች"
-    subtitleEn="Specially curated packages with high ratings and extended warranty terms."
-    subtitleAm="ከፍተኛ ግምገማ እና አስተማማኝ ዋስትና ያላቸው ለየት ያሉ የሳምንቱ ምርጫዎች።"
-    products={approvedProducts.filter(p => ['p1', 'p7', 'p2', 'p8'].includes(p.id))}
-    badgeColor="blue"
-    badgeTextEn="WEEKLY"
-    badgeTextAm="የሳምንቱ"
-    onProductClick={handleOpenQuickBuy}
-    favorites={favorites}
-    onToggleFavorite={handleToggleFavorite}
-    comparedProductIds={comparedProductIds}
-    onToggleCompare={handleToggleCompare}
-    language={language}
-    autoScrollInterval={7500}
-    onAddToCart={addToCart}
-    showToast={showToast}
-    onViewAll={() => setIsFlashDealsOpen(true)}
-  />
+        {/* Carousel 3: Weekly Deals */}
+        <AutoCarousel
+          titleEn="Amazing Weekly Specials"
+          titleAm="የሳምንቱ ምርጥ ቅናሾች"
+          subtitleEn="Specially curated packages with high ratings and extended warranty terms."
+          subtitleAm="ከፍተኛ ግምገማ እና አስተማማኝ ዋስትና ያላቸው ለየት ያሉ የሳምንቱ ምርጫዎች።"
+          products={approvedProducts.filter(p => ['p1', 'p7', 'p2', 'p8'].includes(p.id))}
+          badgeColor="blue"
+          badgeTextEn="WEEKLY"
+          badgeTextAm="የሳምንቱ"
+          onProductClick={handleOpenQuickBuy}
+          favorites={favorites}
+          onToggleFavorite={handleToggleFavorite}
+          comparedProductIds={comparedProductIds}
+          onToggleCompare={handleToggleCompare}
+          language={language}
+          autoScrollInterval={7500}
+          onAddToCart={addToCart}
+          showToast={showToast}
+          onViewAll={() => setIsFlashDealsOpen(true)}
+        />
 
-  {/* Carousel 4: Top Sold & Daily Bestsellers */}
-  <AutoCarousel
-    titleEn="Top Sold & Daily Bestsellers"
-    titleAm="በብዛት የተሸጡ እና ተወዳጅ ምርቶች"
-    subtitleEn="Most wanted high-demand tech items flying off the shelves this week."
-    subtitleAm="በዚህ ሳምንት በብዛት የተሸጡ እና በደንበኞች ዘንድ ተወዳጅነት ያተረፉ እቃዎች።"
-    products={approvedProducts.filter(p => ['p3', 'p1', 'p5', 'p9'].includes(p.id))}
-    badgeColor="green"
-    badgeTextEn="BEST SELLER"
-    badgeTextAm="በብዛት የተሸጠ"
-    onProductClick={handleOpenQuickBuy}
-    favorites={favorites}
-    onToggleFavorite={handleToggleFavorite}
-    comparedProductIds={comparedProductIds}
-    onToggleCompare={handleToggleCompare}
-    language={language}
-    autoScrollInterval={6500}
-    onAddToCart={addToCart}
-    showToast={showToast}
-    onViewAll={() => {
-      setSelectedCategory('all');
-      setSortBy('default');
-      const el = document.getElementById('products-grid-section');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }}
-  />
+        {/* Carousel 4: Top Sold & Daily Bestsellers */}
+        <AutoCarousel
+          titleEn="Top Sold & Daily Bestsellers"
+          titleAm="በብዛት የተሸጡ እና ተወዳጅ ምርቶች"
+          subtitleEn="Most wanted high-demand tech items flying off the shelves this week."
+          subtitleAm="በዚህ ሳምንት በብዛት የተሸጡ እና በደንበኞች ዘንድ ተወዳጅነት ያተረፉ እቃዎች።"
+          products={approvedProducts.filter(p => ['p3', 'p1', 'p5', 'p9'].includes(p.id))}
+          badgeColor="green"
+          badgeTextEn="BEST SELLER"
+          badgeTextAm="በብዛት የተሸጠ"
+          onProductClick={handleOpenQuickBuy}
+          favorites={favorites}
+          onToggleFavorite={handleToggleFavorite}
+          comparedProductIds={comparedProductIds}
+          onToggleCompare={handleToggleCompare}
+          language={language}
+          autoScrollInterval={6500}
+          onAddToCart={addToCart}
+          showToast={showToast}
+          onViewAll={() => {
+            setSelectedCategory('all');
+            setSortBy('default');
+            const el = document.getElementById('products-grid-section');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }}
+        />
 
-</div>
+      </div>
 
       {/* Modular Middle Promo Banners Section */}
       <PromoBannersSection
@@ -2590,71 +2591,71 @@ export default function CustomerWeb({
         showToast={showToast}
       />
 
-{/* Modular Cart Modal */ }
-<CartModal
-  isOpen={isCartOpen}
-  onClose={() => setIsCartOpen(false)}
-  cart={cart}
-  language={language}
-  removingSkus={removingSkus}
-  recentlyAddedSkus={recentlyAddedSkus}
-  recentlyUpdatedSku={recentlyUpdatedSku}
-  onRemoveFromCart={handleRemoveFromCart}
-  onUpdateCartQty={updateCartQty}
-  onOpenShareCart={() => setIsShareCartModalOpen(true)}
-  onOpenCheckout={() => {
-    setIsCartOpen(false);
-    setIsCheckoutOpen(true);
-  }}
-  cartSubtotal={cartSubtotal}
-  cartTotal={cartTotal}
-  shippingFee={shippingFee}
-  activeDiscount={activeDiscount}
-  promoCodeInput={promoCodeInput}
-  setPromoCodeInput={setPromoCodeInput}
-  promoError={promoError}
-  setPromoError={setPromoError}
-  promoSuccessMessage={promoSuccessMessage}
-  appliedPromo={appliedPromo}
-  promoCodes={promoCodes}
-  onApplyPromo={handleApplyPromo}
-  onRemovePromo={handleRemovePromo}
-  showToast={showToast}
-  approvedProducts={approvedProducts}
-  onAddToCart={addToCart}
-/>
+      {/* Modular Cart Modal */}
+      <CartModal
+        isOpen={isCartOpen}
+        onClose={() => setIsCartOpen(false)}
+        cart={cart}
+        language={language}
+        removingSkus={removingSkus}
+        recentlyAddedSkus={recentlyAddedSkus}
+        recentlyUpdatedSku={recentlyUpdatedSku}
+        onRemoveFromCart={handleRemoveFromCart}
+        onUpdateCartQty={updateCartQty}
+        onOpenShareCart={() => setIsShareCartModalOpen(true)}
+        onOpenCheckout={() => {
+          setIsCartOpen(false);
+          setIsCheckoutOpen(true);
+        }}
+        cartSubtotal={cartSubtotal}
+        cartTotal={cartTotal}
+        shippingFee={shippingFee}
+        activeDiscount={activeDiscount}
+        promoCodeInput={promoCodeInput}
+        setPromoCodeInput={setPromoCodeInput}
+        promoError={promoError}
+        setPromoError={setPromoError}
+        promoSuccessMessage={promoSuccessMessage}
+        appliedPromo={appliedPromo}
+        promoCodes={promoCodes}
+        onApplyPromo={handleApplyPromo}
+        onRemovePromo={handleRemovePromo}
+        showToast={showToast}
+        approvedProducts={approvedProducts}
+        onAddToCart={addToCart}
+      />
 
-{/* Modular Wishlist Modal */ }
-<WishlistModal
-  isOpen={isWishlistOpen}
-  onClose={() => setIsWishlistOpen(false)}
-  favorites={favorites}
-  products={products}
-  language={language}
-  cart={cart}
-  setCart={setCart}
-  setFavorites={setFavorites}
-  setRecentlyAddedSkus={setRecentlyAddedSkus}
-  onOpenProduct={(p) => {
-    if (setSelectedProduct) setSelectedProduct(p);
-  }}
-  onAddToCart={(p, v) => addToCart(p, v)}
-  onToggleFavorite={handleToggleFavorite}
-  onOpenCart={() => setIsCartOpen(true)}
-  showToast={showToast}
-/>
+      {/* Modular Wishlist Modal */}
+      <WishlistModal
+        isOpen={isWishlistOpen}
+        onClose={() => setIsWishlistOpen(false)}
+        favorites={favorites}
+        products={products}
+        language={language}
+        cart={cart}
+        setCart={setCart}
+        setFavorites={setFavorites}
+        setRecentlyAddedSkus={setRecentlyAddedSkus}
+        onOpenProduct={(p) => {
+          if (setSelectedProduct) setSelectedProduct(p);
+        }}
+        onAddToCart={(p, v) => addToCart(p, v)}
+        onToggleFavorite={handleToggleFavorite}
+        onOpenCart={() => setIsCartOpen(true)}
+        showToast={showToast}
+      />
 
-{/* Modular Price Alerts Modal */ }
-<PriceAlertsModal
-  isOpen={isPriceAlertsOpen}
-  onClose={() => setIsPriceAlertsOpen(false)}
-  priceAlerts={priceAlerts}
-  products={products}
-  language={language}
-  onUpdateThresholdPrice={handleUpdateThresholdPrice}
-  onTogglePriceAlert={handleTogglePriceAlert}
-  onOpenProduct={handleOpenProduct}
-/>
+      {/* Modular Price Alerts Modal */}
+      <PriceAlertsModal
+        isOpen={isPriceAlertsOpen}
+        onClose={() => setIsPriceAlertsOpen(false)}
+        priceAlerts={priceAlerts}
+        products={products}
+        language={language}
+        onUpdateThresholdPrice={handleUpdateThresholdPrice}
+        onTogglePriceAlert={handleTogglePriceAlert}
+        onOpenProduct={handleOpenProduct}
+      />
 
       {/* Modular Checkout & Ethiopian Payment Gateway Modal */}
       <CheckoutGatewayModal
@@ -2739,62 +2740,62 @@ export default function CustomerWeb({
         isSyncing={isSyncing}
       />
 
-{/* Floating Product Comparison Bar */ }
-{
-  comparedProductIds.length > 0 && (
-    <div className="fixed bottom-16 sm:bottom-6 left-1/2 -translate-x-1/2 bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 px-4 sm:px-5 py-3 sm:py-3.5 rounded-2xl shadow-2xl z-40 flex items-center gap-3 sm:gap-5 max-w-lg w-[calc(100%-2rem)] animate-in fade-in slide-in-from-bottom-4 duration-300">
-      <div className="flex items-center gap-2.5">
-        <div className="bg-kasma-blue text-white p-2 rounded-xl shrink-0">
-          <GitCompare className="w-4 h-4" />
-        </div>
-        <div>
-          <h4 className="text-xs font-black text-gray-950 dark:text-white uppercase tracking-wider">
-            {language === 'en' ? 'Product Comparison' : 'ምርቶች ማነጻጸሪያ'}
-          </h4>
-          <p className="text-[10px] font-bold text-gray-400 dark:text-zinc-500">
-            {language === 'en'
-              ? `${comparedProductIds.length} of 3 items selected`
-              : `${comparedProductIds.length} ከ 3 ምርቶች ተመርጠዋል`}
-          </p>
-        </div>
-      </div>
+      {/* Floating Product Comparison Bar */}
+      {
+        comparedProductIds.length > 0 && (
+          <div className="fixed bottom-16 sm:bottom-6 left-1/2 -translate-x-1/2 bg-white dark:bg-zinc-900 border border-gray-150 dark:border-zinc-800 px-4 sm:px-5 py-3 sm:py-3.5 rounded-2xl shadow-2xl z-40 flex items-center gap-3 sm:gap-5 max-w-lg w-[calc(100%-2rem)] animate-in fade-in slide-in-from-bottom-4 duration-300">
+            <div className="flex items-center gap-2.5">
+              <div className="bg-kasma-blue text-white p-2 rounded-xl shrink-0">
+                <GitCompare className="w-4 h-4" />
+              </div>
+              <div>
+                <h4 className="text-xs font-black text-gray-950 dark:text-white uppercase tracking-wider">
+                  {language === 'en' ? 'Product Comparison' : 'ምርቶች ማነጻጸሪያ'}
+                </h4>
+                <p className="text-[10px] font-bold text-gray-400 dark:text-zinc-500">
+                  {language === 'en'
+                    ? `${comparedProductIds.length} of 3 items selected`
+                    : `${comparedProductIds.length} ከ 3 ምርቶች ተመርጠዋል`}
+                </p>
+              </div>
+            </div>
 
-      <div className="flex -space-x-2 shrink-0 overflow-hidden">
-        {comparedProductIds.map(pId => {
-          const prod = products.find(p => p.id === pId);
-          if (!prod) return null;
-          return (
-            <div key={pId} className="w-8 h-8 rounded-full border border-white dark:border-zinc-900 overflow-hidden relative group shrink-0">
-              <img src={prod.image} alt={prod.nameEn} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
+            <div className="flex -space-x-2 shrink-0 overflow-hidden">
+              {comparedProductIds.map(pId => {
+                const prod = products.find(p => p.id === pId);
+                if (!prod) return null;
+                return (
+                  <div key={pId} className="w-8 h-8 rounded-full border border-white dark:border-zinc-900 overflow-hidden relative group shrink-0">
+                    <img src={prod.image} alt={prod.nameEn} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
+                    <button
+                      onClick={() => setComparedProductIds(comparedProductIds.filter(id => id !== pId))}
+                      className="absolute inset-0 bg-rose-600/90 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-[8px] font-black cursor-pointer"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="flex gap-2.5 ml-auto shrink-0 items-center">
               <button
-                onClick={() => setComparedProductIds(comparedProductIds.filter(id => id !== pId))}
-                className="absolute inset-0 bg-rose-600/90 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-[8px] font-black cursor-pointer"
+                onClick={() => setComparedProductIds([])}
+                className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-zinc-500 hover:text-rose-600 dark:hover:text-rose-450 transition-colors cursor-pointer"
               >
-                ✕
+                {language === 'en' ? 'Clear' : 'አጽዳ'}
+              </button>
+              <button
+                onClick={() => setIsCompareModalOpen(true)}
+                className="bg-black dark:bg-white text-white dark:text-black hover:bg-zinc-900 dark:hover:bg-zinc-100 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer shadow-xs flex items-center gap-1.5"
+              >
+                <span>{language === 'en' ? 'Compare' : 'አነጻጽር'}</span>
+                <ArrowRight className="w-3 h-3" />
               </button>
             </div>
-          );
-        })}
-      </div>
-
-      <div className="flex gap-2.5 ml-auto shrink-0 items-center">
-        <button
-          onClick={() => setComparedProductIds([])}
-          className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-zinc-500 hover:text-rose-600 dark:hover:text-rose-450 transition-colors cursor-pointer"
-        >
-          {language === 'en' ? 'Clear' : 'አጽዳ'}
-        </button>
-        <button
-          onClick={() => setIsCompareModalOpen(true)}
-          className="bg-black dark:bg-white text-white dark:text-black hover:bg-zinc-900 dark:hover:bg-zinc-100 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer shadow-xs flex items-center gap-1.5"
-        >
-          <span>{language === 'en' ? 'Compare' : 'አነጻጽር'}</span>
-          <ArrowRight className="w-3 h-3" />
-        </button>
-      </div>
-    </div>
-  )
-}
+          </div>
+        )
+      }
 
       {/* Modular Side-by-Side Product Comparison Modal */}
       <ProductCompareModal
@@ -2810,99 +2811,99 @@ export default function CustomerWeb({
         handleOpenProduct={handleOpenProduct}
       />
 
-{/* Floating Toast Notification Feed */ }
-<div className="fixed top-5 left-4 right-4 sm:left-auto sm:right-5 z-[9999] flex flex-col gap-2 max-w-sm w-auto pointer-events-none">
-  {toasts.map(t => (
-    <div
-      key={t.id}
-      className={`p-4 rounded-xl border shadow-xl flex items-center justify-between text-xs pointer-events-auto transition-all duration-300 transform translate-x-0 ${t.type === 'success'
-        ? 'bg-zinc-950 border-zinc-800 text-white'
-        : t.type === 'warning'
-          ? 'bg-white border-zinc-200 text-zinc-900 font-semibold'
-          : 'bg-zinc-50 border-zinc-200 text-zinc-900'
-        }`}
-    >
-      <div className="flex items-center gap-2">
-        <span className="text-base leading-none">
-          {t.type === 'success' ? '✓' : t.type === 'warning' ? '⚠️' : 'ℹ️'}
-        </span>
-        <p className="font-medium leading-relaxed">{t.message}</p>
-      </div>
-      <button
-        onClick={() => setToasts(prev => prev.filter(item => item.id !== t.id))}
-        className="ml-3 font-bold hover:opacity-80 opacity-50 shrink-0 cursor-pointer"
-      >
-        ✕
-      </button>
-    </div>
-  ))}
-</div>
-
-{/* REAL TRANSACTION PRIVACY-SAFE COMPACT POPUP */ }
-<AnimatePresence>
-  {activeSocialProof && activeSocialProof.show && (
-    <motion.div
-      initial={{ opacity: 0, y: 16, scale: 0.95 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 12, scale: 0.95 }}
-      transition={{ duration: 0.25, ease: 'easeOut' }}
-      className="fixed bottom-[76px] sm:bottom-6 left-3.5 sm:left-6 z-30 max-w-[260px] sm:max-w-[280px] w-full bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md text-zinc-900 dark:text-white rounded-xl border border-gray-200/90 dark:border-zinc-800 shadow-lg p-2.5 sm:p-3 space-y-1 text-left"
-    >
-      <div className="flex items-center justify-between gap-1.5">
-        <div className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-extrabold text-[11px] leading-none">
-          <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-          <span>{language === 'en' ? 'Someone just purchased' : 'አንድ ደንበኛ ገዝቷል'}</span>
-        </div>
-        <button
-          onClick={() => setActiveSocialProof(prev => prev ? { ...prev, show: false } : null)}
-          className="text-gray-400 hover:text-gray-700 dark:hover:text-white text-[11px] font-bold p-0.5 cursor-pointer leading-none shrink-0"
-          title={language === 'en' ? 'Close' : 'ዝጋ'}
-        >
-          ✕
-        </button>
+      {/* Floating Toast Notification Feed */}
+      <div className="fixed top-5 left-4 right-4 sm:left-auto sm:right-5 z-[9999] flex flex-col gap-2 max-w-sm w-auto pointer-events-none">
+        {toasts.map(t => (
+          <div
+            key={t.id}
+            className={`p-4 rounded-xl border shadow-xl flex items-center justify-between text-xs pointer-events-auto transition-all duration-300 transform translate-x-0 ${t.type === 'success'
+              ? 'bg-zinc-950 border-zinc-800 text-white'
+              : t.type === 'warning'
+                ? 'bg-white border-zinc-200 text-zinc-900 font-semibold'
+                : 'bg-zinc-50 border-zinc-200 text-zinc-900'
+              }`}
+          >
+            <div className="flex items-center gap-2">
+              <span className="text-base leading-none">
+                {t.type === 'success' ? '✓' : t.type === 'warning' ? '⚠️' : 'ℹ️'}
+              </span>
+              <p className="font-medium leading-relaxed">{t.message}</p>
+            </div>
+            <button
+              onClick={() => setToasts(prev => prev.filter(item => item.id !== t.id))}
+              className="ml-3 font-bold hover:opacity-80 opacity-50 shrink-0 cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+        ))}
       </div>
 
-      <div className="font-bold text-[11px] text-gray-900 dark:text-white leading-tight truncate">
-        {activeSocialProof.item}
-      </div>
+      {/* REAL TRANSACTION PRIVACY-SAFE COMPACT POPUP */}
+      <AnimatePresence>
+        {activeSocialProof && activeSocialProof.show && (
+          <motion.div
+            initial={{ opacity: 0, y: 16, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.95 }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
+            className="fixed bottom-[76px] sm:bottom-6 left-3.5 sm:left-6 z-30 max-w-[260px] sm:max-w-[280px] w-full bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md text-zinc-900 dark:text-white rounded-xl border border-gray-200/90 dark:border-zinc-800 shadow-lg p-2.5 sm:p-3 space-y-1 text-left"
+          >
+            <div className="flex items-center justify-between gap-1.5">
+              <div className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-extrabold text-[11px] leading-none">
+                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                <span>{language === 'en' ? 'Someone just purchased' : 'አንድ ደንበኛ ገዝቷል'}</span>
+              </div>
+              <button
+                onClick={() => setActiveSocialProof(prev => prev ? { ...prev, show: false } : null)}
+                className="text-gray-400 hover:text-gray-700 dark:hover:text-white text-[11px] font-bold p-0.5 cursor-pointer leading-none shrink-0"
+                title={language === 'en' ? 'Close' : 'ዝጋ'}
+              >
+                ✕
+              </button>
+            </div>
 
-      <div className="text-[10px] text-gray-400 dark:text-zinc-500 font-mono font-medium leading-none">
-        {activeSocialProof.timeAgo}
-      </div>
-    </motion.div>
-  )}
-</AnimatePresence>
+            <div className="font-bold text-[11px] text-gray-900 dark:text-white leading-tight truncate">
+              {activeSocialProof.item}
+            </div>
 
-{/* My Orders Modal View */ }
-<MyOrdersView
-  orders={orders}
-  offlineOrders={offlineOrders}
-  language={language}
-  isOpen={isMyOrdersOpen}
-  onClose={() => setIsMyOrdersOpen(false)}
-  onAddToCart={addToCart}
-  onUpdateOrderStatus={handleUpdateTrackedOrderStatus}
-  customerPhone={customerPhone}
-  showToast={showToast}
-/>
+            <div className="text-[10px] text-gray-400 dark:text-zinc-500 font-mono font-medium leading-none">
+              {activeSocialProof.timeAgo}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-{/* Dedicated Flash Deals & Offers Hub Modal View */ }
-<FlashDealsView
-  isOpen={isFlashDealsOpen}
-  onClose={() => setIsFlashDealsOpen(false)}
-  products={approvedProducts}
-  language={language}
-  flashTimeLeft={flashTimeLeft}
-  simulatedClaimedQty={simulatedClaimedQty}
-  favorites={favorites}
-  onToggleFavorite={handleToggleFavorite}
-  comparedProductIds={comparedProductIds}
-  onToggleCompare={handleToggleCompare}
-  onOpenProduct={handleOpenProduct}
-  onAddToCart={addToCart}
-  showToast={showToast}
-  flashDeals={flashDeals}
-/>
+      {/* My Orders Modal View */}
+      <MyOrdersView
+        orders={orders}
+        offlineOrders={offlineOrders}
+        language={language}
+        isOpen={isMyOrdersOpen}
+        onClose={() => setIsMyOrdersOpen(false)}
+        onAddToCart={addToCart}
+        onUpdateOrderStatus={handleUpdateTrackedOrderStatus}
+        customerPhone={customerPhone}
+        showToast={showToast}
+      />
+
+      {/* Dedicated Flash Deals & Offers Hub Modal View */}
+      <FlashDealsView
+        isOpen={isFlashDealsOpen}
+        onClose={() => setIsFlashDealsOpen(false)}
+        products={approvedProducts}
+        language={language}
+        flashTimeLeft={flashTimeLeft}
+        simulatedClaimedQty={simulatedClaimedQty}
+        favorites={favorites}
+        onToggleFavorite={handleToggleFavorite}
+        comparedProductIds={comparedProductIds}
+        onToggleCompare={handleToggleCompare}
+        onOpenProduct={handleOpenProduct}
+        onAddToCart={addToCart}
+        showToast={showToast}
+        flashDeals={flashDeals}
+      />
 
       {/* Modular Share Cart Modal */}
       <ShareCartModal
@@ -2921,64 +2922,64 @@ export default function CustomerWeb({
         recommendationSignalCounts={recommendationSignalCounts}
       />
 
-{/* Floating WhatsApp Support Button with Delayed Fade-in & Optimized Clearance */ }
-<AnimatePresence>
-  {showWhatsAppButton && (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.8, y: 12 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.8, y: 12 }}
-      transition={{ duration: 0.35, ease: 'easeOut' }}
-      className="fixed bottom-[72px] sm:bottom-6 right-3.5 sm:right-6 z-30 group"
-    >
-      <a
-        href={generateWhatsAppCustomerWelcomeUrl(cart, language)}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="relative bg-[#25D366] hover:bg-[#20bd5a] text-white p-2.5 sm:p-3 rounded-full shadow-lg flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer border border-white/20"
-        title={language === 'en' ? 'Chat on WhatsApp (Cart Auto-Attached)' : 'በዋትስአፕ ያወሩን (የጋሪ እቃዎች የተያያዙ)'}
-      >
-        <MessageCircle className="w-5 h-5 fill-current shrink-0 relative z-10" />
+      {/* Floating WhatsApp Support Button with Delayed Fade-in & Optimized Clearance */}
+      <AnimatePresence>
+        {showWhatsAppButton && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.8, y: 12 }}
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+            className="fixed bottom-[72px] sm:bottom-6 right-3.5 sm:right-6 z-30 group"
+          >
+            <a
+              href={generateWhatsAppCustomerWelcomeUrl(cart, language)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative bg-[#25D366] hover:bg-[#20bd5a] text-white p-2.5 sm:p-3 rounded-full shadow-lg flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer border border-white/20"
+              title={language === 'en' ? 'Chat on WhatsApp (Cart Auto-Attached)' : 'በዋትስአፕ ያወሩን (የጋሪ እቃዎች የተያያዙ)'}
+            >
+              <MessageCircle className="w-5 h-5 fill-current shrink-0 relative z-10" />
 
-        {/* Active Cart Items Badge */}
-        {cart && cart.length > 0 && (
-          <span className="absolute -top-1 -right-1 bg-amber-400 text-black text-[9px] font-black w-4.5 h-4.5 rounded-full flex items-center justify-center border border-white dark:border-zinc-900 shadow-2xs z-20">
-            {cart.reduce((a, b) => a + b.quantity, 0)}
-          </span>
+              {/* Active Cart Items Badge */}
+              {cart && cart.length > 0 && (
+                <span className="absolute -top-1 -right-1 bg-amber-400 text-black text-[9px] font-black w-4.5 h-4.5 rounded-full flex items-center justify-center border border-white dark:border-zinc-900 shadow-2xs z-20">
+                  {cart.reduce((a, b) => a + b.quantity, 0)}
+                </span>
+              )}
+
+              {/* Hover Tooltip Capsule */}
+              <div className="absolute right-full mr-2.5 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 bg-gray-950/90 dark:bg-zinc-800/90 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-lg whitespace-nowrap shadow-xl border border-white/10 flex items-center gap-1.5">
+                <span>{language === 'en' ? 'WhatsApp Support' : 'የዋትስአፕ ድጋፍ'}</span>
+                {cart && cart.length > 0 && (
+                  <span className="bg-emerald-500/30 text-emerald-300 text-[8.5px] px-1 py-0.5 rounded-md font-mono">
+                    {cart.length} {language === 'en' ? 'item(s)' : 'እቃዎች'}
+                  </span>
+                )}
+              </div>
+            </a>
+          </motion.div>
         )}
+      </AnimatePresence>
 
-        {/* Hover Tooltip Capsule */}
-        <div className="absolute right-full mr-2.5 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 bg-gray-950/90 dark:bg-zinc-800/90 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-lg whitespace-nowrap shadow-xl border border-white/10 flex items-center gap-1.5">
-          <span>{language === 'en' ? 'WhatsApp Support' : 'የዋትስአፕ ድጋፍ'}</span>
-          {cart && cart.length > 0 && (
-            <span className="bg-emerald-500/30 text-emerald-300 text-[8.5px] px-1 py-0.5 rounded-md font-mono">
-              {cart.length} {language === 'en' ? 'item(s)' : 'እቃዎች'}
-            </span>
-          )}
-        </div>
-      </a>
-    </motion.div>
-  )}
-</AnimatePresence>
+      {/* Checkout Authentication Barrier Modal */}
+      <CheckoutAuthModal
+        isOpen={isAuthModalOpen}
+        onClose={() => setIsAuthModalOpen(false)}
+        onSuccess={() => {
+          setIsAuthModalOpen(false);
+          setIsCheckoutOpen(true);
+        }}
+      />
 
-{/* Checkout Authentication Barrier Modal */ }
-<CheckoutAuthModal
-  isOpen={isAuthModalOpen}
-  onClose={() => setIsAuthModalOpen(false)}
-  onSuccess={() => {
-    setIsAuthModalOpen(false);
-    setIsCheckoutOpen(true);
-  }}
-/>
-
-{/* Product Share Modal */ }
-<ShareProductModal
-  product={sharingProduct}
-  isOpen={!!sharingProduct}
-  onClose={() => setSharingProduct(null)}
-  language={language}
-  showToast={showToast}
-/>
+      {/* Product Share Modal */}
+      <ShareProductModal
+        product={sharingProduct}
+        isOpen={!!sharingProduct}
+        onClose={() => setSharingProduct(null)}
+        language={language}
+        showToast={showToast}
+      />
 
     </div >
   );

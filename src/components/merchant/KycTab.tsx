@@ -11,6 +11,7 @@ import {
   RefreshCw
 } from 'lucide-react';
 import { motion } from 'motion/react';
+import { uploadMediaFile } from '../../utils/mediaUpload';
 
 interface KycTabProps {
   currentMerchant: Merchant;
@@ -26,6 +27,7 @@ export default function KycTab({
   const [tin, setTin] = useState('');
   const [businessType, setBusinessType] = useState('Sole Proprietorship');
   const [docName, setDocName] = useState('');
+  const [docUrl, setDocUrl] = useState('');
   const [isUploading, setIsUploading] = useState(false);
 
   const kycStatus = currentMerchant.kycStatus;
@@ -36,20 +38,20 @@ export default function KycTab({
   const handleKycSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!tin.trim() || !docName.trim()) {
-      alert(language === 'en' ? 'Provide a valid TIN registry number and mock uploaded trade document.' : 'እባክዎን ትክክለኛ የTIN ምዝገባ ቁጥር እና የንግድ ሰነድ ያስገቡ።');
+      alert(language === 'en' ? 'Provide a valid TIN registry number and uploaded trade document.' : 'እባክዎን ትክክለኛ የTIN ምዝገባ ቁጥር እና የንግድ ሰነድ ያስገቡ።');
       return;
     }
 
     setIsUploading(true);
     setTimeout(() => {
-      onUpdateMerchantKyc(currentMerchant.id, 'PENDING_VERIFICATION', docName);
+      onUpdateMerchantKyc(currentMerchant.id, 'PENDING_VERIFICATION', docUrl || docName);
       setIsUploading(false);
       alert(
         language === 'en' 
           ? 'Corporate KYC compliance documents successfully dispatched to legal auditors!' 
           : 'የድርጅትዎ የKYC ማረጋገጫ ሰነዶች ለህግ ኦዲተሮች በተሳካ ሁኔታ ተልከዋል!'
       );
-    }, 1500);
+    }, 500);
   };
 
   const handleMockUploadFile = (name: string) => {
@@ -232,11 +234,32 @@ export default function KycTab({
                 </div>
               </div>
 
-              {/* Upload Dropzone mockup */}
+              {/* Upload Dropzone */}
               <div className="space-y-1.5">
                 <span className="text-[10px] font-bold text-gray-400 dark:text-zinc-500 uppercase tracking-widest block">
                   {language === 'en' ? 'Upload Business License (PDF / Scanned Image)' : 'የንግድ ፈቃድ ሰነድ ይጫኑ (PDF / ምስል)'}
                 </span>
+
+                <input
+                  type="file"
+                  id="kyc-license-file-input"
+                  accept="application/pdf,image/*"
+                  className="hidden"
+                  onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    setIsUploading(true);
+                    try {
+                      const uploaded = await uploadMediaFile(file, 'kyc');
+                      setDocName(file.name);
+                      setDocUrl(uploaded.url);
+                    } catch (err: any) {
+                      alert(err?.message || 'Failed to upload KYC document.');
+                    } finally {
+                      setIsUploading(false);
+                    }
+                  }}
+                />
                 
                 {docName ? (
                   <div className="border border-dashed border-[#0052FF] rounded-xl p-6 bg-blue-50/10 text-center space-y-2">
@@ -244,20 +267,29 @@ export default function KycTab({
                       <FileText className="w-5 h-5" />
                       {docName}
                     </p>
+                    {docUrl && (
+                      <p className="text-[10px] font-mono text-gray-500 truncate">{docUrl}</p>
+                    )}
                     <button 
                       type="button" 
-                      onClick={() => setDocName('')}
+                      onClick={() => {
+                        setDocName('');
+                        setDocUrl('');
+                      }}
                       className="text-[10px] font-bold text-red-500 hover:underline cursor-pointer"
                     >
                       Remove and Select other
                     </button>
                   </div>
                 ) : (
-                  <div className="border-2 border-dashed border-gray-200 dark:border-zinc-800 rounded-xl p-8 text-center bg-gray-55/20 dark:bg-zinc-850/5 space-y-2.5">
+                  <div
+                    onClick={() => document.getElementById('kyc-license-file-input')?.click()}
+                    className="border-2 border-dashed border-gray-200 dark:border-zinc-800 hover:border-[#0052FF] rounded-xl p-8 text-center bg-gray-55/20 dark:bg-zinc-850/5 space-y-2.5 cursor-pointer transition-all"
+                  >
                     <UploadCloud className="w-10 h-10 text-gray-400 mx-auto" />
                     <div className="space-y-1">
-                      <p className="text-xs font-bold text-gray-800 dark:text-zinc-200">Drag & drop scanned license, or select presets below</p>
-                      <p className="text-[10px] text-gray-400">Accepted formats: PDF, JPEG up to 10MB</p>
+                      <p className="text-xs font-bold text-gray-800 dark:text-zinc-200">Click to upload scanned license or PDF</p>
+                      <p className="text-[10px] text-gray-400">Accepted formats: PDF, JPEG, PNG, WebP up to 10MB</p>
                     </div>
                   </div>
                 )}

@@ -1269,37 +1269,39 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   )}
 
                   {/* Demo Quick Auto-Fill credentials buttons */}
-                  <div className="p-3.5 bg-gray-50 dark:bg-zinc-850/70 rounded-xl border border-gray-200/80 dark:border-zinc-800 space-y-2">
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-500 dark:text-zinc-400 flex items-center gap-1">
-                      <Zap className="w-3 h-3 text-amber-500" />
-                      <span>{language === 'en' ? 'Quick Test Sign In Options:' : 'ፈጣን የሙከራ መግቢያዎች:'}</span>
-                    </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setLoginIdentifierInput('abebe.bikila');
-                          setLoginPasswordInput('kasma1234');
-                        }}
-                        className="px-2.5 py-1.5 bg-white dark:bg-zinc-900 text-gray-700 dark:text-zinc-300 rounded-lg text-[10px] font-mono font-bold border border-gray-200 dark:border-zinc-700 hover:border-[#0052FF] cursor-pointer flex items-center justify-between transition-all"
-                      >
-                        <span>abebe.bikila</span>
-                        <span className="text-[9px] text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 px-1.5 py-0.2 rounded font-sans">Username</span>
-                      </button>
+                  {import.meta.env.DEV && (
+                    <div className="p-3.5 bg-gray-50 dark:bg-zinc-850/70 rounded-xl border border-gray-200/80 dark:border-zinc-800 space-y-2">
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-500 dark:text-zinc-400 flex items-center gap-1">
+                        <Zap className="w-3 h-3 text-amber-500" />
+                        <span>{language === 'en' ? 'Quick Test Sign In Options:' : 'ፈጣን የሙከራ መግቢያዎች:'}</span>
+                      </span>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setLoginIdentifierInput('abebe.bikila');
+                            setLoginPasswordInput('kasma1234');
+                          }}
+                          className="px-2.5 py-1.5 bg-white dark:bg-zinc-900 text-gray-700 dark:text-zinc-300 rounded-lg text-[10px] font-mono font-bold border border-gray-200 dark:border-zinc-700 hover:border-[#0052FF] cursor-pointer flex items-center justify-between transition-all"
+                        >
+                          <span>abebe.bikila</span>
+                          <span className="text-[9px] text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 px-1.5 py-0.2 rounded font-sans">Username</span>
+                        </button>
 
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setLoginIdentifierInput('+251911223344');
-                          setLoginPasswordInput('kasma1234');
-                        }}
-                        className="px-2.5 py-1.5 bg-white dark:bg-zinc-900 text-gray-700 dark:text-zinc-300 rounded-lg text-[10px] font-mono font-bold border border-gray-200 dark:border-zinc-700 hover:border-[#0052FF] cursor-pointer flex items-center justify-between transition-all"
-                      >
-                        <span>+251911223344</span>
-                        <span className="text-[9px] text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-1.5 py-0.2 rounded font-sans">Phone</span>
-                      </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setLoginIdentifierInput('+251911223344');
+                            setLoginPasswordInput('kasma1234');
+                          }}
+                          className="px-2.5 py-1.5 bg-white dark:bg-zinc-900 text-gray-700 dark:text-zinc-300 rounded-lg text-[10px] font-mono font-bold border border-gray-200 dark:border-zinc-700 hover:border-[#0052FF] cursor-pointer flex items-center justify-between transition-all"
+                        >
+                          <span>+251911223344</span>
+                          <span className="text-[9px] text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-1.5 py-0.2 rounded font-sans">Phone</span>
+                        </button>
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                   {/* Security badge */}
                   <div className="flex items-center justify-between pt-2 text-[11px] text-gray-400 dark:text-zinc-500 border-t border-gray-100 dark:border-zinc-800">

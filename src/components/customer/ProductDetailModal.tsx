@@ -1137,44 +1137,46 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                     ? 'No purchase history found for this product.'
                                     : 'ለዚህ ምርት የግዢ ታሪክ አልተገኘም።'}
                                 </span>
-                                <button
-                                  type="button"
-                                  onClick={async () => {
-                                    const mockOrder = {
-                                      id: `ord-${Math.floor(1000 + Math.random() * 9000)}`,
-                                      customerId: `cust-${Math.floor(1000 + Math.random() * 9000)}`,
-                                      customerName: 'Dawit Abera',
-                                      customerPhone: '+251912345678',
-                                      items: [{
-                                        product: selectedProduct,
-                                        sku: selectedProduct.variants[0]?.sku || 'DEFAULT',
-                                        variantName: selectedProduct.variants[0]?.name || 'Standard',
-                                        quantity: 1,
-                                        price: selectedProduct.price
-                                      }],
-                                      subtotal: selectedProduct.price,
-                                      shippingFee: 150,
-                                      total: selectedProduct.price + 150,
-                                      status: 'DELIVERED',
-                                      paymentMethod: 'TELEBIRR',
-                                      createdAt: new Date().toISOString(),
-                                      channel: 'WEB',
-                                      shippingAddress: 'Bole, Addis Ababa'
-                                    } as Order;
-                                    await onAddOrder(mockOrder);
-                                    setRevPhone('+251912345678');
-                                    setRevName('Dawit Abera');
-                                    showToast(
-                                      language === 'en'
-                                        ? 'Simulated purchase added! Info auto-filled.'
-                                        : 'የተመሰለ ግዢ ተጨምሯል! መረጃው ተሞልቷል።',
-                                      'success'
-                                    );
-                                  }}
-                                  className="underline font-black uppercase tracking-wider text-[10px] hover:text-amber-900 dark:hover:text-amber-300 cursor-pointer shrink-0"
-                                >
-                                  {language === 'en' ? 'Simulate' : 'አስመስል'}
-                                </button>
+                                {import.meta.env.DEV && (
+                                  <button
+                                    type="button"
+                                    onClick={async () => {
+                                      const mockOrder = {
+                                        id: `ord-${Math.floor(1000 + Math.random() * 9000)}`,
+                                        customerId: `cust-${Math.floor(1000 + Math.random() * 9000)}`,
+                                        customerName: 'Dawit Abera',
+                                        customerPhone: '+251912345678',
+                                        items: [{
+                                          product: selectedProduct,
+                                          sku: selectedProduct.variants[0]?.sku || 'DEFAULT',
+                                          variantName: selectedProduct.variants[0]?.name || 'Standard',
+                                          quantity: 1,
+                                          price: selectedProduct.price
+                                        }],
+                                        subtotal: selectedProduct.price,
+                                        shippingFee: 150,
+                                        total: selectedProduct.price + 150,
+                                        status: 'DELIVERED',
+                                        paymentMethod: 'TELEBIRR',
+                                        createdAt: new Date().toISOString(),
+                                        channel: 'WEB',
+                                        shippingAddress: 'Bole, Addis Ababa'
+                                      } as Order;
+                                      await onAddOrder(mockOrder);
+                                      setRevPhone('+251912345678');
+                                      setRevName('Dawit Abera');
+                                      showToast(
+                                        language === 'en'
+                                          ? 'Simulated purchase added! Info auto-filled.'
+                                          : 'የተመሰለ ግዢ ተጨምሯል! መረጃው ተሞልቷል።',
+                                        'success'
+                                      );
+                                    }}
+                                    className="underline font-black uppercase tracking-wider text-[10px] hover:text-amber-900 dark:hover:text-amber-300 cursor-pointer shrink-0"
+                                  >
+                                    {language === 'en' ? 'Simulate' : 'አስመስል'}
+                                  </button>
+                                )}
                               </div>
                             );
                           })()}

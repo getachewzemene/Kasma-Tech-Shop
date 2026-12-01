@@ -4,6 +4,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
 import { SUB_CITIES } from '../../constants/locations';
 import { Order } from '../../types';
+import { uploadMediaFile } from '../../utils/mediaUpload';
 import { AddisLocationPicker } from '../../components/checkout/AddisLocationPicker';
 import { GoogleIcon, FacebookIcon } from '../../components/checkout/CheckoutAuthModal';
 import {
@@ -81,7 +82,7 @@ export const CheckoutPage: React.FC = () => {
 
   const KASMA_ACCOUNTS = KASMA_BANK_ACCOUNTS;
 
-  const handleReceiptUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleReceiptUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     if (!file.type.startsWith('image/')) {
@@ -89,13 +90,13 @@ export const CheckoutPage: React.FC = () => {
       return;
     }
     setReceiptFileName(file.name);
-    const reader = new FileReader();
-    reader.onload = (uploadEvent) => {
-      const result = uploadEvent.target?.result as string;
-      setReceiptFile(result);
+    try {
+      const uploaded = await uploadMediaFile(file, 'receipts');
+      setReceiptFile(uploaded.url);
       showToast(language === 'en' ? 'Payment receipt attached successfully!' : 'የክፍያ ደረሰኝ በተሳካ ሁኔታ ተያይዟል!', 'success');
-    };
-    reader.readAsDataURL(file);
+    } catch (err: any) {
+      showToast(err?.message || (language === 'en' ? 'Failed to upload receipt.' : 'ደረሰኙን መጫን አልተቻለም።'), 'error');
+    }
   };
 
   const handleUseDemoReceipt = () => {
@@ -1113,8 +1114,8 @@ export const CheckoutPage: React.FC = () => {
                   type="button"
                   onClick={() => setPaymentMethod('COD')}
                   className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-3 ${paymentMethod === 'COD'
-                      ? 'border-[#0052FF] bg-blue-50/60 dark:bg-blue-950/40 ring-2 ring-[#0052FF]/30'
-                      : 'border-gray-200 dark:border-zinc-800 hover:border-gray-300'
+                    ? 'border-[#0052FF] bg-blue-50/60 dark:bg-blue-950/40 ring-2 ring-[#0052FF]/30'
+                    : 'border-gray-200 dark:border-zinc-800 hover:border-gray-300'
                     }`}
                 >
                   <div>
@@ -1140,8 +1141,8 @@ export const CheckoutPage: React.FC = () => {
                   type="button"
                   onClick={() => setPaymentMethod('BANK_TRANSFER')}
                   className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-3 ${paymentMethod === 'BANK_TRANSFER'
-                      ? 'border-emerald-600 bg-emerald-50/60 dark:bg-emerald-950/40 ring-2 ring-emerald-600/30'
-                      : 'border-gray-200 dark:border-zinc-800 hover:border-gray-300'
+                    ? 'border-emerald-600 bg-emerald-50/60 dark:bg-emerald-950/40 ring-2 ring-emerald-600/30'
+                    : 'border-gray-200 dark:border-zinc-800 hover:border-gray-300'
                     }`}
                 >
                   <div>

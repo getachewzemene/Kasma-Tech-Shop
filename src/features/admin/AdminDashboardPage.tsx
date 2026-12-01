@@ -74,27 +74,29 @@ export const AdminDashboardPage: React.FC = () => {
         </div>
 
         {/* Demo Credentials Quick Fill Banner */}
-        <div className="bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60 rounded-2xl p-3 flex items-center justify-between text-xs gap-2">
-          <div className="space-y-0.5">
-            <div className="font-extrabold text-[#0052FF] dark:text-blue-400 text-[11px] uppercase tracking-wider">
-              Default Credentials:
+        {import.meta.env.DEV && (
+          <div className="bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60 rounded-2xl p-3 flex items-center justify-between text-xs gap-2">
+            <div className="space-y-0.5">
+              <div className="font-extrabold text-[#0052FF] dark:text-blue-400 text-[11px] uppercase tracking-wider">
+                Default Credentials:
+              </div>
+              <div className="font-mono text-[11px] text-gray-700 dark:text-zinc-300">
+                User: <span className="font-bold">kasma-admin</span> | Pass: <span className="font-bold">kasma_admin123</span>
+              </div>
             </div>
-            <div className="font-mono text-[11px] text-gray-700 dark:text-zinc-300">
-              User: <span className="font-bold">kasma-admin</span> | Pass: <span className="font-bold">kasma_admin123</span>
-            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setUsername('kasma-admin');
+                setPassword('kasma_admin123');
+                setAuthError('');
+              }}
+              className="px-3 py-1.5 bg-[#0052FF] hover:bg-blue-600 text-white font-extrabold rounded-xl shrink-0 cursor-pointer text-[11px] shadow-xs"
+            >
+              Auto-Fill
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => {
-              setUsername('kasma-admin');
-              setPassword('kasma_admin123');
-              setAuthError('');
-            }}
-            className="px-3 py-1.5 bg-[#0052FF] hover:bg-blue-600 text-white font-extrabold rounded-xl shrink-0 cursor-pointer text-[11px] shadow-xs"
-          >
-            Auto-Fill
-          </button>
-        </div>
+        )}
 
         <form onSubmit={handleAdminLogin} className="space-y-4">
           <div>

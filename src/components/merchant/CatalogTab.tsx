@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Product, Variant, Merchant } from '../../types';
+import { uploadMediaFile } from '../../utils/mediaUpload';
 import { INITIAL_CATEGORIES } from '../../mockData';
 import { 
   Plus, 
@@ -1304,9 +1305,30 @@ export default function CatalogTab({
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
               <div className="md:col-span-8 space-y-4">
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-bold text-gray-400 dark:text-zinc-500 uppercase tracking-widest">
-                    {language === 'en' ? 'Custom Product Image URL' : 'የምስል ሊንክ/URL'}
-                  </label>
+                  <div className="flex items-center justify-between gap-2">
+                    <label className="text-[10px] font-bold text-gray-400 dark:text-zinc-500 uppercase tracking-widest">
+                      {language === 'en' ? 'Product Image URL or Cloud Upload' : 'የምርት ምስል ሊንክ ወይም መጫኛ'}
+                    </label>
+                    <label className="px-2.5 py-1 rounded-lg bg-[#0052FF]/10 hover:bg-[#0052FF]/20 text-[#0052FF] dark:text-blue-400 text-[10px] font-extrabold cursor-pointer flex items-center gap-1 transition-all">
+                      <UploadCloud className="w-3.5 h-3.5" />
+                      <span>{language === 'en' ? 'Upload Photo' : 'ፎቶ ጫን'}</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={async (e) => {
+                          const file = e.target.files?.[0];
+                          if (!file) return;
+                          try {
+                            const uploaded = await uploadMediaFile(file, 'products');
+                            setImage(uploaded.url);
+                          } catch (err: any) {
+                            alert(err?.message || 'Failed to upload product photo.');
+                          }
+                        }}
+                      />
+                    </label>
+                  </div>
                   <input
                     type="text"
                     value={image}

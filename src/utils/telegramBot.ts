@@ -51,7 +51,11 @@ export function getTelegramLogs(): TelegramMessageLog[] {
   } catch (e) {
     console.error('Failed to load Telegram logs', e);
   }
-  // Initial seed logs for a rich interactive demo experience
+  if (!(import.meta as unknown as { env?: { DEV?: boolean } }).env?.DEV) {
+    return [];
+  }
+
+  // Initial seed logs for a rich interactive demo experience in development only
   const initialLogs: TelegramMessageLog[] = [
     {
       id: 'log-1',
@@ -80,7 +84,7 @@ export function getTelegramLogs(): TelegramMessageLog[] {
   ];
   try {
     localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(initialLogs));
-  } catch (e) {}
+  } catch (e) { }
   return initialLogs;
 }
 
@@ -108,7 +112,7 @@ export async function dispatchTelegramNotification(
   buttons?: { label: string; actionUrl?: string; actionType?: string }[]
 ): Promise<{ success: boolean; simulated: boolean }> {
   const settings = getTelegramSettings();
-  
+
   // Always log to local interactive feed
   addTelegramLog({
     type,
@@ -158,7 +162,7 @@ export async function sendTelegramOrderConfirmation(
     .map(i => `• ${i.product[isEn ? 'nameEn' : 'nameAm']} (${i.variantName}) x${i.quantity} - ETB ${i.price.toLocaleString()}`)
     .join('\n');
 
-  const text = isEn 
+  const text = isEn
     ? `<b>🎉 KASMA SHOP - ORDER CONFIRMED</b>\n\n<b>Order ID:</b> #${order.id}\n<b>Customer:</b> ${order.customerName} (${settings.telegramUsername || order.customerPhone})\n<b>Payment Method:</b> ${order.paymentMethod}\n<b>Total Paid:</b> ETB ${order.total.toLocaleString()}\n\n<b>Purchased Items:</b>\n${itemsList}\n\n<b>Delivery Address:</b> ${order.shippingAddress}\n<b>Estimated Delivery:</b> Within 24 Hours`
     : `<b>🎉 ካስማ ሾፕ - ትዕዛዝዎ ተረጋግጧል</b>\n\n<b>የትዕዛዝ ቁጥር:</b> #${order.id}\n<b>ደንበኛ:</b> ${order.customerName}\n<b>ክፍያ ዓይነት:</b> ${order.paymentMethod}\n<b>ጠቅላላ ክፍያ:</b> ETB ${order.total.toLocaleString()}\n\n<b>የተገዙ እቃዎች:</b>\n${itemsList}\n\n<b>የማድረሻ አድራሻ:</b> ${order.shippingAddress}`;
 
@@ -172,11 +176,11 @@ export async function sendTelegramOrderConfirmation(
     ]
   );
 
-  return { 
-    success: true, 
-    message: isEn 
-      ? `Order confirmation sent to Telegram (${settings.telegramUsername || settings.chatId})` 
-      : `የትዕዛዝ ማረጋገጫ ወደ ቴሌግራም ተልኳል` 
+  return {
+    success: true,
+    message: isEn
+      ? `Order confirmation sent to Telegram (${settings.telegramUsername || settings.chatId})`
+      : `የትዕዛዝ ማረጋገጫ ወደ ቴሌግራም ተልኳል`
   };
 }
 
@@ -281,23 +285,23 @@ export async function sendStoreOwnerTelegramNotification(
   const title = `🛍️ NEW ORDER ALERT FOR STORE OWNER #${order.id}`;
   const formattedText = isEn
     ? `<b>🛍️ STORE OWNER NOTIFICATION - NEW ORDER PLACED</b>\n\n` +
-      `<b>Order ID:</b> #${order.id}\n` +
-      `<b>Customer Name:</b> ${order.customerName}\n` +
-      `<b>Customer Phone:</b> ${order.customerPhone}\n` +
-      `<b>Delivery Address:</b> 📍 ${order.shippingAddress}\n` +
-      `<b>Payment Method:</b> ${order.paymentMethod}\n\n` +
-      `<b>PURCHASED ITEMS:</b>\n${itemsList}\n\n` +
-      `<b>ORDER TOTAL:</b> 💰 <b>ETB ${order.total.toLocaleString()}</b>\n` +
-      `<b>Timestamp:</b> ${new Date().toLocaleString()}`
+    `<b>Order ID:</b> #${order.id}\n` +
+    `<b>Customer Name:</b> ${order.customerName}\n` +
+    `<b>Customer Phone:</b> ${order.customerPhone}\n` +
+    `<b>Delivery Address:</b> 📍 ${order.shippingAddress}\n` +
+    `<b>Payment Method:</b> ${order.paymentMethod}\n\n` +
+    `<b>PURCHASED ITEMS:</b>\n${itemsList}\n\n` +
+    `<b>ORDER TOTAL:</b> 💰 <b>ETB ${order.total.toLocaleString()}</b>\n` +
+    `<b>Timestamp:</b> ${new Date().toLocaleString()}`
     : `<b>🛍️ የሱቅ ባለቤት ማሳወቂያ - አዲስ ትዕዛዝ ደርሷል</b>\n\n` +
-      `<b>የትዕዛዝ ቁጥር:</b> #${order.id}\n` +
-      `<b>የደንበኛ ስም:</b> ${order.customerName}\n` +
-      `<b>ስልክ ቁጥር:</b> ${order.customerPhone}\n` +
-      `<b>ማድረሻ አድራሻ:</b> 📍 ${order.shippingAddress}\n` +
-      `<b>የክፍያ መንገድ:</b> ${order.paymentMethod}\n\n` +
-      `<b>የተገዙ እቃዎች:</b>\n${itemsList}\n\n` +
-      `<b>ጠቅላላ сумма:</b> 💰 <b>ETB ${order.total.toLocaleString()}</b>\n` +
-      `<b>ጊዜ:</b> ${new Date().toLocaleString()}`;
+    `<b>የትዕዛዝ ቁጥር:</b> #${order.id}\n` +
+    `<b>የደንበኛ ስም:</b> ${order.customerName}\n` +
+    `<b>ስልክ ቁጥር:</b> ${order.customerPhone}\n` +
+    `<b>ማድረሻ አድራሻ:</b> 📍 ${order.shippingAddress}\n` +
+    `<b>የክፍያ መንገድ:</b> ${order.paymentMethod}\n\n` +
+    `<b>የተገዙ እቃዎች:</b>\n${itemsList}\n\n` +
+    `<b>ጠቅላላ сумма:</b> 💰 <b>ETB ${order.total.toLocaleString()}</b>\n` +
+    `<b>ጊዜ:</b> ${new Date().toLocaleString()}`;
 
   // Log to local interactive feed
   await dispatchTelegramNotification(
@@ -345,24 +349,24 @@ export async function sendTelegramLowStockAlert(
   const isEn = language === 'en';
   const isOutOfStock = variant.onHand <= 0;
   const emoji = isOutOfStock ? '🚨' : '⚠️';
-  const title = isEn 
-    ? `${emoji} INVENTORY ALERT: ${variant.sku}` 
+  const title = isEn
+    ? `${emoji} INVENTORY ALERT: ${variant.sku}`
     : `${emoji} የክምችት ማሳወቂያ: ${variant.sku}`;
 
   const formattedText = isEn
     ? `<b>${emoji} INVENTORY ALERT — ${merchantStoreName.toUpperCase()}</b>\n\n` +
-      `<b>Product:</b> ${product.nameEn}\n` +
-      `<b>Variant:</b> ${variant.name} (<code>${variant.sku}</code>)\n` +
-      `<b>Status:</b> ${isOutOfStock ? '<b>OUT OF STOCK</b> ❌' : `<b>CRITICAL LOW STOCK</b> (Only <b>${variant.onHand}</b> left)`}\n` +
-      `<b>Threshold:</b> ${threshold} units\n` +
-      `<b>Price:</b> ETB ${product.price.toLocaleString()}\n\n` +
-      `<i>Immediate restock recommended to prevent checkout failures on Kasma.</i>`
+    `<b>Product:</b> ${product.nameEn}\n` +
+    `<b>Variant:</b> ${variant.name} (<code>${variant.sku}</code>)\n` +
+    `<b>Status:</b> ${isOutOfStock ? '<b>OUT OF STOCK</b> ❌' : `<b>CRITICAL LOW STOCK</b> (Only <b>${variant.onHand}</b> left)`}\n` +
+    `<b>Threshold:</b> ${threshold} units\n` +
+    `<b>Price:</b> ETB ${product.price.toLocaleString()}\n\n` +
+    `<i>Immediate restock recommended to prevent checkout failures on Kasma.</i>`
     : `<b>${emoji} የክምችት ማሳወቂያ — ${merchantStoreName}</b>\n\n` +
-      `<b>እቃ:</b> ${product.nameAm}\n` +
-      `<b>አይነት:</b> ${variant.name} (<code>${variant.sku}</code>)\n` +
-      `<b>ቀሪ መጠን:</b> <b>${variant.onHand} ብቻ</b>\n` +
-      `<b>ዝቅተኛ ገደብ:</b> ${threshold}\n\n` +
-      `<i>እባክዎ እቃውን በፍጥነት ይሙሉ!</i>`;
+    `<b>እቃ:</b> ${product.nameAm}\n` +
+    `<b>አይነት:</b> ${variant.name} (<code>${variant.sku}</code>)\n` +
+    `<b>ቀሪ መጠን:</b> <b>${variant.onHand} ብቻ</b>\n` +
+    `<b>ዝቅተኛ ገደብ:</b> ${threshold}\n\n` +
+    `<i>እባክዎ እቃውን በፍጥነት ይሙሉ!</i>`;
 
   await dispatchTelegramNotification(
     title,
@@ -385,7 +389,7 @@ export async function sendTelegramTestAlert(type: 'ORDER' | 'SHIPPING' | 'PRICE'
   if (type === 'ORDER') {
     await dispatchTelegramNotification(
       isEn ? '📦 TEST: Order Confirmation #ORD-TEST99' : '📦 ሙከራ: የትዕዛዝ ማረጋገጫ',
-      isEn 
+      isEn
         ? '<b>🎉 TEST TELEGRAM ORDER NOTIFICATION</b>\n\nThis is a simulated instant Telegram order confirmation message from @KasmaShopBot!\n\n<b>Order ID:</b> #ORD-TEST99\n<b>Status:</b> VERIFIED ✅\n<b>Total:</b> ETB 12,500'
         : '<b>🎉 የቴሌግራም የሙከራ መልዕክት</b>\n\nይህ ከካስማ ሾፕ የተላከ የሙከራ ማረጋገጫ መልዕክት ነው!',
       'ORDER_CONFIRMATION',
@@ -394,7 +398,7 @@ export async function sendTelegramTestAlert(type: 'ORDER' | 'SHIPPING' | 'PRICE'
   } else if (type === 'SHIPPING') {
     await dispatchTelegramNotification(
       isEn ? '🚚 TEST: Live Courier Update #ORD-TEST99' : '🚚 ሙከራ: የትራንስፖርት መረጃ',
-      isEn 
+      isEn
         ? '<b>🚚 TEST SHIPPING DISPATCH ALERT</b>\n\nYour test order is currently in transit with Express Courier.\n<b>Location:</b> Kazanchis Grand Palace, Addis Ababa\n<b>ETA:</b> 15 Minutes'
         : '<b>🚚 የትራንስፖርት የሙከራ መልዕክት</b>\n\nእቃዎ በመንገድ ላይ ይገኛል!',
       'SHIPPING_UPDATE',
