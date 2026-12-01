@@ -1,5 +1,5 @@
-﻿import React, { useState } from 'react';
-import { Truck, MapPin, Navigation, Clock, ShieldCheck, Check, Sparkles, RefreshCw, Zap } from 'lucide-react';
+import React, { useState } from 'react';
+import { Truck, MapPin, Navigation, ShieldCheck, RefreshCw, Zap } from 'lucide-react';
 import {
   DELIVERY_LOCATION_OPTIONS,
   MEGENAGNA_HUB,
@@ -10,19 +10,37 @@ import {
 
 interface DeliveryTimeEstimatorProps {
   language: 'en' | 'am';
+  variant?: 'compact' | 'banner';
 }
 
-export const DeliveryTimeEstimator: React.FC<DeliveryTimeEstimatorProps> = ({ language }) => {
+const QUICK_SUBCITIES = [
+  { id: 'bole', labelEn: 'Bole', labelAm: 'ቦሌ' },
+  { id: 'yeka', labelEn: 'Megenagna', labelAm: 'መገናኛ' },
+  { id: 'kirkos', labelEn: 'Kazanchis', labelAm: 'ካዛንቺስ' },
+  { id: 'arada', labelEn: 'Piassa', labelAm: 'ፒያሳ' },
+];
+
+export const DeliveryTimeEstimator: React.FC<DeliveryTimeEstimatorProps> = ({
+  language,
+  variant = 'compact',
+}) => {
   const [selectedLocationId, setSelectedLocationId] = useState<string>('bole');
   const [customDetectedOption, setCustomDetectedOption] = useState<DeliveryLocationOption | null>(null);
   const [isLocating, setIsLocating] = useState(false);
 
-  const selectedOption: DeliveryLocationOption = customDetectedOption || 
-    (DELIVERY_LOCATION_OPTIONS.find(loc => loc.id === selectedLocationId) || DELIVERY_LOCATION_OPTIONS[1]);
+  const selectedOption: DeliveryLocationOption =
+    customDetectedOption ||
+    DELIVERY_LOCATION_OPTIONS.find((loc) => loc.id === selectedLocationId) ||
+    DELIVERY_LOCATION_OPTIONS[1];
 
   const handleLocationChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setCustomDetectedOption(null);
     setSelectedLocationId(e.target.value);
+  };
+
+  const handleQuickSelect = (id: string) => {
+    setCustomDetectedOption(null);
+    setSelectedLocationId(id);
   };
 
   const handleDetectLocation = () => {
@@ -31,16 +49,17 @@ export const DeliveryTimeEstimator: React.FC<DeliveryTimeEstimatorProps> = ({ la
     if ('geolocation' in navigator) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
-          const lat = position.coords.latitude;
-          const lng = position.coords.longitude;
-          const distKm = calculateDistanceFromMegenagna(lat, lng);
+          const distKm = calculateDistanceFromMegenagna(
+            position.coords.latitude,
+            position.coords.longitude
+          );
           const est = getDeliveryEstimateForDistance(distKm);
 
           setCustomDetectedOption({
             id: 'geo-detected',
             nameEn: 'Detected Location (GPS)',
             nameAm: 'የተገኘ አድራሻ (ጂፒኤስ)',
-            subcityOrRegion: distKm <= 25 ? 'Addis Ababa GPS Coordinates' : 'Regional Location',
+            subcityOrRegion: distKm <= 25 ? 'Addis Ababa GPS' : 'Regional Location',
             category: est.category,
             distanceKm: distKm,
             deliveryTimeEn: est.deliveryTimeEn,
@@ -49,198 +68,206 @@ export const DeliveryTimeEstimator: React.FC<DeliveryTimeEstimatorProps> = ({ la
             badgeAm: est.badgeAm,
             feeEtb: est.feeEtb,
             carrierEn: est.carrierEn,
-            carrierAm: est.carrierAm
+            carrierAm: est.carrierAm,
           });
           setIsLocating(false);
         },
         () => {
-          // Fallback to Megenagna / Bole
           setTimeout(() => {
-            const fallbackOption = DELIVERY_LOCATION_OPTIONS.find(loc => loc.id === 'bole') || DELIVERY_LOCATION_OPTIONS[0];
+            const fallbackOption =
+              DELIVERY_LOCATION_OPTIONS.find((loc) => loc.id === 'bole') ||
+              DELIVERY_LOCATION_OPTIONS[0];
             setCustomDetectedOption({
               ...fallbackOption,
               nameEn: 'Detected: Bole (~3.2 km)',
-              nameAm: 'የተገኘ፡ ቦሌ (~3.2 ኪ.ሜ)'
+              nameAm: 'የተገኘ፡ ቦሌ (~3.2 ኪ.ሜ)',
             });
             setIsLocating(false);
-          }, 800);
+          }, 500);
         },
         { timeout: 4000 }
       );
     } else {
       setTimeout(() => {
-        const fallbackOption = DELIVERY_LOCATION_OPTIONS[1];
-        setCustomDetectedOption(fallbackOption);
+        setCustomDetectedOption(DELIVERY_LOCATION_OPTIONS[1]);
         setIsLocating(false);
-      }, 600);
+      }, 400);
     }
   };
 
-  // Color mappings based on category
   const isExpress = selectedOption.category === 'INNER_ADDIS';
   const isSameDay = selectedOption.category === 'OUTER_ADDIS';
+  const isBanner = variant === 'banner';
+
+  const tierPillClass = isExpress
+    ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
+    : isSameDay
+      ? 'bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-300 border-blue-200 dark:border-blue-800'
+      : 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800';
 
   return (
-    <div className="bg-gradient-to-br from-emerald-500/10 via-emerald-500/5 to-blue-500/10 dark:from-emerald-950/30 dark:via-zinc-900/40 dark:to-blue-950/30 border border-emerald-500/20 dark:border-emerald-500/15 rounded-2xl p-3.5 sm:p-4 space-y-3 shadow-2xs transition-all w-full min-w-0">
-      {/* Header: Title & Hub Reference + GPS Detect Button */}
-      <div className="flex flex-col xs:flex-row items-start xs:items-center justify-between gap-2 border-b border-emerald-500/15 dark:border-emerald-500/10 pb-2.5 w-full min-w-0">
-        <div className="flex items-center gap-2 min-w-0">
-          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-xs">
-            <Truck className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+    <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-6 shadow-xs w-full min-w-0 space-y-4">
+      {/* Header Row */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-zinc-800">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-10 h-10 rounded-xl bg-[#0052FF]/10 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-400 border border-[#0052FF]/15 flex items-center justify-center shrink-0">
+            <Truck className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <h4 className="font-extrabold text-xs sm:text-sm text-gray-950 dark:text-white tracking-tight flex items-center gap-1.5 flex-wrap">
-              <span>{language === 'en' ? 'Delivery Time Estimator' : 'የማድረሻ ጊዜ ገማች'}</span>
-              <span className="bg-emerald-600 text-white font-black text-[11px] px-1.5 py-0.5 rounded-full uppercase tracking-wider shrink-0">
-                {language === 'en' ? 'Live' : 'ቀጥታ'}
+            <div className="flex items-center gap-2 flex-wrap">
+              <h4 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white tracking-tight">
+                {language === 'en' ? 'Delivery Time & Fee Estimator' : 'የማድረሻ ጊዜ እና ዋጋ ገማች'}
+              </h4>
+              <span className="inline-flex items-center gap-1 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[11px] font-semibold px-2 py-0.5 rounded-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                <span>{language === 'en' ? 'Live' : 'ቀጥታ'}</span>
               </span>
-            </h4>
-            <p className="text-[10px] text-gray-500 dark:text-zinc-400 flex items-center gap-1 truncate">
-              <MapPin className="w-3 h-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            </div>
+            <p className="text-xs text-slate-500 dark:text-zinc-400 flex items-center gap-1 mt-0.5 truncate">
+              <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
               <span className="truncate">
                 {language === 'en'
-                  ? `Central Hub: ${MEGENAGNA_HUB.nameEn}`
-                  : `ዋና መጋዘን፡ ${MEGENAGNA_HUB.nameAm}`}
+                  ? `Dispatched from ${MEGENAGNA_HUB.nameEn}`
+                  : `መነሻ፡ ${MEGENAGNA_HUB.nameAm}`}
               </span>
             </p>
           </div>
         </div>
 
-        {/* GPS Detect Location Button */}
         <button
           type="button"
           onClick={handleDetectLocation}
           disabled={isLocating}
-          className="flex items-center justify-center gap-1.5 px-2.5 py-1 sm:py-1.5 bg-white dark:bg-zinc-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer disabled:opacity-50 shrink-0 self-start xs:self-auto w-auto"
+          className="h-9 px-3.5 bg-slate-50 dark:bg-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-700 text-slate-800 dark:text-zinc-100 border border-slate-200 dark:border-zinc-700 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
           title={language === 'en' ? 'Detect current GPS location' : 'ጂፒኤስ አድራሻ ይወቁ'}
         >
           {isLocating ? (
-            <RefreshCw className="w-3 h-3 animate-spin text-emerald-500 shrink-0" />
+            <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#0052FF] shrink-0" />
           ) : (
-            <Navigation className="w-3 h-3 text-emerald-500 shrink-0" />
+            <Navigation className="w-3.5 h-3.5 text-[#0052FF] shrink-0" />
           )}
-          <span className="text-[10px] sm:text-[11px] whitespace-nowrap">
+          <span className="whitespace-nowrap">
             {isLocating
-              ? (language === 'en' ? 'Locating...' : 'አድራሻ በመፈለግ ላይ...')
+              ? (language === 'en' ? 'Locating...' : 'በመፈለግ ላይ...')
               : (language === 'en' ? 'Detect Location' : 'አድራሻዬን እወቅ')}
           </span>
         </button>
       </div>
 
-      {/* Location Selector Dropdown */}
-      <div className="space-y-1 w-full min-w-0">
-        <label className="block text-[10px] font-extrabold uppercase tracking-wider text-gray-500 dark:text-zinc-400">
-          {language === 'en' ? 'Select Destination Subcity / City:' : 'መድረሻ ክፍለ ከተማ / ከተማ ይምረጡ፡'}
-        </label>
-        <div className="relative w-full min-w-0">
-          <select
-            value={customDetectedOption ? 'geo-detected' : selectedLocationId}
-            onChange={handleLocationChange}
-            className="w-full bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-750 text-gray-900 dark:text-zinc-100 rounded-xl px-3 py-1.5 sm:py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer shadow-2xs truncate pr-8"
-          >
-            {customDetectedOption && (
-              <option value="geo-detected">
-                🎯 {language === 'en' ? customDetectedOption.nameEn : customDetectedOption.nameAm}
-              </option>
-            )}
-            <optgroup label={language === 'en' ? 'Addis Ababa Subcities (Inner / Express)' : 'የአዲስ አበባ ክፍለ ከተሞች (ቅርብ/ፈጣን)'}>
-              {DELIVERY_LOCATION_OPTIONS.filter(o => o.category === 'INNER_ADDIS').map(o => (
-                <option key={o.id} value={o.id}>
-                  📍 {language === 'en' ? o.nameEn : o.nameAm} (~{o.distanceKm} km from Megenagna)
+      {/* Main Content */}
+      <div className={isBanner ? 'grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch' : 'space-y-3.5'}>
+        {/* Left: Destination Selector + Quick Subcity Pills */}
+        <div className={isBanner ? 'lg:col-span-5 flex flex-col justify-between space-y-2.5' : 'space-y-2'}>
+          <div className="space-y-1.5">
+            <label className="block text-xs font-semibold text-slate-600 dark:text-zinc-300">
+              {language === 'en' ? 'Select Destination Subcity / City' : 'መድረሻ ክፍለ ከተማ / ከተማ ይምረጡ'}
+            </label>
+            <select
+              value={customDetectedOption ? 'geo-detected' : selectedLocationId}
+              onChange={handleLocationChange}
+              className="w-full h-11 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-700 text-slate-900 dark:text-zinc-100 rounded-xl px-3.5 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#0052FF]/20 focus:border-[#0052FF] cursor-pointer transition-all"
+            >
+              {customDetectedOption && (
+                <option value="geo-detected">
+                  {language === 'en' ? customDetectedOption.nameEn : customDetectedOption.nameAm}
                 </option>
-              ))}
-            </optgroup>
-            <optgroup label={language === 'en' ? 'Addis Ababa Subcities (Outer / Same-day)' : 'የአዲስ አበባ ክፍለ ከተሞች (ውጪኛ)'}>
-              {DELIVERY_LOCATION_OPTIONS.filter(o => o.category === 'OUTER_ADDIS').map(o => (
-                <option key={o.id} value={o.id}>
-                  🚚 {language === 'en' ? o.nameEn : o.nameAm} (~{o.distanceKm} km from Megenagna)
-                </option>
-              ))}
-            </optgroup>
-            <optgroup label={language === 'en' ? 'Regional Cities (Nationwide)' : 'የክልል ከተሞች (አገር አቀፍ)'}>
-              {DELIVERY_LOCATION_OPTIONS.filter(o => o.category === 'REGIONAL').map(o => (
-                <option key={o.id} value={o.id}>
-                  ✈️ {language === 'en' ? o.nameEn : o.nameAm} (~{o.distanceKm} km from Megenagna)
-                </option>
-              ))}
-            </optgroup>
-          </select>
-        </div>
-      </div>
+              )}
+              <optgroup label={language === 'en' ? 'Addis Ababa Subcities (Express)' : 'የአዲስ አበባ ክፍለ ከተሞች (ፈጣን)'}>
+                {DELIVERY_LOCATION_OPTIONS.filter((o) => o.category === 'INNER_ADDIS').map((o) => (
+                  <option key={o.id} value={o.id}>
+                    {language === 'en' ? o.nameEn : o.nameAm} (~{o.distanceKm} km)
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label={language === 'en' ? 'Addis Ababa Subcities (Same-day)' : 'የአዲስ አበባ ክፍለ ከተሞች (በእለቱ)'}>
+                {DELIVERY_LOCATION_OPTIONS.filter((o) => o.category === 'OUTER_ADDIS').map((o) => (
+                  <option key={o.id} value={o.id}>
+                    {language === 'en' ? o.nameEn : o.nameAm} (~{o.distanceKm} km)
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label={language === 'en' ? 'Regional Cities (Nationwide)' : 'የክልል ከተሞች (አገር አቀፍ)'}>
+                {DELIVERY_LOCATION_OPTIONS.filter((o) => o.category === 'REGIONAL').map((o) => (
+                  <option key={o.id} value={o.id}>
+                    {language === 'en' ? o.nameEn : o.nameAm} (~{o.distanceKm} km)
+                  </option>
+                ))}
+              </optgroup>
+            </select>
+          </div>
 
-      {/* ESTIMATED TIME DISPLAY CARD */}
-      <div className={`p-3 sm:p-3.5 rounded-2xl border transition-all w-full min-w-0 ${
-        isExpress
-          ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-950 dark:text-emerald-200'
-          : isSameDay
-            ? 'bg-blue-500/10 border-blue-500/30 text-blue-950 dark:text-blue-200'
-            : 'bg-purple-500/10 border-purple-500/30 text-purple-950 dark:text-purple-200'
-      }`}>
-        <div className="space-y-2 w-full min-w-0">
-          {/* Top Badges Row */}
-          <div className="flex items-center justify-between gap-1.5 flex-wrap w-full min-w-0">
-            <span className={`text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider text-white shadow-2xs truncate ${
-              isExpress
-                ? 'bg-emerald-600'
-                : isSameDay
-                  ? 'bg-blue-600'
-                  : 'bg-indigo-600'
-            }`}>
+          {isBanner && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] font-medium text-slate-400 mr-1">
+                {language === 'en' ? 'Popular:' : 'ታዋቂ:'}
+              </span>
+              {QUICK_SUBCITIES.map((city) => {
+                const active = !customDetectedOption && selectedLocationId === city.id;
+                return (
+                  <button
+                    key={city.id}
+                    type="button"
+                    onClick={() => handleQuickSelect(city.id)}
+                    className={`h-7 px-2.5 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-[#0052FF] text-white'
+                        : 'bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-zinc-700'
+                    }`}
+                  >
+                    {language === 'en' ? city.labelEn : city.labelAm}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {/* Right: Clean Estimate Summary Card */}
+        <div
+          className={`${
+            isBanner ? 'lg:col-span-7' : ''
+          } bg-slate-50 dark:bg-zinc-800/50 border border-slate-200/80 dark:border-zinc-700 rounded-2xl p-4 flex flex-col justify-between gap-3`}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${tierPillClass}`}>
               {language === 'en' ? selectedOption.badgeEn : selectedOption.badgeAm}
             </span>
-            <span className="text-[10px] font-mono font-bold text-gray-600 dark:text-zinc-300 bg-white/70 dark:bg-zinc-800/70 px-2 py-0.5 rounded-md border border-black/5 dark:border-white/10 shrink-0">
+            <span className="text-xs font-mono font-medium text-slate-500 dark:text-zinc-400">
               ~{selectedOption.distanceKm} km {language === 'en' ? 'from Megenagna' : 'ከመገናኛ'}
             </span>
           </div>
 
-          {/* Prominent Delivery Time Result */}
-          <p className="text-xs sm:text-sm font-black tracking-tight flex items-center gap-1.5 min-w-0 leading-tight">
-            <Zap className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${
-              isExpress ? 'text-emerald-500' : isSameDay ? 'text-blue-500' : 'text-indigo-500'
-            }`} />
-            <span className="break-words min-w-0">
-              {language === 'en' ? selectedOption.deliveryTimeEn : selectedOption.deliveryTimeAm}
-            </span>
-          </p>
+          <div className={isBanner ? 'grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1' : 'space-y-2.5'}>
+            <div className="space-y-0.5">
+              <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400 block">
+                {language === 'en' ? 'Estimated Arrival' : 'የሚደርስበት ጊዜ'}
+              </span>
+              <p className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                <Zap className="w-4 h-4 text-[#0052FF] shrink-0" />
+                <span>{language === 'en' ? selectedOption.deliveryTimeEn : selectedOption.deliveryTimeAm}</span>
+              </p>
+            </div>
 
-          {/* Carrier & Delivery Fee */}
-          <div className="flex items-center justify-between gap-2 text-[10px] sm:text-[11px] opacity-90 font-medium pt-1.5 border-t border-black/10 dark:border-white/10 min-w-0">
-            <span className="flex items-center gap-1.5 min-w-0 truncate">
-              <ShieldCheck className="w-3.5 h-3.5 shrink-0 opacity-75 text-emerald-600 dark:text-emerald-400" />
-              <span className="truncate">{language === 'en' ? selectedOption.carrierEn : selectedOption.carrierAm}</span>
-            </span>
-            <span className="font-bold font-mono text-xs text-gray-900 dark:text-zinc-100 shrink-0 whitespace-nowrap">
-              {selectedOption.feeEtb === 0
-                ? (language === 'en' ? 'FREE Delivery' : 'ነፃ ማድረሻ')
-                : `${selectedOption.feeEtb.toLocaleString()} ETB`}
-            </span>
-          </div>
-        </div>
+            <div className="space-y-0.5">
+              <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400 block">
+                {language === 'en' ? 'Courier Fleet' : 'የማድረሻ አገልግሎት'}
+              </span>
+              <p className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-zinc-200 flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <span className="truncate">{language === 'en' ? selectedOption.carrierEn : selectedOption.carrierAm}</span>
+              </p>
+            </div>
 
-        {/* Visual Route Distance Bar */}
-        <div className="mt-2.5 pt-2 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-[11px] sm:text-[10px] font-bold gap-1 min-w-0">
-          <div className="flex items-center gap-1 text-emerald-700 dark:text-emerald-400 shrink-0">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
-            <span className="whitespace-nowrap">{language === 'en' ? 'Megenagna Hub' : 'መገናኛ'}</span>
-          </div>
-
-          <div className="flex-1 mx-1.5 h-1.5 bg-black/10 dark:bg-white/10 rounded-full overflow-hidden relative">
-            <div
-              className={`h-full rounded-full transition-all duration-500 ${
-                isExpress
-                  ? 'bg-emerald-500 w-1/3'
-                  : isSameDay
-                    ? 'bg-blue-500 w-2/3'
-                    : 'bg-indigo-500 w-full'
-              }`}
-            />
-          </div>
-
-          <div className="flex items-center gap-1 font-mono text-gray-700 dark:text-zinc-300 shrink-0 min-w-0">
-            <MapPin className="w-3 h-3 text-red-500 shrink-0" />
-            <span className="truncate max-w-[90px] sm:max-w-[120px]">
-              {language === 'en' ? selectedOption.subcityOrRegion : selectedOption.nameAm}
-            </span>
+            <div className={isBanner ? 'sm:text-right space-y-0.5' : 'flex items-center justify-between pt-2 border-t border-slate-200 dark:border-zinc-700'}>
+              <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400 block">
+                {language === 'en' ? 'Delivery Fee' : 'የማድረሻ ዋጋ'}
+              </span>
+              <span className="font-mono font-bold text-base text-slate-900 dark:text-white tabular-nums">
+                {selectedOption.feeEtb === 0
+                  ? (language === 'en' ? 'FREE' : 'ነፃ')
+                  : `${selectedOption.feeEtb.toLocaleString()} ETB`}
+              </span>
+            </div>
           </div>
         </div>
       </div>

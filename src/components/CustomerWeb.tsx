@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Product, Variant, CartItem, Order, PriceAlert, PromoCode, DeliveryAddress, SavedPaymentMethod, KasmaPointsReward, KasmaPointsLog, FlashDealNomination, QAItem, Review } from '../types';
 import { ShoppingCart, Heart, Search, Eye, Sparkles, Check, ChevronRight, ChevronLeft, MapPin, Phone, ShieldCheck, CreditCard, RefreshCw, SlidersHorizontal, ArrowRight, Truck, Package, Clock, Star, MessageSquare, ThumbsUp, Bell, TrendingDown, GitCompare, Gamepad2, Laptop, Camera, Tv, Watch, Smartphone, Headphones, Cpu, ChevronDown, ChevronUp, Menu, Flame, Percent, User, Lock, Award, Plus, Zap, Scale, Box, Wifi, WifiOff, Database, Battery, QrCode, Copy, ExternalLink, Download, CheckCircle2, Home, Share2, Link2, Send, MessageCircle, RotateCcw, X, Layers, Filter, Tag, Printer, Activity, Info, BarChart2, Trash2, LogIn, UserPlus, Globe, Building2, Upload, HelpCircle } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
@@ -2506,10 +2506,8 @@ export default function CustomerWeb({
       />
 
       {/* Dedicated Storefront Delivery Time & Fee Estimator Section */}
-      <section className="max-w-[1440px] mx-auto w-full px-2.5 xs:px-3 sm:px-6 lg:px-8 pb-10 lg:pb-14">
-        <div className="max-w-xl mx-auto">
-          <DeliveryTimeEstimator language={language} />
-        </div>
+      <section className="max-w-[1440px] mx-auto w-full px-3 sm:px-6 lg:px-8 pb-10 lg:pb-14">
+        <DeliveryTimeEstimator language={language} variant="banner" />
       </section>
 
       {/* Modular Product Detail Modal */}
