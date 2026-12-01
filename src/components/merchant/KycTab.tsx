@@ -295,26 +295,28 @@ export default function KycTab({
                 )}
               </div>
 
-              {/* Presets */}
-              <div className="space-y-2">
-                <p className="text-[9px] font-bold text-gray-400 uppercase tracking-widest">Or Click Preset File for immediate submission:</p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  {tradeLicensesList.map(name => (
-                    <button
-                      key={name}
-                      type="button"
-                      onClick={() => handleMockUploadFile(name)}
-                      className={`p-2.5 rounded-lg border text-[10px] font-bold text-left transition-all truncate hover:bg-gray-50 dark:hover:bg-zinc-850 cursor-pointer ${
-                        docName === name 
-                          ? 'border-[#0052FF] bg-blue-50/20 text-[#0052FF]' 
-                          : 'border-gray-200 dark:border-zinc-800/80'
-                      }`}
-                    >
-                      {name}
-                    </button>
-                  ))}
+              {/* Presets (Development only) */}
+              {import.meta.env.DEV && (
+                <div className="space-y-2">
+                  <p className="text-[9px] font-bold text-gray-400 uppercase tracking-widest">Or Click Preset File for immediate submission:</p>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    {tradeLicensesList.map(name => (
+                      <button
+                        key={name}
+                        type="button"
+                        onClick={() => handleMockUploadFile(name)}
+                        className={`p-2.5 rounded-lg border text-[10px] font-bold text-left transition-all truncate hover:bg-gray-50 dark:hover:bg-zinc-850 cursor-pointer ${
+                          docName === name 
+                            ? 'border-[#0052FF] bg-blue-50/20 text-[#0052FF]' 
+                            : 'border-gray-200 dark:border-zinc-800/80'
+                        }`}
+                      >
+                        {name}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               <div className="pt-2">
                 <button

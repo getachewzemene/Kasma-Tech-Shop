@@ -376,13 +376,15 @@ export const MerchantPortalPage: React.FC = () => {
                   </button>
 
                   {/* Demo Credentials Helper */}
-                  <div className="pt-2 text-[11px] text-slate-500 dark:text-zinc-400 bg-slate-50 dark:bg-zinc-950/60 p-3 rounded-xl border border-slate-100 dark:border-zinc-800 space-y-1">
-                    <p className="font-bold text-slate-700 dark:text-zinc-300">
-                      {language === 'en' ? 'Demo Store Credentials:' : 'የሙከራ ሱቅ መለያዎች:'}
-                    </p>
-                    <p className="font-mono text-[10px]">Email: <span className="text-[#0052FF]">abebe.gadgets@yahoo.com</span></p>
-                    <p className="font-mono text-[10px]">Pass: <span className="text-[#0052FF]">merchant123</span></p>
-                  </div>
+                  {import.meta.env.DEV && (
+                    <div className="pt-2 text-[11px] text-slate-500 dark:text-zinc-400 bg-slate-50 dark:bg-zinc-950/60 p-3 rounded-xl border border-slate-100 dark:border-zinc-800 space-y-1">
+                      <p className="font-bold text-slate-700 dark:text-zinc-300">
+                        {language === 'en' ? 'Demo Store Credentials:' : 'የሙከራ ሱቅ መለያዎች:'}
+                      </p>
+                      <p className="font-mono text-[10px]">Email: <span className="text-[#0052FF]">abebe.gadgets@yahoo.com</span></p>
+                      <p className="font-mono text-[10px]">Pass: <span className="text-[#0052FF]">merchant123</span></p>
+                    </div>
+                  )}
                 </form>
               ) : (
                 <MerchantTelegramQrLogin

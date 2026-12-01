@@ -208,18 +208,20 @@ export const MerchantTelegramQrLogin: React.FC<MerchantTelegramQrLoginProps> = (
           <span>{isEn ? 'Scan Camera' : 'ካሜራ ስካን'}</span>
         </button>
 
-        <button
-          type="button"
-          onClick={() => setScanMethod('SIMULATOR')}
-          className={`py-1.5 px-2 rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer ${
-            scanMethod === 'SIMULATOR'
-              ? 'bg-white dark:bg-zinc-950 text-[#0052FF] shadow-xs'
-              : 'text-gray-500 hover:text-gray-900 dark:text-zinc-400'
-          }`}
-        >
-          <Zap className="w-3.5 h-3.5 text-amber-500" />
-          <span>{isEn ? 'Quick Demo' : 'ፈጣን ሞካሪ'}</span>
-        </button>
+        {import.meta.env.DEV && (
+          <button
+            type="button"
+            onClick={() => setScanMethod('SIMULATOR')}
+            className={`py-1.5 px-2 rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer ${
+              scanMethod === 'SIMULATOR'
+                ? 'bg-white dark:bg-zinc-950 text-[#0052FF] shadow-xs'
+                : 'text-gray-500 hover:text-gray-900 dark:text-zinc-400'
+            }`}
+          >
+            <Zap className="w-3.5 h-3.5 text-amber-500" />
+            <span>{isEn ? 'Quick Demo' : 'ፈጣን ሞካሪ'}</span>
+          </button>
+        )}
       </div>
 
       {/* MODE 1: DISPLAY QR CODE */}
@@ -381,39 +383,41 @@ export const MerchantTelegramQrLogin: React.FC<MerchantTelegramQrLoginProps> = (
             )}
           </div>
 
-          <div className="space-y-2 pt-1">
-            <div className="text-left space-y-1">
-              <label className="block text-[10px] font-black uppercase text-zinc-400">
-                {isEn ? 'Select Merchant to Simulate Scan:' : 'የሚቃኝ ነጋዴ ይምረጡ:'}
-              </label>
-              <select
-                value={selectedDemoMerchantId}
-                onChange={(e) => setSelectedDemoMerchantId(e.target.value)}
-                className="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-xl text-xs font-bold text-white focus:outline-none focus:border-[#0052FF]"
-              >
-                {merchants.map(m => (
-                  <option key={m.id} value={m.id}>
-                    {m.storeName} ({m.telegramUsername || m.email})
-                  </option>
-                ))}
-              </select>
-            </div>
+          {import.meta.env.DEV && (
+            <div className="space-y-2 pt-1">
+              <div className="text-left space-y-1">
+                <label className="block text-[10px] font-black uppercase text-zinc-400">
+                  {isEn ? 'Select Merchant to Simulate Scan:' : 'የሚቃኝ ነጋዴ ይምረጡ:'}
+                </label>
+                <select
+                  value={selectedDemoMerchantId}
+                  onChange={(e) => setSelectedDemoMerchantId(e.target.value)}
+                  className="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-xl text-xs font-bold text-white focus:outline-none focus:border-[#0052FF]"
+                >
+                  {merchants.map(m => (
+                    <option key={m.id} value={m.id}>
+                      {m.storeName} ({m.telegramUsername || m.email})
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-            <button
-              type="button"
-              onClick={handleSimulateCameraScan}
-              disabled={cameraScanning}
-              className="w-full py-2.5 bg-[#0052FF] hover:bg-blue-600 active:scale-[0.98] text-white font-extrabold text-xs rounded-xl flex items-center justify-center gap-2 shadow-xs cursor-pointer transition-all disabled:opacity-50"
-            >
-              <Camera className="w-4 h-4" />
-              <span>{isEn ? 'Trigger Camera QR Scan' : 'በካሜራ QR ስካን አድርግ'}</span>
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={handleSimulateCameraScan}
+                disabled={cameraScanning}
+                className="w-full py-2.5 bg-[#0052FF] hover:bg-blue-600 active:scale-[0.98] text-white font-extrabold text-xs rounded-xl flex items-center justify-center gap-2 shadow-xs cursor-pointer transition-all disabled:opacity-50"
+              >
+                <Camera className="w-4 h-4" />
+                <span>{isEn ? 'Trigger Camera QR Scan' : 'በካሜራ QR ስካን አድርግ'}</span>
+              </button>
+            </div>
+          )}
         </div>
       )}
 
       {/* MODE 3: QUICK DEMO SIMULATOR */}
-      {scanMethod === 'SIMULATOR' && (
+      {import.meta.env.DEV && scanMethod === 'SIMULATOR' && (
         <div className="bg-white dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-2xl p-4 space-y-3 text-xs">
           
           <div className="flex items-center gap-2 text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 p-3 rounded-xl border border-amber-200 dark:border-amber-900/50">

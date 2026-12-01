@@ -1337,29 +1337,31 @@ export default function CatalogTab({
                   />
                 </div>
 
-                {/* Demo presets */}
-                <div className="space-y-2">
-                  <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-                    {language === 'en' ? 'Or Select Studio Presets:' : 'ወይም የናሙና ምስል ይምረጡ፡'}
-                  </p>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    {demoImages.map(img => (
-                      <button
-                        key={img.name}
-                        type="button"
-                        onClick={() => handleSelectDemoImage(img.url)}
-                        className={`p-1.5 rounded-xl border text-[10px] font-bold text-left transition-all hover:bg-gray-50 dark:hover:bg-zinc-800 cursor-pointer flex flex-col gap-1.5 items-center ${
-                          image === img.url 
-                            ? 'border-[#0052FF] bg-blue-50/20 text-[#0052FF]' 
-                            : 'border-gray-200 dark:border-zinc-800'
-                        }`}
-                      >
-                        <img src={img.url} alt={img.name} className="w-full h-12 object-cover rounded-lg" referrerPolicy="no-referrer" />
-                        <span className="truncate w-full text-center">{img.name}</span>
-                      </button>
-                    ))}
+                {/* Demo presets (Development only) */}
+                {import.meta.env.DEV && (
+                  <div className="space-y-2">
+                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+                      {language === 'en' ? 'Or Select Studio Presets:' : 'ወይም የናሙና ምስል ይምረጡ፡'}
+                    </p>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                      {demoImages.map(img => (
+                        <button
+                          key={img.name}
+                          type="button"
+                          onClick={() => handleSelectDemoImage(img.url)}
+                          className={`p-1.5 rounded-xl border text-[10px] font-bold text-left transition-all hover:bg-gray-50 dark:hover:bg-zinc-800 cursor-pointer flex flex-col gap-1.5 items-center ${
+                            image === img.url 
+                              ? 'border-[#0052FF] bg-blue-50/20 text-[#0052FF]' 
+                              : 'border-gray-200 dark:border-zinc-800'
+                          }`}
+                        >
+                          <img src={img.url} alt={img.name} className="w-full h-12 object-cover rounded-lg" referrerPolicy="no-referrer" />
+                          <span className="truncate w-full text-center">{img.name}</span>
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
 
               {/* Live Card Preview */}
