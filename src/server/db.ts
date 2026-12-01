@@ -731,6 +731,12 @@ export class OrderService {
     if (!order) {
       return { success: false, error: 'Order not found.' };
     }
+    if (order.status === 'PENDING_VERIFICATION') {
+      return {
+        success: false,
+        error: 'Cannot pack or ship order while bank payment slip is awaiting admin verification.'
+      };
+    }
 
     order.status = status;
     const now = new Date().toISOString();
@@ -917,6 +923,12 @@ export class OrderService {
     const order = db.orders.find(o => o.id === orderId);
     if (!order) {
       return { success: false, error: 'Order not found.' };
+    }
+    if (order.status === 'PENDING_VERIFICATION') {
+      return {
+        success: false,
+        error: 'Cannot pack or ship order while bank payment slip is awaiting admin verification.'
+      };
     }
 
     const merchant = db.merchants.find(m => m.id === merchantId);

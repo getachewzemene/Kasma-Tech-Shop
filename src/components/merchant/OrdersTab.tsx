@@ -73,7 +73,7 @@ export default function OrdersTab({
       if (!matchesSearch) return false;
 
       if (statusFilter === 'UNFULFILLED') {
-        return order.status === 'PENDING_PAYMENT' || order.status === 'PAID' || order.status === 'PROCESSING';
+        return order.status === 'PENDING_PAYMENT' || order.status === 'PENDING_VERIFICATION' || order.status === 'PAID' || order.status === 'PROCESSING';
       }
       if (statusFilter === 'SHIPPED') {
         return order.status === 'SHIPPED';
@@ -284,6 +284,7 @@ export default function OrdersTab({
             const isDelivered = order.status === 'DELIVERED';
             const isShipped = order.status === 'SHIPPED';
             const isPacked = order.status === 'PROCESSING';
+            const isAwaitingVerification = order.status === 'PENDING_VERIFICATION';
             const isPending = order.status === 'PENDING_PAYMENT' || order.status === 'PAID';
 
             return (
@@ -293,7 +294,7 @@ export default function OrdersTab({
               >
                 {/* Top Row: Order ID, Status, Date */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-gray-100 dark:border-zinc-800 gap-2">
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3 flex-wrap">
                     <span className="font-mono font-black text-sm text-gray-950 dark:text-white">
                       #{order.id}
                     </span>
@@ -304,9 +305,13 @@ export default function OrdersTab({
                         ? 'bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300'
                         : isPacked
                         ? 'bg-purple-100 text-purple-800 dark:bg-purple-950/80 dark:text-purple-300'
+                        : isAwaitingVerification
+                        ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200 dark:border-rose-800'
                         : 'bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300'
                     }`}>
-                      {order.status}
+                      {isAwaitingVerification
+                        ? (language === 'en' ? '⏳ Awaiting Admin Payment Verification' : '⏳ የአስተዳዳሪ ክፍያ ማረጋገጫ በመጠባበቅ ላይ')
+                        : order.status}
                     </span>
                     {order.dispatchRequested && (
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-orange-100 dark:bg-orange-950/80 text-orange-800 dark:text-orange-300 border border-orange-200 dark:border-orange-800/60">
@@ -416,7 +421,9 @@ export default function OrdersTab({
                   <div className="flex items-center gap-2 text-xs">
                     <span className="text-gray-400 font-semibold">{language === 'en' ? 'Workflow Step:' : 'የስራ ደረጃ:'}</span>
                     <span className="font-bold text-gray-800 dark:text-zinc-200">
-                      {isDelivered 
+                      {isAwaitingVerification
+                        ? (language === 'en' ? '🔒 Locked — Awaiting Admin Payment Verification' : '🔒 ታግዷል — የአስተዳዳሪ ክፍያ ማረጋገጫ ይጠበቃል')
+                        : isDelivered 
                         ? (language === 'en' ? '4/4 Completed' : '4/4 ተጠናቋል')
                         : isShipped
                         ? (language === 'en' ? '3/4 Out for Delivery' : '3/4 በጉዞ ላይ')
@@ -428,6 +435,17 @@ export default function OrdersTab({
 
                   {/* Actions buttons */}
                   <div className="flex flex-wrap items-center gap-2">
+                    {isAwaitingVerification ? (
+                      <div className="px-3.5 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 text-rose-700 dark:text-rose-300 font-bold text-xs flex items-center gap-1.5">
+                        <span>🔒</span>
+                        <span>
+                          {language === 'en'
+                            ? 'Pack & Ship locked until Admin verifies bank slip'
+                            : 'አስተዳዳሪው የባንክ ደረሰኙን እስኪያረጋግጥ ድረስ ማሸግና መላክ ታግዷል'}
+                        </span>
+                      </div>
+                    ) : (
+                      <>
                     {/* Action 0: Request Kasma Dispatch Fleet */}
                     {!isDelivered && order.status !== 'CANCELLED' && (
                       <button
@@ -472,6 +490,8 @@ export default function OrdersTab({
                         <Truck className="w-3.5 h-3.5" />
                         <span>{language === 'en' ? 'Ship to Courier' : 'ለመልዕክተኛ ስጥ'}</span>
                       </button>
+                    )}
+                      </>
                     )}
 
                     {/* Action 3: Deliver */}

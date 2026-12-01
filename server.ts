@@ -2024,7 +2024,8 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
       );
 
       if (!result.success) {
-        res.status(404).json({ error: result.error || 'Order fulfillment update failed.' });
+        const statusCode = result.error?.includes('verification') ? 409 : 404;
+        res.status(statusCode).json({ error: result.error || 'Order fulfillment update failed.' });
         return;
       }
 
