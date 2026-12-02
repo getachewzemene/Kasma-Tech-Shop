@@ -135,16 +135,16 @@ export const FlashDealsSection: React.FC<FlashDealsSectionProps> = ({
                 <span className="text-[9.5px] xs:text-[10px] sm:text-xs text-zinc-600 dark:text-slate-300 font-semibold sm:font-bold shrink-0 leading-none">
                   {language === 'en' ? 'Ends in:' : 'የሚቀረው:'}
                 </span>
-                <div className="flex items-center gap-0.5 sm:gap-1 font-mono font-bold sm:font-black text-[10px] xs:text-[11px] sm:text-sm">
-                  <span className="bg-[#FFF7ED] dark:bg-[#10192D] text-[#EA580C] dark:text-orange-400 px-1 xs:px-1.5 py-0.5 rounded-md border border-orange-200/90 dark:border-orange-900/60 shadow-2xs leading-none">
+                <div className="flex items-center gap-0.5 sm:gap-1 font-mono font-bold sm:font-black text-[10px] xs:text-[11px] sm:text-sm tabular-nums">
+                  <span className="inline-flex items-center justify-center min-w-[20px] xs:min-w-[22px] sm:min-w-[26px] h-5 sm:h-6 px-1 bg-[#FFF7ED] dark:bg-[#10192D] text-[#EA580C] dark:text-orange-400 rounded-md border border-orange-200/90 dark:border-orange-900/60 shadow-2xs leading-none">
                     {String(flashTimeLeft.hours).padStart(2, '0')}
                   </span>
-                  <span className="text-[#EA580C] font-bold text-[11px] sm:text-sm leading-none animate-pulse">:</span>
-                  <span className="bg-[#FFF7ED] dark:bg-[#10192D] text-[#EA580C] dark:text-orange-400 px-1 xs:px-1.5 py-0.5 rounded-md border border-orange-200/90 dark:border-orange-900/60 shadow-2xs leading-none">
+                  <span className="inline-flex items-center justify-center h-5 sm:h-6 text-[#EA580C] font-bold text-[11px] sm:text-sm leading-none animate-pulse">:</span>
+                  <span className="inline-flex items-center justify-center min-w-[20px] xs:min-w-[22px] sm:min-w-[26px] h-5 sm:h-6 px-1 bg-[#FFF7ED] dark:bg-[#10192D] text-[#EA580C] dark:text-orange-400 rounded-md border border-orange-200/90 dark:border-orange-900/60 shadow-2xs leading-none">
                     {String(flashTimeLeft.minutes).padStart(2, '0')}
                   </span>
-                  <span className="text-[#EA580C] font-bold text-[11px] sm:text-sm leading-none animate-pulse">:</span>
-                  <span className="bg-[#FFF7ED] dark:bg-[#10192D] text-[#EA580C] dark:text-orange-400 px-1 xs:px-1.5 py-0.5 rounded-md border border-orange-200/90 dark:border-orange-900/60 shadow-2xs leading-none">
+                  <span className="inline-flex items-center justify-center h-5 sm:h-6 text-[#EA580C] font-bold text-[11px] sm:text-sm leading-none animate-pulse">:</span>
+                  <span className="inline-flex items-center justify-center min-w-[20px] xs:min-w-[22px] sm:min-w-[26px] h-5 sm:h-6 px-1 bg-[#FFF7ED] dark:bg-[#10192D] text-[#EA580C] dark:text-orange-400 rounded-md border border-orange-200/90 dark:border-orange-900/60 shadow-2xs leading-none">
                     {String(flashTimeLeft.seconds).padStart(2, '0')}
                   </span>
                 </div>
