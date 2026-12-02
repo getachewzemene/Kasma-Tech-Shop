@@ -2226,6 +2226,53 @@ export default function CustomerWeb({
         onOpenFlashDeals={() => setIsFlashDealsOpen(true)}
       />
 
+      {/* Recommended for You Personalized Section */}
+      {recommendedProductsWithReasons.length > 0 && (
+        <section id="recommended-for-you-section" className="max-w-[1440px] mx-auto w-full px-2.5 xs:px-3 sm:px-6 lg:px-8 mt-12 lg:mt-16">
+          <SectionHeader
+            titleEn="Recommended For You"
+            titleAm="ለእርስዎ የተመረጡ"
+            subtitleEn="Personalized selections based on your browsing and purchase preferences."
+            subtitleAm="በእርስዎ ምርጫዎች እና ፍላጎት ላይ ተመስርተው የተመረጡ።"
+            language={language}
+            onViewAll={() => {
+              setSelectedCategory('all');
+              const el = document.getElementById('products-grid-section');
+              if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }}
+            viewAllText={language === 'en' ? 'View all' : 'ሁሉንም እይ'}
+          />
+
+          <GridContainer cols="auto-fill" gap="normal">
+            {recommendedProductsWithReasons.slice(0, 4).map((recItem) => {
+              const p = recItem.product;
+              const isFavorite = favorites.includes(p.id);
+              const isCompared = comparedProductIds.includes(p.id);
+
+              return (
+                <ProductCard
+                  key={`rec-${p.id}`}
+                  product={p}
+                  language={language}
+                  isFavorite={isFavorite}
+                  onToggleFavorite={handleToggleFavorite}
+                  isCompared={isCompared}
+                  onToggleCompare={handleToggleCompare}
+                  onOpenProduct={handleOpenQuickBuy}
+                  onQuickView={handleOpenQuickBuy}
+                  onAddToCart={addToCart}
+                  onInstantBuy={handleInstantBuy}
+                  showToast={showToast}
+                  badgeColor="indigo"
+                  layout="grid"
+                  className="w-full h-full"
+                />
+              );
+            })}
+          </GridContainer>
+        </section>
+      )}
+
       {/* Curated Trending Spotlight (Single Carousel to avoid repetitive product rows) */}
       <div id="spotlight-carousels-section" className="max-w-[1440px] mx-auto w-full px-2.5 xs:px-3 sm:px-6 lg:px-8 mt-10 lg:mt-12">
         <AutoCarousel
@@ -2254,7 +2301,15 @@ export default function CustomerWeb({
         />
       </div>
 
-      {/* Modular Catalog Filter, Sort & Product Grid Section (Moved up for fast product discovery) */}
+      {/* Modular Middle Promo Banners Section */}
+      <PromoBannersSection
+        approvedProducts={approvedProducts}
+        language={language}
+        onOpenProduct={handleOpenProduct}
+        setSelectedCategory={setSelectedCategory}
+      />
+
+      {/* Modular Catalog Filter, Sort & Product Grid Section */}
       <CatalogSection
         language={language}
         isCustomerLoggedIn={isCustomerLoggedIn}
@@ -2303,14 +2358,6 @@ export default function CustomerWeb({
         onAddToCart={addToCart}
         onInstantBuy={handleInstantBuy}
         showToast={showToast}
-      />
-
-      {/* Modular Middle Promo Banners Section */}
-      <PromoBannersSection
-        approvedProducts={approvedProducts}
-        language={language}
-        onOpenProduct={handleOpenProduct}
-        setSelectedCategory={setSelectedCategory}
       />
 
       {/* RECENTLY VIEWED SECTION - STORES LAST 5 CLICKED PRODUCTS */}

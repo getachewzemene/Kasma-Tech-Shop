@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { Heart, Star, Eye, Flame, Tag, Zap, Sparkles, ShieldCheck } from 'lucide-react';
 import { Product, Variant } from '../types';
 import { LazyImage } from './LazyImage';
@@ -198,19 +198,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           : 'border-gray-200/80 dark:border-zinc-800 hover:border-[#155EEF] dark:hover:border-blue-500 shadow-xs hover:shadow-xl hover:-translate-y-1 rounded-2xl'
           } overflow-hidden transition-all duration-300 cursor-pointer group flex flex-col justify-between relative min-w-0 ${containerLayoutClass} ${className}`}
       >
-        {/* Image container: clean 16:11 aspect ratio */}
+        {/* Uniform 4:3 studio image bay on neutral slate-50 surface */}
         <div
-          style={{ aspectRatio: '16 / 11' }}
-          className="aspect-[16/11] w-full relative overflow-hidden shrink-0 bg-gray-50 dark:bg-zinc-800/80 rounded-t-2xl"
+          className="aspect-[4/3] w-full relative overflow-hidden shrink-0 bg-slate-50 dark:bg-zinc-800/60 p-2.5 sm:p-3 border-b border-slate-100 dark:border-zinc-800 rounded-t-2xl"
         >
-          <LazyImage
-            src={product.image}
-            alt={product.nameEn}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          />
-
-          {/* Subtle image reflection overlay at bottom */}
-          <div className="absolute bottom-0 left-0 right-0 h-4 bg-gradient-to-t from-black/15 dark:from-black/40 to-transparent pointer-events-none" />
+          <div className="w-full h-full rounded-xl overflow-hidden bg-white dark:bg-zinc-900/70">
+            <LazyImage
+              src={product.image}
+              alt={product.nameEn}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
 
           {/* Hover Quick View Overlay */}
           <div className="absolute inset-0 bg-black/25 backdrop-blur-[2px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 pointer-events-auto">
