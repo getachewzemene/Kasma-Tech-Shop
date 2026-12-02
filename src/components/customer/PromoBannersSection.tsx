@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Product } from '../../types';
 import { LazyImage } from '../LazyImage';
@@ -89,7 +89,7 @@ export const PromoBannersSection: React.FC<PromoBannersSectionProps> = ({
             <p className="text-[11px] sm:text-xs text-gray-500 dark:text-zinc-400 font-medium line-clamp-1">{language === 'en' ? 'Starting at 2,400 ETB' : 'ዋጋው ከ 2,400 ብር ጀምሮ'}</p>
             <button onClick={() => { setSelectedCategory('accessories'); scrollToCatalog(); }} className="text-xs font-bold text-[#0052FF] hover:underline block pt-0.5 sm:pt-1 cursor-pointer">{language === 'en' ? 'Discover »' : 'ይጎብኙ »'}</button>
           </div>
-          <div className="w-14 h-14 xs:w-16 xs:h-16 sm:w-20 sm:h-20 md:w-22 md:h-22 rounded-lg sm:rounded-xl overflow-hidden border border-gray-200/80 dark:border-zinc-700/80 shadow-xs shrink-0 group-hover:scale-105 transition-transform duration-300">
+          <div className="w-14 h-14 xs:w-16 xs:h-16 sm:w-20 sm:h-20 md:w-22 md:h-22 rounded-lg sm:rounded-xl overflow-hidden bg-white dark:bg-zinc-800 border border-gray-200/80 dark:border-zinc-700/80 shadow-xs shrink-0 group-hover:scale-105 transition-transform duration-300">
             <LazyImage
               src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=300&q=80"
               alt="Power bank"
@@ -105,7 +105,7 @@ export const PromoBannersSection: React.FC<PromoBannersSectionProps> = ({
             <p className="text-xs text-gray-400 font-bold line-clamp-1">{language === 'en' ? 'Discount 30% Off' : '30% ቅናሽ'}</p>
             <button onClick={() => { setSelectedCategory('gaming'); scrollToCatalog(); }} className="text-xs font-bold text-[#0052FF] underline block pt-0.5 sm:pt-1 cursor-pointer">{language === 'en' ? 'Discover »' : 'ይጎብኙ »'}</button>
           </div>
-          <div className="w-14 h-14 xs:w-16 xs:h-16 sm:w-20 sm:h-20 md:w-22 md:h-22 rounded-lg sm:rounded-xl overflow-hidden border border-gray-200/80 dark:border-zinc-700/80 shadow-xs shrink-0 group-hover:scale-105 transition-transform duration-300">
+          <div className="w-14 h-14 xs:w-16 xs:h-16 sm:w-20 sm:h-20 md:w-22 md:h-22 rounded-lg sm:rounded-xl overflow-hidden bg-white dark:bg-zinc-800 border border-gray-200/80 dark:border-zinc-700/80 shadow-xs shrink-0 group-hover:scale-105 transition-transform duration-300">
             <LazyImage
               src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=300&q=80"
               alt="Nintendo Switch controller"

@@ -1,12 +1,22 @@
-﻿import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Package } from 'lucide-react';
 import { Shimmer } from './Skeletons';
 
-// A persistent global client-side cache of successfully loaded image URLs to bypass loaders on revisit
+// Persistent client-side cache of successfully loaded image URLs to bypass loaders on revisit
 const loadedImagesCache = new Set<string>();
 
-const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80';
+// Guaranteed zero-network inline SVG fallback so no product card or promo banner ever renders blank
+const FALLBACK_IMAGE =
+  `data:image/svg+xml;utf8,` +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">` +
+      `<rect width="400" height="300" fill="#f1f5f9"/>` +
+      `<rect x="150" y="95" width="100" height="85" rx="14" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>` +
+      `<circle cx="182" cy="126" r="10" fill="#94a3b8"/>` +
+      `<path d="M162 164l26-24 18 16 14-12 18 20H162z" fill="#94a3b8"/>` +
+      `<text x="200" y="210" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#64748b">Kasma Tech</text>` +
+    `</svg>`
+  );
 
 interface LazyImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   src: string;
@@ -22,37 +32,28 @@ export const LazyImage: React.FC<LazyImageProps> = ({
   containerClassName = '',
   ...props
 }) => {
-  const [imgSrc, setImgSrc] = useState<string>(src);
+  const safeSrc = src?.trim() || FALLBACK_IMAGE;
+  const [imgSrc, setImgSrc] = useState<string>(safeSrc);
   const [hasError, setHasError] = useState<boolean>(false);
-  const [isLoaded, setIsLoaded] = useState<boolean>(() => loadedImagesCache.has(src));
-  const [isInView, setIsInView] = useState<boolean>(() => loadedImagesCache.has(src));
-  const containerRef = useRef<HTMLDivElement>(null);
+  const [isLoaded, setIsLoaded] = useState<boolean>(() => loadedImagesCache.has(safeSrc) || safeSrc === FALLBACK_IMAGE);
+  const imgRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
-    setImgSrc(src);
+    const nextSrc = src?.trim() || FALLBACK_IMAGE;
+    setImgSrc(nextSrc);
     setHasError(false);
-    if (loadedImagesCache.has(src)) {
+
+    if (loadedImagesCache.has(nextSrc) || nextSrc === FALLBACK_IMAGE) {
       setIsLoaded(true);
-      setIsInView(true);
       return;
     }
 
-    if ('IntersectionObserver' in window && containerRef.current) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setIsInView(true);
-              observer.disconnect();
-            }
-          });
-        },
-        { rootMargin: '100px' }
-      );
-      observer.observe(containerRef.current);
-      return () => observer.disconnect();
+    // Handle images already decoded in browser cache before onLoad fires
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      loadedImagesCache.add(nextSrc);
+      setIsLoaded(true);
     } else {
-      setIsInView(true);
+      setIsLoaded(false);
     }
   }, [src]);
 
@@ -74,45 +75,34 @@ export const LazyImage: React.FC<LazyImageProps> = ({
   const defaultDimensions = `${hasExplicitWidth ? '' : 'w-full'} ${hasExplicitHeight ? '' : 'h-full'}`.trim();
 
   return (
-    <div 
-      ref={containerRef} 
+    <div
       className={`relative overflow-hidden ${defaultDimensions} ${containerClassName}`.trim()}
     >
-      <AnimatePresence mode="popLayout">
-        {!isLoaded && (
-          <motion.div
-            key="shimmer-placeholder"
-            initial={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
-            className="absolute inset-0 z-10 flex items-center justify-center bg-gray-100/50 dark:bg-zinc-800/40"
-          >
-            <Shimmer className="w-full h-full rounded-none" />
-            <Package className="w-6 h-6 text-gray-300 dark:text-zinc-600 absolute opacity-30 animate-pulse pointer-events-none" />
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {isInView && (
-        <motion.img
-          src={imgSrc}
-          alt={alt}
-          initial={loadedImagesCache.has(imgSrc) ? { opacity: 1 } : { opacity: 0, scale: 1.02 }}
-          animate={isLoaded ? { opacity: 1, scale: 1 } : {}}
-          transition={{ duration: 0.4, ease: 'easeOut' }}
-          onLoad={handleLoadComplete}
-          onError={handleError}
-          className={`${className} ${isLoaded ? 'opacity-100' : 'opacity-0'} transition-opacity duration-300`}
-          referrerPolicy="no-referrer"
-          loading="lazy"
-          decoding="async"
-          {...props}
-        />
+      {!isLoaded && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-10 flex items-center justify-center bg-slate-100 dark:bg-zinc-800/60"
+        >
+          <Shimmer className="w-full h-full rounded-none" />
+          <Package className="w-6 h-6 text-slate-300 dark:text-zinc-600 absolute opacity-40 animate-pulse pointer-events-none" />
+        </div>
       )}
+
+      <img
+        ref={imgRef}
+        src={imgSrc}
+        alt={alt}
+        onLoad={handleLoadComplete}
+        onError={handleError}
+        className={`${className} ${isLoaded ? 'opacity-100' : 'opacity-0'} transition-opacity duration-300`}
+        referrerPolicy="no-referrer"
+        loading="lazy"
+        decoding="async"
+        {...props}
+      />
     </div>
   );
 };
 
 // Convenient alias for semantic readability across all components
 export const ShimmerImage = LazyImage;
-

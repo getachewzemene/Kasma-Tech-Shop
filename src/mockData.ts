@@ -450,7 +450,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     price: 112000,
     category: 'mobiles',
     brand: 'Apple',
-    image: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80',
     lowStockThreshold: 3,
     merchantId: 'm3',
     merchantName: 'Kasma Authorized Reseller',
@@ -472,7 +472,7 @@ export const INITIAL_PRODUCTS: Product[] = [
         "createdAt": "2026-10-05",
         "verifiedPurchase": true,
         "photos": [
-          "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=600&q=80"
+          "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80"
         ]
       },
       {
@@ -1173,7 +1173,7 @@ export const INITIAL_FLASH_DEALS: FlashDealNomination[] = [
     merchantName: 'Kasma Authorized Reseller',
     productNameEn: 'Apple iPhone 15 Pro Max 256GB Titanium',
     productNameAm: 'አፕል አይፎን 15 ፕሮ ማክስ 256ጂቢ ታይታኒየም',
-    productImage: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=600&q=80',
+    productImage: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80',
     category: 'mobiles',
     originalPrice: 135000,
     discountPct: 15,
