@@ -2226,129 +2226,14 @@ export default function CustomerWeb({
         onOpenFlashDeals={() => setIsFlashDealsOpen(true)}
       />
 
-      {/* Recommended for You Personalized Section with Contextual Reasons */}
-      {recommendedProductsWithReasons.length > 0 && (
-        <section className="max-w-[1440px] mx-auto w-full px-2.5 xs:px-3 sm:px-6 lg:px-8 mt-12 lg:mt-16">
-          {/* Unified SectionHeader */}
-          <SectionHeader
-            titleEn="Recommended For You"
-            titleAm="ለእርስዎ የተመረጡ"
-            subtitleEn="Personalized selections based on your browsing and purchase preferences."
-            subtitleAm="በእርስዎ ምርጫዎች እና ፍላጎት ላይ ተመስርተው የተመረጡ።"
-            language={language}
-            onViewAll={() => {
-              setSelectedCategory('all');
-              const el = document.getElementById('products-grid-section');
-              if (el) el.scrollIntoView({ behavior: 'smooth' });
-            }}
-            viewAllText={language === 'en' ? 'View all' : 'ሁሉንም እይ'}
-          />
-
-          {/* Safe-Zone Adaptive Grid: 2 columns on mobile, 4 columns on desktop (matches Explore section) */}
-          <GridContainer cols="auto-fill" gap="normal">
-            {recommendedProductsWithReasons.slice(0, 4).map((recItem) => {
-              const p = recItem.product;
-              const isFavorite = favorites.includes(p.id);
-              const isCompared = comparedProductIds.includes(p.id);
-
-              return (
-                <ProductCard
-                  key={`rec-${p.id}`}
-                  product={p}
-                  language={language}
-                  isFavorite={isFavorite}
-                  onToggleFavorite={handleToggleFavorite}
-                  isCompared={isCompared}
-                  onToggleCompare={handleToggleCompare}
-                  onOpenProduct={handleOpenQuickBuy}
-                  onQuickView={handleOpenQuickBuy}
-                  onAddToCart={addToCart}
-                  onInstantBuy={handleInstantBuy}
-                  showToast={showToast}
-                  badgeColor="indigo"
-                  layout="grid"
-                  className="w-full h-full"
-                />
-              );
-            })}
-          </GridContainer>
-        </section>
-      )}
-
-      {/* RECENTLY VIEWED SECTION - STORES LAST 5 CLICKED PRODUCTS */}
-      {recentlyViewedProducts.length > 0 && (
-        <section id="recently-viewed-section" className="max-w-[1440px] mx-auto w-full px-2.5 xs:px-3 sm:px-6 lg:px-8 mt-12 lg:mt-16">
-          {/* Unified SectionHeader */}
-          <SectionHeader
-            titleEn="Recently Viewed"
-            titleAm="በቅርቡ የታዩ እቃዎች"
-            subtitleEn="The last items you inspected. Easily revisit your items of interest."
-            subtitleAm="በቅርቡ የተመለከቷቸው ምርቶች። ፍላጎት ያሳዩባቸውን እቃዎች በፍጥነት ይመልከቱ።"
-            language={language}
-            badge={
-              <span className="bg-[#0052FF] text-white font-mono font-bold text-xs px-2.5 py-0.5 rounded-full shadow-2xs">
-                {recentlyViewedProducts.length}
-              </span>
-            }
-            onViewAll={() => {
-              setSelectedCategory('all');
-              const el = document.getElementById('products-grid-section');
-              if (el) el.scrollIntoView({ behavior: 'smooth' });
-            }}
-            viewAllText={language === 'en' ? 'View all' : 'ሁሉንም እይ'}
-            rightContent={
-              <button
-                type="button"
-                onClick={handleClearRecentlyViewed}
-                className="text-xs font-bold text-gray-500 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 bg-white dark:bg-zinc-900 hover:bg-red-50 dark:hover:bg-red-950/40 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer border border-gray-200 dark:border-zinc-800 shrink-0 shadow-2xs hover:border-red-200"
-                title={language === 'en' ? 'Clear recently viewed items history' : 'የታዩ እቃዎችን ታሪክ አጽዳ'}
-              >
-                <Trash2 className="w-3.5 h-3.5 text-gray-400 group-hover:text-red-500" />
-                <span className="hidden xs:inline">{language === 'en' ? 'Clear History' : 'ታሪክ አጽዳ'}</span>
-              </button>
-            }
-          />
-
-          {/* Safe-Zone Adaptive Grid: 2 columns on mobile, 4 columns on desktop (matches Explore section) */}
-          <GridContainer cols="auto-fill" gap="normal">
-            {recentlyViewedProducts.slice(0, 4).map((p) => {
-              const isFavorite = favorites.includes(p.id);
-              const isCompared = comparedProductIds.includes(p.id);
-
-              return (
-                <ProductCard
-                  key={`recently-viewed-${p.id}`}
-                  product={p}
-                  language={language}
-                  isFavorite={isFavorite}
-                  onToggleFavorite={handleToggleFavorite}
-                  isCompared={isCompared}
-                  onToggleCompare={handleToggleCompare}
-                  onOpenProduct={handleOpenQuickBuy}
-                  onQuickView={handleOpenQuickBuy}
-                  onAddToCart={addToCart}
-                  onInstantBuy={handleInstantBuy}
-                  showToast={showToast}
-                  badgeColor="blue"
-                  layout="grid"
-                  className="w-full h-full"
-                />
-              );
-            })}
-          </GridContainer>
-        </section>
-      )}
-
-      {/* 5. DYNAMIC SPOTLIGHT & DEALS HUBS - 4 AUTO-SCROLL CAROUSELS */}
-      <div id="spotlight-carousels-section" className="max-w-[1440px] mx-auto w-full px-2.5 xs:px-3 sm:px-6 lg:px-8 mt-12 lg:mt-16 space-y-12 lg:space-y-16">
-
-        {/* Carousel 1: Trending Tech & Editor's Choice */}
+      {/* Curated Trending Spotlight (Single Carousel to avoid repetitive product rows) */}
+      <div id="spotlight-carousels-section" className="max-w-[1440px] mx-auto w-full px-2.5 xs:px-3 sm:px-6 lg:px-8 mt-10 lg:mt-12">
         <AutoCarousel
-          titleEn="Trending Tech & Editor's Choice"
-          titleAm="ተወዳጅ የቴክኖሎጂ ምርጫዎች"
-          subtitleEn="Hand-picked premium electronics and top-rated gadgets highly recommended by our specialists."
-          subtitleAm="በባለሙያዎቻችን በከፍተኛ ሁኔታ የተመከሩ እና ተወዳጅነት ያተረፉ ዘመናዊ መሣሪያዎች።"
-          products={approvedProducts.filter(p => ['p2', 'p3', 'p8', 'p5'].includes(p.id))}
+          titleEn="Trending Tech & Bestsellers"
+          titleAm="ተወዳጅ እና በብዛት የተሸጡ"
+          subtitleEn="Top-rated electronics and high-demand gadgets picked by our specialists."
+          subtitleAm="ከፍተኛ ግምገማ እና ተወዳጅነት ያተረፉ ዘመናዊ መሣሪያዎች።"
+          products={approvedProducts.filter(p => ['p2', 'p3', 'p8', 'p5', 'p4', 'p6'].includes(p.id))}
           badgeColor="indigo"
           badgeTextEn="TRENDING"
           badgeTextAm="ተወዳጅ"
@@ -2367,94 +2252,9 @@ export default function CustomerWeb({
             if (el) el.scrollIntoView({ behavior: 'smooth' });
           }}
         />
-
-        {/* Carousel 2: New Items */}
-        <AutoCarousel
-          titleEn="Just Arrived / New Items"
-          titleAm="አዲስ የገቡ ምርቶች"
-          subtitleEn="Explore the absolute latest arrivals in our high-fidelity electronics catalog."
-          subtitleAm="በቅርቡ የገቡ ዘመናዊ የቴክኖሎጂ ምርቶችን እና እቃዎችን ይመርምሩ።"
-          products={approvedProducts.filter(p => ['p4', 'p6', 'p9', 'p5'].includes(p.id))}
-          badgeColor="indigo"
-          badgeTextEn="NEW"
-          badgeTextAm="አዲስ"
-          onProductClick={handleOpenQuickBuy}
-          favorites={favorites}
-          onToggleFavorite={handleToggleFavorite}
-          comparedProductIds={comparedProductIds}
-          onToggleCompare={handleToggleCompare}
-          language={language}
-          autoScrollInterval={7000}
-          onAddToCart={addToCart}
-          showToast={showToast}
-          onViewAll={() => {
-            setSelectedCategory('all');
-            setSortBy('newest');
-            const el = document.getElementById('products-grid-section');
-            if (el) el.scrollIntoView({ behavior: 'smooth' });
-          }}
-        />
-
-        {/* Carousel 3: Weekly Deals */}
-        <AutoCarousel
-          titleEn="Amazing Weekly Specials"
-          titleAm="የሳምንቱ ምርጥ ቅናሾች"
-          subtitleEn="Specially curated packages with high ratings and extended warranty terms."
-          subtitleAm="ከፍተኛ ግምገማ እና አስተማማኝ ዋስትና ያላቸው ለየት ያሉ የሳምንቱ ምርጫዎች።"
-          products={approvedProducts.filter(p => ['p1', 'p7', 'p2', 'p8'].includes(p.id))}
-          badgeColor="blue"
-          badgeTextEn="WEEKLY"
-          badgeTextAm="የሳምንቱ"
-          onProductClick={handleOpenQuickBuy}
-          favorites={favorites}
-          onToggleFavorite={handleToggleFavorite}
-          comparedProductIds={comparedProductIds}
-          onToggleCompare={handleToggleCompare}
-          language={language}
-          autoScrollInterval={7500}
-          onAddToCart={addToCart}
-          showToast={showToast}
-          onViewAll={() => setIsFlashDealsOpen(true)}
-        />
-
-        {/* Carousel 4: Top Sold & Daily Bestsellers */}
-        <AutoCarousel
-          titleEn="Top Sold & Daily Bestsellers"
-          titleAm="በብዛት የተሸጡ እና ተወዳጅ ምርቶች"
-          subtitleEn="Most wanted high-demand tech items flying off the shelves this week."
-          subtitleAm="በዚህ ሳምንት በብዛት የተሸጡ እና በደንበኞች ዘንድ ተወዳጅነት ያተረፉ እቃዎች።"
-          products={approvedProducts.filter(p => ['p3', 'p1', 'p5', 'p9'].includes(p.id))}
-          badgeColor="green"
-          badgeTextEn="BEST SELLER"
-          badgeTextAm="በብዛት የተሸጠ"
-          onProductClick={handleOpenQuickBuy}
-          favorites={favorites}
-          onToggleFavorite={handleToggleFavorite}
-          comparedProductIds={comparedProductIds}
-          onToggleCompare={handleToggleCompare}
-          language={language}
-          autoScrollInterval={6500}
-          onAddToCart={addToCart}
-          showToast={showToast}
-          onViewAll={() => {
-            setSelectedCategory('all');
-            setSortBy('default');
-            const el = document.getElementById('products-grid-section');
-            if (el) el.scrollIntoView({ behavior: 'smooth' });
-          }}
-        />
-
       </div>
 
-      {/* Modular Middle Promo Banners Section */}
-      <PromoBannersSection
-        approvedProducts={approvedProducts}
-        language={language}
-        onOpenProduct={handleOpenProduct}
-        setSelectedCategory={setSelectedCategory}
-      />
-
-      {/* Modular Catalog Filter, Sort & Product Grid Section */}
+      {/* Modular Catalog Filter, Sort & Product Grid Section (Moved up for fast product discovery) */}
       <CatalogSection
         language={language}
         isCustomerLoggedIn={isCustomerLoggedIn}
@@ -2504,6 +2304,76 @@ export default function CustomerWeb({
         onInstantBuy={handleInstantBuy}
         showToast={showToast}
       />
+
+      {/* Modular Middle Promo Banners Section */}
+      <PromoBannersSection
+        approvedProducts={approvedProducts}
+        language={language}
+        onOpenProduct={handleOpenProduct}
+        setSelectedCategory={setSelectedCategory}
+      />
+
+      {/* RECENTLY VIEWED SECTION - STORES LAST 5 CLICKED PRODUCTS */}
+      {recentlyViewedProducts.length > 0 && (
+        <section id="recently-viewed-section" className="max-w-[1440px] mx-auto w-full px-2.5 xs:px-3 sm:px-6 lg:px-8 mt-12 lg:mt-16">
+          <SectionHeader
+            titleEn="Recently Viewed"
+            titleAm="በቅርቡ የታዩ እቃዎች"
+            subtitleEn="The last items you inspected. Easily revisit your items of interest."
+            subtitleAm="በቅርቡ የተመለከቷቸው ምርቶች። ፍላጎት ያሳዩባቸውን እቃዎች በፍጥነት ይመልከቱ።"
+            language={language}
+            badge={
+              <span className="bg-[#0052FF] text-white font-mono font-bold text-xs px-2.5 py-0.5 rounded-full shadow-2xs">
+                {recentlyViewedProducts.length}
+              </span>
+            }
+            onViewAll={() => {
+              setSelectedCategory('all');
+              const el = document.getElementById('products-grid-section');
+              if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }}
+            viewAllText={language === 'en' ? 'View all' : 'ሁሉንም እይ'}
+            rightContent={
+              <button
+                type="button"
+                onClick={handleClearRecentlyViewed}
+                className="text-xs font-bold text-gray-500 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 bg-white dark:bg-zinc-900 hover:bg-red-50 dark:hover:bg-red-950/40 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer border border-gray-200 dark:border-zinc-800 shrink-0 shadow-2xs hover:border-red-200"
+                title={language === 'en' ? 'Clear recently viewed items history' : 'የታዩ እቃዎችን ታሪክ አጽዳ'}
+              >
+                <Trash2 className="w-3.5 h-3.5 text-gray-400 group-hover:text-red-500" />
+                <span className="hidden xs:inline">{language === 'en' ? 'Clear History' : 'ታሪክ አጽዳ'}</span>
+              </button>
+            }
+          />
+
+          <GridContainer cols="auto-fill" gap="normal">
+            {recentlyViewedProducts.slice(0, 4).map((p) => {
+              const isFavorite = favorites.includes(p.id);
+              const isCompared = comparedProductIds.includes(p.id);
+
+              return (
+                <ProductCard
+                  key={`recently-viewed-${p.id}`}
+                  product={p}
+                  language={language}
+                  isFavorite={isFavorite}
+                  onToggleFavorite={handleToggleFavorite}
+                  isCompared={isCompared}
+                  onToggleCompare={handleToggleCompare}
+                  onOpenProduct={handleOpenQuickBuy}
+                  onQuickView={handleOpenQuickBuy}
+                  onAddToCart={addToCart}
+                  onInstantBuy={handleInstantBuy}
+                  showToast={showToast}
+                  badgeColor="blue"
+                  layout="grid"
+                  className="w-full h-full"
+                />
+              );
+            })}
+          </GridContainer>
+        </section>
+      )}
 
       {/* Dedicated Storefront Delivery Time & Fee Estimator Section */}
       <section className="max-w-[1440px] mx-auto w-full px-3 sm:px-6 lg:px-8 pb-10 lg:pb-14">
