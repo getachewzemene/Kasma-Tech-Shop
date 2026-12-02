@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { Zap, Clock, ChevronRight } from 'lucide-react';
 import { Product, Variant, FlashDealNomination } from '../../types';
 import { SectionHeader } from '../SectionHeader';
