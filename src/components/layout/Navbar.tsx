@@ -1,4 +1,4 @@
-﻿import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
 import { ThemeToggle } from '../ThemeToggle';
@@ -441,9 +441,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
               className="relative flex w-9 h-9 sm:w-10 sm:h-10 items-center justify-center text-slate-600 hover:text-slate-950 dark:text-zinc-300 dark:hover:text-zinc-100 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
               title={language === 'en' ? 'Wishlist' : 'ምኞት ዝርዝር'}
             >
-              <Heart className={`w-4.5 h-4.5 sm:w-5 sm:h-5 transition-transform ${favorites.length > 0 ? 'fill-rose-500/25 text-rose-500 dark:fill-rose-400/30 dark:text-rose-400 scale-105' : 'text-slate-600 dark:text-zinc-300'}`} />
+              <Heart strokeWidth={1.8} className={`w-4.5 h-4.5 sm:w-5 sm:h-5 transition-transform ${favorites.length > 0 ? 'fill-red-500 text-red-500 dark:fill-red-400 dark:text-red-400 scale-105' : 'text-slate-600 dark:text-zinc-300'}`} />
               {favorites.length > 0 && (
-                <span className="absolute top-0.5 right-0.5 bg-rose-500 text-white text-[10px] font-black w-4.5 h-4.5 rounded-full flex items-center justify-center border-2 border-white dark:border-zinc-900 shadow-xs">
+                <span className="absolute top-0.5 right-0.5 bg-red-500 text-white text-[10px] font-bold w-4.5 h-4.5 rounded-full flex items-center justify-center border-2 border-white dark:border-zinc-900 shadow-xs">
                   {favorites.length}
                 </span>
               )}
@@ -608,12 +608,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
               <button
                 type="button"
                 onClick={() => { setIsMobileMenuOpen(false); setIsWishlistOpen(true); }}
-                className="flex flex-col items-center justify-center gap-1 p-2.5 rounded-xl bg-red-50/70 dark:bg-red-950/30 border border-red-200/60 dark:border-red-900/50 text-red-600 dark:text-red-400 cursor-pointer transition-transform active:scale-95"
+                className="flex flex-col items-center justify-center gap-1 p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-800/70 border border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 cursor-pointer transition-transform active:scale-95"
               >
                 <div className="relative">
-                  <Heart className={`w-5 h-5 transition-transform ${favorites.length > 0 ? 'fill-rose-500/25 text-rose-500 dark:fill-rose-400/30 dark:text-rose-400 scale-105' : ''}`} />
+                  <Heart strokeWidth={1.8} className={`w-5 h-5 transition-transform ${favorites.length > 0 ? 'fill-red-500 text-red-500 dark:fill-red-400 dark:text-red-400 scale-105' : 'text-slate-600 dark:text-zinc-300'}`} />
                   {favorites.length > 0 && (
-                    <span className="absolute -top-1.5 -right-2 bg-rose-500 text-white text-[11px] font-black w-4 h-4 rounded-full flex items-center justify-center">
+                    <span className="absolute -top-1.5 -right-2 bg-red-500 text-white text-[11px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
                       {favorites.length}
                     </span>
                   )}
