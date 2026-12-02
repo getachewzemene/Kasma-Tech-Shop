@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import {
   Truck, SlidersHorizontal, ChevronDown, X, Trash2, Search, RotateCcw, RefreshCw
 } from 'lucide-react';
@@ -105,7 +105,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
   showToast
 }) => {
   return (
-    <div id="products-grid-section" className="max-w-[1440px] mx-auto w-full px-2.5 xs:px-3 sm:px-6 lg:px-8 mt-12 lg:mt-16 pb-12 lg:pb-16 space-y-6">
+    <div id="products-grid-section" className="scroll-mt-20 max-w-[1440px] mx-auto w-full px-2.5 xs:px-3 sm:px-6 lg:px-8 mt-12 lg:mt-16 pb-12 lg:pb-16 space-y-6">
       {/* Category Header with Track shipment */}
       <div className="flex justify-between items-center pb-1">
         <div className="flex items-center gap-2.5">
