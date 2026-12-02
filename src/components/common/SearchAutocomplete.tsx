@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
 import {
@@ -214,7 +214,7 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
     <div ref={containerRef} className={`relative w-full ${className}`}>
       {/* Search Input Form */}
       <form onSubmit={handleFormSubmit} className="relative flex items-center w-full">
-        <Search className={`absolute left-3 text-slate-400 dark:text-zinc-500 pointer-events-none transition-all ${isCompact ? 'w-3.5 h-3.5' : 'w-4 h-4'}`} />
+        <Search className={`absolute left-3 text-slate-400 dark:text-slate-400 pointer-events-none transition-all ${isCompact ? 'w-3.5 h-3.5' : 'w-4 h-4'}`} />
         
         <input
           ref={inputRef}
@@ -227,7 +227,7 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
           }}
           onKeyDown={handleKeyDown}
           placeholder={placeholder || defaultPlaceholder}
-          className={`w-full rounded-xl border border-slate-200/90 dark:border-zinc-700/80 bg-slate-100/70 dark:bg-zinc-800/80 font-medium focus:outline-none focus:ring-2 focus:ring-[#0052FF]/30 focus:border-[#0052FF] dark:focus:border-blue-500 focus:bg-white dark:focus:bg-zinc-900 text-slate-900 dark:text-zinc-100 transition-all shadow-2xs ${
+          className={`w-full rounded-xl border border-slate-200/90 dark:border-slate-700/80/80 bg-slate-100/70 dark:bg-[#16223A]/80 font-medium focus:outline-none focus:ring-2 focus:ring-[#0052FF]/30 focus:border-[#0052FF] dark:focus:border-blue-500 focus:bg-white dark:focus:bg-zinc-900 text-slate-900 dark:text-slate-100 transition-all shadow-2xs ${
             isCompact
               ? 'h-8.5 lg:h-9 pl-8.5 pr-20 text-xs'
               : 'h-9.5 lg:h-10 pl-9 pr-24 text-xs sm:text-sm'
@@ -263,7 +263,7 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
             <button
               type="button"
               onClick={onImageSearch}
-              className="hidden sm:flex p-1 sm:p-1.5 hover:bg-slate-200/80 dark:hover:bg-zinc-700/80 text-slate-500 hover:text-[#0052FF] dark:hover:text-blue-400 rounded-lg transition-colors cursor-pointer shrink-0"
+              className="hidden sm:flex p-1 sm:p-1.5 hover:bg-slate-200/80 dark:hover:bg-[#1E2D4A]/80 text-slate-500 hover:text-[#0052FF] dark:hover:text-blue-400 rounded-lg transition-colors cursor-pointer shrink-0"
               title={language === 'en' ? 'Search by Image / Camera' : 'በምስል ይፈልጉ'}
             >
               <Camera className="w-3.5 h-3.5" />
@@ -274,7 +274,7 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
             <button
               type="button"
               onClick={onVoiceSearch}
-              className={`hidden sm:flex p-1 sm:p-1.5 hover:bg-slate-200/80 dark:hover:bg-zinc-700/80 rounded-lg transition-colors cursor-pointer shrink-0 ${
+              className={`hidden sm:flex p-1 sm:p-1.5 hover:bg-slate-200/80 dark:hover:bg-[#1E2D4A]/80 rounded-lg transition-colors cursor-pointer shrink-0 ${
                 isListening ? 'text-red-500 animate-pulse bg-red-50 dark:bg-red-950/40' : 'text-slate-500 hover:text-[#0052FF] dark:hover:text-blue-400'
               }`}
               title={language === 'en' ? 'Search by Voice' : 'በድምፅ ይፈልጉ'}
@@ -287,12 +287,12 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
 
       {/* AUTOCOMPLETE POPOVER DROPDOWN */}
       {isOpen && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-white/98 dark:bg-[#0E131F]/98 backdrop-blur-xl border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-2xl z-50 overflow-hidden text-left divide-y divide-slate-100 dark:divide-zinc-800/80 animate-in fade-in slide-in-from-top-2 duration-150 max-h-[75vh] sm:max-h-[500px] overflow-y-auto custom-scrollbar">
+        <div className="absolute top-full left-0 right-0 mt-2 bg-white/98 dark:bg-[#0E131F]/98 backdrop-blur-xl border border-slate-200 dark:border-slate-800/90 rounded-2xl shadow-2xl z-50 overflow-hidden text-left divide-y divide-slate-100 dark:divide-zinc-800/80 animate-in fade-in slide-in-from-top-2 duration-150 max-h-[75vh] sm:max-h-[500px] overflow-y-auto custom-scrollbar">
           
           {/* SECTION 1: MATCHING PRODUCTS WITH THUMBNAILS (When searching) */}
           {searchQuery.trim().length > 0 && matchingProducts.length > 0 && (
             <div className="p-3 sm:p-4 space-y-2">
-              <div className="flex items-center justify-between px-1 text-xs font-black uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+              <div className="flex items-center justify-between px-1 text-xs font-black uppercase tracking-wider text-slate-400 dark:text-slate-400">
                 <span className="flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-[#0052FF]" />
                   <span>{language === 'en' ? 'Products' : 'ምርቶች'}</span>
@@ -308,11 +308,11 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
                     key={`ac-prod-${prod.id}`}
                     type="button"
                     onClick={() => handleSelectProduct(prod)}
-                    className="w-full flex items-center justify-between gap-3 p-2 sm:p-2.5 rounded-xl hover:bg-slate-100/80 dark:hover:bg-zinc-800/80 transition-all cursor-pointer group text-left border border-transparent hover:border-slate-200/60 dark:hover:border-zinc-700/60"
+                    className="w-full flex items-center justify-between gap-3 p-2 sm:p-2.5 rounded-xl hover:bg-slate-100/80 dark:hover:bg-[#16223A]/80 transition-all cursor-pointer group text-left border border-transparent hover:border-slate-200/60 dark:hover:border-zinc-700/60"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       {/* Product Thumbnail */}
-                      <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden bg-slate-100 dark:bg-zinc-800 shrink-0 border border-slate-200/80 dark:border-zinc-700/80 shadow-2xs">
+                      <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden bg-slate-100 dark:bg-[#16223A] shrink-0 border border-slate-200/80 dark:border-slate-700/80/80 shadow-2xs">
                         <img
                           src={prod.image}
                           alt={prod.nameEn}
@@ -323,11 +323,11 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
 
                       {/* Product Details */}
                       <div className="min-w-0">
-                        <span className="font-extrabold text-xs sm:text-sm text-slate-900 dark:text-zinc-100 block truncate group-hover:text-[#0052FF] dark:group-hover:text-blue-400 transition-colors">
+                        <span className="font-extrabold text-xs sm:text-sm text-slate-900 dark:text-slate-100 block truncate group-hover:text-[#0052FF] dark:group-hover:text-blue-400 transition-colors">
                           {language === 'en' ? prod.nameEn : prod.nameAm}
                         </span>
-                        <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-zinc-400 font-medium">
-                          <span className="font-bold text-slate-700 dark:text-zinc-300">{prod.brand}</span>
+                        <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                          <span className="font-bold text-slate-700 dark:text-slate-300">{prod.brand}</span>
                           <span>•</span>
                           <span className="truncate">{prod.category}</span>
                         </div>
@@ -350,7 +350,7 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
           {/* SECTION 2: RECENT SEARCHES */}
           {recentSearches.length > 0 && (
             <div className="p-3 sm:p-4 space-y-2.5">
-              <div className="flex items-center justify-between px-1 text-xs font-black uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+              <div className="flex items-center justify-between px-1 text-xs font-black uppercase tracking-wider text-slate-400 dark:text-slate-400">
                 <span className="flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-amber-500" />
                   <span>{language === 'en' ? 'Recent Searches' : 'የቅርብ ጊዜ ፍለጋዎች'}</span>
@@ -370,14 +370,14 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
                   <span
                     key={`recent-${idx}`}
                     onClick={() => executeSearch(term)}
-                    className="group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-blue-50 dark:bg-zinc-800 dark:hover:bg-blue-950/40 text-slate-700 dark:text-zinc-300 hover:text-[#0052FF] dark:hover:text-blue-400 text-xs font-bold transition-all cursor-pointer border border-slate-200/70 dark:border-zinc-700/60 shadow-2xs"
+                    className="group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-blue-50 dark:bg-[#16223A] dark:hover:bg-blue-950/40 text-slate-700 dark:text-slate-300 hover:text-[#0052FF] dark:hover:text-blue-400 text-xs font-bold transition-all cursor-pointer border border-slate-200/70 dark:border-slate-700/80/60 shadow-2xs"
                   >
                     <Clock className="w-3 h-3 text-slate-400 group-hover:text-[#0052FF]" />
                     <span className="whitespace-nowrap">{term}</span>
                     <button
                       type="button"
                       onClick={(e) => removeRecentItem(e, term)}
-                      className="p-0.5 text-slate-400 hover:text-red-500 rounded-full hover:bg-slate-200 dark:hover:bg-zinc-700 cursor-pointer ml-0.5"
+                      className="p-0.5 text-slate-400 hover:text-red-500 rounded-full hover:bg-slate-200 dark:hover:bg-[#1E2D4A] cursor-pointer ml-0.5"
                     >
                       <X className="w-2.5 h-2.5" />
                     </button>
@@ -389,7 +389,7 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
 
           {/* SECTION 3: CATEGORY SUGGESTIONS */}
           <div className="p-3 sm:p-4 space-y-2.5">
-            <div className="flex items-center justify-between px-1 text-xs font-black uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+            <div className="flex items-center justify-between px-1 text-xs font-black uppercase tracking-wider text-slate-400 dark:text-slate-400">
               <span className="flex items-center gap-1.5">
                 <TrendingUp className="w-3.5 h-3.5 text-emerald-500" />
                 <span>{language === 'en' ? 'Category Suggestions' : 'የምድብ ጥቆማዎች'}</span>
@@ -404,9 +404,9 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
                     key={`sugg-cat-${cat.id}`}
                     type="button"
                     onClick={() => handleSelectCategory(cat.id)}
-                    className="flex items-center gap-2 p-2 sm:p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50/70 dark:bg-zinc-850 dark:hover:bg-blue-950/30 border border-slate-200/80 dark:border-zinc-800 text-slate-800 dark:text-zinc-200 hover:text-[#0052FF] dark:hover:text-blue-400 text-xs font-bold transition-all cursor-pointer group text-left shadow-2xs"
+                    className="flex items-center gap-2 p-2 sm:p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50/70 dark:bg-[#142038] dark:hover:bg-blue-950/30 border border-slate-200/80 dark:border-slate-800/90 text-slate-800 dark:text-slate-200 hover:text-[#0052FF] dark:hover:text-blue-400 text-xs font-bold transition-all cursor-pointer group text-left shadow-2xs"
                   >
-                    <div className="w-6 h-6 rounded-lg bg-white dark:bg-zinc-800 flex items-center justify-center shrink-0 text-slate-500 group-hover:text-[#0052FF] shadow-2xs border border-slate-200/60 dark:border-zinc-700/60">
+                    <div className="w-6 h-6 rounded-lg bg-white dark:bg-[#16223A] flex items-center justify-center shrink-0 text-slate-500 group-hover:text-[#0052FF] shadow-2xs border border-slate-200/60 dark:border-slate-700/80/60">
                       <CatIcon className="w-3.5 h-3.5" />
                     </div>
                     <span className="truncate whitespace-nowrap">
@@ -420,7 +420,7 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
 
           {/* SECTION 4: PRESS ENTER / VIEW ALL RESULTS */}
           {searchQuery.trim().length > 0 && (
-            <div className="p-3 bg-slate-50/80 dark:bg-zinc-950/60 flex items-center justify-between">
+            <div className="p-3 bg-slate-50/80 dark:bg-[#0B1222]/60 flex items-center justify-between">
               <button
                 type="button"
                 onClick={() => executeSearch(searchQuery)}

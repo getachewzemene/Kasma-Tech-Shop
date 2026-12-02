@@ -2384,7 +2384,7 @@ export default function CustomerWeb({
               <button
                 type="button"
                 onClick={handleClearRecentlyViewed}
-                className="text-xs font-bold text-gray-500 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 bg-white dark:bg-zinc-900 hover:bg-red-50 dark:hover:bg-red-950/40 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer border border-gray-200 dark:border-zinc-800 shrink-0 shadow-2xs hover:border-red-200"
+                className="text-xs font-bold text-gray-500 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400 bg-white dark:bg-[#10192D] hover:bg-red-50 dark:hover:bg-red-950/40 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer border border-gray-200 dark:border-slate-800/90 shrink-0 shadow-2xs hover:border-red-200"
                 title={language === 'en' ? 'Clear recently viewed items history' : 'የታዩ እቃዎችን ታሪክ አጽዳ'}
               >
                 <Trash2 className="w-3.5 h-3.5 text-gray-400 group-hover:text-red-500" />
@@ -2652,7 +2652,7 @@ export default function CustomerWeb({
       {/* Floating Product Comparison Bar */}
       {
         comparedProductIds.length > 0 && (
-          <div className="fixed bottom-16 sm:bottom-6 left-1/2 -translate-x-1/2 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 px-4 sm:px-5 py-3 sm:py-3.5 rounded-2xl shadow-2xl z-40 flex items-center gap-3 sm:gap-5 max-w-lg w-[calc(100%-2rem)] animate-in fade-in slide-in-from-bottom-4 duration-300">
+          <div className="fixed bottom-16 sm:bottom-6 left-1/2 -translate-x-1/2 bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 px-4 sm:px-5 py-3 sm:py-3.5 rounded-2xl shadow-2xl z-40 flex items-center gap-3 sm:gap-5 max-w-lg w-[calc(100%-2rem)] animate-in fade-in slide-in-from-bottom-4 duration-300">
             <div className="flex items-center gap-2.5">
               <div className="bg-kasma-blue text-white p-2 rounded-xl shrink-0">
                 <GitCompare className="w-4 h-4" />
@@ -2661,7 +2661,7 @@ export default function CustomerWeb({
                 <h4 className="text-xs font-black text-gray-950 dark:text-white uppercase tracking-wider">
                   {language === 'en' ? 'Product Comparison' : 'ምርቶች ማነጻጸሪያ'}
                 </h4>
-                <p className="text-[10px] font-bold text-gray-400 dark:text-zinc-500">
+                <p className="text-[10px] font-bold text-gray-400 dark:text-slate-400">
                   {language === 'en'
                     ? `${comparedProductIds.length} of 3 items selected`
                     : `${comparedProductIds.length} ከ 3 ምርቶች ተመርጠዋል`}
@@ -2674,7 +2674,7 @@ export default function CustomerWeb({
                 const prod = products.find(p => p.id === pId);
                 if (!prod) return null;
                 return (
-                  <div key={pId} className="w-8 h-8 rounded-full border border-white dark:border-zinc-900 overflow-hidden relative group shrink-0">
+                  <div key={pId} className="w-8 h-8 rounded-full border border-white dark:border-[#10192D] overflow-hidden relative group shrink-0">
                     <img src={prod.image} alt={prod.nameEn} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
                     <button
                       onClick={() => setComparedProductIds(comparedProductIds.filter(id => id !== pId))}
@@ -2690,7 +2690,7 @@ export default function CustomerWeb({
             <div className="flex gap-2.5 ml-auto shrink-0 items-center">
               <button
                 onClick={() => setComparedProductIds([])}
-                className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-zinc-500 hover:text-rose-600 dark:hover:text-rose-450 transition-colors cursor-pointer"
+                className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-450 transition-colors cursor-pointer"
               >
                 {language === 'en' ? 'Clear' : 'አጽዳ'}
               </button>
@@ -2756,7 +2756,7 @@ export default function CustomerWeb({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.95 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="fixed bottom-[76px] sm:bottom-6 left-3.5 sm:left-6 z-30 max-w-[260px] sm:max-w-[280px] w-full bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md text-zinc-900 dark:text-white rounded-xl border border-gray-200/90 dark:border-zinc-800 shadow-lg p-2.5 sm:p-3 space-y-1 text-left"
+            className="fixed bottom-[76px] sm:bottom-6 left-3.5 sm:left-6 z-30 max-w-[260px] sm:max-w-[280px] w-full bg-white/95 dark:bg-[#10192D]/95 backdrop-blur-md text-zinc-900 dark:text-white rounded-xl border border-gray-200/90 dark:border-slate-800/90 shadow-lg p-2.5 sm:p-3 space-y-1 text-left"
           >
             <div className="flex items-center justify-between gap-1.5">
               <div className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-extrabold text-[11px] leading-none">
@@ -2776,7 +2776,7 @@ export default function CustomerWeb({
               {activeSocialProof.item}
             </div>
 
-            <div className="text-[10px] text-gray-400 dark:text-zinc-500 font-mono font-medium leading-none">
+            <div className="text-[10px] text-gray-400 dark:text-slate-400 font-mono font-medium leading-none">
               {activeSocialProof.timeAgo}
             </div>
           </motion.div>
@@ -2852,13 +2852,13 @@ export default function CustomerWeb({
 
               {/* Active Cart Items Badge */}
               {cart && cart.length > 0 && (
-                <span className="absolute -top-1 -right-1 bg-amber-400 text-black text-[11px] font-black w-4.5 h-4.5 rounded-full flex items-center justify-center border border-white dark:border-zinc-900 shadow-2xs z-20">
+                <span className="absolute -top-1 -right-1 bg-amber-400 text-black text-[11px] font-black w-4.5 h-4.5 rounded-full flex items-center justify-center border border-white dark:border-[#10192D] shadow-2xs z-20">
                   {cart.reduce((a, b) => a + b.quantity, 0)}
                 </span>
               )}
 
               {/* Hover Tooltip Capsule */}
-              <div className="absolute right-full mr-2.5 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 bg-gray-950/90 dark:bg-zinc-800/90 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-lg whitespace-nowrap shadow-xl border border-white/10 flex items-center gap-1.5">
+              <div className="absolute right-full mr-2.5 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 bg-gray-950/90 dark:bg-[#16223A]/90 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-lg whitespace-nowrap shadow-xl border border-white/10 flex items-center gap-1.5">
                 <span>{language === 'en' ? 'WhatsApp Support' : 'የዋትስአፕ ድጋፍ'}</span>
                 {cart && cart.length > 0 && (
                   <span className="bg-emerald-500/30 text-emerald-300 text-[8.5px] px-1 py-0.5 rounded-md font-mono">

@@ -106,9 +106,9 @@ export const DeliveryTimeEstimator: React.FC<DeliveryTimeEstimatorProps> = ({
       : 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800';
 
   return (
-    <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-6 shadow-xs w-full min-w-0 space-y-4">
+    <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-4 sm:p-6 shadow-xs w-full min-w-0 space-y-4">
       {/* Header Row */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-zinc-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800/90">
         <div className="flex items-center gap-3 min-w-0">
           <div className="w-10 h-10 rounded-xl bg-[#0052FF]/10 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-400 border border-[#0052FF]/15 flex items-center justify-center shrink-0">
             <Truck className="w-5 h-5" />
@@ -123,7 +123,7 @@ export const DeliveryTimeEstimator: React.FC<DeliveryTimeEstimatorProps> = ({
                 <span>{language === 'en' ? 'Live' : 'ቀጥታ'}</span>
               </span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-zinc-400 flex items-center gap-1 mt-0.5 truncate">
+            <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-0.5 truncate">
               <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
               <span className="truncate">
                 {language === 'en'
@@ -138,7 +138,7 @@ export const DeliveryTimeEstimator: React.FC<DeliveryTimeEstimatorProps> = ({
           type="button"
           onClick={handleDetectLocation}
           disabled={isLocating}
-          className="h-9 px-3.5 bg-slate-50 dark:bg-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-700 text-slate-800 dark:text-zinc-100 border border-slate-200 dark:border-zinc-700 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
+          className="h-9 px-3.5 bg-slate-50 dark:bg-[#16223A] hover:bg-slate-100 dark:hover:bg-[#1E2D4A] text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
           title={language === 'en' ? 'Detect current GPS location' : 'ጂፒኤስ አድራሻ ይወቁ'}
         >
           {isLocating ? (
@@ -159,13 +159,13 @@ export const DeliveryTimeEstimator: React.FC<DeliveryTimeEstimatorProps> = ({
         {/* Left: Destination Selector + Quick Subcity Pills */}
         <div className={isBanner ? 'lg:col-span-5 flex flex-col justify-between space-y-2.5' : 'space-y-2'}>
           <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-slate-600 dark:text-zinc-300">
+            <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300">
               {language === 'en' ? 'Select Destination Subcity / City' : 'መድረሻ ክፍለ ከተማ / ከተማ ይምረጡ'}
             </label>
             <select
               value={customDetectedOption ? 'geo-detected' : selectedLocationId}
               onChange={handleLocationChange}
-              className="w-full h-11 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-700 text-slate-900 dark:text-zinc-100 rounded-xl px-3.5 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#0052FF]/20 focus:border-[#0052FF] cursor-pointer transition-all"
+              className="w-full h-11 bg-white dark:bg-[#0B1222] border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 rounded-xl px-3.5 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#0052FF]/20 focus:border-[#0052FF] cursor-pointer transition-all"
             >
               {customDetectedOption && (
                 <option value="geo-detected">
@@ -211,7 +211,7 @@ export const DeliveryTimeEstimator: React.FC<DeliveryTimeEstimatorProps> = ({
                     className={`h-7 px-2.5 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
                       active
                         ? 'bg-[#0052FF] text-white'
-                        : 'bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-zinc-700'
+                        : 'bg-slate-100 dark:bg-[#16223A] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#1E2D4A]'
                     }`}
                   >
                     {language === 'en' ? city.labelEn : city.labelAm}
@@ -226,20 +226,20 @@ export const DeliveryTimeEstimator: React.FC<DeliveryTimeEstimatorProps> = ({
         <div
           className={`${
             isBanner ? 'lg:col-span-7' : ''
-          } bg-slate-50 dark:bg-zinc-800/50 border border-slate-200/80 dark:border-zinc-700 rounded-2xl p-4 flex flex-col justify-between gap-3`}
+          } bg-slate-50 dark:bg-[#16223A]/70 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 flex flex-col justify-between gap-3`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${tierPillClass}`}>
               {language === 'en' ? selectedOption.badgeEn : selectedOption.badgeAm}
             </span>
-            <span className="text-xs font-mono font-medium text-slate-500 dark:text-zinc-400">
+            <span className="text-xs font-mono font-medium text-slate-500 dark:text-slate-400">
               ~{selectedOption.distanceKm} km {language === 'en' ? 'from Megenagna' : 'ከመገናኛ'}
             </span>
           </div>
 
           <div className={isBanner ? 'grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1' : 'space-y-2.5'}>
             <div className="space-y-0.5">
-              <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400 block">
+              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 block">
                 {language === 'en' ? 'Estimated Arrival' : 'የሚደርስበት ጊዜ'}
               </span>
               <p className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
@@ -249,17 +249,17 @@ export const DeliveryTimeEstimator: React.FC<DeliveryTimeEstimatorProps> = ({
             </div>
 
             <div className="space-y-0.5">
-              <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400 block">
+              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 block">
                 {language === 'en' ? 'Courier Fleet' : 'የማድረሻ አገልግሎት'}
               </span>
-              <p className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-zinc-200 flex items-center gap-1.5">
+              <p className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                 <span className="truncate">{language === 'en' ? selectedOption.carrierEn : selectedOption.carrierAm}</span>
               </p>
             </div>
 
-            <div className={isBanner ? 'sm:text-right space-y-0.5' : 'flex items-center justify-between pt-2 border-t border-slate-200 dark:border-zinc-700'}>
-              <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400 block">
+            <div className={isBanner ? 'sm:text-right space-y-0.5' : 'flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-700/80'}>
+              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 block">
                 {language === 'en' ? 'Delivery Fee' : 'የማድረሻ ዋጋ'}
               </span>
               <span className="font-mono font-bold text-base text-slate-900 dark:text-white tabular-nums">

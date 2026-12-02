@@ -29,7 +29,7 @@ export const PromoBannersSection: React.FC<PromoBannersSectionProps> = ({
           const spProd = approvedProducts.find(p => p.id === 'p4');
           if (spProd) onOpenProduct(spProd);
         }}
-        className="lg:col-span-7 bg-gradient-to-br from-[#003B46] via-[#07575B] to-[#001F24] dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950 text-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-8 flex flex-row justify-between items-center overflow-hidden border border-cyan-500/20 dark:border-zinc-800 hover:border-cyan-400/40 dark:hover:border-zinc-700 transition-all min-h-[190px] sm:min-h-[220px] md:min-h-[250px] relative group cursor-pointer shadow-lg"
+        className="lg:col-span-7 bg-gradient-to-br from-[#003B46] via-[#07575B] to-[#001F24] dark:from-[#091A2E] dark:via-[#0E294B] dark:to-[#071222] text-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-8 flex flex-row justify-between items-center overflow-hidden border border-cyan-500/20 dark:border-cyan-500/25 hover:border-cyan-400/40 dark:hover:border-cyan-400/45 transition-all min-h-[190px] sm:min-h-[220px] md:min-h-[250px] relative group cursor-pointer shadow-lg"
       >
         <div className="pointer-events-none absolute -left-16 -top-16 h-64 w-64 rounded-full bg-cyan-400/15 blur-3xl" aria-hidden="true" />
         <div className="pointer-events-none absolute -bottom-20 right-1/3 h-64 w-64 rounded-full bg-blue-500/10 blur-3xl" aria-hidden="true" />
@@ -42,7 +42,7 @@ export const PromoBannersSection: React.FC<PromoBannersSectionProps> = ({
             <h2 className="text-base sm:text-2xl md:text-3xl font-black font-sans text-white leading-tight drop-shadow-md">
               {language === 'en' ? 'Super Cheap Price' : 'እጅግ ቅናሽ ዋጋ'}
             </h2>
-            <p className="text-xs sm:text-sm text-cyan-100/90 dark:text-zinc-200 font-medium line-clamp-2 sm:line-clamp-none leading-relaxed">
+            <p className="text-xs sm:text-sm text-cyan-100/90 dark:text-slate-200 font-medium line-clamp-2 sm:line-clamp-none leading-relaxed">
               {language === 'en' ? 'Earn 20% Back in Rewards points to spend on accessories' : 'አሁን ሲገዙ ተጨማሪ የ20% ነጥብ ያግኙ'}
             </p>
           </div>
@@ -83,13 +83,13 @@ export const PromoBannersSection: React.FC<PromoBannersSectionProps> = ({
       {/* Small Banners Side Panel */}
       <div className="lg:col-span-5 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-2 gap-2 sm:gap-4 lg:gap-6">
         {/* Row 1: Power Bank */}
-        <div className="bg-gray-100 dark:bg-zinc-900 rounded-xl sm:rounded-2xl p-2.5 sm:p-5 flex justify-between items-center border border-slate-200 dark:border-zinc-800 min-h-[85px] sm:min-h-[100px] hover:border-slate-200 dark:border-zinc-700 transition-all relative group overflow-hidden">
+        <div className="bg-gray-100 dark:bg-[#10192D] rounded-xl sm:rounded-2xl p-2.5 sm:p-5 flex justify-between items-center border border-slate-200 dark:border-slate-800/90 min-h-[85px] sm:min-h-[100px] hover:border-slate-300 dark:hover:border-blue-400/70 transition-all relative group overflow-hidden">
           <div className="space-y-0.5 sm:space-y-1 text-left z-10 max-w-[62%] sm:max-w-[65%] min-w-0">
-            <h4 className="text-xs sm:text-sm font-bold text-gray-900 dark:text-zinc-50 line-clamp-2 leading-tight">{language === 'en' ? 'Charger Power Bank' : 'ፖርቴብል ቻርጀር'}</h4>
-            <p className="text-[11px] sm:text-xs text-gray-500 dark:text-zinc-400 font-medium line-clamp-1">{language === 'en' ? 'Starting at 2,400 ETB' : 'ዋጋው ከ 2,400 ብር ጀምሮ'}</p>
-            <button onClick={() => { setSelectedCategory('accessories'); scrollToCatalog(); }} className="text-xs font-bold text-[#0052FF] hover:underline block pt-0.5 sm:pt-1 cursor-pointer">{language === 'en' ? 'Discover »' : 'ይጎብኙ »'}</button>
+            <h4 className="text-xs sm:text-sm font-bold text-gray-900 dark:text-slate-100 line-clamp-2 leading-tight">{language === 'en' ? 'Charger Power Bank' : 'ፖርቴብል ቻርጀር'}</h4>
+            <p className="text-[11px] sm:text-xs text-gray-500 dark:text-slate-400 font-medium line-clamp-1">{language === 'en' ? 'Starting at 2,400 ETB' : 'ዋጋው ከ 2,400 ብር ጀምሮ'}</p>
+            <button onClick={() => { setSelectedCategory('accessories'); scrollToCatalog(); }} className="text-xs font-bold text-[#0052FF] dark:text-blue-400 hover:underline block pt-0.5 sm:pt-1 cursor-pointer">{language === 'en' ? 'Discover »' : 'ይጎብኙ »'}</button>
           </div>
-          <div className="w-14 h-14 xs:w-16 xs:h-16 sm:w-20 sm:h-20 md:w-22 md:h-22 rounded-lg sm:rounded-xl overflow-hidden bg-white dark:bg-zinc-800 border border-gray-200/80 dark:border-zinc-700/80 shadow-xs shrink-0 group-hover:scale-105 transition-transform duration-300">
+          <div className="w-14 h-14 xs:w-16 xs:h-16 sm:w-20 sm:h-20 md:w-22 md:h-22 rounded-lg sm:rounded-xl overflow-hidden bg-white dark:bg-[#16223A] border border-gray-200/80 dark:border-slate-700/80 shadow-xs shrink-0 group-hover:scale-105 transition-transform duration-300">
             <LazyImage
               src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=300&q=80"
               alt="Power bank"
@@ -99,13 +99,13 @@ export const PromoBannersSection: React.FC<PromoBannersSectionProps> = ({
         </div>
 
         {/* Row 2: Controller for Switch */}
-        <div className="bg-gray-100 dark:bg-zinc-900 rounded-xl sm:rounded-2xl p-2.5 sm:p-5 flex justify-between items-center border border-slate-200 dark:border-zinc-800 min-h-[85px] sm:min-h-[100px] hover:border-slate-200 dark:border-zinc-700 transition-all relative group overflow-hidden">
+        <div className="bg-gray-100 dark:bg-[#10192D] rounded-xl sm:rounded-2xl p-2.5 sm:p-5 flex justify-between items-center border border-slate-200 dark:border-slate-800/90 min-h-[85px] sm:min-h-[100px] hover:border-slate-300 dark:hover:border-blue-400/70 transition-all relative group overflow-hidden">
           <div className="space-y-0.5 sm:space-y-1 text-left z-10 max-w-[62%] sm:max-w-[65%] min-w-0">
-            <h4 className="text-xs sm:text-sm font-bold text-gray-900 dark:text-zinc-50 tracking-tight line-clamp-2 leading-tight">{language === 'en' ? 'Controller for Switch' : 'የስዊች ጌም መቆጣጠሪያ'}</h4>
-            <p className="text-xs text-gray-400 font-bold line-clamp-1">{language === 'en' ? 'Discount 30% Off' : '30% ቅናሽ'}</p>
-            <button onClick={() => { setSelectedCategory('gaming'); scrollToCatalog(); }} className="text-xs font-bold text-[#0052FF] underline block pt-0.5 sm:pt-1 cursor-pointer">{language === 'en' ? 'Discover »' : 'ይጎብኙ »'}</button>
+            <h4 className="text-xs sm:text-sm font-bold text-gray-900 dark:text-slate-100 tracking-tight line-clamp-2 leading-tight">{language === 'en' ? 'Controller for Switch' : 'የስዊች ጌም መቆጣጠሪያ'}</h4>
+            <p className="text-xs text-gray-400 dark:text-slate-400 font-bold line-clamp-1">{language === 'en' ? 'Discount 30% Off' : '30% ቅናሽ'}</p>
+            <button onClick={() => { setSelectedCategory('gaming'); scrollToCatalog(); }} className="text-xs font-bold text-[#0052FF] dark:text-blue-400 underline block pt-0.5 sm:pt-1 cursor-pointer">{language === 'en' ? 'Discover »' : 'ይጎብኙ »'}</button>
           </div>
-          <div className="w-14 h-14 xs:w-16 xs:h-16 sm:w-20 sm:h-20 md:w-22 md:h-22 rounded-lg sm:rounded-xl overflow-hidden bg-white dark:bg-zinc-800 border border-gray-200/80 dark:border-zinc-700/80 shadow-xs shrink-0 group-hover:scale-105 transition-transform duration-300">
+          <div className="w-14 h-14 xs:w-16 xs:h-16 sm:w-20 sm:h-20 md:w-22 md:h-22 rounded-lg sm:rounded-xl overflow-hidden bg-white dark:bg-[#16223A] border border-gray-200/80 dark:border-slate-700/80 shadow-xs shrink-0 group-hover:scale-105 transition-transform duration-300">
             <LazyImage
               src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=300&q=80"
               alt="Nintendo Switch controller"

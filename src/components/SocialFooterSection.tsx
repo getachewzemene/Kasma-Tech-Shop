@@ -52,7 +52,7 @@ export const getIconBadgeBg = (platform: SocialPlatformConfig) => {
     return 'bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white';
   }
   if (platform.brandColor === '#000000') {
-    return 'bg-black dark:bg-zinc-950 text-white border border-zinc-700';
+    return 'bg-black dark:bg-[#0B1222] text-white border border-slate-700';
   }
   return `text-white`;
 };
@@ -106,13 +106,13 @@ export const SocialFooterSection: React.FC<SocialFooterSectionProps> = ({ langua
           <Share2 className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#0052FF]" />
           <span>{language === 'en' ? 'Social Media' : 'ማህበራዊ ሚዲያ'}</span>
         </h4>
-        <span className="text-xs font-mono font-extrabold text-gray-500 dark:text-zinc-400 bg-gray-100 dark:bg-zinc-800 px-2.5 py-1 rounded-full flex items-center gap-1.5 shrink-0">
+        <span className="text-xs font-mono font-extrabold text-gray-500 dark:text-slate-300 bg-gray-100 dark:bg-[#16223A] px-2.5 py-1 rounded-full flex items-center gap-1.5 shrink-0">
           <Sparkles className="w-3 h-3 text-amber-500 animate-pulse" />
           {SOCIAL_PLATFORMS_CONFIG.length} {language === 'en' ? 'Channels' : 'ቻናሎች'}
         </span>
       </div>
 
-      <p className="text-xs sm:text-sm text-gray-500 dark:text-zinc-400 leading-normal font-medium">
+      <p className="text-xs sm:text-sm text-gray-500 dark:text-slate-400 leading-normal font-medium">
         {language === 'en' 
           ? 'Follow our official channels for flash deals & drops:' 
           : 'ለልዩ ቅናሾች እና መረጃዎች ይከተሉን:'}
@@ -142,7 +142,7 @@ export const SocialFooterSection: React.FC<SocialFooterSectionProps> = ({ langua
                 hover: { scale: 1.03, y: -2 },
                 tap: { scale: 0.97 }
               }}
-              className={`group relative flex flex-col sm:flex-row items-center sm:justify-between p-2.5 sm:p-3 lg:p-3 rounded-xl lg:rounded-2xl bg-gray-50/90 dark:bg-zinc-900/90 border border-gray-200/80 dark:border-zinc-800 hover:border-[#0052FF]/50 transition-all duration-200 cursor-pointer overflow-hidden ${platform.hoverGlow} shadow-2xs hover:shadow-xs min-w-0 text-center sm:text-left`}
+              className={`group relative flex flex-col sm:flex-row items-center sm:justify-between p-2.5 sm:p-3 lg:p-3 rounded-xl lg:rounded-2xl bg-gray-50/90 dark:bg-[#10192D] border border-gray-200/80 dark:border-slate-800/90 hover:border-[#0052FF]/50 dark:hover:border-blue-400/70 transition-all duration-200 cursor-pointer overflow-hidden ${platform.hoverGlow} shadow-2xs hover:shadow-xs min-w-0 text-center sm:text-left`}
             >
               {/* Left Brand Icon and Info */}
               <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-2.5 min-w-0 w-full sm:flex-1">

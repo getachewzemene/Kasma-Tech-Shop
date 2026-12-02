@@ -254,7 +254,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
           {/* 1. Brand Logo & Category Explorer Dropdown */}
           <div className="flex items-center gap-2 sm:gap-2.5 md:gap-3 shrink-0">
             <Link to="/" className="flex items-center gap-2 sm:gap-2.5 cursor-pointer select-none group shrink-0">
-              <div className={`bg-white rounded-xl sm:rounded-2xl overflow-hidden flex items-center justify-center shadow-xs border border-slate-200/90 dark:border-zinc-800 transition-all duration-300 group-hover:scale-105 p-0.5 sm:p-1 shrink-0 ${
+              <div className={`bg-white rounded-xl sm:rounded-2xl overflow-hidden flex items-center justify-center shadow-xs border border-slate-200/90 dark:border-slate-800/90 transition-all duration-300 group-hover:scale-105 p-0.5 sm:p-1 shrink-0 ${
                 isScrolled ? 'w-7 h-7 sm:w-8 sm:h-8 lg:w-9 lg:h-9' : 'w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 lg:w-11 lg:h-11'
               }`}>
                 <img src="/favicon.png" alt="Kasma Logo" className="w-full h-full object-contain" />
@@ -267,7 +267,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                     KASMA <span className="text-amber-500 font-bold">SHOP</span>
                   </span>
                 </div>
-                <span className={`hidden sm:block text-[11px] sm:text-[11px] lg:text-[10px] text-slate-500 dark:text-zinc-500 tracking-wider font-extrabold uppercase leading-none transition-all duration-300 ${
+                <span className={`hidden sm:block text-[11px] sm:text-[11px] lg:text-[10px] text-slate-500 dark:text-slate-400 tracking-wider font-extrabold uppercase leading-none transition-all duration-300 ${
                   isScrolled ? 'h-0 opacity-0 overflow-hidden m-0' : 'opacity-100 mt-1'
                 }`}>
                   {language === 'en' ? 'PREMIUM MARKETPLACE' : 'ፕሪሚየም የገበያ ቦታ'}
@@ -284,7 +284,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                   isScrolled ? 'h-8.5 lg:h-9 text-xs' : 'h-9 lg:h-10 text-xs lg:text-[13px]'
                 } ${isDeptDropdownOpen
                     ? 'bg-[#0052FF] text-white border-[#0052FF] shadow-xs'
-                    : 'bg-slate-100 dark:bg-zinc-800/90 hover:bg-slate-200/80 dark:hover:bg-zinc-700 text-slate-800 dark:text-zinc-200 border-slate-200/80 dark:border-zinc-700/80'
+                    : 'bg-slate-100 dark:bg-[#16223A]/90 hover:bg-slate-200/80 dark:hover:bg-[#1E2D4A] text-slate-800 dark:text-slate-200 border-slate-200/80 dark:border-slate-700/80/80'
                   }`}
                 title={language === 'en' ? 'Browse all categories' : 'ሁሉንም ምድቦች ይመልከቱ'}
               >
@@ -300,16 +300,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                     className="fixed inset-0 z-40 bg-black/20 dark:bg-black/50 backdrop-blur-[1px]"
                     onClick={() => setIsDeptDropdownOpen(false)}
                   />
-                  <div className="absolute top-full left-0 mt-2 w-80 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-2xl py-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-                    <div className="px-4 py-2.5 flex items-center justify-between border-b border-slate-100 dark:border-zinc-800 mb-1.5">
-                      <span className="text-xs font-bold text-slate-600 dark:text-zinc-400 flex items-center gap-2">
+                  <div className="absolute top-full left-0 mt-2 w-80 bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl shadow-2xl py-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                    <div className="px-4 py-2.5 flex items-center justify-between border-b border-slate-100 dark:border-slate-800/90 mb-1.5">
+                      <span className="text-xs font-bold text-slate-600 dark:text-slate-400 flex items-center gap-2">
                         <Layers className="w-4 h-4 text-[#0052FF]" />
                         <span>{language === 'en' ? 'Electronics Catalog' : 'የኤሌክትሮኒክስ ዝርዝር'}</span>
                       </span>
                       <button
                         type="button"
                         onClick={() => setIsDeptDropdownOpen(false)}
-                        className="w-6 h-6 rounded-full bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 text-slate-500 flex items-center justify-center cursor-pointer text-xs font-bold"
+                        className="w-6 h-6 rounded-full bg-slate-100 dark:bg-[#16223A] hover:bg-slate-200 text-slate-500 flex items-center justify-center cursor-pointer text-xs font-bold"
                       >
                         ✕
                       </button>
@@ -320,7 +320,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                       onClick={() => handleCategorySelect('all')}
                       className={`w-full px-4 py-2.5 text-left text-sm font-bold flex items-center justify-between transition-colors cursor-pointer ${selectedCategory === 'all'
                           ? 'bg-blue-50 dark:bg-blue-950/40 text-[#0052FF] dark:text-blue-400 font-black'
-                          : 'hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:text-[#0052FF]'
+                          : 'hover:bg-slate-50 dark:hover:bg-[#16223A] text-slate-700 dark:text-slate-200 hover:text-[#0052FF]'
                         }`}
                     >
                       <div className="flex items-center gap-3">
@@ -340,11 +340,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                           onClick={() => handleCategorySelect(cat.id)}
                           className={`w-full px-4 py-2.5 text-left text-sm font-bold flex items-center justify-between transition-colors cursor-pointer ${isSelected
                               ? 'bg-blue-50 dark:bg-blue-950/40 text-[#0052FF] dark:text-blue-400 font-black'
-                              : 'hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:text-[#0052FF]'
+                              : 'hover:bg-slate-50 dark:hover:bg-[#16223A] text-slate-700 dark:text-slate-200 hover:text-[#0052FF]'
                             }`}
                         >
                           <div className="flex items-center gap-3">
-                            <CatIcon className={`w-4.5 h-4.5 ${isSelected ? 'text-[#0052FF]' : 'text-slate-400 dark:text-zinc-500'}`} />
+                            <CatIcon className={`w-4.5 h-4.5 ${isSelected ? 'text-[#0052FF]' : 'text-slate-400 dark:text-slate-400'}`} />
                             <span>{language === 'en' ? cat.nameEn : cat.nameAm}</span>
                           </div>
                           {isSelected && <div className="w-2 h-2 rounded-full bg-[#0052FF]" />}
@@ -352,7 +352,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                       );
                     })}
 
-                    <hr className="border-slate-100 dark:border-zinc-800 my-2" />
+                    <hr className="border-slate-100 dark:border-slate-800/90 my-2" />
 
                     <button
                       type="button"
@@ -394,7 +394,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
               <button
                 type="button"
                 onClick={onOpenMyOrders}
-                className="h-9 lg:h-10 px-3 rounded-xl text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap text-xs lg:text-[13px] font-bold"
+                className="h-9 lg:h-10 px-3 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#16223A] transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap text-xs lg:text-[13px] font-bold"
               >
                 <Package className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 <span>{language === 'en' ? 'My Orders' : 'የእኔ ትዕዛዞች'}</span>
@@ -402,7 +402,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
             )}
             <Link
               to="/tracking"
-              className="h-9 lg:h-10 px-3 rounded-xl text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap text-xs lg:text-[13px] font-bold"
+              className="h-9 lg:h-10 px-3 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#16223A] transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap text-xs lg:text-[13px] font-bold"
               title={language === 'en' ? 'Track order delivery' : 'ትዕዛዝ ተከታተል'}
             >
               <Truck className="w-4 h-4 text-[#0052FF]" />
@@ -423,12 +423,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                   navigate('/cart');
                 }
               }}
-              className="relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center text-slate-600 hover:text-slate-950 dark:text-zinc-300 dark:hover:text-zinc-100 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
+              className="relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-zinc-100 rounded-xl hover:bg-slate-100 dark:hover:bg-[#16223A] transition-colors cursor-pointer shrink-0"
               title={language === 'en' ? 'Shopping Cart' : 'የገበያ ጋሪ'}
             >
               <ShoppingBag className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-[#0052FF]" />
               {cartCount > 0 && (
-                <span className="absolute top-0.5 right-0.5 bg-[#0052FF] text-white text-[10px] font-black w-4.5 h-4.5 rounded-full flex items-center justify-center border-2 border-white dark:border-zinc-900 shadow-xs">
+                <span className="absolute top-0.5 right-0.5 bg-[#0052FF] text-white text-[10px] font-black w-4.5 h-4.5 rounded-full flex items-center justify-center border-2 border-white dark:border-[#10192D] shadow-xs">
                   {cartCount}
                 </span>
               )}
@@ -438,12 +438,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
             <button
               type="button"
               onClick={() => setIsWishlistOpen(true)}
-              className="relative flex w-9 h-9 sm:w-10 sm:h-10 items-center justify-center text-slate-600 hover:text-slate-950 dark:text-zinc-300 dark:hover:text-zinc-100 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
+              className="relative flex w-9 h-9 sm:w-10 sm:h-10 items-center justify-center text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-zinc-100 rounded-xl hover:bg-slate-100 dark:hover:bg-[#16223A] transition-colors cursor-pointer shrink-0"
               title={language === 'en' ? 'Wishlist' : 'ምኞት ዝርዝር'}
             >
-              <Heart strokeWidth={1.8} className={`w-4.5 h-4.5 sm:w-5 sm:h-5 transition-transform ${favorites.length > 0 ? 'fill-red-500 text-red-500 dark:fill-red-400 dark:text-red-400 scale-105' : 'text-slate-600 dark:text-zinc-300'}`} />
+              <Heart strokeWidth={1.8} className={`w-4.5 h-4.5 sm:w-5 sm:h-5 transition-transform ${favorites.length > 0 ? 'fill-red-500 text-red-500 dark:fill-red-400 dark:text-red-400 scale-105' : 'text-slate-600 dark:text-slate-300'}`} />
               {favorites.length > 0 && (
-                <span className="absolute top-0.5 right-0.5 bg-red-500 text-white text-[10px] font-bold w-4.5 h-4.5 rounded-full flex items-center justify-center border-2 border-white dark:border-zinc-900 shadow-xs">
+                <span className="absolute top-0.5 right-0.5 bg-red-500 text-white text-[10px] font-bold w-4.5 h-4.5 rounded-full flex items-center justify-center border-2 border-white dark:border-[#10192D] shadow-xs">
                   {favorites.length}
                 </span>
               )}
@@ -453,12 +453,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
             <button
               type="button"
               onClick={() => setIsPriceAlertsOpen(true)}
-              className="relative hidden sm:flex w-9 h-9 sm:w-10 sm:h-10 items-center justify-center text-slate-600 hover:text-slate-950 dark:text-zinc-300 dark:hover:text-zinc-100 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
+              className="relative hidden sm:flex w-9 h-9 sm:w-10 sm:h-10 items-center justify-center text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-zinc-100 rounded-xl hover:bg-slate-100 dark:hover:bg-[#16223A] transition-colors cursor-pointer shrink-0"
               title={language === 'en' ? 'Notifications & Price Alerts' : 'የዋጋ ማንቂያዎች'}
             >
               <Bell className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-amber-500" />
               {priceAlerts.length > 0 && (
-                <span className="absolute top-0.5 right-0.5 bg-amber-500 text-white text-[10px] font-black w-4.5 h-4.5 rounded-full flex items-center justify-center border-2 border-white dark:border-zinc-900 shadow-xs">
+                <span className="absolute top-0.5 right-0.5 bg-amber-500 text-white text-[10px] font-black w-4.5 h-4.5 rounded-full flex items-center justify-center border-2 border-white dark:border-[#10192D] shadow-xs">
                   {priceAlerts.length}
                 </span>
               )}
@@ -469,8 +469,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
               type="button"
               onClick={onOpenProfile}
               className={`relative w-9 h-9 sm:w-10 sm:h-10 lg:w-auto lg:px-3.5 rounded-xl text-xs sm:text-[13px] font-bold flex items-center justify-center gap-1.5 sm:gap-2 transition-all cursor-pointer border border-transparent shrink-0 ${isCustomerLoggedIn
-                  ? 'text-amber-600 dark:text-amber-400 hover:bg-slate-100 dark:hover:bg-zinc-800 lg:bg-amber-50 lg:dark:bg-amber-950/40 lg:text-amber-800 lg:dark:text-amber-300 lg:border-amber-300/80 lg:dark:border-amber-800/80 lg:hover:bg-amber-100'
-                  : 'text-[#0052FF] dark:text-blue-400 hover:bg-slate-100 dark:hover:bg-zinc-800 lg:bg-[#0052FF] lg:hover:bg-blue-600 lg:text-white lg:shadow-xs lg:hover:shadow-blue-600/20'
+                  ? 'text-amber-600 dark:text-amber-400 hover:bg-slate-100 dark:hover:bg-[#16223A] lg:bg-amber-50 lg:dark:bg-amber-950/40 lg:text-amber-800 lg:dark:text-amber-300 lg:border-amber-300/80 lg:dark:border-amber-800/80 lg:hover:bg-amber-100'
+                  : 'text-[#0052FF] dark:text-blue-400 hover:bg-slate-100 dark:hover:bg-[#16223A] lg:bg-[#0052FF] lg:hover:bg-blue-600 lg:text-white lg:shadow-xs lg:hover:shadow-blue-600/20'
                 }`}
               title={isCustomerLoggedIn ? (customerName || 'My Account') : (language === 'en' ? 'Sign In / Account' : 'ይግቡ / መለያ')}
             >
@@ -484,17 +484,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
             </button>
 
             {/* 5. Language Switch (Hidden on mobile/tablet < lg, visible on lg+ desktop) */}
-            <div className="hidden lg:flex bg-slate-100 dark:bg-zinc-800 p-0.5 sm:p-1 rounded-xl border border-slate-200 dark:border-zinc-700 shrink-0">
+            <div className="hidden lg:flex bg-slate-100 dark:bg-[#16223A] p-0.5 sm:p-1 rounded-xl border border-slate-200 dark:border-slate-700/80 shrink-0">
               <button
                 onClick={() => setLanguage('en')}
-                className={`px-2 sm:px-2.5 py-1 rounded-lg text-xs font-black transition-all cursor-pointer ${language === 'en' ? 'bg-white dark:bg-zinc-700 text-slate-950 dark:text-zinc-100 shadow-xs' : 'text-slate-400 hover:text-slate-950 dark:hover:text-zinc-100'
+                className={`px-2 sm:px-2.5 py-1 rounded-lg text-xs font-black transition-all cursor-pointer ${language === 'en' ? 'bg-white dark:bg-[#1E2D4A] text-slate-950 dark:text-slate-100 shadow-xs' : 'text-slate-400 hover:text-slate-950 dark:hover:text-zinc-100'
                   }`}
               >
                 EN
               </button>
               <button
                 onClick={() => setLanguage('am')}
-                className={`px-2 sm:px-2.5 py-1 rounded-lg text-xs font-black transition-all cursor-pointer ${language === 'am' ? 'bg-white dark:bg-zinc-700 text-slate-950 dark:text-zinc-100 shadow-xs' : 'text-slate-400 hover:text-slate-950 dark:hover:text-zinc-100'
+                className={`px-2 sm:px-2.5 py-1 rounded-lg text-xs font-black transition-all cursor-pointer ${language === 'am' ? 'bg-white dark:bg-[#1E2D4A] text-slate-950 dark:text-slate-100 shadow-xs' : 'text-slate-400 hover:text-slate-950 dark:hover:text-zinc-100'
                   }`}
               >
                 አማ
@@ -526,7 +526,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="xl:hidden w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer shrink-0"
+              className="xl:hidden w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#16223A] cursor-pointer shrink-0"
               aria-label={isMobileMenuOpen ? 'Close Menu' : 'Open Menu'}
             >
               {isMobileMenuOpen ? <X className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-slate-900 dark:text-white" /> : <Menu className="w-4.5 h-4.5 sm:w-5 sm:h-5" />}
@@ -555,12 +555,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
 
         {/* Mobile Drawer Menu */}
         {isMobileMenuOpen && (
-          <div className="py-3 mt-2 border-t border-slate-200 dark:border-zinc-800 flex flex-col gap-2.5 xl:hidden animate-in fade-in slide-in-from-top-2 duration-150 max-h-[calc(100vh-120px)] overflow-y-auto pb-6">
+          <div className="py-3 mt-2 border-t border-slate-200 dark:border-slate-800/90 flex flex-col gap-2.5 xl:hidden animate-in fade-in slide-in-from-top-2 duration-150 max-h-[calc(100vh-120px)] overflow-y-auto pb-6">
 
             {/* Account Card inside Mobile Menu */}
             <button
               onClick={() => { setIsMobileMenuOpen(false); onOpenProfile?.(); }}
-              className="p-3 rounded-2xl text-xs font-bold flex items-center justify-between bg-slate-100 dark:bg-zinc-800/90 hover:bg-slate-200/70 dark:hover:bg-zinc-800 text-slate-800 dark:text-zinc-100 cursor-pointer border border-slate-200/80 dark:border-zinc-700/80 transition-all text-left"
+              className="p-3 rounded-2xl text-xs font-bold flex items-center justify-between bg-slate-100 dark:bg-[#16223A]/90 hover:bg-slate-200/70 dark:hover:bg-[#16223A] text-slate-800 dark:text-slate-100 cursor-pointer border border-slate-200/80 dark:border-slate-700/80/80 transition-all text-left"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${isCustomerLoggedIn ? 'bg-amber-500/20 text-amber-600 dark:text-amber-400' : 'bg-[#0052FF]/10 text-[#0052FF]'}`}>
@@ -570,7 +570,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                   <span className="font-black text-sm truncate">
                     {isCustomerLoggedIn ? (customerName || (language === 'en' ? 'Customer Profile' : 'የደንበኛ መገለጫ')) : (language === 'en' ? 'Sign In / Register' : 'ይግቡ / ይመዝገቡ')}
                   </span>
-                  <span className="text-[11px] text-slate-500 dark:text-zinc-400 font-medium">
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
                     {isCustomerLoggedIn ? (language === 'en' ? 'Manage orders & rewards' : 'ትዕዛዞችንና ሽልማቶችን ይመልከቱ') : (language === 'en' ? 'Access tracking, points & wishlists' : 'የግል መረጃዎችንና ምኞቶችን ያግኙ')}
                   </span>
                 </div>
@@ -608,10 +608,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
               <button
                 type="button"
                 onClick={() => { setIsMobileMenuOpen(false); setIsWishlistOpen(true); }}
-                className="flex flex-col items-center justify-center gap-1 p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-800/70 border border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 cursor-pointer transition-transform active:scale-95"
+                className="flex flex-col items-center justify-center gap-1 p-2.5 rounded-xl bg-slate-50 dark:bg-[#16223A]/70 border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 cursor-pointer transition-transform active:scale-95"
               >
                 <div className="relative">
-                  <Heart strokeWidth={1.8} className={`w-5 h-5 transition-transform ${favorites.length > 0 ? 'fill-red-500 text-red-500 dark:fill-red-400 dark:text-red-400 scale-105' : 'text-slate-600 dark:text-zinc-300'}`} />
+                  <Heart strokeWidth={1.8} className={`w-5 h-5 transition-transform ${favorites.length > 0 ? 'fill-red-500 text-red-500 dark:fill-red-400 dark:text-red-400 scale-105' : 'text-slate-600 dark:text-slate-300'}`} />
                   {favorites.length > 0 && (
                     <span className="absolute -top-1.5 -right-2 bg-red-500 text-white text-[11px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
                       {favorites.length}
@@ -640,10 +640,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
             </div>
 
             {/* Category Collapsible on Mobile */}
-            <div className="border border-slate-200 dark:border-zinc-800 rounded-xl overflow-hidden">
+            <div className="border border-slate-200 dark:border-slate-800/90 rounded-xl overflow-hidden">
               <button
                 onClick={() => setIsMobileCatsExpanded(!isMobileCatsExpanded)}
-                className="w-full px-3.5 py-2.5 text-xs font-bold text-slate-800 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800/60 flex items-center justify-between transition-colors cursor-pointer"
+                className="w-full px-3.5 py-2.5 text-xs font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#16223A]/60 flex items-center justify-between transition-colors cursor-pointer"
               >
                 <div className="flex items-center gap-2.5">
                   <Layers className="w-4 h-4 text-[#0052FF]" />
@@ -653,10 +653,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
               </button>
 
               {isMobileCatsExpanded && (
-                <div className="p-2 pt-0 flex flex-col gap-1 border-t border-slate-100 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-900/40">
+                <div className="p-2 pt-0 flex flex-col gap-1 border-t border-slate-100 dark:border-slate-800/90 bg-slate-50/50 dark:bg-[#10192D]/40">
                   <button
                     onClick={() => handleCategorySelect('all')}
-                    className="px-3 py-2 text-left text-xs font-bold text-slate-700 dark:text-zinc-300 hover:text-[#0052FF] flex items-center gap-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800"
+                    className="px-3 py-2 text-left text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-[#0052FF] flex items-center gap-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#16223A]"
                   >
                     <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                     <span>{language === 'en' ? 'All Products' : 'ሁሉም ምርቶች'}</span>
@@ -667,7 +667,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                       <button
                         key={`mob-${cat.id}`}
                         onClick={() => handleCategorySelect(cat.id)}
-                        className="px-3 py-2 text-left text-xs font-medium text-slate-600 dark:text-zinc-400 hover:text-[#0052FF] flex items-center gap-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800"
+                        className="px-3 py-2 text-left text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-[#0052FF] flex items-center gap-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#16223A]"
                       >
                         <CatIcon className="w-3.5 h-3.5" />
                         <span>{language === 'en' ? cat.nameEn : cat.nameAm}</span>
@@ -691,7 +691,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
             <Link
               to="/tracking"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-800 dark:text-zinc-100 hover:bg-slate-100 dark:hover:bg-zinc-800 flex items-center justify-between border border-blue-200/80 dark:border-blue-900/60 bg-blue-50/40 dark:bg-blue-950/20 shadow-2xs"
+              className="px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-[#16223A] flex items-center justify-between border border-blue-200/80 dark:border-blue-900/60 bg-blue-50/40 dark:bg-blue-950/20 shadow-2xs"
             >
               <div className="flex items-center gap-2.5">
                 <Truck className="w-4 h-4 text-[#0052FF]" />
@@ -707,7 +707,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
               <button
                 type="button"
                 onClick={() => { setIsMobileMenuOpen(false); onOpenMyOrders?.(); }}
-                className="px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 flex items-center gap-2.5 border border-slate-200/80 dark:border-zinc-800 text-left cursor-pointer"
+                className="px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#16223A] flex items-center gap-2.5 border border-slate-200/80 dark:border-slate-800/90 text-left cursor-pointer"
               >
                 <Package className="w-4 h-4 text-emerald-600" />
                 <span>{language === 'en' ? 'My Orders & Warranties' : 'ትዕዛዞች እና ዋስትና'}</span>
@@ -715,12 +715,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
             )}
 
             {/* Partner Portals Switcher Chips (Courier & Merchant) */}
-            <div className="pt-2 border-t border-slate-200/80 dark:border-zinc-800/80 space-y-1.5">
+            <div className="pt-2 border-t border-slate-200/80 dark:border-slate-800/90/80 space-y-1.5">
               <div className="flex items-center justify-between px-1">
-                <span className="text-xs font-bold text-slate-600 dark:text-zinc-400">
+                <span className="text-xs font-bold text-slate-600 dark:text-slate-400">
                   {language === 'en' ? 'Partner Portals' : 'የአጋሮች መግቢያ'}
                 </span>
-                <span className="text-xs font-bold text-slate-500 dark:text-zinc-400 bg-slate-100 dark:bg-zinc-800 px-2.5 py-0.5 rounded-full border border-slate-200/80 dark:border-zinc-700/80">
+                <span className="text-xs font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-[#16223A] px-2.5 py-0.5 rounded-full border border-slate-200/80 dark:border-slate-700/80/80">
                   {language === 'en' ? 'Quick Switch' : 'ቀጥታ መግቢያ'}
                 </span>
               </div>
@@ -730,7 +730,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                 <Link
                   to="/courier"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center gap-2 p-2.5 rounded-xl bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-transparent hover:from-amber-500/20 dark:from-amber-500/15 dark:to-transparent border border-amber-300/60 dark:border-amber-600/40 text-slate-800 dark:text-zinc-100 transition-all group active:scale-95 shadow-2xs"
+                  className="flex items-center gap-2 p-2.5 rounded-xl bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-transparent hover:from-amber-500/20 dark:from-amber-500/15 dark:to-transparent border border-amber-300/60 dark:border-amber-600/40 text-slate-800 dark:text-slate-100 transition-all group active:scale-95 shadow-2xs"
                 >
                   <div className="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 text-base shadow-xs group-hover:scale-110 transition-transform">
                     🛵
@@ -739,7 +739,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                     <span className="text-xs font-black text-amber-700 dark:text-amber-300 truncate">
                       {language === 'en' ? 'Courier Portal' : 'የአሽከርካሪ ፖርታል'}
                     </span>
-                    <span className="text-xs text-slate-500 dark:text-zinc-400 font-semibold truncate">
+                    <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold truncate">
                       {language === 'en' ? 'Dispatch & PINs' : 'ማድረስ እና ፒን'}
                     </span>
                   </div>
@@ -749,7 +749,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                 <Link
                   to="/merchant"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center gap-2 p-2.5 rounded-xl bg-gradient-to-br from-blue-500/10 via-blue-500/5 to-transparent hover:from-blue-500/20 dark:from-blue-500/15 dark:to-transparent border border-blue-300/60 dark:border-blue-700/40 text-slate-800 dark:text-zinc-100 transition-all group active:scale-95 shadow-2xs"
+                  className="flex items-center gap-2 p-2.5 rounded-xl bg-gradient-to-br from-blue-500/10 via-blue-500/5 to-transparent hover:from-blue-500/20 dark:from-blue-500/15 dark:to-transparent border border-blue-300/60 dark:border-blue-700/40 text-slate-800 dark:text-slate-100 transition-all group active:scale-95 shadow-2xs"
                 >
                   <div className="w-8 h-8 rounded-lg bg-[#0052FF]/15 text-[#0052FF] dark:text-blue-400 flex items-center justify-center shrink-0 text-base shadow-xs group-hover:scale-110 transition-transform">
                     🏪
@@ -758,7 +758,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                     <span className="text-xs font-black text-[#0052FF] dark:text-blue-400 truncate">
                       {language === 'en' ? 'Merchant Portal' : 'የነጋዴ ፖርታል'}
                     </span>
-                    <span className="text-xs text-slate-500 dark:text-zinc-400 font-semibold truncate">
+                    <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold truncate">
                       {language === 'en' ? 'Store & Orders' : 'ሱቅ እና ትዕዛዞች'}
                     </span>
                   </div>
@@ -768,22 +768,22 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
 
 
             {/* Mobile App Preferences Section (Language & Theme) */}
-            <div className="p-3 bg-slate-100/80 dark:bg-zinc-800/80 rounded-2xl border border-slate-200/80 dark:border-zinc-700/80 flex flex-col gap-2.5 mt-1">
-              <span className="text-xs font-bold text-slate-600 dark:text-zinc-400">
+            <div className="p-3 bg-slate-100/80 dark:bg-[#16223A]/80 rounded-2xl border border-slate-200/80 dark:border-slate-700/80/80 flex flex-col gap-2.5 mt-1">
+              <span className="text-xs font-bold text-slate-600 dark:text-slate-400">
                 {language === 'en' ? 'Preferences' : 'ምርጫዎች'}
               </span>
 
               <div className="flex items-center justify-between gap-2">
                 {/* Language Switch */}
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-slate-700 dark:text-zinc-300">
+                  <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
                     {language === 'en' ? 'Language:' : 'ቋንቋ:'}
                   </span>
-                  <div className="flex bg-white dark:bg-zinc-700 p-0.5 rounded-xl border border-slate-200 dark:border-zinc-600">
+                  <div className="flex bg-white dark:bg-[#1E2D4A] p-0.5 rounded-xl border border-slate-200 dark:border-zinc-600">
                     <button
                       type="button"
                       onClick={() => setLanguage('en')}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-black transition-all cursor-pointer ${language === 'en' ? 'bg-[#0052FF] text-white shadow-xs' : 'text-slate-500 hover:text-slate-900 dark:text-zinc-300'
+                      className={`px-2.5 py-1 rounded-lg text-xs font-black transition-all cursor-pointer ${language === 'en' ? 'bg-[#0052FF] text-white shadow-xs' : 'text-slate-500 hover:text-slate-900 dark:text-slate-300'
                         }`}
                     >
                       English
@@ -791,7 +791,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                     <button
                       type="button"
                       onClick={() => setLanguage('am')}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-black transition-all cursor-pointer ${language === 'am' ? 'bg-[#0052FF] text-white shadow-xs' : 'text-slate-500 hover:text-slate-900 dark:text-zinc-300'
+                      className={`px-2.5 py-1 rounded-lg text-xs font-black transition-all cursor-pointer ${language === 'am' ? 'bg-[#0052FF] text-white shadow-xs' : 'text-slate-500 hover:text-slate-900 dark:text-slate-300'
                         }`}
                     >
                       አማርኛ
@@ -801,7 +801,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
 
                 {/* Theme Toggle */}
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-slate-700 dark:text-zinc-300">
+                  <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
                     {language === 'en' ? 'Theme:' : 'ገጽታ:'}
                   </span>
                   <ThemeToggle
@@ -842,7 +842,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
             )}
 
             {/* Support hotline */}
-            <div className="pt-2 border-t border-slate-200 dark:border-zinc-800">
+            <div className="pt-2 border-t border-slate-200 dark:border-slate-800/90">
               <a
                 href="tel:+251911223344"
                 className="px-3.5 py-2.5 rounded-xl text-xs font-bold text-[#0052FF] dark:text-blue-400 bg-blue-50/50 dark:bg-blue-950/20 hover:bg-blue-100/50 flex items-center justify-between"
