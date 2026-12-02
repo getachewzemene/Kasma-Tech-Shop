@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 
 interface GridContainerProps {
   children: React.ReactNode;
@@ -14,9 +14,9 @@ export const GridContainer: React.FC<GridContainerProps> = ({
   className = ''
 }) => {
   const gapClasses = {
-    tight: 'gap-1.5 xs:gap-2 sm:gap-4',
-    normal: 'gap-2 xs:gap-2.5 sm:gap-6',
-    spacious: 'gap-2 xs:gap-2.5 sm:gap-6 lg:gap-8'
+    tight: 'gap-1.5 xs:gap-2 sm:gap-2.5 lg:gap-3',
+    normal: 'gap-2 xs:gap-2.5 sm:gap-3 lg:gap-3.5',
+    spacious: 'gap-2.5 sm:gap-3.5 lg:gap-4'
   };
 
   const colClasses: Record<string | number, string> = {

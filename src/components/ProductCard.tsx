@@ -193,14 +193,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     <>
       <div
         onClick={handleCardClick}
-        className={`bg-[#FFFFFF] dark:bg-zinc-900 border ${isFlashCard
-          ? 'border-orange-100 dark:border-zinc-800 hover:border-[#F97316]/50 shadow-xs hover:shadow-xl hover:-translate-y-1 rounded-2xl'
-          : 'border-gray-200/80 dark:border-zinc-800 hover:border-[#155EEF] dark:hover:border-blue-500 shadow-xs hover:shadow-xl hover:-translate-y-1 rounded-2xl'
+        className={`bg-[#FFFFFF] dark:bg-[#10192D] border ${isFlashCard
+          ? 'border-orange-100 dark:border-orange-900/40 hover:border-[#F97316]/50 shadow-xs hover:shadow-xl hover:-translate-y-1 rounded-2xl'
+          : 'border-gray-200/80 dark:border-slate-800/90 hover:border-[#155EEF] dark:hover:border-blue-400/80 shadow-xs hover:shadow-xl hover:-translate-y-1 rounded-2xl'
           } overflow-hidden transition-all duration-300 cursor-pointer group flex flex-col justify-between relative min-w-0 ${containerLayoutClass} ${className}`}
       >
-        {/* Uniform 4:3 edge-to-edge image bay on neutral slate-50 surface */}
+        {/* Uniform 16:10 edge-to-edge image bay on neutral slate-50 / dark navy surface */}
         <div
-          className="aspect-[4/3] w-full relative overflow-hidden shrink-0 bg-slate-50 dark:bg-zinc-800/60 rounded-t-2xl"
+          className="aspect-[16/10] w-full relative overflow-hidden shrink-0 bg-slate-50 dark:bg-[#16223A] rounded-t-2xl"
         >
           <LazyImage
             src={product.image}
@@ -220,7 +220,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                   handleCardClick();
                 }
               }}
-              className="px-3 py-1.5 bg-white/95 dark:bg-zinc-900/95 hover:bg-white dark:hover:bg-zinc-800 text-gray-950 dark:text-white text-xs font-bold rounded-xl shadow-md flex items-center gap-1.5 transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+              className="px-3 py-1.5 bg-white/95 dark:bg-[#0F172A]/95 hover:bg-white dark:hover:bg-[#1E293B] text-gray-950 dark:text-white text-xs font-bold rounded-xl shadow-md flex items-center gap-1.5 transition-transform hover:scale-105 active:scale-95 cursor-pointer"
             >
               <Eye className="w-3.5 h-3.5 text-[#155EEF]" />
               {language === 'en' ? 'Quick View' : 'ፈጣን እይታ'}
@@ -252,10 +252,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 aria-label={language === 'en' ? (isFavorite ? 'Remove from Wishlist' : 'Save to Wishlist') : (isFavorite ? 'ከተወዳጆች አስወግድ' : 'ወደ ተወዳጆች አስቀምጥ')}
               >
                 <div className={`w-8 h-8 rounded-full backdrop-blur-md transition-all shadow-xs hover:scale-105 active:scale-95 flex items-center justify-center border ${isFavorite
-                  ? 'bg-white/95 dark:bg-zinc-900/95 text-red-500 dark:text-red-400 border-red-200 dark:border-red-800/60 shadow-sm'
-                  : 'bg-white/95 dark:bg-zinc-900/90 hover:bg-white dark:hover:bg-zinc-800 text-slate-600 hover:text-red-500 border-slate-200/80 dark:border-zinc-700/80'
+                  ? 'bg-white/95 dark:bg-[#0F172A]/95 text-red-500 dark:text-red-400 border-red-200 dark:border-red-800/60 shadow-sm'
+                  : 'bg-white/95 dark:bg-[#0F172A]/90 hover:bg-white dark:hover:bg-[#1E293B] text-slate-600 hover:text-red-500 border-slate-200/80 dark:border-slate-700/80'
                   }`}>
-                  <Heart strokeWidth={1.8} className={`w-4 h-4 transition-transform ${isFavorite ? 'fill-red-500 text-red-500 dark:fill-red-400 dark:text-red-400 scale-105' : 'text-slate-600 dark:text-zinc-300'}`} />
+                  <Heart strokeWidth={1.8} className={`w-4 h-4 transition-transform ${isFavorite ? 'fill-red-500 text-red-500 dark:fill-red-400 dark:text-red-400 scale-105' : 'text-slate-600 dark:text-slate-300'}`} />
                 </div>
               </button>
             </div>
@@ -267,7 +267,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <div className="space-y-1 sm:space-y-1.5">
             {/* Brand & Authentic Rating Capsule */}
             <div className="flex items-center justify-between gap-1 min-w-0">
-              <div className="flex items-center gap-0.5 sm:gap-1 text-[10px] sm:text-xs font-semibold text-gray-500 dark:text-zinc-400 truncate min-w-0">
+              <div className="flex items-center gap-0.5 sm:gap-1 text-[10px] sm:text-xs font-semibold text-gray-500 dark:text-slate-400 truncate min-w-0">
                 <Tag className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-gray-400 shrink-0" />
                 <span className="truncate">{product.brand}</span>
               </div>
@@ -294,17 +294,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               )}
             </div>
 
-            {/* Product Title: Device-responsive scaling with strict single-line ellipsis */}
+            {/* Product Title: 2-line clamp with fixed min-height for aligned card rows */}
             <h4
               title={language === 'en' ? product.nameEn : product.nameAm}
-              className="font-semibold text-gray-800 dark:text-zinc-100 group-hover:text-[#155EEF] transition-colors leading-tight sm:leading-snug text-xs xs:text-[13px] sm:text-sm lg:text-[15px] truncate block w-full min-w-0"
+              className="font-semibold text-gray-800 dark:text-slate-100 group-hover:text-[#155EEF] dark:group-hover:text-blue-400 transition-colors leading-tight sm:leading-snug text-xs xs:text-[13px] sm:text-sm lg:text-[15px] line-clamp-2 min-h-[30px] xs:min-h-[33px] sm:min-h-[39px] lg:min-h-[42px] w-full min-w-0"
             >
               {renderTitle()}
             </h4>
           </div>
 
           {/* Pricing & CTA Action Section */}
-          <div className="pt-1.5 sm:pt-2 border-t border-slate-200 dark:border-zinc-800/80 flex flex-col gap-1.5 sm:gap-2">
+          <div className="pt-1.5 sm:pt-2 border-t border-slate-200 dark:border-slate-800/90 flex flex-col gap-1.5 sm:gap-2">
             <div className="flex items-center justify-between gap-1 sm:gap-1.5">
               <div className="flex flex-col min-w-0 pr-0.5 sm:pr-1">
                 {/* Price: Dominant, larger, and bolder than anything else on the card */}
@@ -342,7 +342,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 disabled={isOutOfStock}
                 onClick={handleInstantBuyClick}
                 className={`h-7 xs:h-7.5 sm:h-9 min-h-[28px] sm:min-h-[36px] px-1.5 xs:px-2.5 sm:px-3.5 rounded-lg sm:rounded-xl transition-all duration-200 flex items-center justify-center gap-1 text-[10px] xs:text-[11px] sm:text-xs font-bold shrink-0 whitespace-nowrap cursor-pointer shadow-xs active:scale-95 ${isOutOfStock
-                  ? 'bg-zinc-100 dark:bg-zinc-800 text-zinc-400 dark:text-zinc-600 cursor-not-allowed border border-zinc-200 dark:border-zinc-700'
+                  ? 'bg-zinc-100 dark:bg-slate-800 text-zinc-400 dark:text-slate-500 cursor-not-allowed border border-zinc-200 dark:border-slate-700'
                   : 'bg-[#155EEF] hover:bg-[#1044A5] active:scale-95 text-white shadow-xs hover:shadow-md'
                   }`}
               >
@@ -380,7 +380,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     </span>
                   )}
                 </div>
-                <div className="w-full bg-orange-100/70 dark:bg-zinc-800 h-1 xs:h-1.5 rounded-full overflow-hidden">
+                <div className="w-full bg-orange-100/70 dark:bg-slate-800 h-1 xs:h-1.5 rounded-full overflow-hidden">
                   <div
                     className="bg-gradient-to-r from-orange-400 to-[#F97316] h-full rounded-full transition-all duration-500"
                     style={{ width: `${isOutOfStock ? 100 : Math.min(100, Math.max(8, claimedPct || 50))}%` }}

@@ -600,7 +600,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
       {/* Main Grid Section */}
       <div id="products-catalog-grid" className="w-full mt-3 sm:mt-6">
         {isGridLoading ? (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 xs:gap-2.5 sm:gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 xs:gap-2.5 sm:gap-3 lg:gap-3.5">
             {Array.from({ length: 8 }).map((_, i) => (
               <ProductCardSkeleton key={`grid-skeleton-${i}`} />
             ))}
