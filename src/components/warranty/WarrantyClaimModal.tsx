@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { 
   Wrench, 
   X, 
@@ -120,17 +120,17 @@ export const WarrantyClaimModal: React.FC<WarrantyClaimModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm overflow-y-auto animate-fade-in">
       <div 
-        className="relative w-full max-w-lg bg-white dark:bg-zinc-900 rounded-3xl shadow-2xl border border-gray-200 dark:border-zinc-800 overflow-hidden my-auto"
+        className="relative w-full max-w-lg bg-white dark:bg-[#10192D] rounded-3xl shadow-2xl border border-gray-200 dark:border-slate-800/90 overflow-hidden my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}
-        <div className="p-4 sm:p-5 flex items-center justify-between border-b border-slate-200 dark:border-zinc-800 bg-gray-50/60 dark:bg-zinc-950/40">
+        <div className="p-4 sm:p-5 flex items-center justify-between border-b border-slate-200 dark:border-slate-800/90 bg-gray-50/60 dark:bg-[#0B1222]/40">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center font-black">
               <Wrench className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-black text-sm text-gray-900 dark:text-zinc-100 tracking-tight">
+              <h3 className="font-black text-sm text-gray-900 dark:text-slate-100 tracking-tight">
                 {language === 'en' ? 'Kasma Care Hardware Claim' : 'የካስማ ኬር የዋስትና ጥያቄ'}
               </h3>
               <p className="text-[11px] text-gray-500 font-mono">
@@ -142,7 +142,7 @@ export const WarrantyClaimModal: React.FC<WarrantyClaimModalProps> = ({
           <button
             type="button"
             onClick={handleResetAndClose}
-            className="p-2 rounded-xl text-gray-400 hover:text-gray-700 dark:hover:text-zinc-200 hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+            className="p-2 rounded-xl text-gray-400 hover:text-gray-700 dark:hover:text-slate-200 hover:bg-gray-100 dark:hover:bg-[#16223A] transition-colors cursor-pointer"
             title="Close"
           >
             <X className="w-5 h-5" />
@@ -162,7 +162,7 @@ export const WarrantyClaimModal: React.FC<WarrantyClaimModalProps> = ({
                 <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
                   {language === 'en' ? 'Claim Registered' : 'ጥያቄዎ ተመዝግቧል'}
                 </span>
-                <h4 className="text-lg font-black text-gray-900 dark:text-zinc-100 mt-2">
+                <h4 className="text-lg font-black text-gray-900 dark:text-slate-100 mt-2">
                   {language === 'en' ? 'Warranty Claim Successfully Submitted!' : 'የዋስትና ጥያቄዎ በተሳካ ሁኔታ ቀርቧል!'}
                 </h4>
                 <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
@@ -173,14 +173,14 @@ export const WarrantyClaimModal: React.FC<WarrantyClaimModalProps> = ({
               </div>
 
               {/* Claim Reference Badge */}
-              <div className="p-4 rounded-2xl bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 text-left space-y-2 text-xs">
+              <div className="p-4 rounded-2xl bg-gray-50 dark:bg-[#0B1222] border border-gray-200 dark:border-slate-800/90 text-left space-y-2 text-xs">
                 <div className="flex justify-between items-center">
                   <span className="text-gray-400">{language === 'en' ? 'Claim Reference ID:' : 'የጥያቄው መለያ ቁጥር:'}</span>
-                  <span className="font-mono font-bold text-gray-900 dark:text-zinc-100">{submittedClaim.id}</span>
+                  <span className="font-mono font-bold text-gray-900 dark:text-slate-100">{submittedClaim.id}</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-gray-400">{language === 'en' ? 'Registered S/N:' : 'የተመዘገበው መለያ ቁጥር:'}</span>
-                  <span className="font-mono font-bold text-gray-900 dark:text-zinc-100">{submittedClaim.serialNumber}</span>
+                  <span className="font-mono font-bold text-gray-900 dark:text-slate-100">{submittedClaim.serialNumber}</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-gray-400">{language === 'en' ? 'Service Method:' : 'የአገልግሎት አይነት:'}</span>
@@ -213,19 +213,19 @@ export const WarrantyClaimModal: React.FC<WarrantyClaimModalProps> = ({
               {/* Device Quick Info */}
               <div className="p-3.5 rounded-2xl bg-blue-50/50 dark:bg-blue-950/30 border border-blue-200/50 dark:border-blue-900/40 text-xs flex items-center justify-between">
                 <div>
-                  <p className="font-bold text-gray-900 dark:text-zinc-100">{warranty.productNameEn}</p>
+                  <p className="font-bold text-gray-900 dark:text-slate-100">{warranty.productNameEn}</p>
                   <p className="text-[11px] text-gray-500 font-mono">
                     {warranty.brand} • {warranty.variantName}
                   </p>
                 </div>
-                <span className="font-mono text-[10px] bg-white dark:bg-zinc-800 px-2 py-1 rounded-lg border border-blue-200 dark:border-blue-800 text-[#0052FF] font-bold">
+                <span className="font-mono text-[10px] bg-white dark:bg-[#16223A] px-2 py-1 rounded-lg border border-blue-200 dark:border-blue-800 text-[#0052FF] font-bold">
                   {warranty.serialNumber}
                 </span>
               </div>
 
               {/* Defect Category */}
               <div className="space-y-1.5">
-                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-zinc-300">
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-slate-300">
                   {language === 'en' ? 'Select Hardware Defect Category:' : 'የብልሽት ዓይነት ይምረጡ፡'}
                 </label>
                 <div className="grid grid-cols-2 gap-2 text-xs">
@@ -244,7 +244,7 @@ export const WarrantyClaimModal: React.FC<WarrantyClaimModalProps> = ({
                       className={`p-2.5 rounded-xl border text-left font-bold transition-all cursor-pointer ${
                         issueType === cat.id
                           ? 'border-[#0052FF] bg-blue-50 dark:bg-blue-950/40 text-[#0052FF] ring-2 ring-blue-500/20'
-                          : 'border-gray-200 dark:border-zinc-800 hover:border-gray-300 dark:hover:border-zinc-700 text-gray-700 dark:text-zinc-300'
+                          : 'border-gray-200 dark:border-slate-800/90 hover:border-gray-300 dark:hover:border-slate-600 text-gray-700 dark:text-slate-300'
                       }`}
                     >
                       <span>{language === 'en' ? cat.en : cat.am}</span>
@@ -255,7 +255,7 @@ export const WarrantyClaimModal: React.FC<WarrantyClaimModalProps> = ({
 
               {/* Detailed Symptom Description */}
               <div className="space-y-1.5">
-                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-zinc-300">
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-slate-300">
                   {language === 'en' ? 'Defect Symptoms & Problem Description:' : 'የችግሩ ዝርዝር መግለጫ፡'}
                 </label>
                 <textarea
@@ -267,13 +267,13 @@ export const WarrantyClaimModal: React.FC<WarrantyClaimModalProps> = ({
                       ? 'Describe what happened (e.g. screen flickering, device restarts unexpectedly, battery drains in 30 minutes)...'
                       : 'የተፈጠረውን ችግር በዝርዝር ይግለጹ (ለምሳሌ ስክሪን ብልጭ ይላል፣ ቶሎ ይጠፋል፣ ቻርጅ አይዝም)...'
                   }
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs text-gray-900 dark:text-zinc-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#0B1222] text-xs text-gray-900 dark:text-slate-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
                 />
               </div>
 
               {/* Service Logistics Method */}
               <div className="space-y-1.5">
-                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-zinc-300">
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-slate-300">
                   {language === 'en' ? 'Preferred Service Handover Method:' : 'የመሳሪያው ርክክብ መንገድ፡'}
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -283,7 +283,7 @@ export const WarrantyClaimModal: React.FC<WarrantyClaimModalProps> = ({
                     className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                       serviceMethod === 'COURIER_PICKUP'
                         ? 'border-[#0052FF] bg-blue-50 dark:bg-blue-950/40 text-[#0052FF] ring-2 ring-blue-500/20 font-bold'
-                        : 'border-gray-200 dark:border-zinc-800 text-gray-700 dark:text-zinc-300'
+                        : 'border-gray-200 dark:border-slate-800/90 text-gray-700 dark:text-slate-300'
                     }`}
                   >
                     <div className="flex items-center gap-2">
@@ -301,7 +301,7 @@ export const WarrantyClaimModal: React.FC<WarrantyClaimModalProps> = ({
                     className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                       serviceMethod === 'SERVICE_CENTER_WALKIN'
                         ? 'border-[#0052FF] bg-blue-50 dark:bg-blue-950/40 text-[#0052FF] ring-2 ring-blue-500/20 font-bold'
-                        : 'border-gray-200 dark:border-zinc-800 text-gray-700 dark:text-zinc-300'
+                        : 'border-gray-200 dark:border-slate-800/90 text-gray-700 dark:text-slate-300'
                     }`}
                   >
                     <div className="flex items-center gap-2">
@@ -325,7 +325,7 @@ export const WarrantyClaimModal: React.FC<WarrantyClaimModalProps> = ({
                     type="text"
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs text-gray-900 dark:text-zinc-100"
+                    className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#0B1222] text-xs text-gray-900 dark:text-slate-100"
                   />
                 </div>
                 <div>
@@ -336,7 +336,7 @@ export const WarrantyClaimModal: React.FC<WarrantyClaimModalProps> = ({
                     type="text"
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs text-gray-900 dark:text-zinc-100"
+                    className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#0B1222] text-xs text-gray-900 dark:text-slate-100"
                   />
                 </div>
               </div>

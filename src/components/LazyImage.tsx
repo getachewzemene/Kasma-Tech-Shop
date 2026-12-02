@@ -81,10 +81,10 @@ export const LazyImage: React.FC<LazyImageProps> = ({
       {!isLoaded && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-10 flex items-center justify-center bg-slate-100 dark:bg-zinc-800/60"
+          className="absolute inset-0 z-10 flex items-center justify-center bg-slate-100 dark:bg-[#16223A]/60"
         >
           <Shimmer className="w-full h-full rounded-none" />
-          <Package className="w-6 h-6 text-slate-300 dark:text-zinc-600 absolute opacity-40 animate-pulse pointer-events-none" />
+          <Package className="w-6 h-6 text-slate-300 dark:text-slate-500 absolute opacity-40 animate-pulse pointer-events-none" />
         </div>
       )}
 

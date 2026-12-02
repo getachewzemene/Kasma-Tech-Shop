@@ -287,7 +287,7 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
 
       {/* AUTOCOMPLETE POPOVER DROPDOWN */}
       {isOpen && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-white/98 dark:bg-[#0E131F]/98 backdrop-blur-xl border border-slate-200 dark:border-slate-800/90 rounded-2xl shadow-2xl z-50 overflow-hidden text-left divide-y divide-slate-100 dark:divide-zinc-800/80 animate-in fade-in slide-in-from-top-2 duration-150 max-h-[75vh] sm:max-h-[500px] overflow-y-auto custom-scrollbar">
+        <div className="absolute top-full left-0 right-0 mt-2 bg-white/98 dark:bg-[#0E131F]/98 backdrop-blur-xl border border-slate-200 dark:border-slate-800/90 rounded-2xl shadow-2xl z-50 overflow-hidden text-left divide-y divide-slate-100 dark:divide-slate-800/90/80 animate-in fade-in slide-in-from-top-2 duration-150 max-h-[75vh] sm:max-h-[500px] overflow-y-auto custom-scrollbar">
           
           {/* SECTION 1: MATCHING PRODUCTS WITH THUMBNAILS (When searching) */}
           {searchQuery.trim().length > 0 && matchingProducts.length > 0 && (
@@ -308,7 +308,7 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
                     key={`ac-prod-${prod.id}`}
                     type="button"
                     onClick={() => handleSelectProduct(prod)}
-                    className="w-full flex items-center justify-between gap-3 p-2 sm:p-2.5 rounded-xl hover:bg-slate-100/80 dark:hover:bg-[#16223A]/80 transition-all cursor-pointer group text-left border border-transparent hover:border-slate-200/60 dark:hover:border-zinc-700/60"
+                    className="w-full flex items-center justify-between gap-3 p-2 sm:p-2.5 rounded-xl hover:bg-slate-100/80 dark:hover:bg-[#16223A]/80 transition-all cursor-pointer group text-left border border-transparent hover:border-slate-200/60 dark:hover:border-slate-600/60"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       {/* Product Thumbnail */}

@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useId } from 'react';
+import React, { useState, useEffect, useId } from 'react';
 
 interface PriceRangeSliderProps {
   min: number;
@@ -56,7 +56,7 @@ export const PriceRangeSlider: React.FC<PriceRangeSliderProps> = ({
     <div className="space-y-4 w-full">
       {/* Current Range Label & Formatted Readout */}
       <div className="flex items-center justify-between gap-3">
-        <div className="flex-1 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-2 text-center shadow-2xs">
+        <div className="flex-1 bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-xl p-2 text-center shadow-2xs">
           <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
             {language === 'en' ? 'Min Price' : 'ዝቅተኛ ዋጋ'}
           </span>
@@ -67,7 +67,7 @@ export const PriceRangeSlider: React.FC<PriceRangeSliderProps> = ({
 
         <span className="text-slate-400 font-bold text-xs">—</span>
 
-        <div className="flex-1 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-2 text-center shadow-2xs">
+        <div className="flex-1 bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-xl p-2 text-center shadow-2xs">
           <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
             {language === 'en' ? 'Max Price' : 'ከፍተኛ ዋጋ'}
           </span>
@@ -80,7 +80,7 @@ export const PriceRangeSlider: React.FC<PriceRangeSliderProps> = ({
       {/* Dual Slider Track */}
       <div className="relative pt-3 pb-2 px-1">
         {/* Background track */}
-        <div className="relative h-2 w-full rounded-full bg-slate-200 dark:bg-zinc-800">
+        <div className="relative h-2 w-full rounded-full bg-slate-200 dark:bg-[#16223A]">
           {/* Active highlighted range bar */}
           <div
             className="absolute top-0 bottom-0 bg-[#0052FF] rounded-full transition-all"
@@ -142,7 +142,7 @@ export const PriceRangeSlider: React.FC<PriceRangeSliderProps> = ({
               className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer border ${
                 isSelected
                   ? 'bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-400 border-blue-200 dark:border-blue-900/60 font-black shadow-2xs'
-                  : 'bg-slate-50 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border-slate-200/80 dark:border-zinc-700/80 hover:bg-slate-100 dark:hover:bg-zinc-700'
+                  : 'bg-slate-50 dark:bg-[#16223A] text-slate-700 dark:text-slate-300 border-slate-200/80 dark:border-slate-700/80/80 hover:bg-slate-100 dark:hover:bg-[#1E2D4A]'
               }`}
             >
               {p.label}

@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { LazyImage } from '../../components/LazyImage';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
@@ -168,10 +168,10 @@ export const ProductDetailPage: React.FC = () => {
   if (!product) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center space-y-4">
-        <div className="w-16 h-16 bg-gray-100 dark:bg-zinc-800 rounded-3xl flex items-center justify-center mx-auto text-gray-400">
+        <div className="w-16 h-16 bg-gray-100 dark:bg-[#16223A] rounded-3xl flex items-center justify-center mx-auto text-gray-400">
           <Box className="w-8 h-8" />
         </div>
-        <h2 className="text-xl font-black text-gray-900 dark:text-zinc-100">
+        <h2 className="text-xl font-black text-gray-900 dark:text-slate-100">
           {language === 'en' ? 'Product Not Found' : 'እቃው አልተገኘም'}
         </h2>
         <p className="text-xs text-gray-500 max-w-sm mx-auto">
@@ -300,14 +300,14 @@ export const ProductDetailPage: React.FC = () => {
       {product && <SeoHead product={product} language={language} type="product" />}
 
       {/* Breadcrumb Navigation */}
-      <nav className="flex items-center gap-2 text-xs text-gray-500 dark:text-zinc-400">
+      <nav className="flex items-center gap-2 text-xs text-gray-500 dark:text-slate-400">
         <Link to="/" className="hover:text-[#0052FF] font-medium transition-colors">
           {language === 'en' ? 'Home' : 'መነሻ'}
         </Link>
         <span>/</span>
         <span className="capitalize font-medium">{product.category}</span>
         <span>/</span>
-        <span className="text-gray-900 dark:text-zinc-100 font-bold truncate max-w-xs">
+        <span className="text-gray-900 dark:text-slate-100 font-bold truncate max-w-xs">
           {language === 'en' ? product.nameEn : product.nameAm}
         </span>
       </nav>
@@ -316,7 +316,7 @@ export const ProductDetailPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Image Viewer */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="relative aspect-square rounded-3xl bg-gray-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 overflow-hidden shadow-sm group">
+          <div className="relative aspect-square rounded-3xl bg-gray-100 dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 overflow-hidden shadow-sm group">
             <LazyImage
               src={product.image}
               alt={product.nameEn}
@@ -333,7 +333,7 @@ export const ProductDetailPage: React.FC = () => {
               className={`absolute top-4 right-4 p-2.5 rounded-2xl backdrop-blur-md transition-all cursor-pointer ${
                 isFavorite
                   ? 'bg-rose-500 text-white shadow-md'
-                  : 'bg-white/80 dark:bg-zinc-900/80 text-gray-700 dark:text-zinc-300 hover:scale-110'
+                  : 'bg-white/80 dark:bg-[#10192D]/80 text-gray-700 dark:text-slate-300 hover:scale-110'
               }`}
             >
               <Heart className={`w-4 h-4 ${isFavorite ? 'fill-current' : ''}`} />
@@ -345,29 +345,29 @@ export const ProductDetailPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsSerialCheckerOpen(true)}
-              className="p-3.5 rounded-2xl bg-gray-50 dark:bg-zinc-900/60 hover:bg-blue-50/70 dark:hover:bg-blue-950/40 border border-slate-200 dark:border-zinc-800/80 hover:border-blue-400 dark:hover:border-blue-800 flex items-center gap-2.5 text-left transition-all cursor-pointer group"
+              className="p-3.5 rounded-2xl bg-gray-50 dark:bg-[#10192D]/60 hover:bg-blue-50/70 dark:hover:bg-blue-950/40 border border-slate-200 dark:border-slate-800/90/80 hover:border-blue-400 dark:hover:border-blue-800 flex items-center gap-2.5 text-left transition-all cursor-pointer group"
             >
               <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] font-bold text-gray-900 dark:text-zinc-100 group-hover:text-[#0052FF] transition-colors truncate">
+                <p className="text-[11px] font-bold text-gray-900 dark:text-slate-100 group-hover:text-[#0052FF] transition-colors truncate">
                   {product.warrantyTextEn || 'Official Warranty'}
                 </p>
-                <p className="text-[10px] text-gray-500 dark:text-zinc-400 flex items-center gap-1">
+                <p className="text-[10px] text-gray-500 dark:text-slate-400 flex items-center gap-1">
                   <span>{language === 'en' ? 'Verify S/N' : 'መለያ ቁጥር ፈትሽ'}</span>
                   <span className="text-[#0052FF] font-bold underline">→</span>
                 </p>
               </div>
             </button>
 
-            <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800/80 flex items-center gap-2.5">
+            <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-[#10192D]/60 border border-slate-200 dark:border-slate-800/90/80 flex items-center gap-2.5">
               <Truck className="w-5 h-5 text-[#0052FF] shrink-0" />
               <div>
-                <p className="text-[11px] font-bold text-gray-900 dark:text-zinc-100">
+                <p className="text-[11px] font-bold text-gray-900 dark:text-slate-100">
                   {language === 'en' ? '2-4h Addis Courier' : 'ከ2-4 ሰዓት ማድረሻ'}
                 </p>
-                <p className="text-[10px] text-gray-500 dark:text-zinc-400">
+                <p className="text-[10px] text-gray-500 dark:text-slate-400">
                   {language === 'en' ? 'Bole, Kirkos, Yeka, Arada' : 'ቦሌ፣ ኪርቆስ፣ የካ፣ አራዳ'}
                 </p>
               </div>
@@ -381,7 +381,7 @@ export const ProductDetailPage: React.FC = () => {
                 <div className="w-7 h-7 rounded-lg bg-[#0052FF] text-white flex items-center justify-center font-black">
                   <FileBadge className="w-4 h-4" />
                 </div>
-                <h4 className="text-xs font-bold text-gray-900 dark:text-zinc-100">
+                <h4 className="text-xs font-bold text-gray-900 dark:text-slate-100">
                   {language === 'en' ? 'Tamper-Evident Warranty Pass' : 'የዲጂታል ዋስትና ሰነድ እና መለያ ቁጥር'}
                 </h4>
               </div>
@@ -390,7 +390,7 @@ export const ProductDetailPage: React.FC = () => {
               </span>
             </div>
 
-            <p className="text-[11px] text-gray-600 dark:text-zinc-300 leading-relaxed">
+            <p className="text-[11px] text-gray-600 dark:text-slate-300 leading-relaxed">
               {language === 'en'
                 ? 'Every unit is serialized and backed by Kasma Care with a downloadable digital certificate, QR verification, and free Addis Ababa courier claim pickup.'
                 : 'እያንዳንዱ እቃ በመለያ ቁጥር ተመዝግቦ በዲጂታል የዋስትና ሰነድ፣ በQR ኮድ እና በአዲስ አበባ ነፃ የኩሪየር ጥገና ይቀርባል።'}
@@ -400,7 +400,7 @@ export const ProductDetailPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsSerialCheckerOpen(true)}
-                className="flex-1 py-2 px-3 rounded-xl bg-white dark:bg-zinc-800 hover:bg-gray-50 dark:hover:bg-zinc-750 text-gray-800 dark:text-zinc-200 border border-gray-200 dark:border-zinc-700 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+                className="flex-1 py-2 px-3 rounded-xl bg-white dark:bg-[#16223A] hover:bg-gray-50 dark:hover:bg-zinc-750 text-gray-800 dark:text-slate-200 border border-gray-200 dark:border-slate-700/80 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
               >
                 <QrCode className="w-3.5 h-3.5 text-[#0052FF]" />
                 <span>{language === 'en' ? 'Verify S/N or IMEI' : 'መለያ ቁጥር አረጋግጥ'}</span>
@@ -425,29 +425,29 @@ export const ProductDetailPage: React.FC = () => {
               <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-400">
                 {product.brand}
               </span>
-              <span className="text-xs text-gray-400 dark:text-zinc-500 flex items-center gap-1">
+              <span className="text-xs text-gray-400 dark:text-slate-500 flex items-center gap-1">
                 <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-                <span className="font-bold text-gray-700 dark:text-zinc-300">{product.rating || '4.9'}</span>
+                <span className="font-bold text-gray-700 dark:text-slate-300">{product.rating || '4.9'}</span>
                 <span>({product.reviews?.length || 18} reviews)</span>
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-zinc-100 tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-slate-100 tracking-tight">
               {language === 'en' ? product.nameEn : product.nameAm}
             </h1>
 
             {language === 'en' && product.nameAm && (
-              <p className="text-sm font-semibold text-gray-500 dark:text-zinc-400 mt-1">
+              <p className="text-sm font-semibold text-gray-500 dark:text-slate-400 mt-1">
                 {product.nameAm}
               </p>
             )}
           </div>
 
           {/* Pricing Box */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-gray-50 dark:bg-zinc-900/80 border border-slate-200 dark:border-zinc-800 space-y-1.5">
+          <div className="p-4 sm:p-5 rounded-2xl bg-gray-50 dark:bg-[#10192D]/80 border border-slate-200 dark:border-slate-800/90 space-y-1.5">
             <div className="flex items-baseline gap-2 flex-wrap">
               <div className="flex items-baseline gap-1.5 whitespace-nowrap">
-                <span className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-zinc-100 font-mono tracking-tight">
+                <span className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-slate-100 font-mono tracking-tight">
                   {unitPrice.toLocaleString()}
                 </span>
                 <span className="text-xs sm:text-sm font-black font-mono text-[#0052FF] dark:text-blue-400 uppercase">
@@ -461,20 +461,20 @@ export const ProductDetailPage: React.FC = () => {
                 Save 12%
               </span>
             </div>
-            <p className="text-[11px] text-gray-500 dark:text-zinc-400">
+            <p className="text-[11px] text-gray-500 dark:text-slate-400">
               {language === 'en' ? 'VAT included. Official invoice generated with QR receipt.' : 'ቫት ያካተተ። ኦፊሴላዊ የክፍያ ደረሰኝ ይሰጣል።'}
             </p>
           </div>
 
           {/* Description */}
-          <p className="text-xs sm:text-sm text-gray-600 dark:text-zinc-300 leading-relaxed">
+          <p className="text-xs sm:text-sm text-gray-600 dark:text-slate-300 leading-relaxed">
             {language === 'en' ? product.descriptionEn : product.descriptionAm}
           </p>
 
           {/* Variant Selector */}
           {product.variants && product.variants.length > 0 && (
             <div className="space-y-2.5">
-              <label className="block text-xs font-semibold text-gray-600 dark:text-zinc-300">
+              <label className="block text-xs font-semibold text-gray-600 dark:text-slate-300">
                 {language === 'en' ? 'Select Configuration / Variant:' : 'አማራጭ ይምረጡ፡'}
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -487,12 +487,12 @@ export const ProductDetailPage: React.FC = () => {
                       onClick={() => setSelectedVariantSku(v.sku)}
                       className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                         isSelected
-                          ? 'border-[#0052FF] bg-blue-50/60 dark:bg-blue-950/30 text-gray-900 dark:text-zinc-100 font-bold ring-2 ring-[#0052FF]/30'
-                          : 'border-gray-200 dark:border-zinc-800 hover:border-gray-300 dark:hover:border-zinc-700 text-gray-700 dark:text-zinc-300'
+                          ? 'border-[#0052FF] bg-blue-50/60 dark:bg-blue-950/30 text-gray-900 dark:text-slate-100 font-bold ring-2 ring-[#0052FF]/30'
+                          : 'border-gray-200 dark:border-slate-800/90 hover:border-gray-300 dark:hover:border-slate-600 text-gray-700 dark:text-slate-300'
                       }`}
                     >
                       <p className="text-xs truncate font-bold">{v.name}</p>
-                      <p className="text-[10px] text-gray-500 dark:text-zinc-400 mt-0.5">
+                      <p className="text-[10px] text-gray-500 dark:text-slate-400 mt-0.5">
                         {v.priceOffset !== 0 ? `+${v.priceOffset.toLocaleString()} ETB` : 'Base price'}
                       </p>
                       <p className="text-[10px] text-emerald-600 font-medium mt-1">
@@ -528,23 +528,23 @@ export const ProductDetailPage: React.FC = () => {
           <div className="space-y-3 pt-2">
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
               {/* Quantity Counter */}
-              <div className="flex items-center justify-between sm:justify-start border border-gray-200 dark:border-zinc-800 rounded-xl bg-gray-50 dark:bg-zinc-900 p-1 shrink-0 h-11 sm:h-12">
+              <div className="flex items-center justify-between sm:justify-start border border-gray-200 dark:border-slate-800/90 rounded-xl bg-gray-50 dark:bg-[#10192D] p-1 shrink-0 h-11 sm:h-12">
                 <button
                   type="button"
                   onClick={() => setSelectedQuantity(Math.max(1, selectedQuantity - 1))}
                   disabled={selectedQuantity <= 1 || isOutOfStock}
-                  className="w-9 h-full rounded-lg flex items-center justify-center font-bold text-gray-600 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition-colors disabled:opacity-40 cursor-pointer text-base"
+                  className="w-9 h-full rounded-lg flex items-center justify-center font-bold text-gray-600 dark:text-slate-300 hover:bg-white dark:hover:bg-[#16223A] transition-colors disabled:opacity-40 cursor-pointer text-base"
                 >
                   -
                 </button>
-                <span className="w-10 text-center font-bold font-mono text-sm text-gray-900 dark:text-zinc-100">
+                <span className="w-10 text-center font-bold font-mono text-sm text-gray-900 dark:text-slate-100">
                   {selectedQuantity}
                 </span>
                 <button
                   type="button"
                   onClick={() => setSelectedQuantity(Math.min(onHand, selectedQuantity + 1))}
                   disabled={selectedQuantity >= onHand || isOutOfStock}
-                  className="w-9 h-full rounded-lg flex items-center justify-center font-bold text-gray-600 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 transition-colors disabled:opacity-40 cursor-pointer text-base"
+                  className="w-9 h-full rounded-lg flex items-center justify-center font-bold text-gray-600 dark:text-slate-300 hover:bg-white dark:hover:bg-[#16223A] transition-colors disabled:opacity-40 cursor-pointer text-base"
                 >
                   +
                 </button>
@@ -557,9 +557,9 @@ export const ProductDetailPage: React.FC = () => {
                   type="button"
                   onClick={handleAddToCart}
                   disabled={isOutOfStock}
-                  className="h-11 sm:h-12 flex-1 px-3 sm:px-4 rounded-xl bg-white dark:bg-zinc-850 hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-900 dark:text-zinc-100 text-xs sm:text-sm font-black uppercase tracking-wider border border-slate-200 dark:border-zinc-700 dark:border-zinc-700 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 whitespace-nowrap shadow-xs active:scale-[0.98]"
+                  className="h-11 sm:h-12 flex-1 px-3 sm:px-4 rounded-xl bg-white dark:bg-[#142038] hover:bg-gray-100 dark:hover:bg-[#16223A] text-gray-900 dark:text-slate-100 text-xs sm:text-sm font-black uppercase tracking-wider border border-slate-200 dark:border-slate-700/80 dark:border-slate-700/80 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 whitespace-nowrap shadow-xs active:scale-[0.98]"
                 >
-                  <ShoppingBag className="w-4 h-4 shrink-0 text-gray-700 dark:text-zinc-300" />
+                  <ShoppingBag className="w-4 h-4 shrink-0 text-gray-700 dark:text-slate-300" />
                   <span className="truncate">{language === 'en' ? 'Add to Cart' : 'ወደ ጋሪ ጨምር'}</span>
                 </button>
 
@@ -584,7 +584,7 @@ export const ProductDetailPage: React.FC = () => {
                   className={`h-11 sm:h-12 col-span-2 sm:col-span-auto px-3 sm:px-3.5 rounded-xl border text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs whitespace-nowrap ${
                     comparedProductIds.includes(product.id)
                       ? 'bg-blue-50 dark:bg-blue-950/60 border-blue-400 text-[#0052FF] dark:text-blue-300'
-                      : 'bg-white dark:bg-zinc-850 hover:bg-gray-50 border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-zinc-200'
+                      : 'bg-white dark:bg-[#142038] hover:bg-gray-50 border-gray-200 dark:border-slate-700/80 text-gray-700 dark:text-slate-200'
                   }`}
                   title={language === 'en' ? 'Side-by-Side Tech Specs Compare' : 'ጎን ለጎን ዝርዝር መግለጫ ማነጻጸሪያ'}
                 >
@@ -632,7 +632,7 @@ export const ProductDetailPage: React.FC = () => {
 
               {/* Quick Conversational Inquiry Pills */}
               <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-zinc-500">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-slate-500">
                   {language === 'en' ? 'Quick Ask:' : 'ፈጣን ጥያቄ፡'}
                 </span>
                 <button
@@ -668,7 +668,7 @@ export const ProductDetailPage: React.FC = () => {
           </div>
 
           {/* Social Share Buttons */}
-          <div className="pt-4 border-t border-slate-200 dark:border-zinc-800/80 flex items-center gap-2">
+          <div className="pt-4 border-t border-slate-200 dark:border-slate-800/90/80 flex items-center gap-2">
             <span className="text-xs text-gray-500 font-semibold mr-1">
               {language === 'en' ? 'Share Product:' : 'አጋራ፡'}
             </span>
@@ -688,7 +688,7 @@ export const ProductDetailPage: React.FC = () => {
             </button>
             <button
               onClick={handleCopyLink}
-              className="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-[#16223A] transition-colors cursor-pointer"
               title="Copy Link"
             >
               <Copy className="w-4 h-4" />
@@ -696,25 +696,25 @@ export const ProductDetailPage: React.FC = () => {
           </div>
 
           {/* Merchant Store Info Card */}
-          <div className="p-4 rounded-2xl bg-gray-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div className="p-4 rounded-2xl bg-gray-50 dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center font-black shrink-0">
                 <Building2 className="w-5 h-5" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <p className="text-xs font-bold text-gray-900 dark:text-zinc-100">
+                  <p className="text-xs font-bold text-gray-900 dark:text-slate-100">
                     {merchant?.storeName || product.merchantName || 'Kasma Verified Merchant'}
                   </p>
                   <span className="text-[10px] font-mono text-[#229ED9] bg-[#229ED9]/10 px-1.5 py-0.5 rounded">
                     @{cleanTelegramHandle}
                   </span>
                 </div>
-                <p className="text-[11px] text-gray-500 dark:text-zinc-400">
+                <p className="text-[11px] text-gray-500 dark:text-slate-400">
                   {merchant?.ownerName ? `${merchant.ownerName} • ` : ''}Verified Ethiopian Seller • Kasma Escrow Protected
                 </p>
                 {(merchant?.subCity || merchant?.building) && (
-                  <div className="flex items-center gap-1.5 text-[10.5px] text-gray-700 dark:text-zinc-300 font-medium mt-1 flex-wrap">
+                  <div className="flex items-center gap-1.5 text-[10.5px] text-gray-700 dark:text-slate-300 font-medium mt-1 flex-wrap">
                     <MapPin className="w-3.5 h-3.5 text-[#0052FF] shrink-0" />
                     <span>
                       {[merchant.building, merchant.shopNumber, merchant.subCity ? `${merchant.subCity}, Addis Ababa` : 'Addis Ababa'].filter(Boolean).join(', ')}
@@ -741,7 +741,7 @@ export const ProductDetailPage: React.FC = () => {
               </button>
               <Link
                 to="/merchant"
-                className="px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-zinc-800 hover:bg-gray-200 dark:hover:bg-zinc-700 text-gray-700 dark:text-zinc-200 text-xs font-bold transition-colors"
+                className="px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-[#16223A] hover:bg-gray-200 dark:hover:bg-[#1E2D4A] text-gray-700 dark:text-slate-200 text-xs font-bold transition-colors"
               >
                 {language === 'en' ? 'Store' : 'መደብር'}
               </Link>
@@ -751,7 +751,7 @@ export const ProductDetailPage: React.FC = () => {
       </div>
 
       {/* 🌟 Verified Customer Reviews Section */}
-      <div id="customer-reviews-section" className="mt-8 pt-8 border-t border-gray-100 dark:border-zinc-800">
+      <div id="customer-reviews-section" className="mt-8 pt-8 border-t border-gray-100 dark:border-slate-800/90">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
           <div>
             <div className="flex items-center gap-2">
@@ -762,7 +762,7 @@ export const ProductDetailPage: React.FC = () => {
                 {language === 'en' ? 'Customer Reviews & Ratings' : 'የደንበኞች አስተያየት እና ደረጃ'}
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-gray-500 dark:text-zinc-400 mt-1">
+            <p className="text-xs sm:text-sm text-gray-500 dark:text-slate-400 mt-1">
               {language === 'en'
                 ? 'Verified feedback from genuine tech shoppers across Addis Ababa'
                 : 'በአዲስ አበባ ካሉ ትክክለኛ የቴክኖሎጂ ገዢዎች የተሰጠ የተረጋገጠ አስተያየት'}
@@ -770,7 +770,7 @@ export const ProductDetailPage: React.FC = () => {
           </div>
 
           {/* Average Rating Score Pill */}
-          <div className="flex items-center gap-3 bg-white dark:bg-zinc-900 border border-gray-200/80 dark:border-zinc-800 rounded-2xl p-3 shadow-2xs">
+          <div className="flex items-center gap-3 bg-white dark:bg-[#10192D] border border-gray-200/80 dark:border-slate-800/90 rounded-2xl p-3 shadow-2xs">
             <div className="text-3xl font-black text-gray-900 dark:text-white font-mono">
               {product.rating !== undefined ? Number(product.rating).toFixed(1) : '4.8'}
             </div>
@@ -787,7 +787,7 @@ export const ProductDetailPage: React.FC = () => {
                   />
                 ))}
               </div>
-              <div className="text-[11px] font-bold text-gray-500 dark:text-zinc-400">
+              <div className="text-[11px] font-bold text-gray-500 dark:text-slate-400">
                 {product.reviewsCount || (product.reviews?.length ?? 120)}{' '}
                 {language === 'en' ? 'verified ratings' : 'የተረጋገጡ ደረጃዎች'}
               </div>
@@ -797,12 +797,12 @@ export const ProductDetailPage: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: Write Review Form (5 cols on lg) */}
-          <div className="lg:col-span-5 bg-white dark:bg-zinc-900 border border-gray-200/80 dark:border-zinc-800 rounded-2xl p-5 shadow-sm space-y-4">
+          <div className="lg:col-span-5 bg-white dark:bg-[#10192D] border border-gray-200/80 dark:border-slate-800/90 rounded-2xl p-5 shadow-sm space-y-4">
             <div>
               <h3 className="text-base font-black text-gray-900 dark:text-white">
                 {language === 'en' ? 'Write a Customer Review' : 'አስተያየት ይፃፉ'}
               </h3>
-              <p className="text-xs text-gray-500 dark:text-zinc-400 mt-0.5">
+              <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">
                 {language === 'en'
                   ? 'Have you tested this device? Share your thoughts.'
                   : 'ይህን እቃ ተጠቅመዋል? ተሞክሮዎን ያካፍሉ።'}
@@ -812,7 +812,7 @@ export const ProductDetailPage: React.FC = () => {
             <form onSubmit={handleSubmitReview} className="space-y-3.5">
               {/* Star selector */}
               <div>
-                <label className="block text-xs font-bold text-gray-700 dark:text-zinc-300 mb-1.5">
+                <label className="block text-xs font-bold text-gray-700 dark:text-slate-300 mb-1.5">
                   {language === 'en' ? 'Your Overall Rating' : 'ደረጃ ይስጡ'}
                 </label>
                 <div className="flex items-center gap-1.5">
@@ -834,7 +834,7 @@ export const ProductDetailPage: React.FC = () => {
                       />
                     </button>
                   ))}
-                  <span className="text-xs font-bold text-gray-500 dark:text-zinc-400 ml-2">
+                  <span className="text-xs font-bold text-gray-500 dark:text-slate-400 ml-2">
                     {hoverRating || newReviewRating} / 5
                   </span>
                 </div>
@@ -842,7 +842,7 @@ export const ProductDetailPage: React.FC = () => {
 
               {/* Name */}
               <div>
-                <label className="block text-xs font-bold text-gray-700 dark:text-zinc-300 mb-1">
+                <label className="block text-xs font-bold text-gray-700 dark:text-slate-300 mb-1">
                   {language === 'en' ? 'Your Name' : 'ስምዎ'}
                 </label>
                 <input
@@ -850,14 +850,14 @@ export const ProductDetailPage: React.FC = () => {
                   value={newReviewAuthor}
                   onChange={(e) => setNewReviewAuthor(e.target.value)}
                   placeholder={language === 'en' ? 'e.g. Dawit Bekele' : 'ለምሳሌ ዳዊት በቀለ'}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50/70 dark:bg-zinc-800/60 text-xs font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-gray-50/70 dark:bg-[#16223A]/60 text-xs font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
                   required
                 />
               </div>
 
               {/* Phone (optional) */}
               <div>
-                <label className="block text-xs font-bold text-gray-700 dark:text-zinc-300 mb-1">
+                <label className="block text-xs font-bold text-gray-700 dark:text-slate-300 mb-1">
                   {language === 'en' ? 'Phone Number (Optional - for Buyer Badge)' : 'ስልክ ቁጥር (አስገዳጅ ያልሆነ)'}
                 </label>
                 <input
@@ -865,13 +865,13 @@ export const ProductDetailPage: React.FC = () => {
                   value={newReviewPhone}
                   onChange={(e) => setNewReviewPhone(e.target.value)}
                   placeholder="0911000000"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50/70 dark:bg-zinc-800/60 text-xs font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-gray-50/70 dark:bg-[#16223A]/60 text-xs font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
                 />
               </div>
 
               {/* Review Text */}
               <div>
-                <label className="block text-xs font-bold text-gray-700 dark:text-zinc-300 mb-1">
+                <label className="block text-xs font-bold text-gray-700 dark:text-slate-300 mb-1">
                   {language === 'en' ? 'Review Details' : 'ዝርዝር አስተያየት'}
                 </label>
                 <textarea
@@ -883,7 +883,7 @@ export const ProductDetailPage: React.FC = () => {
                       ? 'What did you like about the build quality, performance, battery life, or delivery speed?'
                       : 'ስለ እቃው ጥራት፣ አሰራር፣ የባትሪ ቆይታ ወይም የአቅርቦት ፍጥነት ያለዎትን አስተያየት ይፃፉ...'
                   }
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50/70 dark:bg-zinc-800/60 text-xs font-medium text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF] resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-gray-50/70 dark:bg-[#16223A]/60 text-xs font-medium text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF] resize-none"
                   required
                 />
               </div>
@@ -912,7 +912,7 @@ export const ProductDetailPage: React.FC = () => {
               product.reviews.map((rev) => (
                 <div
                   key={rev.id}
-                  className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-gray-200/80 dark:border-zinc-800 shadow-2xs space-y-2.5 transition-all hover:border-gray-300 dark:hover:border-zinc-700"
+                  className="p-4 rounded-2xl bg-white dark:bg-[#10192D] border border-gray-200/80 dark:border-slate-800/90 shadow-2xs space-y-2.5 transition-all hover:border-gray-300 dark:hover:border-slate-600"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5">
@@ -931,7 +931,7 @@ export const ProductDetailPage: React.FC = () => {
                             </span>
                           )}
                         </div>
-                        <div className="text-[11px] text-gray-400 dark:text-zinc-500 font-medium">
+                        <div className="text-[11px] text-gray-400 dark:text-slate-500 font-medium">
                           {rev.createdAt ? new Date(rev.createdAt).toLocaleDateString(language === 'en' ? 'en-US' : 'am-ET', { year: 'numeric', month: 'short', day: 'numeric' }) : 'Recent'}
                         </div>
                       </div>
@@ -951,11 +951,11 @@ export const ProductDetailPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-gray-700 dark:text-zinc-300 leading-relaxed font-normal">
+                  <p className="text-xs sm:text-sm text-gray-700 dark:text-slate-300 leading-relaxed font-normal">
                     {rev.comment}
                   </p>
 
-                  <div className="flex items-center justify-between pt-1 border-t border-gray-100 dark:border-zinc-800/80 text-[11px] text-gray-400 dark:text-zinc-500">
+                  <div className="flex items-center justify-between pt-1 border-t border-gray-100 dark:border-slate-800/90/80 text-[11px] text-gray-400 dark:text-slate-500">
                     <span className="inline-flex items-center gap-1 hover:text-[#0052FF] cursor-pointer transition-colors">
                       <ThumbsUp className="w-3 h-3" />
                       {language === 'en' ? 'Helpful (12)' : 'ጠቃሚ (12)'}
@@ -967,14 +967,14 @@ export const ProductDetailPage: React.FC = () => {
                 </div>
               ))
             ) : (
-              <div className="p-8 rounded-2xl bg-white dark:bg-zinc-900 border border-dashed border-gray-200 dark:border-zinc-800 text-center space-y-2">
+              <div className="p-8 rounded-2xl bg-white dark:bg-[#10192D] border border-dashed border-gray-200 dark:border-slate-800/90 text-center space-y-2">
                 <div className="w-12 h-12 rounded-full bg-blue-50 dark:bg-blue-950/40 text-[#0052FF] dark:text-blue-400 flex items-center justify-center mx-auto">
                   <MessageSquare className="w-6 h-6" />
                 </div>
                 <h4 className="text-sm font-bold text-gray-900 dark:text-white">
                   {language === 'en' ? 'No Customer Reviews Yet' : 'እስካሁን ምንም አስተያየት አልተሰጠም'}
                 </h4>
-                <p className="text-xs text-gray-500 dark:text-zinc-400 max-w-sm mx-auto">
+                <p className="text-xs text-gray-500 dark:text-slate-400 max-w-sm mx-auto">
                   {language === 'en'
                     ? 'Be the first to review this product and help other customers in Ethiopia make informed decisions.'
                     : 'ስለዚህ እቃ የመጀመሪያውን አስተያየት ይስጡ እና ሌሎች ገዢዎችን ያግዙ።'}

@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Product, Merchant, StockMovementLog, Order, FlashDealNomination } from '../types';
 import { jsPDF } from 'jspdf';
 import { 
@@ -524,10 +524,10 @@ export default function MerchantPortal({
     <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 flex flex-col lg:flex-row">
       
       {/* Desktop Sidebar Command Console */}
-      <aside className={`hidden lg:flex lg:flex-col ${isSidebarCollapsed ? 'lg:w-20' : 'lg:w-72'} bg-white dark:bg-zinc-950 border-r border-slate-200 dark:border-zinc-800 dark:border-zinc-900 shrink-0 transition-all duration-300 ease-in-out`}>
+      <aside className={`hidden lg:flex lg:flex-col ${isSidebarCollapsed ? 'lg:w-20' : 'lg:w-72'} bg-white dark:bg-[#0B1222] border-r border-slate-200 dark:border-slate-800/90 dark:border-[#10192D] shrink-0 transition-all duration-300 ease-in-out`}>
         
         {/* Sidebar Header: Kasma Identity */}
-        <div className={`p-4 border-b border-gray-100 dark:border-zinc-900 flex items-center ${isSidebarCollapsed ? 'justify-center flex-col gap-2' : 'justify-between'}`}>
+        <div className={`p-4 border-b border-gray-100 dark:border-[#10192D] flex items-center ${isSidebarCollapsed ? 'justify-center flex-col gap-2' : 'justify-between'}`}>
           <div className="flex items-center gap-2.5">
             <span className="p-2 bg-[#0052FF] text-white rounded-xl shadow-xs shrink-0">
               <Store className="w-5 h-5" />
@@ -552,7 +552,7 @@ export default function MerchantPortal({
             )}
             <button
               onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
-              className="p-1.5 rounded-xl hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-400 hover:text-gray-700 dark:hover:text-zinc-200 transition-colors cursor-pointer"
+              className="p-1.5 rounded-xl hover:bg-gray-100 dark:hover:bg-[#16223A] text-gray-400 hover:text-gray-700 dark:hover:text-slate-200 transition-colors cursor-pointer"
               title={isSidebarCollapsed ? (language === 'en' ? 'Expand Sidebar' : 'ምናሌ አብራ') : (language === 'en' ? 'Shrink Sidebar' : 'ምናሌ አጥብብ')}
             >
               {isSidebarCollapsed ? <PanelLeftOpen className="w-4.5 h-4.5 text-[#0052FF]" /> : <PanelLeftClose className="w-4.5 h-4.5" />}
@@ -561,7 +561,7 @@ export default function MerchantPortal({
         </div>
 
         {/* Merchant Active Profile Card */}
-        <div className={`p-4 border-b border-gray-100 dark:border-zinc-900 bg-gray-50/40 dark:bg-zinc-950/40 ${isSidebarCollapsed ? 'flex justify-center' : ''}`}>
+        <div className={`p-4 border-b border-gray-100 dark:border-[#10192D] bg-gray-50/40 dark:bg-[#0B1222]/40 ${isSidebarCollapsed ? 'flex justify-center' : ''}`}>
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#0052FF] to-blue-500 flex items-center justify-center font-black text-sm text-white uppercase shadow-xs shrink-0" title={currentMerchant.storeName}>
               {currentMerchant.storeName.charAt(0)}
@@ -587,7 +587,7 @@ export default function MerchantPortal({
             className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-3' : 'justify-between px-3.5 py-3'} rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'DASHBOARD'
                 ? 'bg-black text-white dark:bg-white dark:text-zinc-900 shadow-xs'
-                : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-300 hover:bg-gray-50 dark:hover:bg-zinc-900'
+                : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-300 hover:bg-gray-50 dark:hover:bg-[#10192D]'
             }`}
           >
             <span className="flex items-center gap-2.5">
@@ -603,7 +603,7 @@ export default function MerchantPortal({
             className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-3' : 'justify-between px-3.5 py-3'} rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'ORDERS'
                 ? 'bg-black text-white dark:bg-white dark:text-zinc-900 shadow-xs'
-                : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-300 hover:bg-gray-50 dark:hover:bg-zinc-900'
+                : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-300 hover:bg-gray-50 dark:hover:bg-[#10192D]'
             }`}
           >
             <span className="flex items-center gap-2.5">
@@ -619,7 +619,7 @@ export default function MerchantPortal({
             className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-3' : 'justify-between px-3.5 py-3'} rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'CATALOG'
                 ? 'bg-black text-white dark:bg-white dark:text-zinc-900 shadow-xs'
-                : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-300 hover:bg-gray-50 dark:hover:bg-zinc-900'
+                : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-300 hover:bg-gray-50 dark:hover:bg-[#10192D]'
             }`}
           >
             <span className="flex items-center gap-2.5">
@@ -635,7 +635,7 @@ export default function MerchantPortal({
             className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-3' : 'justify-between px-3.5 py-3'} rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'FLASH_DEALS'
                 ? 'bg-black text-white dark:bg-white dark:text-zinc-900 shadow-xs'
-                : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-300 hover:bg-gray-50 dark:hover:bg-zinc-900'
+                : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-300 hover:bg-gray-50 dark:hover:bg-[#10192D]'
             }`}
           >
             <span className="flex items-center gap-2.5">
@@ -655,7 +655,7 @@ export default function MerchantPortal({
             className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-3' : 'justify-between px-3.5 py-3'} rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'STORE_PROFILE'
                 ? 'bg-black text-white dark:bg-white dark:text-zinc-900 shadow-xs'
-                : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-300 hover:bg-gray-50 dark:hover:bg-zinc-900'
+                : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-300 hover:bg-gray-50 dark:hover:bg-[#10192D]'
             }`}
           >
             <span className="flex items-center gap-2.5">
@@ -675,7 +675,7 @@ export default function MerchantPortal({
             className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-3' : 'justify-between px-3.5 py-3'} rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'WARRANTY'
                 ? 'bg-black text-white dark:bg-white dark:text-zinc-900 shadow-xs'
-                : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-300 hover:bg-gray-50 dark:hover:bg-zinc-900'
+                : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-300 hover:bg-gray-50 dark:hover:bg-[#10192D]'
             }`}
           >
             <span className="flex items-center gap-2.5">
@@ -695,7 +695,7 @@ export default function MerchantPortal({
             className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-3 relative' : 'justify-between px-3.5 py-3'} rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'STOCK'
                 ? 'bg-black text-white dark:bg-white dark:text-zinc-900 shadow-xs'
-                : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-300 hover:bg-gray-50 dark:hover:bg-zinc-900'
+                : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-300 hover:bg-gray-50 dark:hover:bg-[#10192D]'
             }`}
           >
             <span className="flex items-center gap-2.5">
@@ -719,7 +719,7 @@ export default function MerchantPortal({
             className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-3' : 'justify-between px-3.5 py-3'} rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'STOCK_ACTIVITY'
                 ? 'bg-black text-white dark:bg-white dark:text-zinc-900 shadow-xs'
-                : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-300 hover:bg-gray-50 dark:hover:bg-zinc-900'
+                : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-300 hover:bg-gray-50 dark:hover:bg-[#10192D]'
             }`}
           >
             <span className="flex items-center gap-2.5">
@@ -739,7 +739,7 @@ export default function MerchantPortal({
             className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-3' : 'justify-between px-3.5 py-3'} rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'FORECAST'
                 ? 'bg-black text-white dark:bg-white dark:text-zinc-900 shadow-xs'
-                : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-300 hover:bg-gray-50 dark:hover:bg-zinc-900'
+                : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-300 hover:bg-gray-50 dark:hover:bg-[#10192D]'
             }`}
           >
             <span className="flex items-center gap-2.5">
@@ -759,7 +759,7 @@ export default function MerchantPortal({
             className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-3' : 'justify-between px-3.5 py-3'} rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'PERFORMANCE'
                 ? 'bg-black text-white dark:bg-white dark:text-zinc-900 shadow-xs'
-                : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-300 hover:bg-gray-50 dark:hover:bg-zinc-900'
+                : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-300 hover:bg-gray-50 dark:hover:bg-[#10192D]'
             }`}
           >
             <span className="flex items-center gap-2.5">
@@ -779,7 +779,7 @@ export default function MerchantPortal({
             className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-3' : 'justify-between px-3.5 py-3'} rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'PAYOUT'
                 ? 'bg-black text-white dark:bg-white dark:text-zinc-900 shadow-xs'
-                : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-300 hover:bg-gray-50 dark:hover:bg-zinc-900'
+                : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-300 hover:bg-gray-50 dark:hover:bg-[#10192D]'
             }`}
           >
             <span className="flex items-center gap-2.5">
@@ -795,7 +795,7 @@ export default function MerchantPortal({
             className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-3' : 'justify-between px-3.5 py-3'} rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'KYC'
                 ? 'bg-black text-white dark:bg-white dark:text-zinc-900 shadow-xs'
-                : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-300 hover:bg-gray-50 dark:hover:bg-zinc-900'
+                : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-300 hover:bg-gray-50 dark:hover:bg-[#10192D]'
             }`}
           >
             <span className="flex items-center gap-2.5">
@@ -828,7 +828,7 @@ export default function MerchantPortal({
 
         {/* Sidebar Footer */}
         {!isSidebarCollapsed && (
-          <div className="p-4 border-t border-gray-100 dark:border-zinc-900 text-center text-[10px] text-gray-400 font-semibold space-y-0.5 bg-gray-50/20 dark:bg-zinc-950/40">
+          <div className="p-4 border-t border-gray-100 dark:border-[#10192D] text-center text-[10px] text-gray-400 font-semibold space-y-0.5 bg-gray-50/20 dark:bg-[#0B1222]/40">
             <p>© 2026 Kasma Technologies LLC.</p>
             <p>Federal Revenues Partner ID: 39401</p>
           </div>
@@ -837,8 +837,8 @@ export default function MerchantPortal({
       </aside>
 
       {/* Mobile Top Header & Navigation Bar */}
-      <div className="lg:hidden bg-white dark:bg-zinc-950 border-b border-slate-200 dark:border-zinc-800 dark:border-zinc-900 sticky top-0 z-30 shrink-0">
-        <div className="px-4 py-2.5 flex items-center justify-between border-b border-gray-100 dark:border-zinc-900">
+      <div className="lg:hidden bg-white dark:bg-[#0B1222] border-b border-slate-200 dark:border-slate-800/90 dark:border-[#10192D] sticky top-0 z-30 shrink-0">
+        <div className="px-4 py-2.5 flex items-center justify-between border-b border-gray-100 dark:border-[#10192D]">
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="p-1.5 bg-[#0052FF] text-white rounded-lg shadow-xs shrink-0">
               <Store className="w-4 h-4" />
@@ -877,7 +877,7 @@ export default function MerchantPortal({
             className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'DASHBOARD'
                 ? 'bg-black text-white dark:bg-white dark:text-zinc-900 shadow-xs'
-                : 'text-gray-600 dark:text-zinc-400 bg-gray-100 dark:bg-zinc-900'
+                : 'text-gray-600 dark:text-slate-400 bg-gray-100 dark:bg-[#10192D]'
             }`}
           >
             <LayoutDashboard className="w-3.5 h-3.5" />
@@ -889,7 +889,7 @@ export default function MerchantPortal({
             className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'ORDERS'
                 ? 'bg-black text-white dark:bg-white dark:text-zinc-900 shadow-xs'
-                : 'text-gray-600 dark:text-zinc-400 bg-gray-100 dark:bg-zinc-900'
+                : 'text-gray-600 dark:text-slate-400 bg-gray-100 dark:bg-[#10192D]'
             }`}
           >
             <Package className="w-3.5 h-3.5 text-[#0052FF]" />
@@ -901,7 +901,7 @@ export default function MerchantPortal({
             className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'CATALOG'
                 ? 'bg-black text-white dark:bg-white dark:text-zinc-900 shadow-xs'
-                : 'text-gray-600 dark:text-zinc-400 bg-gray-100 dark:bg-zinc-900'
+                : 'text-gray-600 dark:text-slate-400 bg-gray-100 dark:bg-[#10192D]'
             }`}
           >
             <PlusCircle className="w-3.5 h-3.5" />
@@ -913,7 +913,7 @@ export default function MerchantPortal({
             className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'FLASH_DEALS'
                 ? 'bg-orange-600 text-white shadow-xs'
-                : 'text-gray-600 dark:text-zinc-400 bg-gray-100 dark:bg-zinc-900'
+                : 'text-gray-600 dark:text-slate-400 bg-gray-100 dark:bg-[#10192D]'
             }`}
           >
             <Flame className="w-3.5 h-3.5 text-orange-500 fill-orange-500/30" />
@@ -925,7 +925,7 @@ export default function MerchantPortal({
             className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'STORE_PROFILE'
                 ? 'bg-black text-white dark:bg-white dark:text-zinc-900 shadow-xs'
-                : 'text-gray-600 dark:text-zinc-400 bg-gray-100 dark:bg-zinc-900'
+                : 'text-gray-600 dark:text-slate-400 bg-gray-100 dark:bg-[#10192D]'
             }`}
           >
             <MapPin className="w-3.5 h-3.5 text-[#0052FF]" />
@@ -937,7 +937,7 @@ export default function MerchantPortal({
             className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'WARRANTY'
                 ? 'bg-black text-white dark:bg-white dark:text-zinc-900 shadow-xs'
-                : 'text-gray-600 dark:text-zinc-400 bg-gray-100 dark:bg-zinc-900'
+                : 'text-gray-600 dark:text-slate-400 bg-gray-100 dark:bg-[#10192D]'
             }`}
           >
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
@@ -949,7 +949,7 @@ export default function MerchantPortal({
             className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'STOCK'
                 ? 'bg-black text-white dark:bg-white dark:text-zinc-900 shadow-xs'
-                : 'text-gray-600 dark:text-zinc-400 bg-gray-100 dark:bg-zinc-900'
+                : 'text-gray-600 dark:text-slate-400 bg-gray-100 dark:bg-[#10192D]'
             }`}
           >
             <ClipboardList className="w-3.5 h-3.5" />
@@ -966,7 +966,7 @@ export default function MerchantPortal({
             className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'FORECAST'
                 ? 'bg-black text-white dark:bg-white dark:text-zinc-900 shadow-xs'
-                : 'text-gray-600 dark:text-zinc-400 bg-gray-100 dark:bg-zinc-900'
+                : 'text-gray-600 dark:text-slate-400 bg-gray-100 dark:bg-[#10192D]'
             }`}
           >
             <TrendingUp className="w-3.5 h-3.5 text-indigo-500" />
@@ -978,7 +978,7 @@ export default function MerchantPortal({
             className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'PAYOUT'
                 ? 'bg-black text-white dark:bg-white dark:text-zinc-900 shadow-xs'
-                : 'text-gray-600 dark:text-zinc-400 bg-gray-100 dark:bg-zinc-900'
+                : 'text-gray-600 dark:text-slate-400 bg-gray-100 dark:bg-[#10192D]'
             }`}
           >
             <Wallet className="w-3.5 h-3.5" />
@@ -990,7 +990,7 @@ export default function MerchantPortal({
             className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'KYC'
                 ? 'bg-black text-white dark:bg-white dark:text-zinc-900 shadow-xs'
-                : 'text-gray-600 dark:text-zinc-400 bg-gray-100 dark:bg-zinc-900'
+                : 'text-gray-600 dark:text-slate-400 bg-gray-100 dark:bg-[#10192D]'
             }`}
           >
             <UserCheck className="w-3.5 h-3.5" />
@@ -1003,13 +1003,13 @@ export default function MerchantPortal({
       <main className="flex-1 flex flex-col min-w-0">
         
         {/* Top Header Workspace Controls */}
-        <header className="sticky top-0 z-30 h-14 lg:h-16 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md border-b border-slate-200 dark:border-zinc-800 dark:border-zinc-900 px-4 sm:px-8 flex items-center justify-between shrink-0 shadow-2xs">
+        <header className="sticky top-0 z-30 h-14 lg:h-16 bg-white/95 dark:bg-[#0B1222]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/90 dark:border-[#10192D] px-4 sm:px-8 flex items-center justify-between shrink-0 shadow-2xs">
           
           {/* Desktop Toggle Button & Breadcrumbs / Profile summary */}
           <div className="flex items-center gap-3 text-xs font-bold text-gray-500">
             <button
               onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
-              className="hidden lg:flex p-2 rounded-xl text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-zinc-900 transition-all cursor-pointer"
+              className="hidden lg:flex p-2 rounded-xl text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#10192D] transition-all cursor-pointer"
               title={isSidebarCollapsed ? (language === 'en' ? 'Expand Sidebar' : 'ምናሌ አብራ') : (language === 'en' ? 'Shrink Sidebar' : 'ምናሌ አጥብብ')}
             >
               {isSidebarCollapsed ? <PanelLeftOpen className="w-4.5 h-4.5 text-[#0052FF]" /> : <PanelLeftClose className="w-4.5 h-4.5" />}
@@ -1028,7 +1028,7 @@ export default function MerchantPortal({
             {/* Download summary button */}
             <button
               onClick={handleDownloadPDF}
-              className="px-4 py-2 border border-slate-200 dark:border-zinc-700 dark:border-zinc-800 hover:border-black dark:hover:border-white rounded-xl text-xs font-bold transition-all text-gray-800 dark:text-zinc-200 flex items-center gap-1.5 cursor-pointer bg-white dark:bg-zinc-900"
+              className="px-4 py-2 border border-slate-200 dark:border-slate-700/80 dark:border-slate-800/90 hover:border-black dark:hover:border-white rounded-xl text-xs font-bold transition-all text-gray-800 dark:text-slate-200 flex items-center gap-1.5 cursor-pointer bg-white dark:bg-[#10192D]"
             >
               <Download className="w-4 h-4" />
               <span className="hidden sm:inline">
@@ -1040,7 +1040,7 @@ export default function MerchantPortal({
             <div className="relative">
               <button
                 onClick={() => setIsNotificationOpen(!isNotificationOpen)}
-                className="p-2 border border-gray-200 dark:border-zinc-800 rounded-xl hover:bg-gray-50 dark:hover:bg-zinc-900 text-gray-600 dark:text-zinc-350 cursor-pointer relative"
+                className="p-2 border border-gray-200 dark:border-slate-800/90 rounded-xl hover:bg-gray-50 dark:hover:bg-[#10192D] text-gray-600 dark:text-zinc-350 cursor-pointer relative"
               >
                 <Bell className="w-4.5 h-4.5" />
                 {activeAlertsCount > 0 && (
@@ -1063,9 +1063,9 @@ export default function MerchantPortal({
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 10, scale: 0.95 }}
                       transition={{ duration: 0.15 }}
-                      className="absolute right-0 mt-2 w-80 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-xl z-50 overflow-hidden text-xs"
+                      className="absolute right-0 mt-2 w-80 bg-white dark:bg-[#0B1222] border border-slate-200 dark:border-slate-800/90 rounded-2xl shadow-xl z-50 overflow-hidden text-xs"
                     >
-                      <div className="p-4 border-b border-gray-100 dark:border-zinc-900 flex justify-between items-center gap-2">
+                      <div className="p-4 border-b border-gray-100 dark:border-[#10192D] flex justify-between items-center gap-2">
                         <h4 className="font-extrabold text-gray-900 dark:text-white uppercase tracking-wider text-[10px] shrink-0">
                           {language === 'en' ? 'SLA Alert Center' : 'የማስጠንቀቂያዎች ማዕከል'} ({activeAlertsCount})
                         </h4>
@@ -1092,7 +1092,7 @@ export default function MerchantPortal({
                           )}
                           <button 
                             onClick={() => setIsNotificationOpen(false)}
-                            className="p-1 hover:bg-gray-50 dark:hover:bg-zinc-900 rounded-lg text-gray-400"
+                            className="p-1 hover:bg-gray-50 dark:hover:bg-[#10192D] rounded-lg text-gray-400"
                           >
                             ✕
                           </button>
@@ -1101,19 +1101,19 @@ export default function MerchantPortal({
 
                       <div className="max-h-64 overflow-y-auto divide-y divide-gray-100 dark:divide-zinc-900">
                         {activeAlerts.filter(a => !a.dismissed).map(alert => (
-                          <div key={alert.id} className="p-3.5 space-y-1.5 hover:bg-gray-50/50 dark:hover:bg-zinc-900/40 transition-colors">
+                          <div key={alert.id} className="p-3.5 space-y-1.5 hover:bg-gray-50/50 dark:hover:bg-[#10192D]/40 transition-colors">
                             <div className="flex justify-between items-start">
                               <span className="font-mono text-[11px] font-bold text-red-600 bg-red-50 dark:bg-red-950/20 px-1.5 py-0.5 rounded">
                                 {alert.sku}
                               </span>
                               <span className="text-[11px] text-gray-400 font-bold">{alert.timestamp}</span>
                             </div>
-                            <p className="font-bold text-gray-800 dark:text-zinc-200 leading-normal">
+                            <p className="font-bold text-gray-800 dark:text-slate-200 leading-normal">
                               {language === 'en' 
                                 ? `Stock depleted to ${alert.onHand} units (Threshold: ${alert.threshold}).`
                                 : `የክምችት መጠን ወደ ${alert.onHand} ዝቅ ብሏል (ገደብ፡ ${alert.threshold})።`}
                             </p>
-                            <p className="text-[10px] text-gray-400 dark:text-zinc-500 font-semibold">{alert.productName}</p>
+                            <p className="text-[10px] text-gray-400 dark:text-slate-500 font-semibold">{alert.productName}</p>
                             
                             <div className="flex items-center justify-between pt-1 gap-2">
                               <button
@@ -1159,7 +1159,7 @@ export default function MerchantPortal({
                         {activeAlertsCount === 0 && (
                           <div className="p-8 text-center text-gray-400 space-y-1.5">
                             <div className="w-8 h-8 bg-emerald-50 dark:bg-emerald-950/20 rounded-full flex items-center justify-center text-emerald-600 mx-auto font-bold">✓</div>
-                            <p className="font-bold text-gray-800 dark:text-zinc-200">
+                            <p className="font-bold text-gray-800 dark:text-slate-200">
                               {language === 'en' ? 'Warehouse SLA optimal' : 'ሁሉም እቃዎች ተስማሚ መጠን አላቸው'}
                             </p>
                             <p className="text-[10px] text-gray-400">No low stock items detected.</p>

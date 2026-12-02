@@ -277,17 +277,17 @@ export const MerchantPortalPage: React.FC = () => {
   if (!isAuthenticated) {
     return (
       <div className="max-w-md mx-auto my-12 px-4 sm:px-0">
-        <div className="p-7 sm:p-8 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl shadow-xl space-y-6">
+        <div className="p-7 sm:p-8 bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl shadow-xl space-y-6">
           <div className="text-center space-y-2">
             <div className="w-14 h-14 bg-[#0052FF] text-white rounded-2xl flex items-center justify-center mx-auto shadow-md">
               <Store className="w-7 h-7" />
             </div>
-            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-zinc-100">
+            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
               {tabMode === 'LOGIN'
                 ? (language === 'en' ? 'Merchant Portal Sign In' : 'የነጋዴ መለያ መግቢያ')
                 : (language === 'en' ? 'Register New Merchant Store' : 'የአዲስ ነጋዴ ሱቅ ምዝገባ')}
             </h1>
-            <p className="text-xs text-slate-500 dark:text-zinc-400">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               {language === 'en'
                 ? 'Manage stock catalogs, Addis express courier dispatch, and Telebirr/CBE settlements.'
                 : 'የካታሎግ ክምችት፣ የፈጣን ማድረሻ ትዕዛዞች እና የባንክ ክፍያዎችን ያስተዳድሩ።'}
@@ -295,12 +295,12 @@ export const MerchantPortalPage: React.FC = () => {
           </div>
 
           {/* Mode Toggle (Login vs Register) */}
-          <div className="grid grid-cols-2 gap-1 p-1 bg-slate-100 dark:bg-zinc-800 rounded-2xl">
+          <div className="grid grid-cols-2 gap-1 p-1 bg-slate-100 dark:bg-[#16223A] rounded-2xl">
             <button
               type="button"
               onClick={() => { setTabMode('LOGIN'); setAuthError(''); }}
               className={`py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${
-                tabMode === 'LOGIN' ? 'bg-white dark:bg-zinc-900 text-[#0052FF] shadow-xs' : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+                tabMode === 'LOGIN' ? 'bg-white dark:bg-[#10192D] text-[#0052FF] shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               {language === 'en' ? 'Store Login' : 'መግቢያ'}
@@ -309,7 +309,7 @@ export const MerchantPortalPage: React.FC = () => {
               type="button"
               onClick={() => { setTabMode('REGISTER'); setAuthError(''); }}
               className={`py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${
-                tabMode === 'REGISTER' ? 'bg-[#0052FF] text-white shadow-xs' : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+                tabMode === 'REGISTER' ? 'bg-[#0052FF] text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               {language === 'en' ? 'Register Store +' : 'አዲስ ይመዝገቡ +'}
@@ -349,7 +349,7 @@ export const MerchantPortalPage: React.FC = () => {
               {authMethod === 'PASSWORD' ? (
                 <form onSubmit={handleLogin} className="space-y-3.5">
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-1">
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
                       {language === 'en' ? 'Store Email or Store Name' : 'የሱቅ ኢሜይል ወይም ስም'}
                     </label>
                     <input
@@ -357,12 +357,12 @@ export const MerchantPortalPage: React.FC = () => {
                       placeholder="abebe.gadgets@yahoo.com"
                       value={identifier}
                       onChange={(e) => setIdentifier(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-semibold text-slate-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800/90 bg-white dark:bg-[#0B1222] text-xs font-semibold text-slate-900 dark:text-slate-100 outline-none focus:border-[#0052FF]"
                       required
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-1">
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
                       {language === 'en' ? 'Password' : 'የይለፍ ቃል'}
                     </label>
                     <input
@@ -370,7 +370,7 @@ export const MerchantPortalPage: React.FC = () => {
                       placeholder="••••••••"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-mono text-slate-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800/90 bg-white dark:bg-[#0B1222] text-xs font-mono text-slate-900 dark:text-slate-100 outline-none focus:border-[#0052FF]"
                       required
                     />
                   </div>
@@ -388,8 +388,8 @@ export const MerchantPortalPage: React.FC = () => {
 
                   {/* Demo Credentials Helper */}
                   {import.meta.env.DEV && (
-                    <div className="pt-2 text-[11px] text-slate-500 dark:text-zinc-400 bg-slate-50 dark:bg-zinc-950/60 p-3 rounded-xl border border-slate-100 dark:border-zinc-800 space-y-1">
-                      <p className="font-bold text-slate-700 dark:text-zinc-300">
+                    <div className="pt-2 text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-[#0B1222]/60 p-3 rounded-xl border border-slate-100 dark:border-slate-800/90 space-y-1">
+                      <p className="font-bold text-slate-700 dark:text-slate-300">
                         {language === 'en' ? 'Demo Store Credentials:' : 'የሙከራ ሱቅ መለያዎች:'}
                       </p>
                       <p className="font-mono text-[10px]">Email: <span className="text-[#0052FF]">abebe.gadgets@yahoo.com</span></p>
@@ -408,7 +408,7 @@ export const MerchantPortalPage: React.FC = () => {
           ) : (
             <form onSubmit={handleRegister} className="space-y-3">
               <div>
-                <label className="block text-[10px] font-bold uppercase text-slate-500 dark:text-zinc-400 mb-1">
+                <label className="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">
                   {language === 'en' ? 'Store Name *' : 'የሱቅ ስም *'}
                 </label>
                 <input
@@ -416,13 +416,13 @@ export const MerchantPortalPage: React.FC = () => {
                   value={regStoreName}
                   onChange={(e) => setRegStoreName(e.target.value)}
                   placeholder="e.g. Bole Premium Tech"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-semibold text-slate-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800/90 bg-white dark:bg-[#0B1222] text-xs font-semibold text-slate-900 dark:text-slate-100 outline-none focus:border-[#0052FF]"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-slate-500 dark:text-zinc-400 mb-1">
+                <label className="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">
                   {language === 'en' ? 'Owner / Manager Full Name' : 'የባለቤት ወይም ሥራ አስኪያጅ ሙሉ ስም'}
                 </label>
                 <input
@@ -430,12 +430,12 @@ export const MerchantPortalPage: React.FC = () => {
                   value={regOwnerName}
                   onChange={(e) => setRegOwnerName(e.target.value)}
                   placeholder="e.g. Dawit Bekele"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-semibold text-slate-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800/90 bg-white dark:bg-[#0B1222] text-xs font-semibold text-slate-900 dark:text-slate-100 outline-none focus:border-[#0052FF]"
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-slate-500 dark:text-zinc-400 mb-1">
+                <label className="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">
                   {language === 'en' ? 'Store Email *' : 'የሱቅ ኢሜይል *'}
                 </label>
                 <input
@@ -443,13 +443,13 @@ export const MerchantPortalPage: React.FC = () => {
                   value={regEmail}
                   onChange={(e) => setRegEmail(e.target.value)}
                   placeholder="owner@store.com"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-semibold text-slate-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800/90 bg-white dark:bg-[#0B1222] text-xs font-semibold text-slate-900 dark:text-slate-100 outline-none focus:border-[#0052FF]"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-slate-500 dark:text-zinc-400 mb-1">
+                <label className="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">
                   {language === 'en' ? 'Phone Number' : 'ስልክ ቁጥር'}
                 </label>
                 <input
@@ -457,12 +457,12 @@ export const MerchantPortalPage: React.FC = () => {
                   value={regPhone}
                   onChange={(e) => setRegPhone(e.target.value)}
                   placeholder="+251 91 122 3344"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-semibold text-slate-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800/90 bg-white dark:bg-[#0B1222] text-xs font-semibold text-slate-900 dark:text-slate-100 outline-none focus:border-[#0052FF]"
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-slate-500 dark:text-zinc-400 mb-1">
+                <label className="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">
                   {language === 'en' ? 'Create Password *' : 'የይለፍ ቃል ይፍጠሩ *'}
                 </label>
                 <input
@@ -470,7 +470,7 @@ export const MerchantPortalPage: React.FC = () => {
                   value={regPassword}
                   onChange={(e) => setRegPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-mono text-slate-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800/90 bg-white dark:bg-[#0B1222] text-xs font-mono text-slate-900 dark:text-slate-100 outline-none focus:border-[#0052FF]"
                   required
                 />
               </div>

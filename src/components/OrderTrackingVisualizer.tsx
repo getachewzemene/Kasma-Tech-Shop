@@ -1,4 +1,4 @@
-﻿import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { 
   Package, 
   CheckCircle2, 
@@ -256,13 +256,13 @@ export function OrderTrackingVisualizer({
   const currentStageTheme = STAGE_COLOR_THEMES[Math.max(0, currentStageIndex)] || STAGE_COLOR_THEMES[0];
 
   return (
-    <div className={`bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-3xl p-5 md:p-7 space-y-6 shadow-sm relative overflow-hidden ${className}`}>
+    <div className={`bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-800/90 rounded-3xl p-5 md:p-7 space-y-6 shadow-sm relative overflow-hidden ${className}`}>
       
       {/* Background Decorative Ambient Glow */}
       <div className="absolute top-0 right-0 -mt-10 -mr-10 w-48 h-48 bg-blue-500/10 dark:bg-blue-500/15 rounded-full blur-3xl pointer-events-none" />
 
       {/* Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gray-100 dark:border-zinc-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gray-100 dark:border-slate-800/90">
         <div>
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[#0052FF] animate-ping" />
@@ -273,7 +273,7 @@ export function OrderTrackingVisualizer({
               {order ? order.id : 'KS-3829'}
             </span>
           </div>
-          <p className="text-xs text-gray-500 dark:text-zinc-400 font-medium mt-1">
+          <p className="text-xs text-gray-500 dark:text-slate-400 font-medium mt-1">
             {language === 'en'
               ? 'Click any step below to inspect stage telemetry & progress'
               : 'የትዕዛዝዎን ዝርዝር ሂደት ለማየት ከታች ያሉትን ደረጃዎች ይጫኑ'}
@@ -298,7 +298,7 @@ export function OrderTrackingVisualizer({
         
         {/* Progress percent counter label */}
         <div className="flex justify-between items-center text-xs">
-          <span className="text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-zinc-400 flex items-center gap-1.5">
+          <span className="text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-slate-400 flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-amber-500" />
             {language === 'en' ? 'Fulfillment Progress Rate' : 'የትዕዛዝ ማጠናቀቂያ መጠን'}
           </span>
@@ -311,7 +311,7 @@ export function OrderTrackingVisualizer({
         <div className="relative pt-3 pb-2 overflow-x-auto custom-scrollbar-x pb-4">
           
           {/* Track Background Line - Aligned perfectly with 48px circle centers (24px top) */}
-          <div className="absolute top-6 left-8 right-8 h-2 bg-gray-200 dark:bg-zinc-800 rounded-full" />
+          <div className="absolute top-6 left-8 right-8 h-2 bg-gray-200 dark:bg-[#16223A] rounded-full" />
 
           {/* Active Progress Line Fill with Distinct Multi-Color Gradient */}
           <div 
@@ -342,7 +342,7 @@ export function OrderTrackingVisualizer({
                       ? `${stgTheme.nodeActive}`
                       : isCompleted
                       ? `${stgTheme.nodeCompleted} shadow-md`
-                      : 'bg-white dark:bg-zinc-850 border-gray-300 dark:border-zinc-700 text-gray-400 dark:text-zinc-500 hover:border-gray-400'
+                      : 'bg-white dark:bg-[#142038] border-gray-300 dark:border-slate-700/80 text-gray-400 dark:text-slate-500 hover:border-gray-400'
                   }`}>
                     {isSelected && (
                       <span className="absolute -top-2 -right-1 bg-[#0052FF] text-white text-[11px] font-extrabold px-1.5 py-0.2 rounded-full shadow-md animate-bounce">
@@ -359,7 +359,7 @@ export function OrderTrackingVisualizer({
                   {/* Stage Label & Number */}
                   <div className="mt-3 text-center space-y-0.5">
                     <span className={`text-[11px] font-mono uppercase tracking-widest block ${
-                      isSelected || isCurrent ? stgTheme.stepText : 'text-gray-400 dark:text-zinc-500 font-bold'
+                      isSelected || isCurrent ? stgTheme.stepText : 'text-gray-400 dark:text-slate-500 font-bold'
                     }`}>
                       {isSelected ? '★ SELECTED' : `Step 0${stg.stepNumber}`}
                     </span>
@@ -367,8 +367,8 @@ export function OrderTrackingVisualizer({
                       isSelected || isCurrent 
                         ? 'font-black text-gray-950 dark:text-white' 
                         : isCompleted
-                        ? 'font-bold text-gray-700 dark:text-zinc-300'
-                        : 'font-medium text-gray-400 dark:text-zinc-500'
+                        ? 'font-bold text-gray-700 dark:text-slate-300'
+                        : 'font-medium text-gray-400 dark:text-slate-500'
                     }`}>
                       {language === 'en' ? stg.titleEn : stg.titleAm}
                     </h5>
@@ -380,8 +380,8 @@ export function OrderTrackingVisualizer({
         </div>
 
         {/* Interactive Controls / Simulation Bar */}
-        <div className="bg-gray-100/80 dark:bg-zinc-850/80 p-3.5 rounded-2xl border border-gray-200 dark:border-zinc-750 flex flex-wrap items-center justify-between gap-2.5 text-xs">
-          <span className="text-[10px] font-black uppercase tracking-wider text-gray-600 dark:text-zinc-300 flex items-center gap-1.5">
+        <div className="bg-gray-100/80 dark:bg-[#142038]/80 p-3.5 rounded-2xl border border-gray-200 dark:border-zinc-750 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+          <span className="text-[10px] font-black uppercase tracking-wider text-gray-600 dark:text-slate-300 flex items-center gap-1.5">
             <Info className="w-4 h-4 text-[#0052FF]" />
             {language === 'en' ? 'Quick Stage Switcher:' : 'ደረጃውን በሙከራ ይቀይሩ:'}
           </span>
@@ -394,7 +394,7 @@ export function OrderTrackingVisualizer({
                 className={`px-3 py-1.5 rounded-xl text-[10px] font-extrabold uppercase tracking-wider transition-all cursor-pointer border ${
                   stages[currentStageIndex]?.key === stg.key
                     ? STAGE_COLOR_THEMES[stgIdx].simBtnActive
-                    : 'bg-white dark:bg-zinc-900 text-gray-800 dark:text-zinc-200 border-slate-200 dark:border-zinc-700 dark:border-zinc-700 hover:bg-gray-100 dark:hover:bg-zinc-800'
+                    : 'bg-white dark:bg-[#10192D] text-gray-800 dark:text-slate-200 border-slate-200 dark:border-slate-700/80 dark:border-slate-700/80 hover:bg-gray-100 dark:hover:bg-[#16223A]'
                 }`}
               >
                 {stg.stepNumber}. {language === 'en' ? stg.titleEn : stg.titleAm}
@@ -418,7 +418,7 @@ export function OrderTrackingVisualizer({
               <span>{language === 'en' ? 'SELECTED STAGE INSPECTION' : 'የተመረጠው ደረጃ ዝርዝር'}</span>
             </span>
 
-            <span className="text-[11px] font-mono font-bold text-gray-700 dark:text-zinc-300">
+            <span className="text-[11px] font-mono font-bold text-gray-700 dark:text-slate-300">
               Stage 0{selectedStage.stepNumber} of 04
             </span>
           </div>
@@ -438,11 +438,11 @@ export function OrderTrackingVisualizer({
               </div>
             </div>
 
-            <div className="text-right bg-white/80 dark:bg-zinc-850 px-3 py-1.5 rounded-xl border border-black/5 dark:border-white/10">
-              <span className="text-[11px] text-gray-500 dark:text-zinc-400 uppercase font-black block">
+            <div className="text-right bg-white/80 dark:bg-[#142038] px-3 py-1.5 rounded-xl border border-black/5 dark:border-white/10">
+              <span className="text-[11px] text-gray-500 dark:text-slate-400 uppercase font-black block">
                 {language === 'en' ? 'Timestamp' : 'ሰዓት'}
               </span>
-              <span className="font-mono text-xs font-black text-gray-900 dark:text-zinc-100 flex items-center gap-1">
+              <span className="font-mono text-xs font-black text-gray-900 dark:text-slate-100 flex items-center gap-1">
                 <Clock className={`w-3.5 h-3.5 ${activeStageTheme.stepText}`} />
                 {language === 'en' ? selectedStage.timeEn : selectedStage.timeAm}
               </span>
@@ -453,22 +453,22 @@ export function OrderTrackingVisualizer({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-black/10 dark:border-white/10 text-xs">
             
             <div className="space-y-1.5">
-              <span className="text-[10px] font-black uppercase tracking-wider text-gray-600 dark:text-zinc-300 flex items-center gap-1">
+              <span className="text-[10px] font-black uppercase tracking-wider text-gray-600 dark:text-slate-300 flex items-center gap-1">
                 <MapPin className="w-3.5 h-3.5 text-rose-500" />
                 {language === 'en' ? 'Hub / Checkpoint Location' : 'የአሁኑ መገኛ ቦታ'}
               </span>
-              <p className="font-bold text-gray-900 dark:text-zinc-100 bg-white/90 dark:bg-zinc-850 p-3 rounded-xl border border-black/10 dark:border-white/10 shadow-2xs">
+              <p className="font-bold text-gray-900 dark:text-slate-100 bg-white/90 dark:bg-[#142038] p-3 rounded-xl border border-black/10 dark:border-white/10 shadow-2xs">
                 {language === 'en' ? selectedStage.locationEn : selectedStage.locationAm}
               </p>
             </div>
 
             <div className="space-y-1.5">
-              <span className="text-[10px] font-black uppercase tracking-wider text-gray-600 dark:text-zinc-300">
+              <span className="text-[10px] font-black uppercase tracking-wider text-gray-600 dark:text-slate-300">
                 {language === 'en' ? 'Automated Log Checkpoints' : 'የተመዘገቡ ሂደት መረጃዎች'}
               </span>
-              <ul className="space-y-1.5 bg-white/90 dark:bg-zinc-850 p-3 rounded-xl border border-black/10 dark:border-white/10 shadow-2xs">
+              <ul className="space-y-1.5 bg-white/90 dark:bg-[#142038] p-3 rounded-xl border border-black/10 dark:border-white/10 shadow-2xs">
                 {(language === 'en' ? selectedStage.detailsEn : selectedStage.detailsAm).map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2 text-[11px] text-gray-800 dark:text-zinc-200">
+                  <li key={idx} className="flex items-start gap-2 text-[11px] text-gray-800 dark:text-slate-200">
                     <span className={`font-black ${activeStageTheme.stepText}`}>✓</span>
                     <span>{item}</span>
                   </li>
@@ -483,37 +483,37 @@ export function OrderTrackingVisualizer({
 
       {/* Order Item List Summary if order provided and requested */}
       {order && showItemsSummary && (
-        <div className="pt-3 border-t border-gray-200 dark:border-zinc-800 space-y-3">
+        <div className="pt-3 border-t border-gray-200 dark:border-slate-800/90 space-y-3">
           <div className="flex justify-between items-center">
-            <span className="text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-zinc-400">
+            <span className="text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-slate-400">
               {language === 'en' ? 'Package Contents & Destination' : 'የእቃው ዝርዝር እና መድረሻ'}
             </span>
-            <span className="font-mono font-black text-xs text-gray-900 dark:text-zinc-100 bg-gray-100 dark:bg-zinc-800 px-2.5 py-1 rounded-lg">
+            <span className="font-mono font-black text-xs text-gray-900 dark:text-slate-100 bg-gray-100 dark:bg-[#16223A] px-2.5 py-1 rounded-lg">
               Total: {order.total.toLocaleString()} ETB
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div className="bg-gray-50 dark:bg-zinc-850 p-3.5 rounded-2xl border border-gray-200 dark:border-zinc-800 space-y-1 text-xs">
-              <span className="text-[11px] font-black uppercase tracking-wider text-gray-500 dark:text-zinc-400 block">
+            <div className="bg-gray-50 dark:bg-[#142038] p-3.5 rounded-2xl border border-gray-200 dark:border-slate-800/90 space-y-1 text-xs">
+              <span className="text-[11px] font-black uppercase tracking-wider text-gray-500 dark:text-slate-400 block">
                 {language === 'en' ? 'Recipient Details' : 'የተቀባይ መረጃ'}
               </span>
-              <p className="font-bold text-gray-900 dark:text-zinc-100">{order.customerName}</p>
-              <p className="font-mono text-gray-500 dark:text-zinc-400 text-[11px]">{order.customerPhone}</p>
-              <p className="text-gray-700 dark:text-zinc-300 text-[11px] truncate">{order.shippingAddress}</p>
+              <p className="font-bold text-gray-900 dark:text-slate-100">{order.customerName}</p>
+              <p className="font-mono text-gray-500 dark:text-slate-400 text-[11px]">{order.customerPhone}</p>
+              <p className="text-gray-700 dark:text-slate-300 text-[11px] truncate">{order.shippingAddress}</p>
             </div>
 
-            <div className="bg-gray-50 dark:bg-zinc-850 p-3.5 rounded-2xl border border-gray-200 dark:border-zinc-800 space-y-1 text-xs">
-              <span className="text-[11px] font-black uppercase tracking-wider text-gray-500 dark:text-zinc-400 block">
+            <div className="bg-gray-50 dark:bg-[#142038] p-3.5 rounded-2xl border border-gray-200 dark:border-slate-800/90 space-y-1 text-xs">
+              <span className="text-[11px] font-black uppercase tracking-wider text-gray-500 dark:text-slate-400 block">
                 {language === 'en' ? 'Items in Shipment' : 'በትዕዛዙ ውስጥ የሚገኙ እቃዎች'}
               </span>
               <div className="space-y-1 max-h-24 overflow-y-auto custom-scrollbar pr-1">
                 {order.items.map((it, idx) => (
-                  <div key={idx} className="flex justify-between text-[11px] py-0.5 border-b border-gray-100 dark:border-zinc-800 last:border-0">
-                    <span className="truncate text-gray-800 dark:text-zinc-200 font-medium">
+                  <div key={idx} className="flex justify-between text-[11px] py-0.5 border-b border-gray-100 dark:border-slate-800/90 last:border-0">
+                    <span className="truncate text-gray-800 dark:text-slate-200 font-medium">
                       {it.quantity}x {it.product.nameEn}
                     </span>
-                    <span className="font-mono text-gray-600 dark:text-zinc-400 shrink-0 font-bold ml-2">
+                    <span className="font-mono text-gray-600 dark:text-slate-400 shrink-0 font-bold ml-2">
                       {(it.price * it.quantity).toLocaleString()} ETB
                     </span>
                   </div>

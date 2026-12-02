@@ -110,7 +110,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
       <div className="flex justify-between items-center pb-1">
         <div className="flex items-center gap-2.5">
           <span className="w-2 h-5 lg:w-2.5 lg:h-6 bg-[#0052FF] rounded-full" />
-          <h3 className="text-sm sm:text-base lg:text-lg font-black text-gray-900 dark:text-zinc-100 font-sans">
+          <h3 className="text-sm sm:text-base lg:text-lg font-black text-gray-900 dark:text-slate-100 font-sans">
             {language === 'en' ? 'Explore' : 'ምድቦች'}
           </h3>
         </div>
@@ -131,7 +131,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
           {/* Left: Breadcrumb (hidden on mobile), Category Title & Product Count */}
           <div className="space-y-0.5 sm:space-y-1 min-w-0">
-            <nav className="hidden sm:flex items-center gap-1.5 text-xs font-bold text-gray-400 dark:text-zinc-500">
+            <nav className="hidden sm:flex items-center gap-1.5 text-xs font-bold text-gray-400 dark:text-slate-500">
               <button
                 type="button"
                 onClick={() => setSelectedCategory('all')}
@@ -276,7 +276,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
         {/* Active Refinements Badges */}
         {(selectedCategory !== 'all' || searchQuery.trim() !== '' || minPriceInput !== '' || maxPriceInput !== '' || selectedBrands.length > 0 || availabilityFilter !== 'ALL' || selectedRatingFilter > 0) && (
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-2 sm:pt-3 border-t border-slate-150 dark:border-slate-800/80">
-            <span className="text-[11px] sm:text-xs font-semibold text-gray-400 dark:text-zinc-500">
+            <span className="text-[11px] sm:text-xs font-semibold text-gray-400 dark:text-slate-500">
               {language === 'en' ? 'Active:' : 'የተመረጡ፡'}
             </span>
 
@@ -474,7 +474,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                 {/* 2. PRICE SECTION */}
                 <div className="space-y-3 pt-5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs sm:text-sm font-bold text-gray-900 dark:text-zinc-100">
+                    <span className="text-xs sm:text-sm font-bold text-gray-900 dark:text-slate-100">
                       {language === 'en' ? 'Price Range' : 'የዋጋ ክልል'}
                     </span>
                     {(minPriceInput !== '' || maxPriceInput !== '') && (
@@ -506,7 +506,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
 
                 {/* 3. RATING SECTION */}
                 <div className="space-y-3 pt-5">
-                  <span className="text-xs sm:text-sm font-bold text-gray-900 dark:text-zinc-100">
+                  <span className="text-xs sm:text-sm font-bold text-gray-900 dark:text-slate-100">
                     {language === 'en' ? 'Rating' : 'ደረጃ'}
                   </span>
 
@@ -541,7 +541,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
 
                 {/* 4. AVAILABILITY SECTION */}
                 <div className="space-y-3 pt-5">
-                  <span className="text-xs sm:text-sm font-bold text-gray-900 dark:text-zinc-100">
+                  <span className="text-xs sm:text-sm font-bold text-gray-900 dark:text-slate-100">
                     {language === 'en' ? 'Availability' : 'አቅርቦት'}
                   </span>
 
@@ -661,7 +661,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
             {visibleProductCount < sortedAndFilteredProducts.length && (
               <div ref={scrollSentinelRef} className="w-full py-6 flex justify-center items-center">
                 {isLoadingMore && (
-                  <div className="flex items-center gap-2 text-xs font-bold text-gray-500 dark:text-zinc-400">
+                  <div className="flex items-center gap-2 text-xs font-bold text-gray-500 dark:text-slate-400">
                     <RefreshCw className="w-4 h-4 animate-spin text-[#0052FF]" />
                     <span>{language === 'en' ? 'Loading more products...' : 'ተጨማሪ ምርቶችን በመጫን ላይ...'}</span>
                   </div>

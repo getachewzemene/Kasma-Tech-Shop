@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Product } from '../../types';
 import { useShop } from '../../context/ShopContext';
 import { 
@@ -57,7 +57,7 @@ export const SideBySideSpecComparisonSection: React.FC<SideBySideSpecComparisonS
   const priceDiff = currentProduct.price - rivalProduct.price;
 
   return (
-    <div className="rounded-3xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 shadow-sm overflow-hidden p-6 sm:p-8 space-y-6">
+    <div className="rounded-3xl border border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D]/90 shadow-sm overflow-hidden p-6 sm:p-8 space-y-6">
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
@@ -70,7 +70,7 @@ export const SideBySideSpecComparisonSection: React.FC<SideBySideSpecComparisonS
               ? '⚖️ Side-by-Side Tech Specs Comparison Tool' 
               : '⚖️ ጎን ለጎን የቴክኖሎጂ ዝርዝር መግለጫ ማነጻጸሪያ'}
           </h3>
-          <p className="text-xs text-gray-500 dark:text-zinc-400">
+          <p className="text-xs text-gray-500 dark:text-slate-400">
             {language === 'en'
               ? 'Compare key hardware specs (RAM, CPU, GPU, Battery, Price) against alternative options.'
               : 'ዋና ዋና የሃርድዌር ዝርዝሮችን (RAM፣ CPU፣ GPU፣ ባትሪ እና ዋጋ) ከተፎካካሪ እቃዎች ጋር ያነጻጽሩ።'}
@@ -89,7 +89,7 @@ export const SideBySideSpecComparisonSection: React.FC<SideBySideSpecComparisonS
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
                 candidate.id === rivalProduct.id
                   ? 'bg-[#0052FF] text-white border-blue-600 shadow-sm'
-                  : 'bg-gray-50 dark:bg-zinc-800 border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-zinc-300 hover:bg-gray-100'
+                  : 'bg-gray-50 dark:bg-[#16223A] border-gray-200 dark:border-slate-700/80 text-gray-700 dark:text-slate-300 hover:bg-gray-100'
               }`}
             >
               {candidate.brand} {candidate.nameEn.split('-')[0].trim()}
@@ -103,7 +103,7 @@ export const SideBySideSpecComparisonSection: React.FC<SideBySideSpecComparisonS
         {/* Current Device Column */}
         <div className="p-5 rounded-2xl bg-blue-50/40 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-900/40 space-y-4">
           <div className="flex items-center gap-3">
-            <div className="w-14 h-14 rounded-xl overflow-hidden bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 shrink-0">
+            <div className="w-14 h-14 rounded-xl overflow-hidden bg-white dark:bg-[#16223A] border border-gray-200 dark:border-slate-700/80 shrink-0">
               <img 
                 src={currentProduct.image} 
                 alt={currentProduct.nameEn} 
@@ -156,9 +156,9 @@ export const SideBySideSpecComparisonSection: React.FC<SideBySideSpecComparisonS
         </div>
 
         {/* Rival Device Column */}
-        <div className="p-5 rounded-2xl bg-gray-50/70 dark:bg-zinc-800/40 border border-gray-200 dark:border-zinc-750 space-y-4">
+        <div className="p-5 rounded-2xl bg-gray-50/70 dark:bg-[#16223A]/40 border border-gray-200 dark:border-zinc-750 space-y-4">
           <div className="flex items-center gap-3">
-            <div className="w-14 h-14 rounded-xl overflow-hidden bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 shrink-0">
+            <div className="w-14 h-14 rounded-xl overflow-hidden bg-white dark:bg-[#16223A] border border-gray-200 dark:border-slate-700/80 shrink-0">
               <img 
                 src={rivalProduct.image} 
                 alt={rivalProduct.nameEn} 
@@ -178,7 +178,7 @@ export const SideBySideSpecComparisonSection: React.FC<SideBySideSpecComparisonS
             </div>
           </div>
 
-          <div className="space-y-2 text-xs border-t border-gray-200 dark:border-zinc-700 pt-3">
+          <div className="space-y-2 text-xs border-t border-gray-200 dark:border-slate-700/80 pt-3">
             <div className="flex justify-between py-1">
               <span className="text-gray-500 flex items-center gap-1.5">
                 <HardDrive className="w-3.5 h-3.5 text-blue-600" /> RAM:
@@ -212,7 +212,7 @@ export const SideBySideSpecComparisonSection: React.FC<SideBySideSpecComparisonS
       </div>
 
       {/* Action Footer */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-slate-200 dark:border-zinc-800">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-slate-200 dark:border-slate-800/90">
         <div className="text-xs text-gray-500 flex items-center gap-1.5">
           <Sparkles className="w-4 h-4 text-amber-500" />
           <span>

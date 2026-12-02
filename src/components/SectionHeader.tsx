@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { ChevronRight } from 'lucide-react';
 
 export interface SectionHeaderProps {
@@ -82,7 +82,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
             {badge && <div className="shrink-0">{badge}</div>}
           </div>
           {displaySubtitle && (
-            <p className="text-xs sm:text-sm text-gray-500 dark:text-zinc-400 font-medium mt-0.5 sm:mt-1 line-clamp-1">
+            <p className="text-xs sm:text-sm text-gray-500 dark:text-slate-400 font-medium mt-0.5 sm:mt-1 line-clamp-1">
               {displaySubtitle}
             </p>
           )}

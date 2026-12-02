@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Smartphone, 
   Tablet, 
@@ -67,7 +67,7 @@ export const ResponsiveDeviceTester: React.FC = () => {
       {!isOpen ? (
         <button
           onClick={() => setIsOpen(true)}
-          className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-900/90 dark:bg-zinc-900/90 hover:bg-[#0052FF] text-white shadow-2xl border border-white/20 backdrop-blur-md text-xs font-bold transition-all transform hover:scale-105 active:scale-95 cursor-pointer"
+          className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-900/90 dark:bg-[#10192D]/90 hover:bg-[#0052FF] text-white shadow-2xl border border-white/20 backdrop-blur-md text-xs font-bold transition-all transform hover:scale-105 active:scale-95 cursor-pointer"
           title="Open Mobile Responsiveness Inspector"
         >
           {activeTier === 'small' && <Smartphone className="w-3.5 h-3.5 text-blue-400" />}

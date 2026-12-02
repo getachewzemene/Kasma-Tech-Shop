@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { Product, Variant, CartItem } from '../../types';
 import { Heart, ShoppingCart, X } from 'lucide-react';
 import { LazyImage } from '../LazyImage';
@@ -45,18 +45,18 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white dark:bg-zinc-900 w-full max-w-lg max-h-[90vh] sm:max-h-[85vh] rounded-3xl flex flex-col shadow-2xl relative animate-in zoom-in-95 duration-200 border border-slate-200 dark:border-zinc-800 text-gray-900 dark:text-zinc-100 overflow-hidden"
+        className="bg-white dark:bg-[#10192D] w-full max-w-lg max-h-[90vh] sm:max-h-[85vh] rounded-3xl flex flex-col shadow-2xl relative animate-in zoom-in-95 duration-200 border border-slate-200 dark:border-slate-800/90 text-gray-900 dark:text-slate-100 overflow-hidden"
       >
-        <div className="p-4 sm:p-5 bg-white dark:bg-zinc-900 text-black dark:text-white border-b border-gray-100 dark:border-zinc-800 flex justify-between items-center shrink-0">
+        <div className="p-4 sm:p-5 bg-white dark:bg-[#10192D] text-black dark:text-white border-b border-gray-100 dark:border-slate-800/90 flex justify-between items-center shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-500 flex items-center justify-center shrink-0 border border-rose-100 dark:border-rose-900/40">
               <Heart className="w-4.5 h-4.5 fill-current" />
             </div>
             <div>
-              <h3 className="font-bold text-sm text-gray-900 dark:text-zinc-100">
+              <h3 className="font-bold text-sm text-gray-900 dark:text-slate-100">
                 {language === 'en' ? 'My Wishlist' : 'የእኔ ምኞት ዝርዝር'}
               </h3>
-              <p className="text-[10px] text-gray-400 dark:text-zinc-500 font-medium">
+              <p className="text-[10px] text-gray-400 dark:text-slate-500 font-medium">
                 {favorites.length === 0
                   ? (language === 'en' ? '0 saved items' : '0 የተቀመጡ እቃዎች')
                   : (language === 'en' ? `${favorites.length} saved ${favorites.length === 1 ? 'item' : 'items'}` : `${favorites.length} የተቀመጡ እቃዎች`)}
@@ -65,7 +65,7 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-black dark:hover:text-white hover:bg-gray-100 dark:hover:bg-zinc-800 rounded-full p-1.5 w-8 h-8 flex items-center justify-center transition-all cursor-pointer font-bold text-sm"
+            className="text-gray-400 hover:text-black dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#16223A] rounded-full p-1.5 w-8 h-8 flex items-center justify-center transition-all cursor-pointer font-bold text-sm"
             title={language === 'en' ? 'Close' : 'ዝጋ'}
           >
             ✕
@@ -74,9 +74,9 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
 
         <div className="flex-grow overflow-y-auto overflow-x-hidden p-4 sm:p-5 space-y-3 sm:space-y-4">
           {favorites.length === 0 ? (
-            <div className="h-full flex flex-col justify-center items-center text-center text-gray-400 dark:text-zinc-500 py-10 sm:py-14">
+            <div className="h-full flex flex-col justify-center items-center text-center text-gray-400 dark:text-slate-500 py-10 sm:py-14">
               <Heart className="w-16 h-16 text-gray-200 dark:text-zinc-800 mb-2 stroke-1" />
-              <p className="font-bold text-sm text-gray-700 dark:text-zinc-300">
+              <p className="font-bold text-sm text-gray-700 dark:text-slate-300">
                 {language === 'en' ? 'Your wishlist is empty' : 'ምኞት ዝርዝርዎ ባዶ ነው'}
               </p>
               <p className="text-xs text-gray-400 mt-1 max-w-xs">
@@ -94,7 +94,7 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
                 return (
                   <div
                     key={product.id}
-                    className="bg-white dark:bg-zinc-850 p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-zinc-800 flex items-center gap-3 relative shadow-xs hover:border-slate-200 dark:border-zinc-700 dark:hover:border-zinc-700 transition-all"
+                    className="bg-white dark:bg-[#142038] p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800/90 flex items-center gap-3 relative shadow-xs hover:border-slate-200 dark:border-slate-700/80 dark:hover:border-slate-600 transition-all"
                   >
                     {/* Thumbnail image container strictly bounded to prevent flex blowout */}
                     <div
@@ -102,7 +102,7 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
                         onClose();
                         onOpenProduct(product);
                       }}
-                      className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden shrink-0 border border-slate-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-900 cursor-pointer hover:opacity-90 transition-opacity"
+                      className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden shrink-0 border border-slate-200 dark:border-slate-800/90 bg-gray-50 dark:bg-[#10192D] cursor-pointer hover:opacity-90 transition-opacity"
                       title={language === 'en' ? 'View details' : 'ዝርዝር ይመልከቱ'}
                     >
                       <LazyImage
@@ -117,7 +117,7 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
                     <div className="flex-1 min-w-0 pr-7 flex flex-col justify-between">
                       <div>
                         <div className="flex items-center gap-2 mb-1">
-                          <p className="text-[11px] sm:text-xs text-gray-500 dark:text-zinc-400 font-extrabold uppercase tracking-wider truncate">
+                          <p className="text-[11px] sm:text-xs text-gray-500 dark:text-slate-400 font-extrabold uppercase tracking-wider truncate">
                             {product.brand}
                           </p>
                           {isOutOfStock ? (
@@ -169,7 +169,7 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
                             }
                           }}
                           className={`py-1.5 px-3 rounded-xl text-[10px] sm:text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap shadow-xs active:scale-95 ${isOutOfStock
-                            ? 'bg-zinc-100 dark:bg-zinc-800 text-zinc-400 dark:text-zinc-600 border border-zinc-200 dark:border-zinc-750 cursor-not-allowed'
+                            ? 'bg-zinc-100 dark:bg-[#16223A] text-zinc-400 dark:text-slate-500 border border-zinc-200 dark:border-zinc-750 cursor-not-allowed'
                             : 'bg-[#0052FF] hover:bg-blue-600 text-white'
                             }`}
                         >
@@ -199,7 +199,7 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
         </div>
 
         {favorites.length > 0 && (
-          <div className="p-4 sm:p-5 bg-gray-50 dark:bg-zinc-950 border-t border-slate-200 dark:border-zinc-800 shrink-0">
+          <div className="p-4 sm:p-5 bg-gray-50 dark:bg-[#0B1222] border-t border-slate-200 dark:border-slate-800/90 shrink-0">
             <button
               type="button"
               onClick={() => {

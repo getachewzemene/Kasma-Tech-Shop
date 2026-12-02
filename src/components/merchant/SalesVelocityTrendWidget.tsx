@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Product, Merchant, Order, StockMovementLog } from '../../types';
 import {
   TrendingUp,
@@ -276,10 +276,10 @@ export default function SalesVelocityTrendWidget({
   };
 
   return (
-    <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 sm:p-7 space-y-6 shadow-sm transition-all">
+    <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl p-6 sm:p-7 space-y-6 shadow-sm transition-all">
       
       {/* Widget Header & Title Controls */}
-      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-gray-100 dark:border-zinc-800/80 pb-5">
+      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-gray-100 dark:border-slate-800/90/80 pb-5">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <div className="p-2 bg-[#0052FF]/10 text-[#0052FF] rounded-xl border border-[#0052FF]/20">
@@ -293,7 +293,7 @@ export default function SalesVelocityTrendWidget({
               </span>
             </h3>
           </div>
-          <p className="text-xs text-gray-500 dark:text-zinc-400">
+          <p className="text-xs text-gray-500 dark:text-slate-400">
             {language === 'en' 
               ? 'Real-time synchronized tracking of daily revenue generation, unit outflows, and inventory turnover velocity'
               : 'የቀን ገቢ፣ የተሸጡ እቃዎች ብዛት እና የክምችት ዝውውር ፍጥነት ቅጽበታዊ መከታተያ'}
@@ -304,12 +304,12 @@ export default function SalesVelocityTrendWidget({
         <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto justify-between lg:justify-end">
           
           {/* SKU Filter */}
-          <div className="flex items-center gap-1.5 bg-gray-50 dark:bg-zinc-800/80 px-3 py-1.5 rounded-xl border border-gray-200 dark:border-zinc-700 text-xs">
+          <div className="flex items-center gap-1.5 bg-gray-50 dark:bg-[#16223A]/80 px-3 py-1.5 rounded-xl border border-gray-200 dark:border-slate-700/80 text-xs">
             <Filter className="w-3.5 h-3.5 text-gray-400" />
             <select
               value={selectedSkuFilter}
               onChange={(e) => setSelectedSkuFilter(e.target.value)}
-              className="bg-transparent text-xs font-bold text-gray-800 dark:text-zinc-200 focus:outline-none cursor-pointer"
+              className="bg-transparent text-xs font-bold text-gray-800 dark:text-slate-200 focus:outline-none cursor-pointer"
             >
               <option value="ALL">{language === 'en' ? 'All Catalog SKUs' : 'ሁሉም SKUs'}</option>
               {merchantSkus.map(s => (
@@ -321,13 +321,13 @@ export default function SalesVelocityTrendWidget({
           </div>
 
           {/* Timeframe selector */}
-          <div className="flex bg-gray-100 dark:bg-zinc-800 p-1 rounded-xl border border-gray-200 dark:border-zinc-700 text-xs font-bold">
+          <div className="flex bg-gray-100 dark:bg-[#16223A] p-1 rounded-xl border border-gray-200 dark:border-slate-700/80 text-xs font-bold">
             <button
               onClick={() => setTimeframe(7)}
               className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
                 timeframe === 7
-                  ? 'bg-white dark:bg-zinc-900 text-[#0052FF] dark:text-white shadow-xs'
-                  : 'text-gray-500 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white'
+                  ? 'bg-white dark:bg-[#10192D] text-[#0052FF] dark:text-white shadow-xs'
+                  : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white'
               }`}
             >
               7D
@@ -336,8 +336,8 @@ export default function SalesVelocityTrendWidget({
               onClick={() => setTimeframe(14)}
               className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
                 timeframe === 14
-                  ? 'bg-white dark:bg-zinc-900 text-[#0052FF] dark:text-white shadow-xs'
-                  : 'text-gray-500 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white'
+                  ? 'bg-white dark:bg-[#10192D] text-[#0052FF] dark:text-white shadow-xs'
+                  : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white'
               }`}
             >
               14D
@@ -346,8 +346,8 @@ export default function SalesVelocityTrendWidget({
               onClick={() => setTimeframe(30)}
               className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
                 timeframe === 30
-                  ? 'bg-white dark:bg-zinc-900 text-[#0052FF] dark:text-white shadow-xs'
-                  : 'text-gray-500 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white'
+                  ? 'bg-white dark:bg-[#10192D] text-[#0052FF] dark:text-white shadow-xs'
+                  : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white'
               }`}
             >
               30D
@@ -357,7 +357,7 @@ export default function SalesVelocityTrendWidget({
           {/* Export CSV Button */}
           <button
             onClick={handleExportCSV}
-            className="p-2 bg-gray-50 hover:bg-gray-100 dark:bg-zinc-800 dark:hover:bg-zinc-750 text-gray-700 dark:text-zinc-300 rounded-xl border border-gray-200 dark:border-zinc-700 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
+            className="p-2 bg-gray-50 hover:bg-gray-100 dark:bg-[#16223A] dark:hover:bg-zinc-750 text-gray-700 dark:text-slate-300 rounded-xl border border-gray-200 dark:border-slate-700/80 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
             title="Export Velocity Report CSV"
           >
             <Download className="w-4 h-4 text-[#C5A059]" />
@@ -369,7 +369,7 @@ export default function SalesVelocityTrendWidget({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         
         {/* Total Sales Revenue */}
-        <div className="bg-gray-50/70 dark:bg-zinc-950/40 border border-slate-200 dark:border-zinc-800/80 p-4.5 rounded-2xl space-y-2">
+        <div className="bg-gray-50/70 dark:bg-[#0B1222]/40 border border-slate-200 dark:border-slate-800/90/80 p-4.5 rounded-2xl space-y-2">
           <div className="flex justify-between items-center text-gray-400">
             <span className="text-[10px] font-extrabold uppercase tracking-wider">
               {language === 'en' ? 'Period Sales Revenue' : 'የወቅቱ የሽያጭ ገቢ'}
@@ -383,12 +383,12 @@ export default function SalesVelocityTrendWidget({
           </p>
           <p className="text-[10px] text-gray-400 font-medium">
             {language === 'en' ? 'Daily Avg: ' : 'የእለት አማካይ፡ '}
-            <strong className="text-gray-700 dark:text-zinc-300 font-mono">{summaryMetrics.avgDailyRevenue.toLocaleString()} ETB</strong>
+            <strong className="text-gray-700 dark:text-slate-300 font-mono">{summaryMetrics.avgDailyRevenue.toLocaleString()} ETB</strong>
           </p>
         </div>
 
         {/* Daily Units Velocity */}
-        <div className="bg-gray-50/70 dark:bg-zinc-950/40 border border-slate-200 dark:border-zinc-800/80 p-4.5 rounded-2xl space-y-2">
+        <div className="bg-gray-50/70 dark:bg-[#0B1222]/40 border border-slate-200 dark:border-slate-800/90/80 p-4.5 rounded-2xl space-y-2">
           <div className="flex justify-between items-center text-gray-400">
             <span className="text-[10px] font-extrabold uppercase tracking-wider">
               {language === 'en' ? 'Daily Outflow Velocity' : 'የእለት የሽያጭ ፍጥነት'}
@@ -408,12 +408,12 @@ export default function SalesVelocityTrendWidget({
           </div>
           <p className="text-[10px] text-gray-400 font-medium">
             {language === 'en' ? 'Total Period Units: ' : 'በድምሩ የተሸጡ፡ '}
-            <strong className="text-gray-700 dark:text-zinc-300 font-mono">{summaryMetrics.totalUnits} units</strong>
+            <strong className="text-gray-700 dark:text-slate-300 font-mono">{summaryMetrics.totalUnits} units</strong>
           </p>
         </div>
 
         {/* Stock Runway Remaining */}
-        <div className="bg-gray-50/70 dark:bg-zinc-950/40 border border-slate-200 dark:border-zinc-800/80 p-4.5 rounded-2xl space-y-2">
+        <div className="bg-gray-50/70 dark:bg-[#0B1222]/40 border border-slate-200 dark:border-slate-800/90/80 p-4.5 rounded-2xl space-y-2">
           <div className="flex justify-between items-center text-gray-400">
             <span className="text-[10px] font-extrabold uppercase tracking-wider">
               {language === 'en' ? 'Estimated Stock Runway' : 'የክምችት ማቆያ ጊዜ'}
@@ -436,12 +436,12 @@ export default function SalesVelocityTrendWidget({
           </div>
           <p className="text-[10px] text-gray-400 font-medium">
             {language === 'en' ? 'Total Reserve: ' : 'አጠቃላይ ክምችት፡ '}
-            <strong className="text-gray-700 dark:text-zinc-300 font-mono">{summaryMetrics.totalStockOnHand} units</strong>
+            <strong className="text-gray-700 dark:text-slate-300 font-mono">{summaryMetrics.totalStockOnHand} units</strong>
           </p>
         </div>
 
         {/* Turnover Velocity Health */}
-        <div className="bg-gray-50/70 dark:bg-zinc-950/40 border border-slate-200 dark:border-zinc-800/80 p-4.5 rounded-2xl space-y-2">
+        <div className="bg-gray-50/70 dark:bg-[#0B1222]/40 border border-slate-200 dark:border-slate-800/90/80 p-4.5 rounded-2xl space-y-2">
           <div className="flex justify-between items-center text-gray-400">
             <span className="text-[10px] font-extrabold uppercase tracking-wider">
               {language === 'en' ? 'Turnover Velocity Health' : 'የዝውውር ፍጥነት ጤና'}
@@ -466,7 +466,7 @@ export default function SalesVelocityTrendWidget({
           </div>
           <p className="text-[10px] text-gray-400 font-medium">
             {language === 'en' ? 'Target Turnover: ' : 'ተመራጭ የዝውውር መጠን፡ '}
-            <strong className="text-gray-700 dark:text-zinc-300 font-mono">25% - 50%</strong>
+            <strong className="text-gray-700 dark:text-slate-300 font-mono">25% - 50%</strong>
           </p>
         </div>
 
@@ -475,7 +475,7 @@ export default function SalesVelocityTrendWidget({
       {/* Main Synchronized Recharts ComposedChart Stage */}
       <div className="space-y-3">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 px-1">
-          <h4 className="text-xs font-extrabold text-gray-800 dark:text-zinc-200 uppercase tracking-wider flex items-center gap-2">
+          <h4 className="text-xs font-extrabold text-gray-800 dark:text-slate-200 uppercase tracking-wider flex items-center gap-2">
             <Layers className="w-4 h-4 text-[#0052FF]" />
             <span>{language === 'en' ? 'Synchronized Revenue & Stock Outflow Velocity' : 'የገቢ እና የእቃ ዝውውር ፍጥነት የተቀናጀ ገበታ'}</span>
           </h4>
@@ -495,7 +495,7 @@ export default function SalesVelocityTrendWidget({
           </div>
         </div>
 
-        <div className="h-[320px] w-full bg-gray-50/40 dark:bg-zinc-950/30 p-4 rounded-2xl border border-slate-200 dark:border-zinc-800/80">
+        <div className="h-[320px] w-full bg-gray-50/40 dark:bg-[#0B1222]/30 p-4 rounded-2xl border border-slate-200 dark:border-slate-800/90/80">
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart
               data={dailyVelocityData}
@@ -568,7 +568,7 @@ export default function SalesVelocityTrendWidget({
       </div>
 
       {/* Decision Support & AI Insights Banner */}
-      <div className="bg-gray-50/80 dark:bg-zinc-950/60 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-3.5">
+      <div className="bg-gray-50/80 dark:bg-[#0B1222]/60 border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 space-y-3.5">
         <div className="flex justify-between items-center">
           <h4 className="text-xs font-black uppercase tracking-wider text-gray-900 dark:text-white flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-amber-500" />

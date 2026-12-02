@@ -70,15 +70,15 @@ export const AdminDashboardPage: React.FC = () => {
   if (!isAdminAuthenticated) {
     return (
       <div className="min-h-[calc(100vh-8rem)] w-full flex items-center justify-center px-4 py-8 sm:py-12">
-        <div className="w-full max-w-md bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-lg p-6 sm:p-8 space-y-6">
+        <div className="w-full max-w-md bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl shadow-lg p-6 sm:p-8 space-y-6">
           <div className="text-center space-y-2.5">
             <div className="w-12 h-12 bg-[#0052FF]/10 text-[#0052FF] dark:bg-blue-950/60 dark:text-blue-400 rounded-2xl flex items-center justify-center mx-auto border border-[#0052FF]/20">
               <ShieldCheck className="w-6 h-6" />
             </div>
-            <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">
+            <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
               {language === 'en' ? 'Administrator Sign In' : 'የአስተዳዳሪ መግቢያ'}
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
               {language === 'en'
                 ? 'Sign in to manage orders, payment verification, merchant KYC, and courier dispatch.'
                 : 'ትዕዛዞችን፣ ክፍያዎችን፣ ነጋዴዎችን እና መልዕክተኞችን ለማስተዳደር ይግቡ።'}
@@ -87,12 +87,12 @@ export const AdminDashboardPage: React.FC = () => {
 
           {/* Demo Credentials Quick Fill Banner */}
           {import.meta.env.DEV && (
-            <div className="bg-slate-50 dark:bg-zinc-800/60 border border-slate-200 dark:border-zinc-700 rounded-xl p-3 flex items-center justify-between gap-3">
+            <div className="bg-slate-50 dark:bg-[#16223A]/60 border border-slate-200 dark:border-slate-700/80 rounded-xl p-3 flex items-center justify-between gap-3">
               <div className="space-y-0.5 min-w-0">
                 <div className="font-semibold text-[#0052FF] dark:text-blue-400 text-xs">
                   Dev Quick Fill
                 </div>
-                <div className="font-mono text-xs text-slate-600 dark:text-zinc-300 truncate">
+                <div className="font-mono text-xs text-slate-600 dark:text-slate-300 truncate">
                   kasma-admin / kasma_admin123
                 </div>
               </div>
@@ -103,7 +103,7 @@ export const AdminDashboardPage: React.FC = () => {
                   setPassword('kasma_admin123');
                   setAuthError('');
                 }}
-                className="h-9 px-3.5 bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-800 dark:text-zinc-100 border border-slate-200 dark:border-zinc-700 font-semibold rounded-xl shrink-0 cursor-pointer text-xs transition-colors"
+                className="h-9 px-3.5 bg-white dark:bg-[#10192D] hover:bg-slate-100 dark:hover:bg-[#16223A] text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700/80 font-semibold rounded-xl shrink-0 cursor-pointer text-xs transition-colors"
               >
                 Auto-Fill
               </button>
@@ -112,7 +112,7 @@ export const AdminDashboardPage: React.FC = () => {
 
           <form onSubmit={handleAdminLogin} className="space-y-4">
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-slate-700 dark:text-zinc-300">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 {language === 'en' ? 'Administrator Username' : 'የአስተዳዳሪ ስም'}
               </label>
               <input
@@ -123,13 +123,13 @@ export const AdminDashboardPage: React.FC = () => {
                   setAuthError('');
                 }}
                 placeholder="kasma-admin"
-                className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-sm text-slate-900 dark:text-zinc-100 outline-none focus:ring-2 focus:ring-[#0052FF]/25 focus:border-[#0052FF] transition-all"
+                className="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#0B1222] text-sm text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-[#0052FF]/25 focus:border-[#0052FF] transition-all"
                 required
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-slate-700 dark:text-zinc-300">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                 {language === 'en' ? 'Password' : 'የይለፍ ቃል'}
               </label>
               <div className="relative">
@@ -140,13 +140,13 @@ export const AdminDashboardPage: React.FC = () => {
                     setPassword(e.target.value);
                     setAuthError('');
                   }}
-                  className="w-full h-11 pl-3.5 pr-11 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-sm font-mono text-slate-900 dark:text-zinc-100 outline-none focus:ring-2 focus:ring-[#0052FF]/25 focus:border-[#0052FF] transition-all"
+                  className="w-full h-11 pl-3.5 pr-11 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#0B1222] text-sm font-mono text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-[#0052FF]/25 focus:border-[#0052FF] transition-all"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-zinc-200 rounded-lg cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg cursor-pointer"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}

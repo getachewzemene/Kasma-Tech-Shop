@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { Product, Variant, CartItem, PromoCode } from '../../types';
 import { ShoppingCart, Share2, Package, Sparkles, Truck, ChevronRight } from 'lucide-react';
 import { LazyImage } from '../LazyImage';
@@ -71,10 +71,10 @@ export const CartModal: React.FC<CartModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white dark:bg-zinc-900 w-full max-w-xl max-h-[90vh] sm:max-h-[85vh] rounded-3xl flex flex-col shadow-2xl relative animate-in zoom-in-95 duration-200 border border-slate-200 dark:border-zinc-800 text-gray-900 dark:text-zinc-100 overflow-hidden"
+        className="bg-white dark:bg-[#10192D] w-full max-w-xl max-h-[90vh] sm:max-h-[85vh] rounded-3xl flex flex-col shadow-2xl relative animate-in zoom-in-95 duration-200 border border-slate-200 dark:border-slate-800/90 text-gray-900 dark:text-slate-100 overflow-hidden"
       >
         {/* 1. Header (Fixed top) */}
-        <div className="p-4 sm:p-5 bg-white dark:bg-zinc-900 text-gray-950 dark:text-white border-b border-slate-200 dark:border-zinc-800 flex justify-between items-center shrink-0">
+        <div className="p-4 sm:p-5 bg-white dark:bg-[#10192D] text-gray-950 dark:text-white border-b border-slate-200 dark:border-slate-800/90 flex justify-between items-center shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="relative">
               <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-[#0052FF] flex items-center justify-center border border-blue-100 dark:border-blue-900/40">
@@ -90,7 +90,7 @@ export const CartModal: React.FC<CartModalProps> = ({
               <h3 className="font-extrabold text-xs sm:text-sm uppercase tracking-wider text-gray-950 dark:text-white">
                 {language === 'en' ? 'My Shopping Cart' : 'የእኔ ሱቅ ጋሪ'}
               </h3>
-              <p className="text-[10px] text-gray-400 dark:text-zinc-500 font-medium">
+              <p className="text-[10px] text-gray-400 dark:text-slate-500 font-medium">
                 {cart.length === 0
                   ? (language === 'en' ? '0 items' : '0 እቃዎች')
                   : cart.length === 1
@@ -113,7 +113,7 @@ export const CartModal: React.FC<CartModalProps> = ({
             )}
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-gray-950 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-zinc-800 rounded-full p-1.5 w-8 h-8 flex items-center justify-center transition-all cursor-pointer font-bold text-sm"
+              className="text-gray-400 hover:text-gray-950 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#16223A] rounded-full p-1.5 w-8 h-8 flex items-center justify-center transition-all cursor-pointer font-bold text-sm"
             >
               ✕
             </button>
@@ -121,16 +121,16 @@ export const CartModal: React.FC<CartModalProps> = ({
         </div>
 
         {/* 2. Scrollable Body: Cart Items & Promo Codes */}
-        <div className="flex-grow overflow-y-auto p-3.5 sm:p-5 space-y-3.5 scrollbar-thin bg-gray-50/70 dark:bg-zinc-950/70">
+        <div className="flex-grow overflow-y-auto p-3.5 sm:p-5 space-y-3.5 scrollbar-thin bg-gray-50/70 dark:bg-[#0B1222]/70">
           {cart.length === 0 ? (
-            <div className="h-full flex flex-col justify-center items-center text-center text-gray-400 dark:text-zinc-500 py-16">
-              <div className="w-20 h-20 bg-gray-100 dark:bg-zinc-800/50 rounded-full flex items-center justify-center mb-3 border border-gray-200 dark:border-zinc-700/50 shadow-inner">
-                <ShoppingCart className="w-10 h-10 text-gray-300 dark:text-zinc-600" />
+            <div className="h-full flex flex-col justify-center items-center text-center text-gray-400 dark:text-slate-500 py-16">
+              <div className="w-20 h-20 bg-gray-100 dark:bg-[#16223A]/50 rounded-full flex items-center justify-center mb-3 border border-gray-200 dark:border-slate-700/80/50 shadow-inner">
+                <ShoppingCart className="w-10 h-10 text-gray-300 dark:text-slate-500" />
               </div>
-              <p className="font-extrabold text-base text-gray-700 dark:text-zinc-300">
+              <p className="font-extrabold text-base text-gray-700 dark:text-slate-300">
                 {language === 'en' ? 'Your cart is empty' : 'ጋሪዎ ባዶ ነው'}
               </p>
-              <p className="text-xs text-gray-400 dark:text-zinc-500 mt-1 max-w-xs leading-relaxed">
+              <p className="text-xs text-gray-400 dark:text-slate-500 mt-1 max-w-xs leading-relaxed">
                 {language === 'en' ? 'Explore our high quality products and add them to get started.' : 'እባክዎን ምርቶችን ይጎብኙና ወደ ጋሪ ያስገቡ።'}
               </p>
               <button
@@ -146,7 +146,7 @@ export const CartModal: React.FC<CartModalProps> = ({
               {/* PRIMARY OBJECT: Ordered Cart Items */}
               <div className="space-y-2.5 sm:space-y-3">
                 <div className="flex items-center justify-between px-1">
-                  <span className="text-xs font-semibold text-gray-500 dark:text-zinc-400 flex items-center gap-1.5">
+                  <span className="text-xs font-semibold text-gray-500 dark:text-slate-400 flex items-center gap-1.5">
                     <Package className="w-3.5 h-3.5 text-[#0052FF]" />
                     <span>{language === 'en' ? 'Primary Ordered Items' : 'ዋና የተመረጡ እቃዎች'} ({cart.reduce((a, b) => a + b.quantity, 0)})</span>
                   </span>
@@ -169,25 +169,25 @@ export const CartModal: React.FC<CartModalProps> = ({
                           ? 'bg-blue-50/90 dark:bg-blue-950/40 border-[#0052FF] shadow-md scale-[1.02] ring-2 ring-[#0052FF]/30 animate-in fade-in slide-in-from-right-6 duration-300'
                           : isRecentlyUpdated
                             ? 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-400/60 scale-[1.01] shadow-xs'
-                            : 'bg-white dark:bg-zinc-855/80 border-slate-200 dark:border-zinc-800 hover:border-slate-200 dark:border-zinc-700 dark:hover:border-zinc-700 animate-in fade-in slide-in-from-right-4 duration-250'
+                            : 'bg-white dark:bg-zinc-855/80 border-slate-200 dark:border-slate-800/90 hover:border-slate-200 dark:border-slate-700/80 dark:hover:border-slate-600 animate-in fade-in slide-in-from-right-4 duration-250'
                         }`}
                     >
                       <LazyImage
                         src={item.product.image}
                         alt={item.product.nameEn}
-                        className="w-16 h-16 sm:w-18 sm:h-18 object-cover rounded-xl shrink-0 border border-slate-200 dark:border-zinc-800"
+                        className="w-16 h-16 sm:w-18 sm:h-18 object-cover rounded-xl shrink-0 border border-slate-200 dark:border-slate-800/90"
                         containerClassName="w-16 h-16 sm:w-18 sm:h-18 rounded-xl shrink-0"
                       />
                       <div className="flex-grow min-w-0 pr-6">
-                        <p className="text-[11px] text-gray-400 dark:text-zinc-500 font-extrabold uppercase tracking-wider">{item.product.brand}</p>
+                        <p className="text-[11px] text-gray-400 dark:text-slate-500 font-extrabold uppercase tracking-wider">{item.product.brand}</p>
                         <h5 className="font-extrabold text-gray-950 dark:text-white text-xs sm:text-sm truncate">
                           {language === 'en' ? item.product.nameEn : item.product.nameAm}
                         </h5>
-                        <p className="text-[10px] text-gray-400 dark:text-zinc-400 font-medium mt-0.5 truncate">{item.variantName}</p>
+                        <p className="text-[10px] text-gray-400 dark:text-slate-400 font-medium mt-0.5 truncate">{item.variantName}</p>
                         <p className="text-xs sm:text-sm font-black text-[#0052FF] dark:text-blue-400 font-mono mt-1">
                           {(item.price * item.quantity).toLocaleString()} ETB
                           {item.quantity > 1 && (
-                            <span className="text-[10px] text-gray-400 dark:text-zinc-500 font-normal ml-1">
+                            <span className="text-[10px] text-gray-400 dark:text-slate-500 font-normal ml-1">
                               ({item.price.toLocaleString()} x {item.quantity})
                             </span>
                           )}
@@ -198,16 +198,16 @@ export const CartModal: React.FC<CartModalProps> = ({
                       <button
                         onClick={() => onRemoveFromCart(item.sku)}
                         title="Remove item"
-                        className="absolute top-2.5 right-2.5 text-gray-400 dark:text-zinc-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold transition-all cursor-pointer"
+                        className="absolute top-2.5 right-2.5 text-gray-400 dark:text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold transition-all cursor-pointer"
                       >
                         ✕
                       </button>
 
                       {/* Bottom-Right Quantity Selector */}
-                      <div className="absolute bottom-2.5 right-2.5 flex items-center gap-1 border border-gray-200 dark:border-zinc-750 bg-gray-50 dark:bg-zinc-900 rounded-xl p-0.5">
+                      <div className="absolute bottom-2.5 right-2.5 flex items-center gap-1 border border-gray-200 dark:border-zinc-750 bg-gray-50 dark:bg-[#10192D] rounded-xl p-0.5">
                         <button
                           onClick={() => onUpdateCartQty(item.sku, item.quantity - 1)}
-                          className="w-6 h-6 flex items-center justify-center text-gray-600 dark:text-zinc-300 hover:bg-gray-200 dark:hover:bg-zinc-800 font-bold rounded-lg text-xs transition-colors cursor-pointer"
+                          className="w-6 h-6 flex items-center justify-center text-gray-600 dark:text-slate-300 hover:bg-gray-200 dark:hover:bg-[#16223A] font-bold rounded-lg text-xs transition-colors cursor-pointer"
                         >
                           -
                         </button>
@@ -216,7 +216,7 @@ export const CartModal: React.FC<CartModalProps> = ({
                         </span>
                         <button
                           onClick={() => onUpdateCartQty(item.sku, item.quantity + 1)}
-                          className="w-6 h-6 flex items-center justify-center text-gray-600 dark:text-zinc-300 hover:bg-gray-200 dark:hover:bg-zinc-800 font-bold rounded-lg text-xs transition-colors cursor-pointer"
+                          className="w-6 h-6 flex items-center justify-center text-gray-600 dark:text-slate-300 hover:bg-gray-200 dark:hover:bg-[#16223A] font-bold rounded-lg text-xs transition-colors cursor-pointer"
                         >
                           +
                         </button>
@@ -227,9 +227,9 @@ export const CartModal: React.FC<CartModalProps> = ({
               </div>
 
               {/* SECONDARY OBJECTS: Delivery threshold incentives, promo coupons, and share tools */}
-              <div className="space-y-3 pt-3 border-t border-gray-200/80 dark:border-zinc-800">
+              <div className="space-y-3 pt-3 border-t border-gray-200/80 dark:border-slate-800/90">
                 <div className="flex items-center justify-between px-1">
-                  <span className="text-[10px] font-black uppercase tracking-wider text-gray-400 dark:text-zinc-500 flex items-center gap-1.5">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-gray-400 dark:text-slate-500 flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                     <span>{language === 'en' ? 'Offers & Shipping Perks' : 'ልዩ ጥቅሞች እና ማጓጓዣ'}</span>
                   </span>
@@ -243,7 +243,7 @@ export const CartModal: React.FC<CartModalProps> = ({
                   return (
                     <div className="bg-gradient-to-r from-amber-500/10 via-blue-500/10 to-indigo-500/10 dark:from-amber-500/20 dark:via-blue-500/20 dark:to-indigo-500/20 p-3 rounded-2xl border border-blue-200/60 dark:border-blue-800/50 shadow-2xs space-y-2">
                       <div className="flex justify-between items-center text-xs">
-                        <span className="font-extrabold text-gray-900 dark:text-zinc-100 flex items-center gap-1.5 text-[11px] sm:text-xs">
+                        <span className="font-extrabold text-gray-900 dark:text-slate-100 flex items-center gap-1.5 text-[11px] sm:text-xs">
                           <Truck className="w-4 h-4 text-[#0052FF] shrink-0" />
                           {amountLeft > 0 ? (
                             language === 'en' ? (
@@ -259,7 +259,7 @@ export const CartModal: React.FC<CartModalProps> = ({
                           {progress}%
                         </span>
                       </div>
-                      <div className="w-full bg-gray-200 dark:bg-zinc-800 h-2 rounded-full overflow-hidden p-0.5">
+                      <div className="w-full bg-gray-200 dark:bg-[#16223A] h-2 rounded-full overflow-hidden p-0.5">
                         <div
                           className="bg-gradient-to-r from-blue-500 via-indigo-500 to-emerald-500 h-full rounded-full transition-all duration-500 shadow-xs"
                           style={{ width: `${progress}%` }}
@@ -271,8 +271,8 @@ export const CartModal: React.FC<CartModalProps> = ({
               </div>
 
               {/* Promo Code Input & Discount Coupons Block */}
-              <div className="bg-white dark:bg-zinc-900 p-3 sm:p-3.5 rounded-2xl border border-slate-200 dark:border-zinc-800 space-y-2.5 shadow-xs">
-                <span className="text-xs font-semibold text-gray-500 dark:text-zinc-400 block">
+              <div className="bg-white dark:bg-[#10192D] p-3 sm:p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800/90 space-y-2.5 shadow-xs">
+                <span className="text-xs font-semibold text-gray-500 dark:text-slate-400 block">
                   {language === 'en' ? '🏷️ PROMO CODE / DISCOUNT COUPON' : '🏷️ የቅናሽ ኩፖን ኮድ'}
                 </span>
 
@@ -286,7 +286,7 @@ export const CartModal: React.FC<CartModalProps> = ({
                       setPromoError(null);
                     }}
                     disabled={!!appliedPromo}
-                    className="flex-grow border border-gray-200 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950 rounded-xl px-3 py-2 text-xs text-gray-900 dark:text-white focus:outline-none focus:border-[#0052FF] uppercase font-mono tracking-wider placeholder:normal-case placeholder:font-sans placeholder:tracking-normal placeholder:text-gray-400 disabled:bg-gray-100 dark:disabled:bg-zinc-850 disabled:text-gray-400"
+                    className="flex-grow border border-gray-200 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#0B1222] rounded-xl px-3 py-2 text-xs text-gray-900 dark:text-white focus:outline-none focus:border-[#0052FF] uppercase font-mono tracking-wider placeholder:normal-case placeholder:font-sans placeholder:tracking-normal placeholder:text-gray-400 disabled:bg-gray-100 dark:disabled:bg-zinc-850 disabled:text-gray-400"
                   />
                   {appliedPromo ? (
                     <button
@@ -316,9 +316,9 @@ export const CartModal: React.FC<CartModalProps> = ({
                 )}
 
                 {/* Available Offers Accordion */}
-                <div className="pt-2 border-t border-gray-100 dark:border-zinc-800">
+                <div className="pt-2 border-t border-gray-100 dark:border-slate-800/90">
                   <details className="group">
-                    <summary className="list-none flex items-center justify-between text-[10px] font-black text-gray-400 dark:text-zinc-500 hover:text-gray-900 dark:hover:text-white cursor-pointer select-none">
+                    <summary className="list-none flex items-center justify-between text-[10px] font-black text-gray-400 dark:text-slate-500 hover:text-gray-900 dark:hover:text-white cursor-pointer select-none">
                       <span>{language === 'en' ? 'View Active Offers 💡' : 'የሚገኙ ልዩ ቅናሾች 💡'}</span>
                       <ChevronRight className="w-3 h-3 group-open:rotate-90 transition-transform text-gray-450" />
                     </summary>
@@ -345,19 +345,19 @@ export const CartModal: React.FC<CartModalProps> = ({
                             className={`p-2 rounded-xl border transition-all text-left text-[11px] flex justify-between items-center ${appliedPromo?.code === promo.code
                               ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300'
                               : isEligible
-                                ? 'bg-gray-50 dark:bg-zinc-950 hover:bg-gray-100 dark:hover:bg-zinc-850 border-slate-200 dark:border-zinc-800 text-gray-700 dark:text-zinc-300 hover:text-black cursor-pointer'
-                                : 'bg-gray-50/40 dark:bg-zinc-950/20 border-gray-100 dark:border-zinc-850 text-gray-400 dark:text-zinc-600 cursor-not-allowed opacity-60'
+                                ? 'bg-gray-50 dark:bg-[#0B1222] hover:bg-gray-100 dark:hover:bg-zinc-850 border-slate-200 dark:border-slate-800/90 text-gray-700 dark:text-slate-300 hover:text-black cursor-pointer'
+                                : 'bg-gray-50/40 dark:bg-[#0B1222]/20 border-gray-100 dark:border-zinc-850 text-gray-400 dark:text-slate-500 cursor-not-allowed opacity-60'
                               }`}
                           >
                             <div className="min-w-0 pr-1">
-                              <span className="font-mono font-black border border-dashed border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-1.5 py-0.5 rounded text-[11px] mr-1 text-gray-950 dark:text-white">
+                              <span className="font-mono font-black border border-dashed border-gray-300 dark:border-slate-700/80 bg-white dark:bg-[#10192D] px-1.5 py-0.5 rounded text-[11px] mr-1 text-gray-950 dark:text-white">
                                 {promo.code}
                               </span>
-                              <span className="font-medium text-[10px] text-gray-600 dark:text-zinc-400 block mt-1">
+                              <span className="font-medium text-[10px] text-gray-600 dark:text-slate-400 block mt-1">
                                 {language === 'en' ? promo.descriptionEn : promo.descriptionAm}
                               </span>
                             </div>
-                            <span className="text-[11px] font-bold text-gray-400 dark:text-zinc-500 shrink-0 whitespace-nowrap">
+                            <span className="text-[11px] font-bold text-gray-400 dark:text-slate-500 shrink-0 whitespace-nowrap">
                               {promo.minSubtotal ? `${promo.minSubtotal} ETB` : ''}
                             </span>
                           </div>
@@ -370,9 +370,9 @@ export const CartModal: React.FC<CartModalProps> = ({
 
               {/* Recommended Add-Ons Section */}
               {approvedProducts.filter(p => !cart.some(c => c.product.id === p.id)).length > 0 && (
-                <div className="bg-white dark:bg-zinc-900 p-3 sm:p-3.5 rounded-2xl border border-slate-200 dark:border-zinc-800 space-y-2.5 shadow-xs">
+                <div className="bg-white dark:bg-[#10192D] p-3 sm:p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800/90 space-y-2.5 shadow-xs">
                   <div className="flex justify-between items-center">
-                    <span className="text-xs font-semibold text-gray-500 dark:text-zinc-400 block">
+                    <span className="text-xs font-semibold text-gray-500 dark:text-slate-400 block">
                       {language === 'en' ? '✨ YOU MIGHT ALSO LIKE' : '✨ እነዚህንም ሊወዱ ይችላሉ'}
                     </span>
                     <span className="text-[11px] text-[#0052FF] dark:text-blue-400 font-bold uppercase tracking-wider">
@@ -390,17 +390,17 @@ export const CartModal: React.FC<CartModalProps> = ({
                         return (
                           <div
                             key={product.id}
-                            className="flex items-center justify-between p-2 rounded-xl border border-slate-200 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950/60 hover:bg-gray-100/70 dark:hover:bg-zinc-850/70 transition-all gap-2"
+                            className="flex items-center justify-between p-2 rounded-xl border border-slate-200 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#0B1222]/60 hover:bg-gray-100/70 dark:hover:bg-zinc-850/70 transition-all gap-2"
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
                               <img
                                 src={product.image}
                                 alt={product.nameEn}
                                 referrerPolicy="no-referrer"
-                                className="w-10 h-10 object-cover rounded-lg shrink-0 border border-slate-200 dark:border-zinc-800"
+                                className="w-10 h-10 object-cover rounded-lg shrink-0 border border-slate-200 dark:border-slate-800/90"
                               />
                               <div className="min-w-0">
-                                <p className="font-extrabold text-[11px] text-gray-900 dark:text-zinc-100 truncate">
+                                <p className="font-extrabold text-[11px] text-gray-900 dark:text-slate-100 truncate">
                                   {language === 'en' ? product.nameEn : product.nameAm}
                                 </p>
                                 <p className="text-[10px] font-mono font-bold text-[#0052FF] dark:text-blue-400 leading-none mt-0.5">
@@ -425,20 +425,20 @@ export const CartModal: React.FC<CartModalProps> = ({
 
               {/* Guarantee & Trust Badges Strip */}
               <div className="grid grid-cols-3 gap-2 pt-1 text-center">
-                <div className="p-2 bg-white dark:bg-zinc-900 rounded-xl border border-slate-200 dark:border-zinc-800 shadow-2xs">
+                <div className="p-2 bg-white dark:bg-[#10192D] rounded-xl border border-slate-200 dark:border-slate-800/90 shadow-2xs">
                   <div className="text-base mb-0.5">🛡️</div>
-                  <p className="text-[10px] font-semibold text-gray-800 dark:text-zinc-300">{language === 'en' ? 'Escrow Protected' : 'ኤስክሮው የተጠበቀ'}</p>
-                  <p className="text-[11px] text-gray-400 dark:text-zinc-500">{language === 'en' ? 'Inspected On Delivery' : 'በፍተሻ የሚለቀቅ'}</p>
+                  <p className="text-[10px] font-semibold text-gray-800 dark:text-slate-300">{language === 'en' ? 'Escrow Protected' : 'ኤስክሮው የተጠበቀ'}</p>
+                  <p className="text-[11px] text-gray-400 dark:text-slate-500">{language === 'en' ? 'Inspected On Delivery' : 'በፍተሻ የሚለቀቅ'}</p>
                 </div>
-                <div className="p-2 bg-white dark:bg-zinc-900 rounded-xl border border-slate-200 dark:border-zinc-800 shadow-2xs">
+                <div className="p-2 bg-white dark:bg-[#10192D] rounded-xl border border-slate-200 dark:border-slate-800/90 shadow-2xs">
                   <div className="text-base mb-0.5">⚡</div>
-                  <p className="text-[10px] font-semibold text-gray-800 dark:text-zinc-300">{language === 'en' ? '1-2 Hr Express' : 'ፈጣን ማድረሻ'}</p>
-                  <p className="text-[11px] text-gray-400 dark:text-zinc-500">{language === 'en' ? 'Addis Ababa Wide' : 'በአዲስ አበባ አቀፍ'}</p>
+                  <p className="text-[10px] font-semibold text-gray-800 dark:text-slate-300">{language === 'en' ? '1-2 Hr Express' : 'ፈጣን ማድረሻ'}</p>
+                  <p className="text-[11px] text-gray-400 dark:text-slate-500">{language === 'en' ? 'Addis Ababa Wide' : 'በአዲስ አበባ አቀፍ'}</p>
                 </div>
-                <div className="p-2 bg-white dark:bg-zinc-900 rounded-xl border border-slate-200 dark:border-zinc-800 shadow-2xs">
+                <div className="p-2 bg-white dark:bg-[#10192D] rounded-xl border border-slate-200 dark:border-slate-800/90 shadow-2xs">
                   <div className="text-base mb-0.5">🔄</div>
-                  <p className="text-[10px] font-semibold text-gray-800 dark:text-zinc-300">{language === 'en' ? '7-Day Return' : '7-ቀን መመለሻ'}</p>
-                  <p className="text-[11px] text-gray-400 dark:text-zinc-500">{language === 'en' ? 'Money Back Guarantee' : 'ሙሉ ዋስትና'}</p>
+                  <p className="text-[10px] font-semibold text-gray-800 dark:text-slate-300">{language === 'en' ? '7-Day Return' : '7-ቀን መመለሻ'}</p>
+                  <p className="text-[11px] text-gray-400 dark:text-slate-500">{language === 'en' ? 'Money Back Guarantee' : 'ሙሉ ዋስትና'}</p>
                 </div>
               </div>
             </>
@@ -447,11 +447,11 @@ export const CartModal: React.FC<CartModalProps> = ({
 
         {/* 3. Sticky Footer: Price Breakdown & Prominent Checkout Button */}
         {cart.length > 0 && (
-          <div className="p-3.5 sm:p-5 bg-gray-50/95 dark:bg-zinc-950/95 backdrop-blur-md border-t border-gray-200 dark:border-zinc-800/80 space-y-3 shrink-0 shadow-[0_-8px_24px_rgba(0,0,0,0.12)]">
+          <div className="p-3.5 sm:p-5 bg-gray-50/95 dark:bg-[#0B1222]/95 backdrop-blur-md border-t border-gray-200 dark:border-slate-800/90/80 space-y-3 shrink-0 shadow-[0_-8px_24px_rgba(0,0,0,0.12)]">
             <div className="space-y-1 text-xs">
-              <div className="flex justify-between text-gray-500 dark:text-zinc-400">
+              <div className="flex justify-between text-gray-500 dark:text-slate-400">
                 <span>{language === 'en' ? 'Subtotal' : 'ከፊል ድምር'}</span>
-                <span className="font-mono font-bold text-gray-900 dark:text-zinc-200">{cartSubtotal.toLocaleString()} ETB</span>
+                <span className="font-mono font-bold text-gray-900 dark:text-slate-200">{cartSubtotal.toLocaleString()} ETB</span>
               </div>
               {activeDiscount > 0 && (
                 <div className="flex justify-between text-emerald-600 dark:text-emerald-400 font-bold">
@@ -459,11 +459,11 @@ export const CartModal: React.FC<CartModalProps> = ({
                   <span className="font-mono">-{activeDiscount.toLocaleString()} ETB</span>
                 </div>
               )}
-              <div className="flex justify-between text-gray-500 dark:text-zinc-400">
+              <div className="flex justify-between text-gray-500 dark:text-slate-400">
                 <span>{language === 'en' ? 'Shipping (Kasma Express)' : 'የማጓጓዣ ዋጋ (ካስማ ኤክስፕረስ)'}</span>
-                <span className="font-mono font-bold text-gray-900 dark:text-zinc-200">{shippingFee.toLocaleString()} ETB</span>
+                <span className="font-mono font-bold text-gray-900 dark:text-slate-200">{shippingFee.toLocaleString()} ETB</span>
               </div>
-              <div className="flex justify-between font-extrabold text-gray-950 dark:text-white text-sm pt-1.5 border-t border-gray-200 dark:border-zinc-800/80">
+              <div className="flex justify-between font-extrabold text-gray-950 dark:text-white text-sm pt-1.5 border-t border-gray-200 dark:border-slate-800/90/80">
                 <span>{language === 'en' ? 'Grand Total' : 'ጠቅላላ ድምር'}</span>
                 <span className="text-[#0052FF] dark:text-blue-400 font-mono font-black text-base">{cartTotal.toLocaleString()} ETB</span>
               </div>

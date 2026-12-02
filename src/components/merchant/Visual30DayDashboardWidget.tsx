@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Product, Merchant, Order, StockMovementLog } from '../../types';
 import {
   TrendingUp,
@@ -208,10 +208,10 @@ export default function Visual30DayDashboardWidget({
   };
 
   return (
-    <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 space-y-7 shadow-xs">
+    <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl p-6 space-y-7 shadow-xs">
       
       {/* Header & Controls Bar */}
-      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-gray-100 dark:border-zinc-800 pb-5">
+      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-gray-100 dark:border-slate-800/90 pb-5">
         <div>
           <div className="flex items-center gap-2">
             <span className="p-2 bg-[#0052FF]/10 text-[#0052FF] rounded-xl font-bold">
@@ -224,7 +224,7 @@ export default function Visual30DayDashboardWidget({
                   {language === 'en' ? 'Live Analytics' : 'በቀጥታ'}
                 </span>
               </h3>
-              <p className="text-xs text-gray-500 dark:text-zinc-400 mt-0.5">
+              <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">
                 {language === 'en' 
                   ? 'Daily Sales Trends line chart & Stock Velocity bar chart for inventory optimization' 
                   : 'የእለት ተእለት ሽያጭ መስመር ገበታ እና የክምችት ዝውውር ባር ገበታ መከታተያ'}
@@ -235,16 +235,16 @@ export default function Visual30DayDashboardWidget({
 
         <div className="flex flex-wrap items-center gap-3 self-stretch lg:self-auto justify-between">
           {/* SKU Filter */}
-          <div className="flex items-center gap-1.5 bg-gray-50 dark:bg-zinc-800/70 border border-gray-200 dark:border-zinc-700/60 px-3 py-1.5 rounded-xl">
+          <div className="flex items-center gap-1.5 bg-gray-50 dark:bg-[#16223A]/70 border border-gray-200 dark:border-slate-700/80/60 px-3 py-1.5 rounded-xl">
             <Filter className="w-3.5 h-3.5 text-gray-400" />
             <select
               value={selectedSku}
               onChange={(e) => setSelectedSku(e.target.value)}
-              className="bg-transparent text-xs font-bold text-gray-800 dark:text-zinc-200 focus:outline-none cursor-pointer"
+              className="bg-transparent text-xs font-bold text-gray-800 dark:text-slate-200 focus:outline-none cursor-pointer"
             >
-              <option value="ALL" className="dark:bg-zinc-900">{language === 'en' ? 'All Catalog Products' : 'ሁሉም ምርቶች'}</option>
+              <option value="ALL" className="dark:bg-[#10192D]">{language === 'en' ? 'All Catalog Products' : 'ሁሉም ምርቶች'}</option>
               {merchantSkus.map(s => (
-                <option key={s.sku} value={s.sku} className="dark:bg-zinc-900">
+                <option key={s.sku} value={s.sku} className="dark:bg-[#10192D]">
                   {s.productName} ({s.sku})
                 </option>
               ))}
@@ -252,13 +252,13 @@ export default function Visual30DayDashboardWidget({
           </div>
 
           {/* Chart View Toggle */}
-          <div className="flex bg-gray-100 dark:bg-zinc-800 p-1 rounded-xl border border-gray-200 dark:border-zinc-700">
+          <div className="flex bg-gray-100 dark:bg-[#16223A] p-1 rounded-xl border border-gray-200 dark:border-slate-700/80">
             <button
               onClick={() => setActiveChartView('BOTH')}
               className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 activeChartView === 'BOTH'
-                  ? 'bg-white dark:bg-zinc-700 text-[#0052FF] dark:text-white shadow-xs'
-                  : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-300'
+                  ? 'bg-white dark:bg-[#1E2D4A] text-[#0052FF] dark:text-white shadow-xs'
+                  : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-300'
               }`}
             >
               {language === 'en' ? 'Side by Side' : 'ጎን ለጎን'}
@@ -267,8 +267,8 @@ export default function Visual30DayDashboardWidget({
               onClick={() => setActiveChartView('LINE_SALES')}
               className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 activeChartView === 'LINE_SALES'
-                  ? 'bg-white dark:bg-zinc-700 text-[#0052FF] dark:text-white shadow-xs'
-                  : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-300'
+                  ? 'bg-white dark:bg-[#1E2D4A] text-[#0052FF] dark:text-white shadow-xs'
+                  : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-300'
               }`}
             >
               {language === 'en' ? 'Sales Line' : 'ሽያጭ'}
@@ -277,8 +277,8 @@ export default function Visual30DayDashboardWidget({
               onClick={() => setActiveChartView('BAR_VELOCITY')}
               className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 activeChartView === 'BAR_VELOCITY'
-                  ? 'bg-white dark:bg-zinc-700 text-[#C5A059] dark:text-white shadow-xs'
-                  : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-300'
+                  ? 'bg-white dark:bg-[#1E2D4A] text-[#C5A059] dark:text-white shadow-xs'
+                  : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-300'
               }`}
             >
               {language === 'en' ? 'Velocity Bar' : 'ፍጥነት'}
@@ -288,7 +288,7 @@ export default function Visual30DayDashboardWidget({
           {/* CSV Download Button */}
           <button
             onClick={handleExportCSV}
-            className="px-3.5 py-1.5 bg-gray-900 hover:bg-black dark:bg-zinc-800 dark:hover:bg-zinc-700 text-white text-xs font-bold rounded-xl transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
+            className="px-3.5 py-1.5 bg-gray-900 hover:bg-black dark:bg-[#16223A] dark:hover:bg-[#1E2D4A] text-white text-xs font-bold rounded-xl transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5 text-amber-400" />
             <span>{language === 'en' ? 'CSV Report' : 'ሪፖርት ያውርዱ'}</span>
@@ -299,8 +299,8 @@ export default function Visual30DayDashboardWidget({
       {/* 30-Day Metric Summary Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         
-        <div className="bg-gray-50/70 dark:bg-zinc-850/40 border border-slate-200 dark:border-zinc-800 p-4 rounded-2xl space-y-1">
-          <span className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-zinc-500 block">
+        <div className="bg-gray-50/70 dark:bg-[#142038]/40 border border-slate-200 dark:border-slate-800/90 p-4 rounded-2xl space-y-1">
+          <span className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-slate-500 block">
             {language === 'en' ? '30-Day Total Sales' : 'የ30 ቀን አጠቃላይ ሽያጭ'}
           </span>
           <p className="text-xl font-black font-mono text-[#0052FF] dark:text-white">
@@ -312,20 +312,20 @@ export default function Visual30DayDashboardWidget({
           </div>
         </div>
 
-        <div className="bg-gray-50/70 dark:bg-zinc-850/40 border border-slate-200 dark:border-zinc-800 p-4 rounded-2xl space-y-1">
-          <span className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-zinc-500 block">
+        <div className="bg-gray-50/70 dark:bg-[#142038]/40 border border-slate-200 dark:border-slate-800/90 p-4 rounded-2xl space-y-1">
+          <span className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-slate-500 block">
             {language === 'en' ? 'Daily Average Revenue' : 'የእለት አማካይ ገቢ'}
           </span>
           <p className="text-xl font-black font-mono text-gray-900 dark:text-white">
             {avgDailySales.toLocaleString()} <span className="text-xs text-gray-400 font-sans font-normal">ETB / day</span>
           </p>
-          <p className="text-[9.5px] text-gray-500 dark:text-zinc-400 font-medium pt-0.5">
+          <p className="text-[9.5px] text-gray-500 dark:text-slate-400 font-medium pt-0.5">
             {language === 'en' ? `Peak Day: ${peakSalesDay?.formattedDate}` : `ከፍተኛ፡ ${peakSalesDay?.formattedDate}`}
           </p>
         </div>
 
-        <div className="bg-gray-50/70 dark:bg-zinc-850/40 border border-slate-200 dark:border-zinc-800 p-4 rounded-2xl space-y-1">
-          <span className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-zinc-500 block">
+        <div className="bg-gray-50/70 dark:bg-[#142038]/40 border border-slate-200 dark:border-slate-800/90 p-4 rounded-2xl space-y-1">
+          <span className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-slate-500 block">
             {language === 'en' ? '30-Day Stock Velocity' : 'የ30 ቀን የእቃ ዝውውር'}
           </span>
           <p className="text-xl font-black font-mono text-[#C5A059]">
@@ -337,14 +337,14 @@ export default function Visual30DayDashboardWidget({
           </div>
         </div>
 
-        <div className="bg-gray-50/70 dark:bg-zinc-850/40 border border-slate-200 dark:border-zinc-800 p-4 rounded-2xl space-y-1">
-          <span className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-zinc-500 block">
+        <div className="bg-gray-50/70 dark:bg-[#142038]/40 border border-slate-200 dark:border-slate-800/90 p-4 rounded-2xl space-y-1">
+          <span className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-slate-500 block">
             {language === 'en' ? 'Peak Single Day Velocity' : 'ከፍተኛ የእለት ዝውውር'}
           </span>
           <p className="text-xl font-black font-mono text-emerald-600 dark:text-emerald-400">
             {peakVelocityDay?.stockVelocity} <span className="text-xs text-gray-400 font-sans font-normal">units</span>
           </p>
-          <p className="text-[9.5px] text-gray-500 dark:text-zinc-400 font-medium pt-0.5">
+          <p className="text-[9.5px] text-gray-500 dark:text-slate-400 font-medium pt-0.5">
             {language === 'en' ? `Recorded on ${peakVelocityDay?.formattedDate}` : `የተመዘገበው፡ ${peakVelocityDay?.formattedDate}`}
           </p>
         </div>
@@ -353,7 +353,7 @@ export default function Visual30DayDashboardWidget({
 
       {/* Main Recharts Visualization Area */}
       {(activeChartView === 'BOTH' || activeChartView === 'LINE_SALES') && (
-        <div className="space-y-3 bg-gray-50/40 dark:bg-zinc-950/40 p-5 rounded-2xl border border-slate-200 dark:border-zinc-800/80">
+        <div className="space-y-3 bg-gray-50/40 dark:bg-[#0B1222]/40 p-5 rounded-2xl border border-slate-200 dark:border-slate-800/90/80">
           <div className="flex justify-between items-center">
             <h4 className="text-xs font-black uppercase tracking-wider text-gray-900 dark:text-white flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#0052FF]" />
@@ -420,7 +420,7 @@ export default function Visual30DayDashboardWidget({
       )}
 
       {(activeChartView === 'BOTH' || activeChartView === 'BAR_VELOCITY') && (
-        <div className="space-y-3 bg-gray-50/40 dark:bg-zinc-950/40 p-5 rounded-2xl border border-slate-200 dark:border-zinc-800/80">
+        <div className="space-y-3 bg-gray-50/40 dark:bg-[#0B1222]/40 p-5 rounded-2xl border border-slate-200 dark:border-slate-800/90/80">
           <div className="flex justify-between items-center">
             <h4 className="text-xs font-black uppercase tracking-wider text-gray-900 dark:text-white flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#C5A059]" />

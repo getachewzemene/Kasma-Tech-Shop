@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { 
   ShieldCheck, 
   Search, 
@@ -136,20 +136,20 @@ export const SerialCoverageCheckerModal: React.FC<SerialCoverageCheckerModalProp
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm overflow-y-auto animate-fade-in">
       <div 
-        className="relative w-full max-w-lg bg-white dark:bg-zinc-900 rounded-3xl shadow-2xl border border-gray-200 dark:border-zinc-800 overflow-hidden my-auto"
+        className="relative w-full max-w-lg bg-white dark:bg-[#10192D] rounded-3xl shadow-2xl border border-gray-200 dark:border-slate-800/90 overflow-hidden my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Cryptographic Accent */}
         <div className="h-2 bg-gradient-to-r from-blue-600 via-indigo-500 to-emerald-400" />
 
         {/* Modal Header */}
-        <div className="p-4 sm:p-5 flex items-center justify-between border-b border-slate-200 dark:border-zinc-800 bg-gray-50/60 dark:bg-zinc-950/40">
+        <div className="p-4 sm:p-5 flex items-center justify-between border-b border-slate-200 dark:border-slate-800/90 bg-gray-50/60 dark:bg-[#0B1222]/40">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-[#0052FF]/10 text-[#0052FF] flex items-center justify-center font-black">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-black text-sm text-gray-900 dark:text-zinc-100 tracking-tight">
+              <h3 className="font-black text-sm text-gray-900 dark:text-slate-100 tracking-tight">
                 {language === 'en' ? 'Serial / IMEI Coverage Verification' : 'የመለያ ቁጥር / IMEI ዋስትና ማረጋገጫ'}
               </h3>
               <p className="text-[11px] text-gray-500">
@@ -161,7 +161,7 @@ export const SerialCoverageCheckerModal: React.FC<SerialCoverageCheckerModalProp
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl text-gray-400 hover:text-gray-700 dark:hover:text-zinc-200 hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+            className="p-2 rounded-xl text-gray-400 hover:text-gray-700 dark:hover:text-slate-200 hover:bg-gray-100 dark:hover:bg-[#16223A] transition-colors cursor-pointer"
             title="Close"
           >
             <X className="w-5 h-5" />
@@ -173,7 +173,7 @@ export const SerialCoverageCheckerModal: React.FC<SerialCoverageCheckerModalProp
           
           {/* Lookup Input Form */}
           <form onSubmit={handleFormSubmit} className="space-y-3">
-            <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-zinc-300">
+            <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-slate-300">
               {language === 'en' ? 'Enter Device Serial (S/N) or 15-Digit IMEI:' : 'የእቃውን መለያ ቁጥር (S/N) ወይም 15-ዲጂት IMEI ያስገቡ፡'}
             </label>
 
@@ -183,7 +183,7 @@ export const SerialCoverageCheckerModal: React.FC<SerialCoverageCheckerModalProp
                 value={inputVal}
                 onChange={(e) => setInputVal(e.target.value)}
                 placeholder="e.g. SN-APPL-849201-X9 or 358920194820194"
-                className="w-full pl-10 pr-24 py-3 rounded-xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-mono font-bold text-gray-900 dark:text-zinc-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#0052FF] uppercase"
+                className="w-full pl-10 pr-24 py-3 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#0B1222] text-xs font-mono font-bold text-gray-900 dark:text-slate-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#0052FF] uppercase"
               />
               <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5" />
 
@@ -234,10 +234,10 @@ export const SerialCoverageCheckerModal: React.FC<SerialCoverageCheckerModalProp
                     </div>
 
                     <div className="space-y-1">
-                      <h4 className="font-extrabold text-sm text-gray-900 dark:text-zinc-100">
+                      <h4 className="font-extrabold text-sm text-gray-900 dark:text-slate-100">
                         {searchResult.pass.productNameEn}
                       </h4>
-                      <p className="text-xs text-gray-600 dark:text-zinc-300 font-mono">
+                      <p className="text-xs text-gray-600 dark:text-slate-300 font-mono">
                         S/N: {searchResult.pass.serialNumber}
                       </p>
                     </div>
@@ -247,7 +247,7 @@ export const SerialCoverageCheckerModal: React.FC<SerialCoverageCheckerModalProp
                         <span className="text-[10px] text-gray-500 block uppercase">
                           {language === 'en' ? 'Warranty Term' : 'የዋስትና ጊዜ'}
                         </span>
-                        <span className="font-bold text-gray-900 dark:text-zinc-100">
+                        <span className="font-bold text-gray-900 dark:text-slate-100">
                           {searchResult.pass.warrantyMonths} {language === 'en' ? 'Months Official' : 'ወራት ኦፊሴላዊ'}
                         </span>
                       </div>
@@ -255,13 +255,13 @@ export const SerialCoverageCheckerModal: React.FC<SerialCoverageCheckerModalProp
                         <span className="text-[10px] text-gray-500 block uppercase">
                           {language === 'en' ? 'Expires On' : 'የሚያበቃበት ቀን'}
                         </span>
-                        <span className="font-bold text-gray-900 dark:text-zinc-100 font-mono">
+                        <span className="font-bold text-gray-900 dark:text-slate-100 font-mono">
                           {new Date(searchResult.pass.expiryDate).toLocaleDateString()}
                         </span>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 text-[10px] text-gray-500 font-mono bg-white/70 dark:bg-zinc-900/70 p-2 rounded-xl">
+                    <div className="flex items-center gap-2 text-[10px] text-gray-500 font-mono bg-white/70 dark:bg-[#10192D]/70 p-2 rounded-xl">
                       <Lock className="w-3 h-3 text-[#0052FF]" />
                       <span className="truncate">Seal: {searchResult.pass.tamperProofHash}</span>
                     </div>
@@ -288,7 +288,7 @@ export const SerialCoverageCheckerModal: React.FC<SerialCoverageCheckerModalProp
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{language === 'en' ? 'Registry Lookup Failed' : 'ምንም መረጃ አልተገኘም'}</span>
                   </div>
-                  <p className="text-gray-600 dark:text-zinc-400">
+                  <p className="text-gray-600 dark:text-slate-400">
                     {searchResult.message}
                   </p>
                 </div>
@@ -297,8 +297,8 @@ export const SerialCoverageCheckerModal: React.FC<SerialCoverageCheckerModalProp
           )}
 
           {/* Authentic Guarantee Explainer */}
-          <div className="p-4 rounded-2xl bg-gray-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 space-y-2 text-xs">
-            <h5 className="font-bold text-gray-900 dark:text-zinc-100 flex items-center gap-1.5">
+          <div className="p-4 rounded-2xl bg-gray-50 dark:bg-[#0B1222] border border-slate-200 dark:border-slate-800/90 space-y-2 text-xs">
+            <h5 className="font-bold text-gray-900 dark:text-slate-100 flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
               <span>{language === 'en' ? 'Why Serial & IMEI Verification Matters' : 'የመለያ ቁጥር እና IMEI ማረጋገጫ ለምን አስፈለገ?'}</span>
             </h5>

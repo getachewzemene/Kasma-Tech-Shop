@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { Merchant } from '../../types';
 import { 
   Store, 
@@ -167,12 +167,12 @@ export default function StoreProfileTab({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Form Column (8 cols) */}
-        <div className="lg:col-span-8 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 sm:p-7 shadow-xs space-y-6">
+        <div className="lg:col-span-8 bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl p-6 sm:p-7 shadow-xs space-y-6">
           <form onSubmit={handleSubmit} className="space-y-6">
             
             {/* Section 1: Basic Identity */}
             <div className="space-y-4">
-              <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-zinc-800">
+              <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800/90">
                 <Store className="w-4 h-4 text-[#0052FF]" />
                 <h3 className="font-bold text-sm text-slate-900 dark:text-white">
                   {language === 'en' ? '1. Store Identity & Contact' : '1. የሱቅ ስም እና አድራሻ'}
@@ -181,7 +181,7 @@ export default function StoreProfileTab({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     {language === 'en' ? 'Store Public Name *' : 'የሱቅ መጠሪያ ስም *'}
                   </label>
                   <input
@@ -189,24 +189,24 @@ export default function StoreProfileTab({
                     value={storeName}
                     onChange={(e) => setStoreName(e.target.value)}
                     required
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 text-xs font-bold text-slate-900 dark:text-white outline-none focus:border-[#0052FF]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800/90 bg-slate-50 dark:bg-[#0B1222] text-xs font-bold text-slate-900 dark:text-white outline-none focus:border-[#0052FF]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     {language === 'en' ? 'Store Manager / Contact Person' : 'የሱቅ ሥራ አስኪያጅ ሙሉ ስም'}
                   </label>
                   <input
                     type="text"
                     value={ownerName}
                     onChange={(e) => setOwnerName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 text-xs font-medium text-slate-900 dark:text-white outline-none focus:border-[#0052FF]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800/90 bg-slate-50 dark:bg-[#0B1222] text-xs font-medium text-slate-900 dark:text-white outline-none focus:border-[#0052FF]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     {language === 'en' ? 'Store Contact Phone *' : 'የሱቅ ስልክ ቁጥር *'}
                   </label>
                   <input
@@ -215,12 +215,12 @@ export default function StoreProfileTab({
                     onChange={(e) => setPhone(e.target.value)}
                     required
                     placeholder="+251 91 122 3344"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 text-xs font-mono font-bold text-slate-900 dark:text-white outline-none focus:border-[#0052FF]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800/90 bg-slate-50 dark:bg-[#0B1222] text-xs font-mono font-bold text-slate-900 dark:text-white outline-none focus:border-[#0052FF]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     {language === 'en' ? 'Store Support Email' : 'የሱቅ ድጋፍ ኢሜይል'}
                   </label>
                   <input
@@ -228,7 +228,7 @@ export default function StoreProfileTab({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="support@store.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 text-xs font-medium text-slate-900 dark:text-white outline-none focus:border-[#0052FF]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800/90 bg-slate-50 dark:bg-[#0B1222] text-xs font-medium text-slate-900 dark:text-white outline-none focus:border-[#0052FF]"
                   />
                 </div>
               </div>
@@ -236,7 +236,7 @@ export default function StoreProfileTab({
 
             {/* Section 2: Addis Ababa Physical Location */}
             <div className="space-y-4 pt-2">
-              <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-zinc-800">
+              <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800/90">
                 <MapPin className="w-4 h-4 text-[#0052FF]" />
                 <h3 className="font-bold text-sm text-slate-900 dark:text-white">
                   {language === 'en' ? '2. Physical Shop Location in Addis Ababa' : '2. በአዲስ አበባ የሚገኘው ትክክለኛ የሱቅ አድራሻ'}
@@ -245,13 +245,13 @@ export default function StoreProfileTab({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     {language === 'en' ? 'Sub-City (ክፍለ ከተማ) *' : 'ክፍለ ከተማ *'}
                   </label>
                   <select
                     value={subCity}
                     onChange={(e) => setSubCity(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 text-xs font-bold text-slate-900 dark:text-white outline-none focus:border-[#0052FF]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800/90 bg-slate-50 dark:bg-[#0B1222] text-xs font-bold text-slate-900 dark:text-white outline-none focus:border-[#0052FF]"
                   >
                     {ADDIS_SUBCITIES.map((sc) => (
                       <option key={sc} value={sc}>{sc}</option>
@@ -260,7 +260,7 @@ export default function StoreProfileTab({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     {language === 'en' ? 'Woreda (ወረዳ)' : 'ወረዳ'}
                   </label>
                   <input
@@ -268,12 +268,12 @@ export default function StoreProfileTab({
                     value={woreda}
                     onChange={(e) => setWoreda(e.target.value)}
                     placeholder="e.g. Woreda 03"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 text-xs font-medium text-slate-900 dark:text-white outline-none focus:border-[#0052FF]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800/90 bg-slate-50 dark:bg-[#0B1222] text-xs font-medium text-slate-900 dark:text-white outline-none focus:border-[#0052FF]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     {language === 'en' ? 'Building / Mall / Center Name *' : 'የሕንፃው ወይም የገበያ ማዕከሉ ስም *'}
                   </label>
                   <input
@@ -282,12 +282,12 @@ export default function StoreProfileTab({
                     onChange={(e) => setBuilding(e.target.value)}
                     required
                     placeholder="e.g. Edna Mall / Morning Star Mall / Dembel"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 text-xs font-bold text-slate-900 dark:text-white outline-none focus:border-[#0052FF]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800/90 bg-slate-50 dark:bg-[#0B1222] text-xs font-bold text-slate-900 dark:text-white outline-none focus:border-[#0052FF]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     {language === 'en' ? 'Shop Number & Floor *' : 'የሱቅ ቁጥር እና ፎቅ *'}
                   </label>
                   <input
@@ -296,13 +296,13 @@ export default function StoreProfileTab({
                     onChange={(e) => setShopNumber(e.target.value)}
                     required
                     placeholder="e.g. Shop #204, 2nd Floor"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 text-xs font-bold text-slate-900 dark:text-white outline-none focus:border-[#0052FF]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800/90 bg-slate-50 dark:bg-[#0B1222] text-xs font-bold text-slate-900 dark:text-white outline-none focus:border-[#0052FF]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   {language === 'en' ? 'Prominent Landmark (for delivery couriers)' : 'ታዋቂ መለያ ወይም ምልክት (ለተላላኪዎች)'}
                 </label>
                 <input
@@ -310,14 +310,14 @@ export default function StoreProfileTab({
                   value={landmark}
                   onChange={(e) => setLandmark(e.target.value)}
                   placeholder="e.g. Next to Medhanialem Church Gate 2, near Telebirr agent"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 text-xs font-medium text-slate-900 dark:text-white outline-none focus:border-[#0052FF]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800/90 bg-slate-50 dark:bg-[#0B1222] text-xs font-medium text-slate-900 dark:text-white outline-none focus:border-[#0052FF]"
                 />
               </div>
             </div>
 
             {/* Section 3: In-Store Pickup & Operating Hours */}
             <div className="space-y-4 pt-2">
-              <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-zinc-800">
+              <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800/90">
                 <Clock className="w-4 h-4 text-[#0052FF]" />
                 <h3 className="font-bold text-sm text-slate-900 dark:text-white">
                   {language === 'en' ? '3. Customer Pickup & Working Hours' : '3. የደንበኞች መውሰጃ እና የሥራ ሰዓት'}
@@ -348,7 +348,7 @@ export default function StoreProfileTab({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   {language === 'en' ? 'Store Operating Hours' : 'የሱቅ የሥራ ሰዓት'}
                 </label>
                 <input
@@ -356,12 +356,12 @@ export default function StoreProfileTab({
                   value={openingHours}
                   onChange={(e) => setOpeningHours(e.target.value)}
                   placeholder="e.g. Mon - Sat: 9:00 AM - 8:00 PM | Sun: 1:00 PM - 7:00 PM"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 text-xs font-medium text-slate-900 dark:text-white outline-none focus:border-[#0052FF]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800/90 bg-slate-50 dark:bg-[#0B1222] text-xs font-medium text-slate-900 dark:text-white outline-none focus:border-[#0052FF]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   {language === 'en' ? 'Pickup Notes for Customers & Couriers' : 'ለደንበኞች እና ተላላኪዎች የሚሰጥ ማስታወሻ'}
                 </label>
                 <textarea
@@ -369,13 +369,13 @@ export default function StoreProfileTab({
                   value={pickupInstructions}
                   onChange={(e) => setPickupInstructions(e.target.value)}
                   placeholder="e.g. Device testing bench available at counter #2. Please present Order # and 4-digit PIN."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 text-xs text-slate-900 dark:text-white outline-none focus:border-[#0052FF]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800/90 bg-slate-50 dark:bg-[#0B1222] text-xs text-slate-900 dark:text-white outline-none focus:border-[#0052FF]"
                 />
               </div>
             </div>
 
             {/* Save Button */}
-            <div className="pt-3 border-t border-slate-100 dark:border-zinc-800 flex justify-end">
+            <div className="pt-3 border-t border-slate-100 dark:border-slate-800/90 flex justify-end">
               <button
                 type="submit"
                 disabled={isSaving}
@@ -394,8 +394,8 @@ export default function StoreProfileTab({
 
         {/* Right Column: Live Shopper Storefront Preview Card (4 cols) */}
         <div className="lg:col-span-4 space-y-4">
-          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-5 shadow-xs space-y-4 sticky top-6">
-            <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-zinc-800">
+          <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl p-5 shadow-xs space-y-4 sticky top-6">
+            <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800/90">
               <Eye className="w-4 h-4 text-[#0052FF]" />
               <h4 className="font-extrabold text-xs text-slate-900 dark:text-white">
                 {language === 'en' ? 'Customer Storefront Preview' : 'በደንበኞች ዘንድ የሚታይበት ገጽታ'}
@@ -403,7 +403,7 @@ export default function StoreProfileTab({
             </div>
 
             {/* Storefront Card Simulation */}
-            <div className="rounded-2xl bg-gradient-to-br from-slate-50 to-slate-100 dark:from-zinc-950 dark:to-zinc-900 p-4 border border-slate-200 dark:border-zinc-800 space-y-3">
+            <div className="rounded-2xl bg-gradient-to-br from-slate-50 to-slate-100 dark:from-zinc-950 dark:to-zinc-900 p-4 border border-slate-200 dark:border-slate-800/90 space-y-3">
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-2.5">
                   <div className="w-10 h-10 rounded-xl bg-[#0052FF] text-white flex items-center justify-center font-black text-sm shadow-md">
@@ -424,12 +424,12 @@ export default function StoreProfileTab({
               </div>
 
               {/* Location Badge */}
-              <div className="bg-white dark:bg-zinc-900 p-2.5 rounded-xl border border-slate-200/80 dark:border-zinc-800 text-[11px] space-y-1">
-                <div className="font-bold text-slate-800 dark:text-zinc-200 flex items-center gap-1">
+              <div className="bg-white dark:bg-[#10192D] p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800/90 text-[11px] space-y-1">
+                <div className="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1">
                   <Building className="w-3.5 h-3.5 text-blue-500 shrink-0" />
                   <span className="truncate">{building}</span>
                 </div>
-                <div className="text-slate-500 dark:text-zinc-400 pl-4.5 text-[10px]">
+                <div className="text-slate-500 dark:text-slate-400 pl-4.5 text-[10px]">
                   {shopNumber} • {woreda}
                 </div>
                 {landmark && (
@@ -450,14 +450,14 @@ export default function StoreProfileTab({
 
                 <div className="flex items-center justify-between text-[10px]">
                   <span className="text-slate-500 font-bold">{language === 'en' ? 'Hours:' : 'ሰዓት:'}</span>
-                  <span className="font-mono text-slate-700 dark:text-zinc-300 truncate max-w-[150px]">
+                  <span className="font-mono text-slate-700 dark:text-slate-300 truncate max-w-[150px]">
                     {openingHours}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between text-[10px]">
                   <span className="text-slate-500 font-bold">{language === 'en' ? 'Direct Phone:' : 'ስልክ:'}</span>
-                  <span className="font-mono text-slate-700 dark:text-zinc-300">
+                  <span className="font-mono text-slate-700 dark:text-slate-300">
                     {phone || '+251 91 122 3344'}
                   </span>
                 </div>

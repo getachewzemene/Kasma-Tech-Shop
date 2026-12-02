@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Send, 
   CheckCircle2, 
@@ -127,7 +127,7 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
   });
 
   return (
-    <div className="w-full space-y-6 text-gray-900 dark:text-zinc-100 transition-colors">
+    <div className="w-full space-y-6 text-gray-900 dark:text-slate-100 transition-colors">
       {/* HEADER BANNER */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-700 p-6 sm:p-8 text-white shadow-xl">
         {/* Background decorative bot icons */}
@@ -175,17 +175,17 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
       </div>
 
       {/* BOT PAIRING & SETUP CARD */}
-      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-5 sm:p-7 shadow-sm space-y-6">
-        <div className="flex items-center justify-between border-b border-slate-200 dark:border-zinc-800/80 pb-4">
+      <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl p-5 sm:p-7 shadow-sm space-y-6">
+        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800/90/80 pb-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-sky-100 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center border border-sky-200 dark:border-sky-800">
               <Bot className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-bold text-base text-gray-900 dark:text-zinc-100">
+              <h3 className="font-bold text-base text-gray-900 dark:text-slate-100">
                 {isEn ? 'Bot Pairing & Telegram Account' : 'የቦት ማገናኛ እና ቴሌግራም መለያ'}
               </h3>
-              <p className="text-xs text-gray-400 dark:text-zinc-400">
+              <p className="text-xs text-gray-400 dark:text-slate-400">
                 {isEn ? 'Pair with official @KasmaShopBot in 1-Click' : 'ከኦፊሴላዊው @KasmaShopBot ጋር በአንድ ጠቅታ ይገናኙ'}
               </p>
             </div>
@@ -197,7 +197,7 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border ${
                 settings.isConnected 
                   ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100' 
-                  : 'bg-gray-100 dark:bg-zinc-800 text-gray-600 dark:text-zinc-400 border-gray-200 dark:border-zinc-700 hover:bg-gray-200'
+                  : 'bg-gray-100 dark:bg-[#16223A] text-gray-600 dark:text-slate-400 border-gray-200 dark:border-slate-700/80 hover:bg-gray-200'
               }`}
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
@@ -215,7 +215,7 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
                 <span className="text-xs font-extrabold uppercase text-sky-700 dark:text-sky-400 tracking-wider">
                   {isEn ? 'Step 1: Launch Telegram Bot' : 'ደረጃ 1: ቴሌግራም ቦት ይክፈቱ'}
                 </span>
-                <span className="text-xs font-mono font-semibold bg-white dark:bg-zinc-800 text-sky-800 dark:text-sky-300 px-2 py-0.5 rounded-md border border-sky-200 dark:border-zinc-700">
+                <span className="text-xs font-mono font-semibold bg-white dark:bg-[#16223A] text-sky-800 dark:text-sky-300 px-2 py-0.5 rounded-md border border-sky-200 dark:border-slate-700/80">
                   @KasmaShopBot
                 </span>
               </div>
@@ -234,7 +234,7 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
 
                 <button
                   onClick={() => setShowQrModal(true)}
-                  className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white dark:bg-zinc-800 hover:bg-gray-50 dark:hover:bg-zinc-700 text-gray-800 dark:text-zinc-200 border border-gray-200 dark:border-zinc-700 font-bold text-xs transition-colors cursor-pointer shadow-xs"
+                  className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#16223A] hover:bg-gray-50 dark:hover:bg-[#1E2D4A] text-gray-800 dark:text-slate-200 border border-gray-200 dark:border-slate-700/80 font-bold text-xs transition-colors cursor-pointer shadow-xs"
                 >
                   <QrCode className="w-4 h-4 text-sky-500" />
                   <span>{isEn ? 'Scan QR Code' : 'QR ኮድቃኝ'}</span>
@@ -243,9 +243,9 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
             </div>
 
             {/* Pairing Code Generator */}
-            <div className="bg-gray-50 dark:bg-zinc-950/60 border border-gray-200 dark:border-zinc-800 rounded-2xl p-4 space-y-2">
+            <div className="bg-gray-50 dark:bg-[#0B1222]/60 border border-gray-200 dark:border-slate-800/90 rounded-2xl p-4 space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-gray-600 dark:text-zinc-400">
+                <span className="font-bold text-gray-600 dark:text-slate-400">
                   {isEn ? 'Step 2: Send Pairing PIN to Bot' : 'ደረጃ 2: የማገናኛ ፒን ወደ ቦቱ ይላኩ'}
                 </span>
                 <button
@@ -258,7 +258,7 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
               </div>
 
               <div className="flex items-center gap-2">
-                <div className="flex-1 font-mono text-lg font-black tracking-wider text-sky-600 dark:text-sky-400 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 px-3.5 py-2 rounded-xl text-center shadow-inner">
+                <div className="flex-1 font-mono text-lg font-black tracking-wider text-sky-600 dark:text-sky-400 bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-800/90 px-3.5 py-2 rounded-xl text-center shadow-inner">
                   /start {settings.pairingCode}
                 </div>
 
@@ -274,14 +274,14 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
           </div>
 
           {/* User Settings Inputs */}
-          <div className="md:col-span-5 space-y-3 bg-gray-50/50 dark:bg-zinc-950/40 p-4 rounded-2xl border border-gray-200/80 dark:border-zinc-800">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-zinc-400">
+          <div className="md:col-span-5 space-y-3 bg-gray-50/50 dark:bg-[#0B1222]/40 p-4 rounded-2xl border border-gray-200/80 dark:border-slate-800/90">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-slate-400">
               {isEn ? 'Telegram Account Details' : 'የቴሌግራም መለያ መረጃዎች'}
             </h4>
 
             <div className="space-y-3">
               <div>
-                <label className="block text-xs font-semibold text-gray-700 dark:text-zinc-300 mb-1">
+                <label className="block text-xs font-semibold text-gray-700 dark:text-slate-300 mb-1">
                   {isEn ? 'Telegram Username / Handle' : 'የቴሌግራም ተጠቃሚ ስም'}
                 </label>
                 <div className="relative">
@@ -291,13 +291,13 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
                     value={settings.telegramUsername.replace(/^@/, '')}
                     onChange={(e) => setSettings({ ...settings, telegramUsername: `@${e.target.value.trim()}` })}
                     placeholder="ethio_shopper"
-                    className="w-full pl-7 pr-3 py-2 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-mono focus:ring-2 focus:ring-sky-500 outline-none"
+                    className="w-full pl-7 pr-3 py-2 bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-700/80 rounded-xl text-xs font-mono focus:ring-2 focus:ring-sky-500 outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-700 dark:text-zinc-300 mb-1">
+                <label className="block text-xs font-semibold text-gray-700 dark:text-slate-300 mb-1">
                   {isEn ? 'Telegram Chat ID (Optional)' : 'የቴሌግራም ቻት አይዲ (አማራጭ)'}
                 </label>
                 <input
@@ -305,7 +305,7 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
                   value={settings.chatId}
                   onChange={(e) => setSettings({ ...settings, chatId: e.target.value.trim() })}
                   placeholder="849201948"
-                  className="w-full px-3 py-2 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-mono focus:ring-2 focus:ring-sky-500 outline-none"
+                  className="w-full px-3 py-2 bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-700/80 rounded-xl text-xs font-mono focus:ring-2 focus:ring-sky-500 outline-none"
                 />
               </div>
 
@@ -438,14 +438,14 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
       </div>
 
       {/* AUTOMATED NOTIFICATION TOGGLES MATRIX */}
-      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
-        <div className="flex items-center justify-between border-b border-slate-200 dark:border-zinc-800 pb-4">
+      <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
+        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800/90 pb-4">
           <div>
-            <h3 className="font-bold text-base text-gray-900 dark:text-zinc-100 flex items-center gap-2">
+            <h3 className="font-bold text-base text-gray-900 dark:text-slate-100 flex items-center gap-2">
               <Bell className="w-5 h-5 text-sky-500" />
               <span>{isEn ? 'Automated Telegram Notification Triggers' : 'አውቶሜትድ የቴሌግራም የማሳወቂያ መቆጣጠሪያዎች'}</span>
             </h3>
-            <p className="text-xs text-gray-400 dark:text-zinc-400 mt-0.5">
+            <p className="text-xs text-gray-400 dark:text-slate-400 mt-0.5">
               {isEn ? 'Select which events trigger instant notifications to your Telegram messenger' : 'የትኞቹ ክስተቶች ወደ ቴሌግራምዎ ማሳወቂያ እንዲልኩ እንደሚፈልጉ ይምረጡ'}
             </p>
           </div>
@@ -453,16 +453,16 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Order Confirmations Toggle */}
-          <div className="bg-gray-50 dark:bg-zinc-950/60 border border-gray-200 dark:border-zinc-800 rounded-2xl p-4 flex items-start justify-between gap-3 hover:border-sky-300 dark:hover:border-sky-800 transition-colors">
+          <div className="bg-gray-50 dark:bg-[#0B1222]/60 border border-gray-200 dark:border-slate-800/90 rounded-2xl p-4 flex items-start justify-between gap-3 hover:border-sky-300 dark:hover:border-sky-800 transition-colors">
             <div className="flex items-start gap-3">
               <div className="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5 border border-emerald-200 dark:border-emerald-800">
                 <Package className="w-4 h-4" />
               </div>
               <div className="space-y-1">
-                <span className="font-bold text-xs text-gray-900 dark:text-zinc-100 block">
+                <span className="font-bold text-xs text-gray-900 dark:text-slate-100 block">
                   {isEn ? 'Order Confirmations & Invoices' : 'የትዕዛዝ ማረጋገጫ እና ደረሰኝ'}
                 </span>
-                <p className="text-[11px] text-gray-400 dark:text-zinc-400 leading-tight">
+                <p className="text-[11px] text-gray-400 dark:text-slate-400 leading-tight">
                   {isEn ? 'Instant Telegram digital receipt & item breakdown upon checkout' : 'ትዕዛዝ ሲያዙ የዲጂታል ደረሰኝ እና የእቃዎች ዝርዝር ያግኙ'}
                 </p>
               </div>
@@ -471,7 +471,7 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
             <button
               onClick={() => handleToggle('orderConfirmations')}
               className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer shrink-0 mt-1 ${
-                settings.orderConfirmations ? 'bg-sky-500' : 'bg-gray-300 dark:bg-zinc-700'
+                settings.orderConfirmations ? 'bg-sky-500' : 'bg-gray-300 dark:bg-[#1E2D4A]'
               }`}
             >
               <span className={`block w-4 h-4 bg-white rounded-full transition-transform absolute top-1 ${
@@ -481,16 +481,16 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
           </div>
 
           {/* Shipping Updates Toggle */}
-          <div className="bg-gray-50 dark:bg-zinc-950/60 border border-gray-200 dark:border-zinc-800 rounded-2xl p-4 flex items-start justify-between gap-3 hover:border-sky-300 dark:hover:border-sky-800 transition-colors">
+          <div className="bg-gray-50 dark:bg-[#0B1222]/60 border border-gray-200 dark:border-slate-800/90 rounded-2xl p-4 flex items-start justify-between gap-3 hover:border-sky-300 dark:hover:border-sky-800 transition-colors">
             <div className="flex items-start gap-3">
               <div className="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 mt-0.5 border border-blue-200 dark:border-blue-800">
                 <Truck className="w-4 h-4" />
               </div>
               <div className="space-y-1">
-                <span className="font-bold text-xs text-gray-900 dark:text-zinc-100 block">
+                <span className="font-bold text-xs text-gray-900 dark:text-slate-100 block">
                   {isEn ? 'Shipping & Dispatch Status' : 'የትራንስፖርት እና ማድረሻ መረጃ'}
                 </span>
-                <p className="text-[11px] text-gray-400 dark:text-zinc-400 leading-tight">
+                <p className="text-[11px] text-gray-400 dark:text-slate-400 leading-tight">
                   {isEn ? 'Real-time alerts when status changes to Processing, Shipped, or Delivered' : 'እቃው ሲላክ ወይም ሲደርስ የቀጥታ ማሳወቂያ ያግኙ'}
                 </p>
               </div>
@@ -499,7 +499,7 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
             <button
               onClick={() => handleToggle('shippingUpdates')}
               className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer shrink-0 mt-1 ${
-                settings.shippingUpdates ? 'bg-sky-500' : 'bg-gray-300 dark:bg-zinc-700'
+                settings.shippingUpdates ? 'bg-sky-500' : 'bg-gray-300 dark:bg-[#1E2D4A]'
               }`}
             >
               <span className={`block w-4 h-4 bg-white rounded-full transition-transform absolute top-1 ${
@@ -509,16 +509,16 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
           </div>
 
           {/* Price Drops Toggle */}
-          <div className="bg-gray-50 dark:bg-zinc-950/60 border border-gray-200 dark:border-zinc-800 rounded-2xl p-4 flex items-start justify-between gap-3 hover:border-sky-300 dark:hover:border-sky-800 transition-colors">
+          <div className="bg-gray-50 dark:bg-[#0B1222]/60 border border-gray-200 dark:border-slate-800/90 rounded-2xl p-4 flex items-start justify-between gap-3 hover:border-sky-300 dark:hover:border-sky-800 transition-colors">
             <div className="flex items-start gap-3">
               <div className="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5 border border-amber-200 dark:border-amber-800">
                 <Tag className="w-4 h-4" />
               </div>
               <div className="space-y-1">
-                <span className="font-bold text-xs text-gray-900 dark:text-zinc-100 block">
+                <span className="font-bold text-xs text-gray-900 dark:text-slate-100 block">
                   {isEn ? 'Price Drops & Restock Alerts' : 'የዋጋ ቅናሽ እና አዲስ እቃዎች'}
                 </span>
-                <p className="text-[11px] text-gray-400 dark:text-zinc-400 leading-tight">
+                <p className="text-[11px] text-gray-400 dark:text-slate-400 leading-tight">
                   {isEn ? 'Get notified when saved wishlist items drop in price or come back to stock' : 'በምኞት ዝርዝርዎ ላይ ያሉ እቃዎች ሲቀንሱ ማሳወቂያ ይደርስዎታል'}
                 </p>
               </div>
@@ -527,7 +527,7 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
             <button
               onClick={() => handleToggle('priceDropAlerts')}
               className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer shrink-0 mt-1 ${
-                settings.priceDropAlerts ? 'bg-sky-500' : 'bg-gray-300 dark:bg-zinc-700'
+                settings.priceDropAlerts ? 'bg-sky-500' : 'bg-gray-300 dark:bg-[#1E2D4A]'
               }`}
             >
               <span className={`block w-4 h-4 bg-white rounded-full transition-transform absolute top-1 ${
@@ -537,16 +537,16 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
           </div>
 
           {/* Exclusive Telegram Deals Toggle */}
-          <div className="bg-gray-50 dark:bg-zinc-950/60 border border-gray-200 dark:border-zinc-800 rounded-2xl p-4 flex items-start justify-between gap-3 hover:border-sky-300 dark:hover:border-sky-800 transition-colors">
+          <div className="bg-gray-50 dark:bg-[#0B1222]/60 border border-gray-200 dark:border-slate-800/90 rounded-2xl p-4 flex items-start justify-between gap-3 hover:border-sky-300 dark:hover:border-sky-800 transition-colors">
             <div className="flex items-start gap-3">
               <div className="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0 mt-0.5 border border-purple-200 dark:border-purple-800">
                 <Sparkles className="w-4 h-4" />
               </div>
               <div className="space-y-1">
-                <span className="font-bold text-xs text-gray-900 dark:text-zinc-100 block">
+                <span className="font-bold text-xs text-gray-900 dark:text-slate-100 block">
                   {isEn ? 'Exclusive Telegram VIP Deals' : 'ልዩ የቴሌግራም ቅናሾች'}
                 </span>
-                <p className="text-[11px] text-gray-400 dark:text-zinc-400 leading-tight">
+                <p className="text-[11px] text-gray-400 dark:text-slate-400 leading-tight">
                   {isEn ? 'Daily promo codes and secret discount drops delivered to Telegram' : 'የእለት ተእለት የቅናሽ ኮዶችን በቴሌግራም ያግኙ'}
                 </p>
               </div>
@@ -555,7 +555,7 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
             <button
               onClick={() => handleToggle('telegramDeals')}
               className={`w-11 h-6 rounded-full transition-colors relative cursor-pointer shrink-0 mt-1 ${
-                settings.telegramDeals ? 'bg-sky-500' : 'bg-gray-300 dark:bg-zinc-700'
+                settings.telegramDeals ? 'bg-sky-500' : 'bg-gray-300 dark:bg-[#1E2D4A]'
               }`}
             >
               <span className={`block w-4 h-4 bg-white rounded-full transition-transform absolute top-1 ${
@@ -566,8 +566,8 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
         </div>
 
         {/* TEST SUITE CONTROLS */}
-        <div className="pt-3 border-t border-slate-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
-          <span className="text-xs font-bold text-gray-500 dark:text-zinc-400 flex items-center gap-1.5">
+        <div className="pt-3 border-t border-slate-200 dark:border-slate-800/90 flex flex-wrap items-center justify-between gap-3">
+          <span className="text-xs font-bold text-gray-500 dark:text-slate-400 flex items-center gap-1.5">
             <Zap className="w-4 h-4 text-amber-500" />
             {isEn ? 'Interactive Bot Testing Sandbox:' : 'የቴሌግራም ቦት የሙከራ ሳጥን:'}
           </span>
@@ -601,28 +601,28 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
       </div>
 
       {/* LIVE TELEGRAM MESSENGER LOGS & CHAT PREVIEW FEED */}
-      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-5 sm:p-7 shadow-sm space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-zinc-800 pb-4">
+      <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl p-5 sm:p-7 shadow-sm space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800/90 pb-4">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-sky-500 text-white flex items-center justify-center">
               <MessageSquare className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-bold text-base text-gray-900 dark:text-zinc-100">
+              <h3 className="font-bold text-base text-gray-900 dark:text-slate-100">
                 {isEn ? 'Telegram Live Message Feed' : 'የቴሌግራም መልዕክት የቀጥታ ማሳያ'}
               </h3>
-              <p className="text-xs text-gray-400 dark:text-zinc-400">
+              <p className="text-xs text-gray-400 dark:text-slate-400">
                 {isEn ? 'Real-time preview of notifications sent to @KasmaShopBot chat' : 'ወደ @KasmaShopBot የተላኩ መልዕክቶች የቀጥታ ታሪክ'}
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="flex items-center bg-gray-100 dark:bg-zinc-800 p-1 rounded-xl text-xs font-bold">
+            <div className="flex items-center bg-gray-100 dark:bg-[#16223A] p-1 rounded-xl text-xs font-bold">
               <button
                 onClick={() => setActiveLogTab('ALL')}
                 className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
-                  activeLogTab === 'ALL' ? 'bg-white dark:bg-zinc-900 shadow-xs text-sky-600 dark:text-sky-400' : 'text-gray-500'
+                  activeLogTab === 'ALL' ? 'bg-white dark:bg-[#10192D] shadow-xs text-sky-600 dark:text-sky-400' : 'text-gray-500'
                 }`}
               >
                 {isEn ? 'All' : 'ሁሉም'}
@@ -630,7 +630,7 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
               <button
                 onClick={() => setActiveLogTab('ORDERS')}
                 className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
-                  activeLogTab === 'ORDERS' ? 'bg-white dark:bg-zinc-900 shadow-xs text-sky-600 dark:text-sky-400' : 'text-gray-500'
+                  activeLogTab === 'ORDERS' ? 'bg-white dark:bg-[#10192D] shadow-xs text-sky-600 dark:text-sky-400' : 'text-gray-500'
                 }`}
               >
                 {isEn ? 'Orders' : 'ትዕዛዞች'}
@@ -638,7 +638,7 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
               <button
                 onClick={() => setActiveLogTab('SHIPPING')}
                 className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
-                  activeLogTab === 'SHIPPING' ? 'bg-white dark:bg-zinc-900 shadow-xs text-sky-600 dark:text-sky-400' : 'text-gray-500'
+                  activeLogTab === 'SHIPPING' ? 'bg-white dark:bg-[#10192D] shadow-xs text-sky-600 dark:text-sky-400' : 'text-gray-500'
                 }`}
               >
                 {isEn ? 'Shipping' : 'ትራንስፖርት'}
@@ -723,16 +723,16 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
       {/* QR CODE POPUP MODAL */}
       {showQrModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-3xl p-6 max-w-sm w-full shadow-2xl space-y-4 text-center animate-in fade-in zoom-in-95">
+          <div className="bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-800/90 rounded-3xl p-6 max-w-sm w-full shadow-2xl space-y-4 text-center animate-in fade-in zoom-in-95">
             <div className="w-12 h-12 rounded-2xl bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-400 flex items-center justify-center mx-auto border border-sky-200 dark:border-sky-800">
               <QrCode className="w-6 h-6" />
             </div>
 
             <div>
-              <h3 className="font-extrabold text-lg text-gray-900 dark:text-zinc-100">
+              <h3 className="font-extrabold text-lg text-gray-900 dark:text-slate-100">
                 {isEn ? 'Scan to Connect Telegram' : 'ለማገናኘት QR ኮዱን ይቃኙ'}
               </h3>
-              <p className="text-xs text-gray-400 dark:text-zinc-400 mt-1">
+              <p className="text-xs text-gray-400 dark:text-slate-400 mt-1">
                 {isEn ? 'Point your mobile phone camera to start @KasmaShopBot instantly' : 'የስልክዎን ካሜራ ወደ QR ኮዱ በመምራት @KasmaShopBot ይክፈቱ'}
               </p>
             </div>

@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   QrCode, 
@@ -305,7 +305,7 @@ export default function ProductTour({
           exit={{ opacity: 0, y: 8, scale: 0.95 }}
           transition={{ duration: 0.25, ease: 'easeOut' }}
           style={popoverStyle}
-          className="w-full max-w-[420px] bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-3xl p-5 shadow-2xl relative overflow-hidden font-sans text-gray-900 dark:text-zinc-100"
+          className="w-full max-w-[420px] bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-800/90 rounded-3xl p-5 shadow-2xl relative overflow-hidden font-sans text-gray-900 dark:text-slate-100"
         >
           {/* Header Row */}
           <div className="flex items-start justify-between gap-3 mb-3">
@@ -326,7 +326,7 @@ export default function ProductTour({
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors cursor-pointer shrink-0"
+              className="p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-[#16223A] text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors cursor-pointer shrink-0"
               title={language === 'en' ? 'Close Tour' : 'ጉብኝቱን ዝጋ'}
             >
               <X className="w-4 h-4" />
@@ -335,13 +335,13 @@ export default function ProductTour({
 
           {/* Subtitle / Key Tag */}
           <div className="mb-2">
-            <span className="inline-block text-[10.5px] font-bold text-gray-500 dark:text-zinc-400 bg-gray-100 dark:bg-zinc-800/80 px-2.5 py-0.5 rounded-lg border border-gray-200/60 dark:border-zinc-700/60">
+            <span className="inline-block text-[10.5px] font-bold text-gray-500 dark:text-slate-400 bg-gray-100 dark:bg-[#16223A]/80 px-2.5 py-0.5 rounded-lg border border-gray-200/60 dark:border-slate-700/80/60">
               {language === 'en' ? currentStep.subtitleEn : currentStep.subtitleAm}
             </span>
           </div>
 
           {/* Description Prose */}
-          <p className="text-xs text-gray-600 dark:text-zinc-300 leading-relaxed font-medium mb-4">
+          <p className="text-xs text-gray-600 dark:text-slate-300 leading-relaxed font-medium mb-4">
             {language === 'en' ? currentStep.descriptionEn : currentStep.descriptionAm}
           </p>
 
@@ -360,7 +360,7 @@ export default function ProductTour({
           )}
 
           {/* Step Progress Dots & Navigation Controls */}
-          <div className="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-zinc-800">
+          <div className="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-slate-800/90">
             {/* Step Indicators */}
             <div className="flex items-center gap-1.5">
               {steps.map((s, idx) => (
@@ -370,7 +370,7 @@ export default function ProductTour({
                   className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                     idx === currentStepIndex 
                       ? 'w-6 bg-[#0052FF] dark:bg-blue-500' 
-                      : 'w-1.5 bg-gray-200 dark:bg-zinc-700 hover:bg-gray-300'
+                      : 'w-1.5 bg-gray-200 dark:bg-[#1E2D4A] hover:bg-gray-300'
                   }`}
                   aria-label={`Go to tour step ${idx + 1}`}
                 />
@@ -383,7 +383,7 @@ export default function ProductTour({
                 <button
                   type="button"
                   onClick={handlePrev}
-                  className="px-3 py-1.5 text-xs font-bold text-gray-600 dark:text-zinc-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-zinc-800 rounded-xl transition-all cursor-pointer flex items-center gap-1"
+                  className="px-3 py-1.5 text-xs font-bold text-gray-600 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#16223A] rounded-xl transition-all cursor-pointer flex items-center gap-1"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                   <span>{language === 'en' ? 'Back' : 'ተመለስ'}</span>

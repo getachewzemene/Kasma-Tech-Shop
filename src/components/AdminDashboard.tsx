@@ -859,7 +859,7 @@ export default function AdminDashboard({
   ];
 
   return (
-    <div className="flex bg-slate-50 dark:bg-zinc-950 min-h-screen w-full font-sans text-slate-900 dark:text-zinc-100 lg:rounded-2xl overflow-x-hidden border-y lg:border border-slate-200/80 dark:border-zinc-800 shadow-sm">
+    <div className="flex bg-slate-50 dark:bg-[#0B1222] min-h-screen w-full font-sans text-slate-900 dark:text-slate-100 lg:rounded-2xl overflow-x-hidden border-y lg:border border-slate-200/80 dark:border-slate-800/90 shadow-sm">
 
       {/* Toast Alert Popup */}
       {toast && (
@@ -1121,32 +1121,32 @@ export default function AdminDashboard({
       </aside>
 
       {/* Main Workspace Frame */}
-      <main className="flex-1 flex flex-col min-w-0 bg-slate-50/50 dark:bg-zinc-950 overflow-y-auto">
+      <main className="flex-1 flex flex-col min-w-0 bg-slate-50/50 dark:bg-[#0B1222] overflow-y-auto">
 
         {/* Main Workspace Header */}
-        <header className="sticky top-0 z-30 h-16 border-b border-slate-200/80 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0">
+        <header className="sticky top-0 z-30 h-16 border-b border-slate-200/80 dark:border-slate-800/90 bg-white/95 dark:bg-[#10192D]/95 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0">
 
           <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
             <button
               type="button"
               onClick={() => setIsMobileNavOpen(true)}
-              className="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-slate-50 min-w-[40px] min-h-[40px] flex items-center justify-center cursor-pointer shrink-0"
+              className="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#16223A] text-slate-700 dark:text-slate-200 hover:bg-slate-50 min-w-[40px] min-h-[40px] flex items-center justify-center cursor-pointer shrink-0"
               aria-label="Open admin menu"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div className="flex items-center gap-2 min-w-0">
               <ShieldCheck className="w-5 h-5 text-[#0052FF] dark:text-blue-400 shrink-0" />
-              <h2 className="font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-zinc-100 truncate">
+              <h2 className="font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-slate-100 truncate">
                 Admin Console
               </h2>
             </div>
-            <span className="hidden md:inline-block w-px h-4 bg-slate-200 dark:bg-zinc-800" />
-            <div className="hidden xl:flex items-center gap-2 text-xs text-slate-500 dark:text-zinc-400">
+            <span className="hidden md:inline-block w-px h-4 bg-slate-200 dark:bg-[#16223A]" />
+            <div className="hidden xl:flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
               <Clock className="w-3.5 h-3.5 text-slate-400" />
-              <span className="font-mono text-slate-700 dark:text-zinc-300 font-medium tabular-nums">
+              <span className="font-mono text-slate-700 dark:text-slate-300 font-medium tabular-nums">
                 {currentTime.toLocaleTimeString(language === 'en' ? 'en-US' : 'am-ET')}
-                <span className="text-slate-400 dark:text-zinc-500 ml-1">EAT</span>
+                <span className="text-slate-400 dark:text-slate-500 ml-1">EAT</span>
               </span>
             </div>
           </div>
@@ -1177,7 +1177,7 @@ export default function AdminDashboard({
             <button
               type="button"
               onClick={handleDownloadPlatformPDF}
-              className="h-9 inline-flex items-center gap-1.5 px-3 border border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-100 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
+              className="h-9 inline-flex items-center gap-1.5 px-3 border border-slate-200 dark:border-slate-700/80 hover:bg-slate-50 dark:hover:bg-[#16223A] bg-white dark:bg-[#10192D] text-slate-800 dark:text-slate-100 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
               title="Export Global GMV and Audit PDF Summary"
             >
               <FileSpreadsheet className="w-4 h-4 text-[#0052FF] dark:text-blue-400 shrink-0" />
@@ -1200,7 +1200,7 @@ export default function AdminDashboard({
         </header>
 
         {/* Mobile Quick Tab Bar */}
-        <div className="lg:hidden border-b border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-2 overflow-x-auto flex items-center gap-2 shrink-0">
+        <div className="lg:hidden border-b border-slate-200/80 dark:border-slate-800/90 bg-white dark:bg-[#10192D] px-4 py-2 overflow-x-auto flex items-center gap-2 shrink-0">
           {adminNavItems.filter((item) => !(item as any).href).map((item) => {
             const IconComponent = item.icon;
             const isActive = adminTab === item.id;
@@ -1211,7 +1211,7 @@ export default function AdminDashboard({
                 onClick={() => setAdminTab(item.id as any)}
                 className={`h-9 px-3 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer ${isActive
                   ? 'bg-[#0052FF] text-white shadow-xs'
-                  : 'bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-zinc-700'
+                  : 'bg-slate-100 dark:bg-[#16223A] text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#1E2D4A]'
                   }`}
               >
                 <IconComponent className="w-3.5 h-3.5 shrink-0" />
@@ -1253,11 +1253,11 @@ export default function AdminDashboard({
               {/* Financial KPI Dashboard Widgets */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
 
-                <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-5 shadow-2xs hover:shadow-xs transition-all">
+                <div className="bg-white dark:bg-[#10192D] border border-slate-200/80 dark:border-slate-800/90 rounded-2xl p-5 shadow-2xs hover:shadow-xs transition-all">
                   <div className="flex justify-between items-start">
                     <div>
-                      <span className="text-[11px] text-slate-500 dark:text-zinc-400 font-bold uppercase tracking-wider font-sans">Gross Platform GMV</span>
-                      <p className="text-2xl font-black text-slate-900 dark:text-white mt-1.5 font-mono tracking-tight">{totalGMV.toLocaleString()} <span className="text-xs font-semibold text-slate-400 dark:text-zinc-500">ETB</span></p>
+                      <span className="text-[11px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider font-sans">Gross Platform GMV</span>
+                      <p className="text-2xl font-black text-slate-900 dark:text-white mt-1.5 font-mono tracking-tight">{totalGMV.toLocaleString()} <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">ETB</span></p>
                     </div>
                     <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 rounded-xl border border-emerald-100 dark:border-emerald-900/40">
                       <TrendingUp className="w-4 h-4" />
@@ -1269,27 +1269,27 @@ export default function AdminDashboard({
                   </div>
                 </div>
 
-                <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-5 shadow-2xs hover:shadow-xs transition-all">
+                <div className="bg-white dark:bg-[#10192D] border border-slate-200/80 dark:border-slate-800/90 rounded-2xl p-5 shadow-2xs hover:shadow-xs transition-all">
                   <div className="flex justify-between items-start">
                     <div>
-                      <span className="text-[11px] text-slate-500 dark:text-zinc-400 font-bold uppercase tracking-wider font-sans">Verified Escrows Held</span>
-                      <p className="text-2xl font-black text-slate-900 dark:text-white mt-1.5 font-mono tracking-tight">{totalSettle.toLocaleString()} <span className="text-xs font-semibold text-slate-400 dark:text-zinc-500">ETB</span></p>
+                      <span className="text-[11px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider font-sans">Verified Escrows Held</span>
+                      <p className="text-2xl font-black text-slate-900 dark:text-white mt-1.5 font-mono tracking-tight">{totalSettle.toLocaleString()} <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">ETB</span></p>
                     </div>
                     <div className="p-2.5 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 rounded-xl border border-indigo-100 dark:border-indigo-900/40">
                       <Lock className="w-4 h-4" />
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 mt-4 text-[11px] text-slate-600 dark:text-zinc-400 font-medium">
+                  <div className="flex items-center gap-2 mt-4 text-[11px] text-slate-600 dark:text-slate-400 font-medium">
                     <span className="bg-indigo-100/80 dark:bg-indigo-950/80 text-indigo-800 dark:text-indigo-300 px-2 py-0.5 rounded-md font-mono font-bold text-[10px]">100%</span>
                     <span>Reserved in clearing accounts</span>
                   </div>
                 </div>
 
-                <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-5 shadow-2xs hover:shadow-xs transition-all">
+                <div className="bg-white dark:bg-[#10192D] border border-slate-200/80 dark:border-slate-800/90 rounded-2xl p-5 shadow-2xs hover:shadow-xs transition-all">
                   <div className="flex justify-between items-start">
                     <div>
-                      <span className="text-[11px] text-slate-500 dark:text-zinc-400 font-bold uppercase tracking-wider font-sans">Total Sales Dispatched</span>
-                      <p className="text-2xl font-black text-slate-900 dark:text-white mt-1.5 font-mono tracking-tight">{orders.length} <span className="text-xs font-semibold text-slate-400 dark:text-zinc-500">orders</span></p>
+                      <span className="text-[11px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider font-sans">Total Sales Dispatched</span>
+                      <p className="text-2xl font-black text-slate-900 dark:text-white mt-1.5 font-mono tracking-tight">{orders.length} <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">orders</span></p>
                     </div>
                     <div className="p-2.5 bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 rounded-xl border border-amber-100 dark:border-amber-900/40">
                       <Receipt className="w-4 h-4" />
@@ -1301,11 +1301,11 @@ export default function AdminDashboard({
                   </div>
                 </div>
 
-                <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-5 shadow-2xs hover:shadow-xs transition-all">
+                <div className="bg-white dark:bg-[#10192D] border border-slate-200/80 dark:border-slate-800/90 rounded-2xl p-5 shadow-2xs hover:shadow-xs transition-all">
                   <div className="flex justify-between items-start">
                     <div>
-                      <span className="text-[11px] text-slate-500 dark:text-zinc-400 font-bold uppercase tracking-wider font-sans">Pending Approvals Queue</span>
-                      <p className="text-2xl font-black text-slate-900 dark:text-white mt-1.5 font-mono tracking-tight">{pendingProducts.length + pendingKycMerchants.length + pendingPayoutsCount} <span className="text-xs font-semibold text-slate-400 dark:text-zinc-500">items</span></p>
+                      <span className="text-[11px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider font-sans">Pending Approvals Queue</span>
+                      <p className="text-2xl font-black text-slate-900 dark:text-white mt-1.5 font-mono tracking-tight">{pendingProducts.length + pendingKycMerchants.length + pendingPayoutsCount} <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">items</span></p>
                     </div>
                     <div className="p-2.5 bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 rounded-xl border border-rose-100 dark:border-rose-900/40">
                       <Activity className="w-4 h-4" />
@@ -1326,7 +1326,7 @@ export default function AdminDashboard({
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
                 {/* 1. Area Chart of Platform Sales Progression */}
-                <div className="lg:col-span-2 bg-white border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-4 shadow-xs">
+                <div className="lg:col-span-2 bg-white border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 space-y-4 shadow-xs">
                   <div className="flex justify-between items-center border-b border-gray-100 pb-3">
                     <div>
                       <h4 className="font-extrabold text-xs text-zinc-900 uppercase tracking-wider">Platform Gross Merchandise Volume (GMV) Trend</h4>
@@ -1358,7 +1358,7 @@ export default function AdminDashboard({
                 </div>
 
                 {/* 2. Customer Acquisition Channels Breakdown */}
-                <div className="bg-white border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-4 shadow-xs">
+                <div className="bg-white border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 space-y-4 shadow-xs">
                   <div className="flex justify-between items-center border-b border-gray-100 pb-3">
                     <div>
                       <h4 className="font-extrabold text-xs text-zinc-900 uppercase tracking-wider">Fulfillment Channel Sales</h4>
@@ -1410,7 +1410,7 @@ export default function AdminDashboard({
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
                 {/* Product Categories Listing Density */}
-                <div className="bg-white border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-4 shadow-xs">
+                <div className="bg-white border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 space-y-4 shadow-xs">
                   <h4 className="font-extrabold text-xs text-zinc-900 uppercase tracking-wider border-b border-gray-100 pb-3">
                     Active Catalog Category Distributions
                   </h4>
@@ -1436,7 +1436,7 @@ export default function AdminDashboard({
                 </div>
 
                 {/* Conversion Funnel Simulation Card */}
-                <div className="bg-white border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-4 shadow-xs">
+                <div className="bg-white border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 space-y-4 shadow-xs">
                   <div className="flex justify-between items-center border-b border-gray-100 pb-3">
                     <h4 className="font-extrabold text-xs text-zinc-900 uppercase tracking-wider">Order Funnel Conversion Telemetry</h4>
                     <span className="text-xs font-mono font-extrabold text-indigo-600">Avg. Rate: 4.2%</span>
@@ -1454,7 +1454,7 @@ export default function AdminDashboard({
                           <span className="font-medium">{step.label}</span>
                           <span className="font-mono font-bold text-black">{step.value} ({step.pct}%)</span>
                         </div>
-                        <div className="w-full h-2.5 bg-gray-100 border border-slate-200 dark:border-zinc-800 rounded-full overflow-hidden">
+                        <div className="w-full h-2.5 bg-gray-100 border border-slate-200 dark:border-slate-800/90 rounded-full overflow-hidden">
                           <div
                             className={`h-full ${step.color} rounded-full transition-all duration-500`}
                             style={{ width: `${step.pct}%` }}
@@ -1476,7 +1476,7 @@ export default function AdminDashboard({
           {adminTab === 'PRODUCTS' && (
             <div className="space-y-6 animate-in fade-in duration-300">
 
-              <div className="bg-white border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 shadow-xs space-y-4">
+              <div className="bg-white border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 shadow-xs space-y-4">
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-gray-100 pb-4">
                   <div>
                     <h3 className="font-extrabold text-sm text-zinc-900 uppercase tracking-wider">Catalog Compliance & Inspection</h3>
@@ -1484,7 +1484,7 @@ export default function AdminDashboard({
                   </div>
 
                   {/* Category and Query filter options */}
-                  <div className="flex flex-wrap items-center gap-1.5 bg-slate-100/80 dark:bg-zinc-800/60 p-1.5 rounded-xl border border-gray-200/40">
+                  <div className="flex flex-wrap items-center gap-1.5 bg-slate-100/80 dark:bg-[#16223A]/60 p-1.5 rounded-xl border border-gray-200/40">
                     {[
                       { id: 'ALL', label: 'All Items' },
                       { id: 'PENDING', label: 'Pending' },
@@ -1553,7 +1553,7 @@ export default function AdminDashboard({
                   .map((p) => {
                     const seoScore = calculateProductSeoScore(p);
                     return (
-                      <div key={p.id} className="bg-white border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 shadow-xs hover:border-indigo-400 transition-colors flex flex-col md:flex-row gap-5">
+                      <div key={p.id} className="bg-white border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 shadow-xs hover:border-indigo-400 transition-colors flex flex-col md:flex-row gap-5">
 
                         <div className="w-24 h-24 md:w-32 md:h-32 rounded-xl overflow-hidden border border-gray-100 shrink-0 bg-gray-50 flex items-center justify-center relative">
                           <img src={p.image} alt="" className="w-full h-full object-cover" />
@@ -1845,7 +1845,7 @@ export default function AdminDashboard({
               {/* Rejection Comments Dialog slide-over/modal */}
               {rejectionProductId && (
                 <div className="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center z-50 p-4">
-                  <div className="bg-white rounded-2xl border border-slate-200 dark:border-zinc-800 p-6 max-w-md w-full space-y-4 shadow-2xl animate-in zoom-in duration-150">
+                  <div className="bg-white rounded-2xl border border-slate-200 dark:border-slate-800/90 p-6 max-w-md w-full space-y-4 shadow-2xl animate-in zoom-in duration-150">
                     <div className="flex items-start gap-3">
                       <AlertTriangle className="w-6 h-6 text-red-600 shrink-0" />
                       <div>
@@ -1911,7 +1911,7 @@ export default function AdminDashboard({
           {adminTab === 'MERCHANTS' && (
             <div className="space-y-6 animate-in fade-in duration-300">
 
-              <div className="bg-white border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 shadow-xs space-y-4">
+              <div className="bg-white border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 shadow-xs space-y-4">
                 <div className="border-b border-gray-100 pb-3">
                   <h3 className="font-extrabold text-sm text-zinc-900 uppercase tracking-wider">Merchant CRM & License Verification Console</h3>
                   <p className="text-xs text-gray-400 mt-1">Audit onboarding businesses, verify regulatory business licenses, and clear secure bank payouts through simulated APIs.</p>
@@ -1944,7 +1944,7 @@ export default function AdminDashboard({
                   .map((m) => {
                     const isKycPending = m.kycStatus === 'PENDING_VERIFICATION';
                     return (
-                      <div key={m.id} className="bg-white border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 shadow-xs flex flex-col lg:flex-row justify-between gap-5">
+                      <div key={m.id} className="bg-white border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 shadow-xs flex flex-col lg:flex-row justify-between gap-5">
 
                         <div className="space-y-3.5 flex-1">
                           <div className="flex items-center gap-3">
@@ -2029,7 +2029,7 @@ export default function AdminDashboard({
               </div>
 
               {/* Platform Escrow bank withdrawals settlement ledger (CBE Clearance) */}
-              <div className="bg-white border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 shadow-xs space-y-4">
+              <div className="bg-white border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 shadow-xs space-y-4">
                 <div className="border-b border-gray-100 pb-3">
                   <h4 className="font-extrabold text-xs text-zinc-900 uppercase tracking-wider flex items-center gap-2">
                     <DollarSign className="w-4 h-4 text-indigo-600" />
@@ -2044,7 +2044,7 @@ export default function AdminDashboard({
                   )
                     .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
                     .map((payout) => (
-                      <div key={payout.id} className="border border-slate-200 dark:border-zinc-800 p-4 rounded-xl hover:border-gray-300 transition-colors bg-zinc-50/20 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                      <div key={payout.id} className="border border-slate-200 dark:border-slate-800/90 p-4 rounded-xl hover:border-gray-300 transition-colors bg-zinc-50/20 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                         <div>
                           <div className="flex items-center gap-2">
                             <span className="bg-zinc-900 text-white font-mono text-[11px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">
@@ -2094,7 +2094,7 @@ export default function AdminDashboard({
                     ))}
 
                   {merchants.flatMap(m => m.payouts).length === 0 && (
-                    <div className="py-12 text-center border border-dashed border-slate-200 dark:border-zinc-800 rounded-2xl bg-zinc-50/10">
+                    <div className="py-12 text-center border border-dashed border-slate-200 dark:border-slate-800/90 rounded-2xl bg-zinc-50/10">
                       <CheckCircle className="w-6 h-6 text-zinc-300 mx-auto mb-2" />
                       <p className="text-xs text-gray-500 font-bold uppercase tracking-wider">Clearance Ledger Empty</p>
                       <p className="text-[10px] text-gray-400 mt-0.5">There are no outstanding escrow payout requests registered on CBE clearance channels.</p>
@@ -2106,7 +2106,7 @@ export default function AdminDashboard({
               {/* Detailed Visual Certificate Inspect modal */}
               {selectedKycMerchant && (
                 <div className="fixed inset-0 bg-black/70 backdrop-blur-xs flex items-center justify-center z-50 p-4">
-                  <div className="bg-white rounded-2xl border border-slate-200 dark:border-zinc-800 p-6 max-w-lg w-full space-y-4 shadow-2xl animate-in zoom-in duration-150 relative">
+                  <div className="bg-white rounded-2xl border border-slate-200 dark:border-slate-800/90 p-6 max-w-lg w-full space-y-4 shadow-2xl animate-in zoom-in duration-150 relative">
 
                     <button
                       onClick={() => setSelectedKycMerchant(null)}
@@ -2203,7 +2203,7 @@ export default function AdminDashboard({
           {adminTab === 'ORDERS' && (
             <div className="space-y-6 animate-in fade-in duration-300">
 
-              <div className="bg-white border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 shadow-xs space-y-4">
+              <div className="bg-white border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 shadow-xs space-y-4">
                 <div className="border-b border-gray-100 pb-3">
                   <h3 className="font-extrabold text-sm text-zinc-900 uppercase tracking-wider">Marketplace Customer Orders Registry</h3>
                   <p className="text-xs text-gray-400 mt-1">Audit complete buyer activities, check delivery fulfillment states, and track integrated payment gateways.</p>
@@ -2217,7 +2217,7 @@ export default function AdminDashboard({
                       placeholder="Search orders by customer name, phone, transaction ID or address..."
                       value={orderSearch}
                       onChange={(e) => setOrderSearch(e.target.value)}
-                      className="w-full h-10 pl-10 pr-4 border border-slate-200 dark:border-zinc-700 rounded-xl text-xs focus:outline-none focus:border-[#0052FF] bg-white dark:bg-zinc-950 text-slate-900 dark:text-zinc-100"
+                      className="w-full h-10 pl-10 pr-4 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs focus:outline-none focus:border-[#0052FF] bg-white dark:bg-[#0B1222] text-slate-900 dark:text-slate-100"
                     />
                   </div>
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -2234,7 +2234,7 @@ export default function AdminDashboard({
                         onClick={() => setOrderStatusFilter(f.id)}
                         className={`h-10 px-3 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${orderStatusFilter === f.id
                           ? 'bg-[#0052FF] text-white'
-                          : 'bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-zinc-700'
+                          : 'bg-slate-100 dark:bg-[#16223A] text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#1E2D4A]'
                           }`}
                       >
                         {f.label}
@@ -2263,7 +2263,7 @@ export default function AdminDashboard({
                   })
                   .sort((a, b) => (a.status === 'PENDING_VERIFICATION' ? -1 : 0) - (b.status === 'PENDING_VERIFICATION' ? -1 : 0))
                   .map((order) => (
-                    <div key={order.id} className="bg-white border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 shadow-xs hover:border-indigo-400 transition-colors space-y-4">
+                    <div key={order.id} className="bg-white border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 shadow-xs hover:border-indigo-400 transition-colors space-y-4">
 
                       {/* Top Row summary */}
                       <div className="flex flex-col md:flex-row justify-between gap-4 border-b border-gray-100 pb-3 text-xs">
@@ -2455,9 +2455,9 @@ export default function AdminDashboard({
 
                       {/* Status Update & Telegram Alert Action Bar */}
                       {onUpdateOrderStatus && (
-                        <div className="pt-3 border-t border-slate-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+                        <div className="pt-3 border-t border-slate-100 dark:border-slate-800/90 flex flex-wrap items-center justify-between gap-2.5 text-xs">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-xs font-semibold text-slate-500 dark:text-zinc-400 flex items-center gap-1">
+                            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1">
                               <span>Order Status:</span>
                             </span>
                             {order.status === 'PENDING_VERIFICATION' && (
@@ -2495,7 +2495,7 @@ export default function AdminDashboard({
                                 onClick={() => onUpdateOrderStatus(order.id, st, { actor: adminActor })}
                                 className={`h-8 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${order.status === st
                                   ? 'bg-[#0052FF] text-white shadow-xs'
-                                  : 'bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 dark:hover:bg-zinc-700'
+                                  : 'bg-slate-100 hover:bg-slate-200 dark:bg-[#16223A] text-slate-700 dark:text-slate-300 dark:hover:bg-[#1E2D4A]'
                                   }`}
                               >
                                 {st.replace(/_/g, ' ')}
@@ -2595,7 +2595,7 @@ export default function AdminDashboard({
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
 
                 {/* Metric 1 */}
-                <div className="bg-white p-5 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-xs space-y-3">
+                <div className="bg-white p-5 rounded-2xl border border-slate-200 dark:border-slate-800/90 shadow-xs space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">
                       {language === 'en' ? 'Total Customers' : 'ጠቅላላ ደንበኞች'}
@@ -2614,7 +2614,7 @@ export default function AdminDashboard({
                 </div>
 
                 {/* Metric 2 */}
-                <div className="bg-white p-5 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-xs space-y-3">
+                <div className="bg-white p-5 rounded-2xl border border-slate-200 dark:border-slate-800/90 shadow-xs space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">
                       {language === 'en' ? 'VIP & Gold Loyalty' : 'የቪአይፒ እና ወርቅ አባላት'}
@@ -2634,7 +2634,7 @@ export default function AdminDashboard({
                 </div>
 
                 {/* Metric 3 */}
-                <div className="bg-white p-5 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-xs space-y-3">
+                <div className="bg-white p-5 rounded-2xl border border-slate-200 dark:border-slate-800/90 shadow-xs space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">
                       {language === 'en' ? 'Total CRM Lifetime Value' : 'ጠቅላላ የደንበኛ ግዢ'}
@@ -2654,7 +2654,7 @@ export default function AdminDashboard({
                 </div>
 
                 {/* Metric 4 */}
-                <div className="bg-white p-5 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-xs space-y-3">
+                <div className="bg-white p-5 rounded-2xl border border-slate-200 dark:border-slate-800/90 shadow-xs space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">
                       {language === 'en' ? 'Support SLA Status' : 'የደንበኛ አገልግሎት ሰዓት'}
@@ -2674,7 +2674,7 @@ export default function AdminDashboard({
               </div>
 
               {/* Customer Search, Segment Filter & Table */}
-              <div className="bg-white rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-xs overflow-hidden space-y-4 p-6">
+              <div className="bg-white rounded-2xl border border-slate-200 dark:border-slate-800/90 shadow-xs overflow-hidden space-y-4 p-6">
 
                 {/* Search & Tabs Toolbar */}
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-gray-100 pb-4">
@@ -2856,7 +2856,7 @@ export default function AdminDashboard({
               </div>
 
               {/* Customer Support & Inquiry Ledger Table */}
-              <div className="bg-white rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-xs p-6 space-y-4">
+              <div className="bg-white rounded-2xl border border-slate-200 dark:border-slate-800/90 shadow-xs p-6 space-y-4">
                 <div className="flex justify-between items-center border-b border-gray-100 pb-3">
                   <div className="flex items-center gap-2">
                     <MessageSquare className="w-4 h-4 text-indigo-600" />
@@ -2958,7 +2958,7 @@ export default function AdminDashboard({
                 return (
                   <div
                     key={v.sku}
-                    className="border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 flex flex-col justify-between bg-gray-50/20 hover:shadow-md transition-all text-left"
+                    className="border border-slate-200 dark:border-slate-800/90 rounded-2xl p-4 flex flex-col justify-between bg-gray-50/20 hover:shadow-md transition-all text-left"
                   >
                     <div className="flex gap-3 text-left">
                       <div className="w-20 h-20 bg-white p-1.5 rounded-xl border border-gray-200 shrink-0 flex items-center justify-center relative group">
@@ -2982,7 +2982,7 @@ export default function AdminDashboard({
                       <button
                         type="button"
                         onClick={() => setSelectedPrintVariant({ product: selectedQrProduct, variant: v })}
-                        className="flex-1 py-1.5 bg-white border border-slate-200 dark:border-zinc-700 hover:bg-gray-50 text-gray-700 font-bold text-[10px] rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer"
+                        className="flex-1 py-1.5 bg-white border border-slate-200 dark:border-slate-700/80 hover:bg-gray-50 text-gray-700 font-bold text-[10px] rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer"
                       >
                         <Printer className="w-3 h-3" />
                         <span>Print Tag</span>
@@ -3034,7 +3034,7 @@ export default function AdminDashboard({
       {selectedPrintVariant && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
           <div className="bg-white text-zinc-950 rounded-3xl max-w-sm w-full p-6 space-y-6 shadow-2xl relative text-left">
-            <div className="flex justify-between items-center border-b border-slate-200 dark:border-zinc-800 pb-3">
+            <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-800/90 pb-3">
               <h4 className="font-extrabold text-xs uppercase tracking-wider text-zinc-900">
                 Rapid-Scan Stock Tag Print Label
               </h4>
@@ -3146,7 +3146,7 @@ export default function AdminDashboard({
           <div className="bg-white text-zinc-950 rounded-3xl max-w-2xl w-full p-6 space-y-6 shadow-2xl relative text-left max-h-[90vh] overflow-y-auto">
 
             {/* Modal Header */}
-            <div className="flex justify-between items-start border-b border-slate-200 dark:border-zinc-800 pb-4">
+            <div className="flex justify-between items-start border-b border-slate-200 dark:border-slate-800/90 pb-4">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-700 text-white font-black text-lg flex items-center justify-center shadow-md">
                   {selectedCrmCustomer.name.split(' ').map(n => n[0]).join('')}
@@ -3238,7 +3238,7 @@ export default function AdminDashboard({
               </div>
 
               {/* Quick Points Grant Toolbar */}
-              <div className="pt-2 border-t border-slate-200 dark:border-zinc-800 flex items-center justify-between">
+              <div className="pt-2 border-t border-slate-200 dark:border-slate-800/90 flex items-center justify-between">
                 <span className="text-xs font-bold text-gray-700">{language === 'en' ? 'Award Bonus Loyalty Points:' : 'የነጥብ ስጦታ አበርክት፡'}</span>
                 <div className="flex gap-1.5">
                   {[50, 100, 250, 500].map(pts => (
@@ -3260,7 +3260,7 @@ export default function AdminDashboard({
             </div>
 
             {/* Order History Timeline for Customer */}
-            <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-zinc-800">
+            <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800/90">
               <h5 className="font-extrabold text-xs text-gray-900 uppercase tracking-wider">
                 {language === 'en' ? 'Customer Order Timeline' : 'የደንበኛው የትዕዛዝ ታሪክ'}
               </h5>
@@ -3295,7 +3295,7 @@ export default function AdminDashboard({
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
           <div className="bg-white text-zinc-950 rounded-3xl max-w-lg w-full p-6 space-y-5 shadow-2xl relative text-left">
 
-            <div className="flex justify-between items-center border-b border-slate-200 dark:border-zinc-800 pb-3">
+            <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-800/90 pb-3">
               <div className="flex items-center gap-2">
                 <Send className="w-5 h-5 text-indigo-600" />
                 <h4 className="font-extrabold text-sm uppercase tracking-wider text-gray-900">

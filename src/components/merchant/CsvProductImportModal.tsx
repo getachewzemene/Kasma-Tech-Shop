@@ -502,10 +502,10 @@ export default function CsvProductImportModal({
           initial={{ opacity: 0, scale: 0.96, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 10 }}
-          className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-3xl w-full max-w-5xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden"
+          className="bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-800/90 rounded-3xl w-full max-w-5xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden"
         >
           {/* Header */}
-          <div className="p-6 border-b border-slate-200 dark:border-zinc-800 flex justify-between items-center bg-gray-50/50 dark:bg-zinc-900/80">
+          <div className="p-6 border-b border-slate-200 dark:border-slate-800/90 flex justify-between items-center bg-gray-50/50 dark:bg-[#10192D]/80">
             <div className="flex items-center gap-3">
               <span className="p-2.5 bg-[#0052FF]/10 text-[#0052FF] rounded-2xl">
                 <FileSpreadsheet className="w-6 h-6" />
@@ -517,7 +517,7 @@ export default function CsvProductImportModal({
                     Bulk Upload
                   </span>
                 </h3>
-                <p className="text-xs text-gray-500 dark:text-zinc-400">
+                <p className="text-xs text-gray-500 dark:text-slate-400">
                   {language === 'en'
                     ? 'Upload multiple products and variants at once via CSV spreadsheet'
                     : 'ብዙ ምርቶችን በአንድ ጊዜ በኤክሴል/CSV ፋይል ያስገቡ'}
@@ -527,7 +527,7 @@ export default function CsvProductImportModal({
 
             <button
               onClick={onClose}
-              className="p-2 text-gray-400 hover:text-gray-700 dark:hover:text-white rounded-xl hover:bg-gray-100 dark:hover:bg-zinc-800 transition-all cursor-pointer"
+              className="p-2 text-gray-400 hover:text-gray-700 dark:hover:text-white rounded-xl hover:bg-gray-100 dark:hover:bg-[#16223A] transition-all cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -541,7 +541,7 @@ export default function CsvProductImportModal({
               <div className="space-y-5">
                 
                 {/* Template Download Banner */}
-                <div className="bg-gradient-to-r from-blue-50 via-indigo-50/40 to-amber-50/30 dark:from-zinc-850 dark:via-zinc-850 dark:to-zinc-800 border border-blue-100 dark:border-zinc-800 p-4 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div className="bg-gradient-to-r from-blue-50 via-indigo-50/40 to-amber-50/30 dark:from-zinc-850 dark:via-zinc-850 dark:to-zinc-800 border border-blue-100 dark:border-slate-800/90 p-4 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
                     <div className="p-2 bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 rounded-xl">
                       <Sparkles className="w-5 h-5" />
@@ -550,7 +550,7 @@ export default function CsvProductImportModal({
                       <h4 className="text-xs font-black text-gray-900 dark:text-white">
                         {language === 'en' ? 'Need a CSV Template?' : 'የመመዝገቢያ የCSV ናሙና ይፈልጋሉ?'}
                       </h4>
-                      <p className="text-[11px] text-gray-500 dark:text-zinc-400">
+                      <p className="text-[11px] text-gray-500 dark:text-slate-400">
                         {language === 'en'
                           ? 'Download our official Kasma Tech CSV template with real electronics, laptops, phones, specs, and warranty fields.'
                           : 'የኤሌክትሮኒክስ፣ ላፕቶፕ፣ ሞባይል እና የቴክኒካል ዝርዝር የያዘውን ይፋዊ የካስማ CSV አብነት ያውርዱ'}
@@ -560,7 +560,7 @@ export default function CsvProductImportModal({
 
                   <button
                     onClick={handleDownloadSampleCSV}
-                    className="px-4 py-2 bg-white dark:bg-zinc-800 hover:bg-gray-50 dark:hover:bg-zinc-700 text-gray-900 dark:text-white border border-gray-200 dark:border-zinc-700 text-xs font-bold rounded-xl transition-all shadow-xs flex items-center gap-2 shrink-0 cursor-pointer"
+                    className="px-4 py-2 bg-white dark:bg-[#16223A] hover:bg-gray-50 dark:hover:bg-[#1E2D4A] text-gray-900 dark:text-white border border-gray-200 dark:border-slate-700/80 text-xs font-bold rounded-xl transition-all shadow-xs flex items-center gap-2 shrink-0 cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5 text-[#0052FF]" />
                     <span>{language === 'en' ? 'Download Sample CSV' : 'ናሙና CSV ያውርዱ'}</span>
@@ -568,13 +568,13 @@ export default function CsvProductImportModal({
                 </div>
 
                 {/* Import Mode Switcher */}
-                <div className="flex bg-gray-100 dark:bg-zinc-800 p-1 rounded-xl w-fit border border-gray-200 dark:border-zinc-700">
+                <div className="flex bg-gray-100 dark:bg-[#16223A] p-1 rounded-xl w-fit border border-gray-200 dark:border-slate-700/80">
                   <button
                     onClick={() => setInputMode('FILE')}
                     className={`px-4 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                       inputMode === 'FILE'
-                        ? 'bg-white dark:bg-zinc-700 text-[#0052FF] dark:text-white shadow-xs'
-                        : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-300'
+                        ? 'bg-white dark:bg-[#1E2D4A] text-[#0052FF] dark:text-white shadow-xs'
+                        : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-300'
                     }`}
                   >
                     {language === 'en' ? 'Upload CSV File' : 'የCSV ፋይል ስቀል'}
@@ -583,8 +583,8 @@ export default function CsvProductImportModal({
                     onClick={() => setInputMode('PASTE')}
                     className={`px-4 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                       inputMode === 'PASTE'
-                        ? 'bg-white dark:bg-zinc-700 text-[#0052FF] dark:text-white shadow-xs'
-                        : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-300'
+                        ? 'bg-white dark:bg-[#1E2D4A] text-[#0052FF] dark:text-white shadow-xs'
+                        : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-300'
                     }`}
                   >
                     {language === 'en' ? 'Paste Raw CSV Text' : 'ጽሁፍ ለጥፍ'}
@@ -597,7 +597,7 @@ export default function CsvProductImportModal({
                     onDragOver={(e) => e.preventDefault()}
                     onDrop={handleDrop}
                     onClick={() => fileInputRef.current?.click()}
-                    className="border-2 border-dashed border-gray-300 dark:border-zinc-700 hover:border-[#0052FF] dark:hover:border-blue-500 bg-gray-50/50 dark:bg-zinc-850/20 rounded-3xl p-10 text-center transition-all cursor-pointer group space-y-3"
+                    className="border-2 border-dashed border-gray-300 dark:border-slate-700/80 hover:border-[#0052FF] dark:hover:border-blue-500 bg-gray-50/50 dark:bg-[#142038]/20 rounded-3xl p-10 text-center transition-all cursor-pointer group space-y-3"
                   >
                     <input
                       type="file"
@@ -613,7 +613,7 @@ export default function CsvProductImportModal({
                       <h4 className="text-sm font-extrabold text-gray-900 dark:text-white">
                         {language === 'en' ? 'Click to browse or drag & drop CSV file here' : 'የCSV ፋይሉን ለማስገባት እዚህ ይጫኑ ወይም ይጎትቱ'}
                       </h4>
-                      <p className="text-xs text-gray-400 dark:text-zinc-500 mt-1">
+                      <p className="text-xs text-gray-400 dark:text-slate-500 mt-1">
                         Supports standard .csv format with headers: Name, Price, SKU, Stock, Category, Brand
                       </p>
                     </div>
@@ -625,7 +625,7 @@ export default function CsvProductImportModal({
                       value={rawPasteText}
                       onChange={(e) => setRawPasteText(e.target.value)}
                       placeholder={`Name (EN),Name (AM),Category,Brand,Base Price (ETB),Low Stock Threshold,SKU,Variant Name,Stock On Hand,Image URL,Description (EN),Description (AM)\n"Product Name","የምርት ስም","traditional","Brand",1000,5,"SKU-100","Standard",10,"https://...","Desc EN","Desc AM"`}
-                      className="w-full border border-gray-200 dark:border-zinc-700 bg-gray-50/50 dark:bg-zinc-850/20 rounded-2xl p-4 text-xs font-mono text-gray-850 dark:text-zinc-200 focus:outline-none focus:border-[#0052FF]"
+                      className="w-full border border-gray-200 dark:border-slate-700/80 bg-gray-50/50 dark:bg-[#142038]/20 rounded-2xl p-4 text-xs font-mono text-gray-850 dark:text-slate-200 focus:outline-none focus:border-[#0052FF]"
                     />
                     <button
                       onClick={handlePasteProcess}
@@ -644,7 +644,7 @@ export default function CsvProductImportModal({
               <div className="space-y-4">
                 
                 {/* Stats Summary & Filters */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gray-50 dark:bg-zinc-850/40 border border-slate-200 dark:border-zinc-800 p-4 rounded-2xl">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gray-50 dark:bg-[#142038]/40 border border-slate-200 dark:border-slate-800/90 p-4 rounded-2xl">
                   <div className="flex items-center gap-3">
                     <span className="text-xs font-black text-gray-900 dark:text-white">
                       {language === 'en' ? 'Parsed CSV File:' : 'የተሰራው ፋይል:'}
@@ -655,11 +655,11 @@ export default function CsvProductImportModal({
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <div className="flex bg-gray-200/60 dark:bg-zinc-800 p-1 rounded-xl text-xs font-bold">
+                    <div className="flex bg-gray-200/60 dark:bg-[#16223A] p-1 rounded-xl text-xs font-bold">
                       <button
                         onClick={() => setActiveTab('ALL')}
                         className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
-                          activeTab === 'ALL' ? 'bg-white dark:bg-zinc-700 text-gray-900 dark:text-white shadow-xs' : 'text-gray-500'
+                          activeTab === 'ALL' ? 'bg-white dark:bg-[#1E2D4A] text-gray-900 dark:text-white shadow-xs' : 'text-gray-500'
                         }`}
                       >
                         All ({parsedRows.length})
@@ -667,7 +667,7 @@ export default function CsvProductImportModal({
                       <button
                         onClick={() => setActiveTab('VALID')}
                         className={`px-3 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1 ${
-                          activeTab === 'VALID' ? 'bg-white dark:bg-zinc-700 text-emerald-600 dark:text-emerald-400 shadow-xs' : 'text-gray-500'
+                          activeTab === 'VALID' ? 'bg-white dark:bg-[#1E2D4A] text-emerald-600 dark:text-emerald-400 shadow-xs' : 'text-gray-500'
                         }`}
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
@@ -676,7 +676,7 @@ export default function CsvProductImportModal({
                       <button
                         onClick={() => setActiveTab('ERRORS')}
                         className={`px-3 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1 ${
-                          activeTab === 'ERRORS' ? 'bg-white dark:bg-zinc-700 text-rose-600 dark:text-rose-400 shadow-xs' : 'text-gray-500'
+                          activeTab === 'ERRORS' ? 'bg-white dark:bg-[#1E2D4A] text-rose-600 dark:text-rose-400 shadow-xs' : 'text-gray-500'
                         }`}
                       >
                         <AlertTriangle className="w-3.5 h-3.5" />
@@ -689,7 +689,7 @@ export default function CsvProductImportModal({
                         setParsedRows([]);
                         setFileName(null);
                       }}
-                      className="px-3 py-1.5 text-xs text-gray-500 hover:text-gray-900 dark:hover:text-white border border-gray-200 dark:border-zinc-700 rounded-xl transition-all cursor-pointer flex items-center gap-1"
+                      className="px-3 py-1.5 text-xs text-gray-500 hover:text-gray-900 dark:hover:text-white border border-gray-200 dark:border-slate-700/80 rounded-xl transition-all cursor-pointer flex items-center gap-1"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />
                       <span>{language === 'en' ? 'Re-upload' : 'እንደገና ጫን'}</span>
@@ -698,16 +698,16 @@ export default function CsvProductImportModal({
                 </div>
 
                 {/* Preview Table */}
-                <div className="border border-gray-200 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-xs max-h-[380px] overflow-y-auto">
+                <div className="border border-gray-200 dark:border-slate-800/90 rounded-2xl overflow-hidden shadow-xs max-h-[380px] overflow-y-auto">
                   <table className="w-full text-left text-xs border-collapse">
-                    <thead className="sticky top-0 bg-gray-100 dark:bg-zinc-850 text-gray-500 dark:text-zinc-400 font-bold uppercase tracking-wider text-[11px] z-10 border-b border-gray-200 dark:border-zinc-700">
+                    <thead className="sticky top-0 bg-gray-100 dark:bg-[#142038] text-gray-500 dark:text-slate-400 font-bold uppercase tracking-wider text-[11px] z-10 border-b border-gray-200 dark:border-slate-700/80">
                       <tr>
                         <th className="p-3 w-10 text-center">
                           <input
                             type="checkbox"
                             checked={parsedRows.length > 0 && parsedRows.filter(r => r.errors.length === 0).every(r => r.selected)}
                             onChange={handleToggleSelectAllRows}
-                            className="w-4 h-4 rounded border-gray-300 dark:border-zinc-700 text-[#0052FF]"
+                            className="w-4 h-4 rounded border-gray-300 dark:border-slate-700/80 text-[#0052FF]"
                           />
                         </th>
                         <th className="p-3">{language === 'en' ? 'Status' : 'ሁኔታ'}</th>
@@ -719,7 +719,7 @@ export default function CsvProductImportModal({
                         <th className="p-3 text-right">{language === 'en' ? 'Actions' : 'ድርጊት'}</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-200 dark:divide-zinc-800">
+                    <tbody className="divide-y divide-slate-200 dark:divide-slate-800/90">
                       {displayRows.map((row) => {
                         const hasErrors = row.errors.length > 0;
                         const isEditing = editingRowId === row.id;
@@ -741,7 +741,7 @@ export default function CsvProductImportModal({
                                 disabled={hasErrors}
                                 checked={row.selected && !hasErrors}
                                 onChange={() => handleToggleSelectRow(row.id)}
-                                className="w-4 h-4 rounded border-gray-300 dark:border-zinc-700 text-[#0052FF] cursor-pointer disabled:opacity-40"
+                                className="w-4 h-4 rounded border-gray-300 dark:border-slate-700/80 text-[#0052FF] cursor-pointer disabled:opacity-40"
                               />
                             </td>
 
@@ -766,14 +766,14 @@ export default function CsvProductImportModal({
                                     type="text"
                                     value={row.nameEn}
                                     onChange={(e) => handleUpdateParsedRow(row.id, 'nameEn', e.target.value)}
-                                    className="w-full border border-gray-300 dark:border-zinc-700 rounded px-2 py-1 text-xs"
+                                    className="w-full border border-gray-300 dark:border-slate-700/80 rounded px-2 py-1 text-xs"
                                     placeholder="English Title"
                                   />
                                   <input
                                     type="text"
                                     value={row.nameAm}
                                     onChange={(e) => handleUpdateParsedRow(row.id, 'nameAm', e.target.value)}
-                                    className="w-full border border-gray-300 dark:border-zinc-700 rounded px-2 py-1 text-xs"
+                                    className="w-full border border-gray-300 dark:border-slate-700/80 rounded px-2 py-1 text-xs"
                                     placeholder="Amharic Title"
                                   />
                                 </div>
@@ -785,12 +785,12 @@ export default function CsvProductImportModal({
                               )}
                             </td>
 
-                            <td className="p-3 text-gray-600 dark:text-zinc-300 capitalize font-medium">
+                            <td className="p-3 text-gray-600 dark:text-slate-300 capitalize font-medium">
                               {isEditing ? (
                                 <select
                                   value={row.category}
                                   onChange={(e) => handleUpdateParsedRow(row.id, 'category', e.target.value)}
-                                  className="border border-gray-300 dark:border-zinc-700 rounded px-2 py-1 text-xs bg-white dark:bg-zinc-800"
+                                  className="border border-gray-300 dark:border-slate-700/80 rounded px-2 py-1 text-xs bg-white dark:bg-[#16223A]"
                                 >
                                   {INITIAL_CATEGORIES.map(cat => (
                                     <option key={cat.id} value={cat.id}>{language === 'en' ? cat.nameEn : cat.nameAm}</option>
@@ -807,20 +807,20 @@ export default function CsvProductImportModal({
                                   type="number"
                                   value={row.price}
                                   onChange={(e) => handleUpdateParsedRow(row.id, 'price', parseFloat(e.target.value) || 0)}
-                                  className="w-20 border border-gray-300 dark:border-zinc-700 rounded px-2 py-1 text-xs"
+                                  className="w-20 border border-gray-300 dark:border-slate-700/80 rounded px-2 py-1 text-xs"
                                 />
                               ) : (
                                 `${row.price.toLocaleString()} ETB`
                               )}
                             </td>
 
-                            <td className="p-3 font-mono text-[11px] text-gray-500 dark:text-zinc-400">
+                            <td className="p-3 font-mono text-[11px] text-gray-500 dark:text-slate-400">
                               {isEditing ? (
                                 <input
                                   type="text"
                                   value={row.sku}
                                   onChange={(e) => handleUpdateParsedRow(row.id, 'sku', e.target.value)}
-                                  className="w-24 border border-gray-300 dark:border-zinc-700 rounded px-2 py-1 text-xs"
+                                  className="w-24 border border-gray-300 dark:border-slate-700/80 rounded px-2 py-1 text-xs"
                                 />
                               ) : (
                                 row.sku
@@ -833,7 +833,7 @@ export default function CsvProductImportModal({
                                   type="number"
                                   value={row.stockOnHand}
                                   onChange={(e) => handleUpdateParsedRow(row.id, 'stockOnHand', parseInt(e.target.value, 10) || 0)}
-                                  className="w-16 border border-gray-300 dark:border-zinc-700 rounded px-2 py-1 text-xs"
+                                  className="w-16 border border-gray-300 dark:border-slate-700/80 rounded px-2 py-1 text-xs"
                                 />
                               ) : (
                                 `${row.stockOnHand} units`
@@ -844,7 +844,7 @@ export default function CsvProductImportModal({
                               <div className="flex items-center justify-end gap-1">
                                 <button
                                   onClick={() => setEditingRowId(isEditing ? null : row.id)}
-                                  className="p-1.5 text-gray-400 hover:text-gray-800 dark:hover:text-white rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800 transition-all cursor-pointer"
+                                  className="p-1.5 text-gray-400 hover:text-gray-800 dark:hover:text-white rounded-lg hover:bg-gray-100 dark:hover:bg-[#16223A] transition-all cursor-pointer"
                                   title="Edit row"
                                 >
                                   {isEditing ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Edit3 className="w-3.5 h-3.5" />}
@@ -871,8 +871,8 @@ export default function CsvProductImportModal({
           </div>
 
           {/* Footer Bar */}
-          <div className="p-6 border-t border-slate-200 dark:border-zinc-800 bg-gray-50/80 dark:bg-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="text-xs text-gray-500 dark:text-zinc-400 font-medium">
+          <div className="p-6 border-t border-slate-200 dark:border-slate-800/90 bg-gray-50/80 dark:bg-[#10192D] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="text-xs text-gray-500 dark:text-slate-400 font-medium">
               {parsedRows.length > 0 ? (
                 <span>
                   Ready to import <strong className="text-gray-900 dark:text-white">{selectedToImportCount}</strong> out of {parsedRows.length} catalog items.
@@ -885,7 +885,7 @@ export default function CsvProductImportModal({
             <div className="flex items-center gap-3 w-full sm:w-auto">
               <button
                 onClick={onClose}
-                className="flex-1 sm:flex-initial px-5 py-2.5 border border-gray-200 dark:border-zinc-700 hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-700 dark:text-zinc-300 font-extrabold text-xs rounded-xl transition-all cursor-pointer"
+                className="flex-1 sm:flex-initial px-5 py-2.5 border border-gray-200 dark:border-slate-700/80 hover:bg-gray-100 dark:hover:bg-[#16223A] text-gray-700 dark:text-slate-300 font-extrabold text-xs rounded-xl transition-all cursor-pointer"
               >
                 {language === 'en' ? 'Cancel' : 'ሰርዝ'}
               </button>

@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Share2, Copy, Check, Send, MessageCircle } from 'lucide-react';
 import { CartItem } from '../../types';
@@ -72,7 +72,7 @@ export const ShareCartModal: React.FC<ShareCartModalProps> = ({
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative space-y-5 text-gray-900 dark:text-zinc-100 overflow-hidden"
+            className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl max-w-md w-full p-6 shadow-2xl relative space-y-5 text-gray-900 dark:text-slate-100 overflow-hidden"
           >
             {/* Modal Header */}
             <div className="flex items-start justify-between">
@@ -84,7 +84,7 @@ export const ShareCartModal: React.FC<ShareCartModalProps> = ({
                   <h3 className="font-extrabold text-base text-gray-950 dark:text-white tracking-tight">
                     {language === 'en' ? 'Share Shopping Cart' : 'የገበያ ጋሪዎን ያጋሩ'}
                   </h3>
-                  <p className="text-xs text-gray-500 dark:text-zinc-400">
+                  <p className="text-xs text-gray-500 dark:text-slate-400">
                     {language === 'en'
                       ? `Unique link with ${cart.length} item${cart.length > 1 ? 's' : ''}`
                       : `${cart.length} እቃዎችን የያዘ ልዩ ሊንክ`}
@@ -94,7 +94,7 @@ export const ShareCartModal: React.FC<ShareCartModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="text-gray-400 hover:text-gray-950 dark:hover:text-white p-1 rounded-full hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer font-bold"
+                className="text-gray-400 hover:text-gray-950 dark:hover:text-white p-1 rounded-full hover:bg-gray-100 dark:hover:bg-[#16223A] transition-colors cursor-pointer font-bold"
               >
                 ✕
               </button>
@@ -102,7 +102,7 @@ export const ShareCartModal: React.FC<ShareCartModalProps> = ({
 
             {/* Generated Link Input Box & Copy Button */}
             <div className="space-y-2">
-              <label className="block text-[11px] font-extrabold uppercase tracking-wider text-gray-500 dark:text-zinc-400">
+              <label className="block text-[11px] font-extrabold uppercase tracking-wider text-gray-500 dark:text-slate-400">
                 {language === 'en' ? 'Shareable Cart URL' : 'የጋሪው ሊንክ'}
               </label>
               <div className="flex gap-2">
@@ -111,7 +111,7 @@ export const ShareCartModal: React.FC<ShareCartModalProps> = ({
                     type="text"
                     readOnly
                     value={generateShareableCartUrl(cart)}
-                    className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs text-gray-700 dark:text-zinc-300 font-mono focus:outline-none truncate select-all"
+                    className="w-full bg-gray-50 dark:bg-[#0B1222] border border-gray-200 dark:border-slate-800/90 rounded-xl px-3.5 py-2.5 text-xs text-gray-700 dark:text-slate-300 font-mono focus:outline-none truncate select-all"
                   />
                 </div>
                 <button
@@ -159,7 +159,7 @@ export const ShareCartModal: React.FC<ShareCartModalProps> = ({
               <button
                 type="button"
                 onClick={handleNativeShareCart}
-                className="flex flex-col items-center justify-center p-3 rounded-2xl bg-gray-50 dark:bg-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-750 border border-gray-200 dark:border-zinc-700 transition-all text-gray-700 dark:text-zinc-200 cursor-pointer group"
+                className="flex flex-col items-center justify-center p-3 rounded-2xl bg-gray-50 dark:bg-[#16223A] hover:bg-gray-100 dark:hover:bg-zinc-750 border border-gray-200 dark:border-slate-700/80 transition-all text-gray-700 dark:text-slate-200 cursor-pointer group"
               >
                 <Share2 className="w-5 h-5 mb-1 group-hover:scale-110 transition-transform" />
                 <span className="text-[10px] font-extrabold">{language === 'en' ? 'Native Share' : 'ማጋሪያ'}</span>
@@ -167,17 +167,17 @@ export const ShareCartModal: React.FC<ShareCartModalProps> = ({
             </div>
 
             {/* Items Summary list preview */}
-            <div className="bg-gray-50 dark:bg-zinc-950 p-3.5 rounded-2xl border border-slate-200 dark:border-zinc-800/80 space-y-2 max-h-40 overflow-y-auto scrollbar-thin">
-              <div className="flex justify-between items-center text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-zinc-500">
+            <div className="bg-gray-50 dark:bg-[#0B1222] p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800/90/80 space-y-2 max-h-40 overflow-y-auto scrollbar-thin">
+              <div className="flex justify-between items-center text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-slate-500">
                 <span>{language === 'en' ? 'Cart Preview' : 'የጋሪ እቃዎች'}</span>
                 <span className="font-mono">{cart.reduce((a, b) => a + (b.price * b.quantity), 0).toLocaleString()} ETB</span>
               </div>
               <div className="space-y-1.5">
                 {cart.map((item) => (
-                  <div key={item.sku} className="flex items-center justify-between text-xs py-1 border-b border-slate-200 dark:border-zinc-800/60 last:border-0">
+                  <div key={item.sku} className="flex items-center justify-between text-xs py-1 border-b border-slate-200 dark:border-slate-800/90/60 last:border-0">
                     <div className="flex items-center gap-2 min-w-0 pr-2">
-                      <img src={item.product.image} alt={item.product.nameEn} className="w-7 h-7 object-cover rounded-lg shrink-0 border border-gray-200 dark:border-zinc-800" />
-                      <span className="font-bold text-gray-900 dark:text-zinc-200 truncate">{language === 'en' ? item.product.nameEn : item.product.nameAm}</span>
+                      <img src={item.product.image} alt={item.product.nameEn} className="w-7 h-7 object-cover rounded-lg shrink-0 border border-gray-200 dark:border-slate-800/90" />
+                      <span className="font-bold text-gray-900 dark:text-slate-200 truncate">{language === 'en' ? item.product.nameEn : item.product.nameAm}</span>
                       <span className="text-[10px] text-gray-400">x{item.quantity}</span>
                     </div>
                     <span className="font-mono font-bold text-[#0052FF] shrink-0">{(item.price * item.quantity).toLocaleString()} ETB</span>

@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Product, Merchant, StockMovementLog, Order } from '../../types';
 import {
   TrendingUp,
@@ -174,10 +174,10 @@ export default function StockMovementTrendsWidget({
   };
 
   return (
-    <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 space-y-6 shadow-xs">
+    <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl p-6 space-y-6 shadow-xs">
       
       {/* Header Bar */}
-      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-gray-100 dark:border-zinc-800 pb-5">
+      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-gray-100 dark:border-slate-800/90 pb-5">
         <div className="flex items-center gap-3">
           <span className="p-2.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-2xl">
             <Activity className="w-5 h-5" />
@@ -189,7 +189,7 @@ export default function StockMovementTrendsWidget({
                 {language === 'en' ? 'Recharts Analytics' : 'ቀጥታ ገበታ'}
               </span>
             </h3>
-            <p className="text-xs text-gray-500 dark:text-zinc-400 mt-0.5">
+            <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">
               {language === 'en'
                 ? 'Track restock inflows, sales outflows, and net catalog stock volume changes over the past 30 days.'
                 : 'ላለፉት 30 ቀናት የእቃ ገቢ፣ ወጪ እና አጠቃላይ የክምችት መጠን ለውጥ መከታተያ'}
@@ -201,16 +201,16 @@ export default function StockMovementTrendsWidget({
         <div className="flex flex-wrap items-center gap-3 self-stretch lg:self-auto justify-between">
           
           {/* SKU Filter */}
-          <div className="flex items-center gap-1.5 bg-gray-50 dark:bg-zinc-800/70 border border-gray-200 dark:border-zinc-700/60 px-3 py-1.5 rounded-xl">
+          <div className="flex items-center gap-1.5 bg-gray-50 dark:bg-[#16223A]/70 border border-gray-200 dark:border-slate-700/80/60 px-3 py-1.5 rounded-xl">
             <Filter className="w-3.5 h-3.5 text-gray-400" />
             <select
               value={selectedSku}
               onChange={(e) => setSelectedSku(e.target.value)}
-              className="bg-transparent text-xs font-bold text-gray-800 dark:text-zinc-200 focus:outline-none cursor-pointer"
+              className="bg-transparent text-xs font-bold text-gray-800 dark:text-slate-200 focus:outline-none cursor-pointer"
             >
-              <option value="ALL" className="dark:bg-zinc-900">{language === 'en' ? 'All Catalog Products' : 'ሁሉም ምርቶች'}</option>
+              <option value="ALL" className="dark:bg-[#10192D]">{language === 'en' ? 'All Catalog Products' : 'ሁሉም ምርቶች'}</option>
               {merchantSkus.map(s => (
-                <option key={s.sku} value={s.sku} className="dark:bg-zinc-900">
+                <option key={s.sku} value={s.sku} className="dark:bg-[#10192D]">
                   {s.productName} ({s.sku})
                 </option>
               ))}
@@ -218,13 +218,13 @@ export default function StockMovementTrendsWidget({
           </div>
 
           {/* View Metric Line Toggles */}
-          <div className="flex bg-gray-100 dark:bg-zinc-800 p-1 rounded-xl border border-gray-200 dark:border-zinc-700 text-xs font-bold">
+          <div className="flex bg-gray-100 dark:bg-[#16223A] p-1 rounded-xl border border-gray-200 dark:border-slate-700/80 text-xs font-bold">
             <button
               onClick={() => setViewMetric('ALL')}
               className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
                 viewMetric === 'ALL'
-                  ? 'bg-white dark:bg-zinc-700 text-gray-900 dark:text-white shadow-xs'
-                  : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-300'
+                  ? 'bg-white dark:bg-[#1E2D4A] text-gray-900 dark:text-white shadow-xs'
+                  : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-300'
               }`}
             >
               {language === 'en' ? 'All Lines' : 'ሁሉም'}
@@ -233,8 +233,8 @@ export default function StockMovementTrendsWidget({
               onClick={() => setViewMetric('INFLOW')}
               className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
                 viewMetric === 'INFLOW'
-                  ? 'bg-white dark:bg-zinc-700 text-emerald-600 dark:text-emerald-400 shadow-xs'
-                  : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-300'
+                  ? 'bg-white dark:bg-[#1E2D4A] text-emerald-600 dark:text-emerald-400 shadow-xs'
+                  : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-300'
               }`}
             >
               {language === 'en' ? 'Restocks' : 'ገቢ'}
@@ -243,8 +243,8 @@ export default function StockMovementTrendsWidget({
               onClick={() => setViewMetric('OUTFLOW')}
               className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
                 viewMetric === 'OUTFLOW'
-                  ? 'bg-white dark:bg-zinc-700 text-rose-600 dark:text-rose-400 shadow-xs'
-                  : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-300'
+                  ? 'bg-white dark:bg-[#1E2D4A] text-rose-600 dark:text-rose-400 shadow-xs'
+                  : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-300'
               }`}
             >
               {language === 'en' ? 'Dispatches' : 'ወጪ'}
@@ -253,8 +253,8 @@ export default function StockMovementTrendsWidget({
               onClick={() => setViewMetric('NET_LEVEL')}
               className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
                 viewMetric === 'NET_LEVEL'
-                  ? 'bg-white dark:bg-zinc-700 text-[#0052FF] dark:text-blue-400 shadow-xs'
-                  : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-300'
+                  ? 'bg-white dark:bg-[#1E2D4A] text-[#0052FF] dark:text-blue-400 shadow-xs'
+                  : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-300'
               }`}
             >
               {language === 'en' ? 'Total Volume' : 'መጠን'}
@@ -264,7 +264,7 @@ export default function StockMovementTrendsWidget({
           {/* Export CSV Button */}
           <button
             onClick={handleExportCSV}
-            className="px-3 py-1.5 bg-gray-900 hover:bg-black dark:bg-zinc-800 dark:hover:bg-zinc-700 text-white text-xs font-bold rounded-xl transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-1.5 bg-gray-900 hover:bg-black dark:bg-[#16223A] dark:hover:bg-[#1E2D4A] text-white text-xs font-bold rounded-xl transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5 text-emerald-400" />
             <span>CSV</span>
@@ -311,14 +311,14 @@ export default function StockMovementTrendsWidget({
           </div>
         </div>
 
-        <div className="bg-gray-50 dark:bg-zinc-850/40 border border-slate-200 dark:border-zinc-800 p-4 rounded-2xl space-y-1">
-          <span className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-zinc-500 block">
+        <div className="bg-gray-50 dark:bg-[#142038]/40 border border-slate-200 dark:border-slate-800/90 p-4 rounded-2xl space-y-1">
+          <span className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-slate-500 block">
             {language === 'en' ? 'Average Daily Outflow' : 'የእለት አማካይ ወጪ'}
           </span>
           <p className="text-xl font-black font-mono text-gray-900 dark:text-white">
             {avgDailyOutflow} <span className="text-xs text-gray-400 font-sans font-normal">units / day</span>
           </p>
-          <p className="text-[9.5px] text-gray-500 dark:text-zinc-400 font-medium">
+          <p className="text-[9.5px] text-gray-500 dark:text-slate-400 font-medium">
             {language === 'en' ? `30-Day Turnaround Velocity` : `የ30 ቀን የዝውውር ፍጥነት`}
           </p>
         </div>
@@ -326,7 +326,7 @@ export default function StockMovementTrendsWidget({
       </div>
 
       {/* Main Recharts Line Chart Visualization */}
-      <div className="bg-gray-50/50 dark:bg-zinc-950/40 p-5 rounded-2xl border border-slate-200 dark:border-zinc-800 space-y-3">
+      <div className="bg-gray-50/50 dark:bg-[#0B1222]/40 p-5 rounded-2xl border border-slate-200 dark:border-slate-800/90 space-y-3">
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-4 text-xs font-bold">
             <span className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
@@ -343,7 +343,7 @@ export default function StockMovementTrendsWidget({
             </span>
           </div>
 
-          <span className="text-[10px] font-mono font-bold text-gray-400 dark:text-zinc-500">
+          <span className="text-[10px] font-mono font-bold text-gray-400 dark:text-slate-500">
             {language === 'en' ? '30 Continuous Data Points' : '30 ቀናት'}
           </span>
         </div>

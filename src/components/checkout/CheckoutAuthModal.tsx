@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useShop } from '../../context/ShopContext';
 import { 
   X, 
@@ -289,7 +289,7 @@ export const CheckoutAuthModal: React.FC<CheckoutAuthModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/70 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-md bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl shadow-2xl overflow-hidden my-8">
+      <div className="relative w-full max-w-md bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl shadow-2xl overflow-hidden my-8">
         
         {/* Top Header Banner with Cart Summary */}
         <div className="bg-gradient-to-r from-blue-600 via-[#0052FF] to-indigo-700 text-white p-6 relative">
@@ -345,7 +345,7 @@ export const CheckoutAuthModal: React.FC<CheckoutAuthModalProps> = ({
                 onSuccess?.();
                 onClose();
               }}
-              className="w-full py-3 px-3.5 rounded-2xl bg-gradient-to-r from-blue-600/10 via-[#0052FF]/10 to-indigo-600/15 hover:from-blue-600/20 hover:to-indigo-600/25 border border-blue-500/30 text-gray-900 dark:text-zinc-100 font-bold text-xs flex items-center justify-between transition-all cursor-pointer shadow-xs active:scale-[0.99] group"
+              className="w-full py-3 px-3.5 rounded-2xl bg-gradient-to-r from-blue-600/10 via-[#0052FF]/10 to-indigo-600/15 hover:from-blue-600/20 hover:to-indigo-600/25 border border-blue-500/30 text-gray-900 dark:text-slate-100 font-bold text-xs flex items-center justify-between transition-all cursor-pointer shadow-xs active:scale-[0.99] group"
             >
               <div className="flex items-center gap-2.5">
                 <span className="w-8 h-8 rounded-xl bg-[#0052FF] text-white flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
@@ -360,7 +360,7 @@ export const CheckoutAuthModal: React.FC<CheckoutAuthModalProps> = ({
                       Buyer
                     </span>
                   </div>
-                  <span className="block text-[10px] text-gray-500 dark:text-zinc-400 font-medium">
+                  <span className="block text-[10px] text-gray-500 dark:text-slate-400 font-medium">
                     Abebe Kebede • +251 91 122 3344 • abebe@gmail.com
                   </span>
                 </div>
@@ -375,7 +375,7 @@ export const CheckoutAuthModal: React.FC<CheckoutAuthModalProps> = ({
               type="button"
               onClick={handleGoogleSignIn}
               disabled={isSubmitting}
-              className="w-full py-3 px-4 rounded-xl border border-slate-200 dark:border-zinc-700 dark:border-zinc-750 hover:border-gray-400 dark:hover:border-zinc-600 bg-white dark:bg-zinc-800/80 hover:bg-gray-50 dark:hover:bg-zinc-800 text-gray-800 dark:text-zinc-100 font-bold text-xs sm:text-sm flex items-center justify-center gap-3 transition-all cursor-pointer shadow-xs active:scale-[0.99] disabled:opacity-60"
+              className="w-full py-3 px-4 rounded-xl border border-slate-200 dark:border-slate-700/80 dark:border-zinc-750 hover:border-gray-400 dark:hover:border-zinc-600 bg-white dark:bg-[#16223A]/80 hover:bg-gray-50 dark:hover:bg-[#16223A] text-gray-800 dark:text-slate-100 font-bold text-xs sm:text-sm flex items-center justify-center gap-3 transition-all cursor-pointer shadow-xs active:scale-[0.99] disabled:opacity-60"
             >
               <GoogleIcon className="w-4.5 h-4.5 shrink-0" />
               <span>{language === 'en' ? 'Continue with Google' : 'በጉግል (Google) ቀጥል'}</span>
@@ -394,21 +394,21 @@ export const CheckoutAuthModal: React.FC<CheckoutAuthModalProps> = ({
 
           {/* Divider */}
           <div className="relative flex items-center justify-center">
-            <div className="border-t border-gray-200 dark:border-zinc-800 w-full" />
-            <span className="bg-white dark:bg-zinc-900 px-3 text-[10px] font-black uppercase text-gray-400 tracking-wider absolute">
+            <div className="border-t border-gray-200 dark:border-slate-800/90 w-full" />
+            <span className="bg-white dark:bg-[#10192D] px-3 text-[10px] font-black uppercase text-gray-400 tracking-wider absolute">
               {language === 'en' ? 'or use Ethiopian phone / email' : 'ወይም በስልክ / ኢሜይል'}
             </span>
           </div>
 
           {/* Tabs for Direct Sign-In Methods */}
-          <div className="flex rounded-xl bg-gray-100 dark:bg-zinc-800 p-1 gap-1">
+          <div className="flex rounded-xl bg-gray-100 dark:bg-[#16223A] p-1 gap-1">
             <button
               type="button"
               onClick={() => setActiveTab('SMS_OTP')}
               className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                 activeTab === 'SMS_OTP'
-                  ? 'bg-white dark:bg-zinc-900 text-[#0052FF] shadow-xs'
-                  : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-200'
+                  ? 'bg-white dark:bg-[#10192D] text-[#0052FF] shadow-xs'
+                  : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-200'
               }`}
             >
               <Smartphone className="w-3.5 h-3.5" />
@@ -420,8 +420,8 @@ export const CheckoutAuthModal: React.FC<CheckoutAuthModalProps> = ({
               onClick={() => setActiveTab('PASSWORD')}
               className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                 activeTab === 'PASSWORD'
-                  ? 'bg-white dark:bg-zinc-900 text-[#0052FF] shadow-xs'
-                  : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-200'
+                  ? 'bg-white dark:bg-[#10192D] text-[#0052FF] shadow-xs'
+                  : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-200'
               }`}
             >
               <KeyRound className="w-3.5 h-3.5" />
@@ -433,8 +433,8 @@ export const CheckoutAuthModal: React.FC<CheckoutAuthModalProps> = ({
               onClick={() => setActiveTab('REGISTER')}
               className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                 activeTab === 'REGISTER'
-                  ? 'bg-white dark:bg-zinc-900 text-[#0052FF] shadow-xs'
-                  : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-200'
+                  ? 'bg-white dark:bg-[#10192D] text-[#0052FF] shadow-xs'
+                  : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-200'
               }`}
             >
               <User className="w-3.5 h-3.5" />
@@ -448,11 +448,11 @@ export const CheckoutAuthModal: React.FC<CheckoutAuthModalProps> = ({
               {!otpSent ? (
                 <form onSubmit={handleSendOtp} className="space-y-3">
                   <div>
-                    <label className="block text-[11px] font-bold text-gray-700 dark:text-zinc-300 mb-1">
+                    <label className="block text-[11px] font-bold text-gray-700 dark:text-slate-300 mb-1">
                       {language === 'en' ? 'Ethiopian Mobile Number (Ethio Telecom / Safaricom)' : 'የኢትዮጵያ ስልክ ቁጥር'}
                     </label>
                     <div className="relative flex items-center">
-                      <span className="absolute left-3 text-xs font-black text-gray-500 dark:text-zinc-400">
+                      <span className="absolute left-3 text-xs font-black text-gray-500 dark:text-slate-400">
                         🇪🇹
                       </span>
                       <input
@@ -460,7 +460,7 @@ export const CheckoutAuthModal: React.FC<CheckoutAuthModalProps> = ({
                         value={phoneInput}
                         onChange={(e) => setPhoneInput(e.target.value)}
                         placeholder="+251 91 123 4567"
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 dark:border-zinc-750 bg-gray-50/50 dark:bg-zinc-800/50 text-xs sm:text-sm font-mono font-bold text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 dark:border-zinc-750 bg-gray-50/50 dark:bg-[#16223A]/50 text-xs sm:text-sm font-mono font-bold text-gray-900 dark:text-slate-100 outline-none focus:border-[#0052FF]"
                       />
                     </div>
                     <p className="text-[10px] text-gray-400 mt-1">
@@ -498,7 +498,7 @@ export const CheckoutAuthModal: React.FC<CheckoutAuthModalProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-gray-700 dark:text-zinc-300 mb-1">
+                    <label className="block text-[11px] font-bold text-gray-700 dark:text-slate-300 mb-1">
                       {language === 'en' ? 'Enter SMS Code' : 'የኤስኤምኤስ ኮዱን ያስገቡ'}
                     </label>
                     <input
@@ -508,7 +508,7 @@ export const CheckoutAuthModal: React.FC<CheckoutAuthModalProps> = ({
                       onChange={(e) => setOtpInput(e.target.value)}
                       placeholder="123456"
                       autoFocus
-                      className="w-full text-center tracking-[0.5em] text-lg font-mono font-black py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 dark:border-zinc-750 bg-white dark:bg-zinc-800 text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+                      className="w-full text-center tracking-[0.5em] text-lg font-mono font-black py-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 dark:border-zinc-750 bg-white dark:bg-[#16223A] text-gray-900 dark:text-slate-100 outline-none focus:border-[#0052FF]"
                     />
                   </div>
 
@@ -526,7 +526,7 @@ export const CheckoutAuthModal: React.FC<CheckoutAuthModalProps> = ({
                       type="button"
                       disabled={resendCountdown > 0 || isSubmitting}
                       onClick={() => handleSendOtp()}
-                      className="text-[11px] font-bold text-gray-500 hover:text-gray-900 dark:hover:text-zinc-200 disabled:opacity-40 cursor-pointer"
+                      className="text-[11px] font-bold text-gray-500 hover:text-gray-900 dark:hover:text-slate-200 disabled:opacity-40 cursor-pointer"
                     >
                       {resendCountdown > 0
                         ? `${language === 'en' ? 'Resend code in' : 'ኮድ በድጋሚ ለመላክ'} ${resendCountdown}s`
@@ -542,7 +542,7 @@ export const CheckoutAuthModal: React.FC<CheckoutAuthModalProps> = ({
           {activeTab === 'PASSWORD' && (
             <form onSubmit={handlePasswordSignIn} className="space-y-3.5">
               <div>
-                <label className="block text-[11px] font-bold text-gray-700 dark:text-zinc-300 mb-1">
+                <label className="block text-[11px] font-bold text-gray-700 dark:text-slate-300 mb-1">
                   {language === 'en' ? 'Email or Mobile Phone' : 'ኢሜይል ወይም ስልክ ቁጥር'}
                 </label>
                 <div className="relative flex items-center">
@@ -552,13 +552,13 @@ export const CheckoutAuthModal: React.FC<CheckoutAuthModalProps> = ({
                     value={emailInput}
                     onChange={(e) => setEmailInput(e.target.value)}
                     placeholder="customer@kasma.et or 0911234567"
-                    className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 dark:border-zinc-750 bg-gray-50/50 dark:bg-zinc-800/50 text-xs sm:text-sm font-medium text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+                    className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 dark:border-zinc-750 bg-gray-50/50 dark:bg-[#16223A]/50 text-xs sm:text-sm font-medium text-gray-900 dark:text-slate-100 outline-none focus:border-[#0052FF]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-gray-700 dark:text-zinc-300 mb-1">
+                <label className="block text-[11px] font-bold text-gray-700 dark:text-slate-300 mb-1">
                   {language === 'en' ? 'Password' : 'የምስጢር ቃል'}
                 </label>
                 <div className="relative flex items-center">
@@ -568,7 +568,7 @@ export const CheckoutAuthModal: React.FC<CheckoutAuthModalProps> = ({
                     value={passwordInput}
                     onChange={(e) => setPasswordInput(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full pl-9 pr-10 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 dark:border-zinc-750 bg-gray-50/50 dark:bg-zinc-800/50 text-xs sm:text-sm font-medium text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+                    className="w-full pl-9 pr-10 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 dark:border-zinc-750 bg-gray-50/50 dark:bg-[#16223A]/50 text-xs sm:text-sm font-medium text-gray-900 dark:text-slate-100 outline-none focus:border-[#0052FF]"
                   />
                   <button
                     type="button"
@@ -595,7 +595,7 @@ export const CheckoutAuthModal: React.FC<CheckoutAuthModalProps> = ({
           {activeTab === 'REGISTER' && (
             <form onSubmit={handleRegister} className="space-y-3">
               <div>
-                <label className="block text-[11px] font-bold text-gray-700 dark:text-zinc-300 mb-1">
+                <label className="block text-[11px] font-bold text-gray-700 dark:text-slate-300 mb-1">
                   {language === 'en' ? 'Full Name' : 'ሙሉ ስም'}
                 </label>
                 <input
@@ -603,12 +603,12 @@ export const CheckoutAuthModal: React.FC<CheckoutAuthModalProps> = ({
                   value={regName}
                   onChange={(e) => setRegName(e.target.value)}
                   placeholder="e.g. Abebe Bikila"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 dark:border-zinc-750 bg-gray-50/50 dark:bg-zinc-800/50 text-xs sm:text-sm font-medium text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 dark:border-zinc-750 bg-gray-50/50 dark:bg-[#16223A]/50 text-xs sm:text-sm font-medium text-gray-900 dark:text-slate-100 outline-none focus:border-[#0052FF]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-gray-700 dark:text-zinc-300 mb-1">
+                <label className="block text-[11px] font-bold text-gray-700 dark:text-slate-300 mb-1">
                   {language === 'en' ? 'Mobile Phone' : 'ስልክ ቁጥር'}
                 </label>
                 <input
@@ -616,12 +616,12 @@ export const CheckoutAuthModal: React.FC<CheckoutAuthModalProps> = ({
                   value={regPhone}
                   onChange={(e) => setRegPhone(e.target.value)}
                   placeholder="+251 91 123 4567"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 dark:border-zinc-750 bg-gray-50/50 dark:bg-zinc-800/50 text-xs sm:text-sm font-mono font-medium text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 dark:border-zinc-750 bg-gray-50/50 dark:bg-[#16223A]/50 text-xs sm:text-sm font-mono font-medium text-gray-900 dark:text-slate-100 outline-none focus:border-[#0052FF]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-gray-700 dark:text-zinc-300 mb-1">
+                <label className="block text-[11px] font-bold text-gray-700 dark:text-slate-300 mb-1">
                   {language === 'en' ? 'Email (Optional)' : 'ኢሜይል (አስፈላጊ ከሆነ)'}
                 </label>
                 <input
@@ -629,12 +629,12 @@ export const CheckoutAuthModal: React.FC<CheckoutAuthModalProps> = ({
                   value={regEmail}
                   onChange={(e) => setRegEmail(e.target.value)}
                   placeholder="abebe@example.et"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 dark:border-zinc-750 bg-gray-50/50 dark:bg-zinc-800/50 text-xs sm:text-sm font-medium text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 dark:border-zinc-750 bg-gray-50/50 dark:bg-[#16223A]/50 text-xs sm:text-sm font-medium text-gray-900 dark:text-slate-100 outline-none focus:border-[#0052FF]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-gray-700 dark:text-zinc-300 mb-1">
+                <label className="block text-[11px] font-bold text-gray-700 dark:text-slate-300 mb-1">
                   {language === 'en' ? 'Create Password (min. 6 characters)' : 'የምስጢር ቃል ይፍጠሩ'}
                 </label>
                 <input
@@ -642,7 +642,7 @@ export const CheckoutAuthModal: React.FC<CheckoutAuthModalProps> = ({
                   value={regPassword}
                   onChange={(e) => setRegPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 dark:border-zinc-750 bg-gray-50/50 dark:bg-zinc-800/50 text-xs sm:text-sm font-medium text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 dark:border-zinc-750 bg-gray-50/50 dark:bg-[#16223A]/50 text-xs sm:text-sm font-medium text-gray-900 dark:text-slate-100 outline-none focus:border-[#0052FF]"
                 />
               </div>
 
@@ -658,7 +658,7 @@ export const CheckoutAuthModal: React.FC<CheckoutAuthModalProps> = ({
           )}
 
           {/* Privacy & Trust Assurance */}
-          <div className="pt-2 border-t border-slate-200 dark:border-zinc-800 text-[10px] text-gray-400 flex items-center justify-center gap-3">
+          <div className="pt-2 border-t border-slate-200 dark:border-slate-800/90 text-[10px] text-gray-400 flex items-center justify-center gap-3">
             <span className="flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
               <span>{language === 'en' ? '256-Bit SSL Encrypted' : 'ደህንነቱ የተጠበቀ'}</span>

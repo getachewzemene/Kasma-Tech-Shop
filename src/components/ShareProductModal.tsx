@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { Share2, Copy, Check, X, Send, Facebook, MessageCircle, ExternalLink } from 'lucide-react';
 import { Product } from '../types';
 
@@ -86,10 +86,10 @@ export const ShareProductModal: React.FC<ShareProductModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-2xl max-w-sm w-full p-5 space-y-4 relative overflow-hidden text-left animate-in zoom-in-95 duration-150"
+        className="bg-white dark:bg-[#10192D] rounded-2xl border border-slate-200 dark:border-slate-800/90 shadow-2xl max-w-sm w-full p-5 space-y-4 relative overflow-hidden text-left animate-in zoom-in-95 duration-150"
       >
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-zinc-800">
+        <div className="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-slate-800/90">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-400 flex items-center justify-center font-bold">
               <Share2 className="w-4 h-4" />
@@ -98,7 +98,7 @@ export const ShareProductModal: React.FC<ShareProductModalProps> = ({
               <h3 className="font-black text-sm text-gray-900 dark:text-white">
                 {language === 'en' ? 'Share Product' : 'ምርቱን ያጋሩ'}
               </h3>
-              <p className="text-[11px] text-gray-500 dark:text-zinc-400">
+              <p className="text-[11px] text-gray-500 dark:text-slate-400">
                 {language === 'en' ? 'Spread the word with friends' : 'ለጓደኞችዎ ያጋሩ'}
               </p>
             </div>
@@ -114,7 +114,7 @@ export const ShareProductModal: React.FC<ShareProductModalProps> = ({
         </div>
 
         {/* Product Preview Snippet */}
-        <div className="flex items-center gap-3 p-2.5 bg-gray-50 dark:bg-zinc-850 rounded-xl border border-gray-100 dark:border-zinc-800">
+        <div className="flex items-center gap-3 p-2.5 bg-gray-50 dark:bg-[#142038] rounded-xl border border-gray-100 dark:border-slate-800/90">
           <img src={product.image} alt={product.nameEn} className="w-12 h-12 object-cover rounded-lg shrink-0" />
           <div className="min-w-0 flex-1">
             <h4 className="font-bold text-xs text-gray-900 dark:text-white truncate">
@@ -128,7 +128,7 @@ export const ShareProductModal: React.FC<ShareProductModalProps> = ({
 
         {/* Direct Copy Link Box */}
         <div className="space-y-1.5">
-          <label className="text-[11px] font-bold text-gray-700 dark:text-zinc-300 uppercase tracking-wider block">
+          <label className="text-[11px] font-bold text-gray-700 dark:text-slate-300 uppercase tracking-wider block">
             {language === 'en' ? 'Direct Product Link' : 'የምርት ሊንክ'}
           </label>
           <div className="flex items-center gap-2">
@@ -136,7 +136,7 @@ export const ShareProductModal: React.FC<ShareProductModalProps> = ({
               type="text"
               readOnly
               value={shareUrl}
-              className="flex-1 bg-gray-100 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 text-xs text-gray-800 dark:text-zinc-200 rounded-xl px-3 py-2 font-mono focus:outline-hidden"
+              className="flex-1 bg-gray-100 dark:bg-[#16223A] border border-gray-200 dark:border-slate-700/80 text-xs text-gray-800 dark:text-slate-200 rounded-xl px-3 py-2 font-mono focus:outline-hidden"
             />
             <button
               type="button"
@@ -164,7 +164,7 @@ export const ShareProductModal: React.FC<ShareProductModalProps> = ({
 
         {/* Social Sharing Grid */}
         <div className="space-y-2 pt-1">
-          <label className="text-[11px] font-bold text-gray-700 dark:text-zinc-300 uppercase tracking-wider block">
+          <label className="text-[11px] font-bold text-gray-700 dark:text-slate-300 uppercase tracking-wider block">
             {language === 'en' ? 'Share via Social Media' : 'በማህበራዊ ሚዲያ ያጋሩ'}
           </label>
 
@@ -209,9 +209,9 @@ export const ShareProductModal: React.FC<ShareProductModalProps> = ({
             <button
               type="button"
               onClick={handleNativeShare}
-              className="flex items-center gap-2.5 p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-gray-900 text-gray-800 dark:text-zinc-200 font-bold text-xs transition-all cursor-pointer group"
+              className="flex items-center gap-2.5 p-2.5 rounded-xl bg-zinc-100 dark:bg-[#16223A] border border-gray-200 dark:border-slate-700/80 hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-gray-900 text-gray-800 dark:text-slate-200 font-bold text-xs transition-all cursor-pointer group"
             >
-              <div className="w-7 h-7 rounded-lg bg-gray-300 dark:bg-zinc-700 text-gray-800 dark:text-zinc-200 flex items-center justify-center shrink-0 group-hover:bg-gray-800 group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-gray-900 transition-colors">
+              <div className="w-7 h-7 rounded-lg bg-gray-300 dark:bg-[#1E2D4A] text-gray-800 dark:text-slate-200 flex items-center justify-center shrink-0 group-hover:bg-gray-800 group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-gray-900 transition-colors">
                 <ExternalLink className="w-3.5 h-3.5" />
               </div>
               <span>{language === 'en' ? 'More...' : 'ተጨማሪ...'}</span>

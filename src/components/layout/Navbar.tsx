@@ -423,7 +423,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                   navigate('/cart');
                 }
               }}
-              className="relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-zinc-100 rounded-xl hover:bg-slate-100 dark:hover:bg-[#16223A] transition-colors cursor-pointer shrink-0"
+              className="relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-slate-100 rounded-xl hover:bg-slate-100 dark:hover:bg-[#16223A] transition-colors cursor-pointer shrink-0"
               title={language === 'en' ? 'Shopping Cart' : 'የገበያ ጋሪ'}
             >
               <ShoppingBag className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-[#0052FF]" />
@@ -438,7 +438,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
             <button
               type="button"
               onClick={() => setIsWishlistOpen(true)}
-              className="relative flex w-9 h-9 sm:w-10 sm:h-10 items-center justify-center text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-zinc-100 rounded-xl hover:bg-slate-100 dark:hover:bg-[#16223A] transition-colors cursor-pointer shrink-0"
+              className="relative flex w-9 h-9 sm:w-10 sm:h-10 items-center justify-center text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-slate-100 rounded-xl hover:bg-slate-100 dark:hover:bg-[#16223A] transition-colors cursor-pointer shrink-0"
               title={language === 'en' ? 'Wishlist' : 'ምኞት ዝርዝር'}
             >
               <Heart strokeWidth={1.8} className={`w-4.5 h-4.5 sm:w-5 sm:h-5 transition-transform ${favorites.length > 0 ? 'fill-red-500 text-red-500 dark:fill-red-400 dark:text-red-400 scale-105' : 'text-slate-600 dark:text-slate-300'}`} />
@@ -453,7 +453,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
             <button
               type="button"
               onClick={() => setIsPriceAlertsOpen(true)}
-              className="relative hidden sm:flex w-9 h-9 sm:w-10 sm:h-10 items-center justify-center text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-zinc-100 rounded-xl hover:bg-slate-100 dark:hover:bg-[#16223A] transition-colors cursor-pointer shrink-0"
+              className="relative hidden sm:flex w-9 h-9 sm:w-10 sm:h-10 items-center justify-center text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-slate-100 rounded-xl hover:bg-slate-100 dark:hover:bg-[#16223A] transition-colors cursor-pointer shrink-0"
               title={language === 'en' ? 'Notifications & Price Alerts' : 'የዋጋ ማንቂያዎች'}
             >
               <Bell className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-amber-500" />
@@ -487,14 +487,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
             <div className="hidden lg:flex bg-slate-100 dark:bg-[#16223A] p-0.5 sm:p-1 rounded-xl border border-slate-200 dark:border-slate-700/80 shrink-0">
               <button
                 onClick={() => setLanguage('en')}
-                className={`px-2 sm:px-2.5 py-1 rounded-lg text-xs font-black transition-all cursor-pointer ${language === 'en' ? 'bg-white dark:bg-[#1E2D4A] text-slate-950 dark:text-slate-100 shadow-xs' : 'text-slate-400 hover:text-slate-950 dark:hover:text-zinc-100'
+                className={`px-2 sm:px-2.5 py-1 rounded-lg text-xs font-black transition-all cursor-pointer ${language === 'en' ? 'bg-white dark:bg-[#1E2D4A] text-slate-950 dark:text-slate-100 shadow-xs' : 'text-slate-400 hover:text-slate-950 dark:hover:text-slate-100'
                   }`}
               >
                 EN
               </button>
               <button
                 onClick={() => setLanguage('am')}
-                className={`px-2 sm:px-2.5 py-1 rounded-lg text-xs font-black transition-all cursor-pointer ${language === 'am' ? 'bg-white dark:bg-[#1E2D4A] text-slate-950 dark:text-slate-100 shadow-xs' : 'text-slate-400 hover:text-slate-950 dark:hover:text-zinc-100'
+                className={`px-2 sm:px-2.5 py-1 rounded-lg text-xs font-black transition-all cursor-pointer ${language === 'am' ? 'bg-white dark:bg-[#1E2D4A] text-slate-950 dark:text-slate-100 shadow-xs' : 'text-slate-400 hover:text-slate-950 dark:hover:text-slate-100'
                   }`}
               >
                 አማ

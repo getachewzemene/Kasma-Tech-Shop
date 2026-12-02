@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Sparkles, 
   TrendingUp, 
@@ -203,7 +203,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
 
   if (loading) {
     return (
-      <div className="bg-white border border-slate-200 dark:border-zinc-800 rounded-2xl p-8 shadow-xs flex flex-col items-center justify-center min-h-[400px]">
+      <div className="bg-white border border-slate-200 dark:border-slate-800/90 rounded-2xl p-8 shadow-xs flex flex-col items-center justify-center min-h-[400px]">
         <div className="relative flex items-center justify-center">
           <div className="w-12 h-12 rounded-full border-4 border-indigo-100 border-t-indigo-600 animate-spin" />
           <Brain className="w-5 h-5 text-indigo-600 absolute animate-pulse" />
@@ -234,7 +234,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
   }
 
   return (
-    <div className="bg-white border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 shadow-xs hover:shadow-sm transition-all duration-300 space-y-6">
+    <div className="bg-white border border-slate-200 dark:border-slate-800/90 rounded-3xl p-6 shadow-xs hover:shadow-sm transition-all duration-300 space-y-6">
       
       {/* Card Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-gray-100 pb-4">
@@ -266,7 +266,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
           <button
             onClick={handleRefresh}
             disabled={isRefreshing}
-            className="flex items-center gap-1.5 px-3 py-1.5 border border-gray-200 dark:border-zinc-800 hover:border-[#0052FF] bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 font-bold text-xs rounded-xl shadow-xs transition-all duration-200 cursor-pointer disabled:opacity-50"
+            className="flex items-center gap-1.5 px-3 py-1.5 border border-gray-200 dark:border-slate-800/90 hover:border-[#0052FF] bg-white dark:bg-[#10192D] text-zinc-900 dark:text-slate-100 font-bold text-xs rounded-xl shadow-xs transition-all duration-200 cursor-pointer disabled:opacity-50"
             title="Re-run predictive modeling on latest ledger data"
           >
             <RefreshCw className={`w-3 h-3 text-indigo-500 ${isRefreshing ? 'animate-spin' : ''}`} />
@@ -322,7 +322,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
                       className={`w-full flex items-center justify-between p-3 rounded-2xl border text-left transition-all duration-200 cursor-pointer group ${
                         isSelected 
                           ? 'bg-indigo-600/5 border-indigo-600/30 text-indigo-950 font-semibold' 
-                          : 'bg-white hover:bg-gray-50/80 border-slate-200 dark:border-zinc-800 text-zinc-700'
+                          : 'bg-white hover:bg-gray-50/80 border-slate-200 dark:border-slate-800/90 text-zinc-700'
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
@@ -366,7 +366,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
               
               {/* Recharts Area Chart */}
               {activeCategory && (
-                <div className="bg-gray-50/50 border border-slate-200 dark:border-zinc-800/80 rounded-2xl p-4 flex-1 flex flex-col justify-between">
+                <div className="bg-gray-50/50 border border-slate-200 dark:border-slate-800/90/80 rounded-2xl p-4 flex-1 flex flex-col justify-between">
                   <div className="flex justify-between items-start mb-3">
                     <div>
                       <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-indigo-600">
@@ -507,7 +507,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
                       className={`w-full flex items-center justify-between p-3 rounded-2xl border text-left transition-all duration-200 cursor-pointer group ${
                         isSelected 
                           ? 'bg-indigo-600/5 border-indigo-600/30 text-indigo-950 font-semibold' 
-                          : 'bg-white hover:bg-gray-50/80 border-slate-200 dark:border-zinc-800 text-zinc-700'
+                          : 'bg-white hover:bg-gray-50/80 border-slate-200 dark:border-slate-800/90 text-zinc-700'
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
@@ -552,7 +552,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
             <div className="lg:col-span-7 flex flex-col justify-between space-y-4">
               
               {activeVolProduct && (
-                <div className="bg-gray-50/50 border border-slate-200 dark:border-zinc-800/80 rounded-2xl p-4 flex-1 flex flex-col justify-between">
+                <div className="bg-gray-50/50 border border-slate-200 dark:border-slate-800/90/80 rounded-2xl p-4 flex-1 flex flex-col justify-between">
                   <div className="flex justify-between items-start mb-3">
                     <div>
                       <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-indigo-600">

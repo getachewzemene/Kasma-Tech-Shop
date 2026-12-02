@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Product, TechSpecs } from '../../types';
 import { useShop } from '../../context/ShopContext';
 import { 
@@ -265,11 +265,11 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-md overflow-y-auto animate-fade-in">
       <div 
-        className="relative w-full max-w-5xl bg-white dark:bg-zinc-900 rounded-3xl shadow-2xl border border-gray-200 dark:border-zinc-800 overflow-hidden my-auto flex flex-col max-h-[92vh]"
+        className="relative w-full max-w-5xl bg-white dark:bg-[#10192D] rounded-3xl shadow-2xl border border-gray-200 dark:border-slate-800/90 overflow-hidden my-auto flex flex-col max-h-[92vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Top Header */}
-        <div className="px-6 py-4.5 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between shrink-0 bg-gray-50/70 dark:bg-zinc-850/60 backdrop-blur-sm">
+        <div className="px-6 py-4.5 border-b border-slate-200 dark:border-slate-800/90 flex items-center justify-between shrink-0 bg-gray-50/70 dark:bg-[#142038]/60 backdrop-blur-sm">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#0052FF] to-blue-700 text-white flex items-center justify-center shadow-md shadow-blue-500/20">
               <Scale className="w-5 h-5" />
@@ -283,7 +283,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
                   {categoryLabel}
                 </span>
               </div>
-              <p className="text-xs text-gray-500 dark:text-zinc-400">
+              <p className="text-xs text-gray-500 dark:text-slate-400">
                 {language === 'en' 
                   ? 'Compare 2 laptops or smartphones side-by-side (RAM, CPU, GPU, Battery, Price).' 
                   : 'ሁለት ላፕቶፖች ወይም ስልኮች ጎን ለጎን ያነጻጽሩ (RAM፣ CPU፣ GPU፣ ባትሪ እና ዋጋ)።'}
@@ -296,7 +296,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
             <button
               onClick={handleSwap}
               title={language === 'en' ? 'Swap Positions' : 'ቦታ ቀይር'}
-              className="p-2 rounded-xl bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 text-gray-600 dark:text-zinc-300 hover:text-[#0052FF] hover:border-blue-400 transition-all cursor-pointer shadow-xs"
+              className="p-2 rounded-xl bg-white dark:bg-[#16223A] border border-gray-200 dark:border-slate-700/80 text-gray-600 dark:text-slate-300 hover:text-[#0052FF] hover:border-blue-400 transition-all cursor-pointer shadow-xs"
             >
               <ArrowLeftRight className="w-4 h-4" />
             </button>
@@ -307,7 +307,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all border cursor-pointer flex items-center gap-1.5 ${
                 highlightDiffsOnly 
                   ? 'bg-blue-50 dark:bg-blue-950/60 border-blue-400 text-[#0052FF] dark:text-blue-300 font-black' 
-                  : 'bg-white dark:bg-zinc-800 border-gray-200 dark:border-zinc-700 text-gray-600 dark:text-zinc-400 hover:bg-gray-50'
+                  : 'bg-white dark:bg-[#16223A] border-gray-200 dark:border-slate-700/80 text-gray-600 dark:text-slate-400 hover:bg-gray-50'
               }`}
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -321,7 +321,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
             {/* Close Button */}
             <button
               onClick={onClose}
-              className="p-2 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-gray-500 dark:text-zinc-400 cursor-pointer transition-colors"
+              className="p-2 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-[#16223A] dark:hover:bg-[#1E2D4A] text-gray-500 dark:text-slate-400 cursor-pointer transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -353,7 +353,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
           {/* Side-by-Side Product Header Columns */}
           <div className="grid grid-cols-2 gap-4 sm:gap-6">
             {/* Device A Header Card */}
-            <div className="p-4 sm:p-5 rounded-3xl bg-gray-50/80 dark:bg-zinc-800/60 border border-gray-200 dark:border-zinc-750 relative space-y-3.5">
+            <div className="p-4 sm:p-5 rounded-3xl bg-gray-50/80 dark:bg-[#16223A]/60 border border-gray-200 dark:border-zinc-750 relative space-y-3.5">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-lg">
                   {language === 'en' ? 'Device 01' : 'መሳሪያ 1'}
@@ -363,7 +363,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
                 <select
                   value={selectedIdA}
                   onChange={(e) => setSelectedIdA(e.target.value)}
-                  className="text-xs font-bold bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-xl px-2.5 py-1 text-gray-700 dark:text-zinc-200 outline-none max-w-[140px] sm:max-w-[200px] truncate cursor-pointer"
+                  className="text-xs font-bold bg-white dark:bg-[#16223A] border border-gray-200 dark:border-slate-700/80 rounded-xl px-2.5 py-1 text-gray-700 dark:text-slate-200 outline-none max-w-[140px] sm:max-w-[200px] truncate cursor-pointer"
                 >
                   {availableCandidates.map(p => (
                     <option key={p.id} value={p.id}>
@@ -376,7 +376,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
               {productA ? (
                 <>
                   <div className="flex flex-col sm:flex-row gap-3.5 items-center">
-                    <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 shrink-0">
+                    <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-700/80 shrink-0">
                       <img 
                         src={productA.image} 
                         alt={productA.nameEn} 
@@ -413,7 +413,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
                         onClose();
                         navigate(`/product/${productA.id}`);
                       }}
-                      className="p-2 sm:p-2.5 bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 hover:bg-gray-100 rounded-xl text-gray-600 dark:text-zinc-300 transition-all cursor-pointer"
+                      className="p-2 sm:p-2.5 bg-white dark:bg-[#16223A] border border-gray-200 dark:border-slate-700/80 hover:bg-gray-100 rounded-xl text-gray-600 dark:text-slate-300 transition-all cursor-pointer"
                       title={language === 'en' ? 'View Details' : 'ዝርዝር እይ'}
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -428,7 +428,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
             </div>
 
             {/* Device B Header Card */}
-            <div className="p-4 sm:p-5 rounded-3xl bg-gray-50/80 dark:bg-zinc-800/60 border border-gray-200 dark:border-zinc-750 relative space-y-3.5">
+            <div className="p-4 sm:p-5 rounded-3xl bg-gray-50/80 dark:bg-[#16223A]/60 border border-gray-200 dark:border-zinc-750 relative space-y-3.5">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-black uppercase tracking-wider text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/60 px-2.5 py-1 rounded-lg">
                   {language === 'en' ? 'Device 02' : 'መሳሪያ 2'}
@@ -438,7 +438,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
                 <select
                   value={selectedIdB}
                   onChange={(e) => setSelectedIdB(e.target.value)}
-                  className="text-xs font-bold bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-xl px-2.5 py-1 text-gray-700 dark:text-zinc-200 outline-none max-w-[140px] sm:max-w-[200px] truncate cursor-pointer"
+                  className="text-xs font-bold bg-white dark:bg-[#16223A] border border-gray-200 dark:border-slate-700/80 rounded-xl px-2.5 py-1 text-gray-700 dark:text-slate-200 outline-none max-w-[140px] sm:max-w-[200px] truncate cursor-pointer"
                 >
                   {availableCandidates.map(p => (
                     <option key={p.id} value={p.id}>
@@ -451,7 +451,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
               {productB ? (
                 <>
                   <div className="flex flex-col sm:flex-row gap-3.5 items-center">
-                    <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 shrink-0">
+                    <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-700/80 shrink-0">
                       <img 
                         src={productB.image} 
                         alt={productB.nameEn} 
@@ -488,7 +488,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
                         onClose();
                         navigate(`/product/${productB.id}`);
                       }}
-                      className="p-2 sm:p-2.5 bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 hover:bg-gray-100 rounded-xl text-gray-600 dark:text-zinc-300 transition-all cursor-pointer"
+                      className="p-2 sm:p-2.5 bg-white dark:bg-[#16223A] border border-gray-200 dark:border-slate-700/80 hover:bg-gray-100 rounded-xl text-gray-600 dark:text-slate-300 transition-all cursor-pointer"
                       title={language === 'en' ? 'View Details' : 'ዝርዝር እይ'}
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -504,9 +504,9 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
           </div>
 
           {/* Side-by-Side Specs Matrix Table */}
-          <div className="rounded-3xl border border-gray-200 dark:border-zinc-800 overflow-hidden bg-white dark:bg-zinc-900 shadow-sm">
-            <div className="px-5 py-3.5 bg-gray-50 dark:bg-zinc-850/80 border-b border-gray-200 dark:border-zinc-800 flex items-center justify-between">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-gray-500 dark:text-zinc-400">
+          <div className="rounded-3xl border border-gray-200 dark:border-slate-800/90 overflow-hidden bg-white dark:bg-[#10192D] shadow-sm">
+            <div className="px-5 py-3.5 bg-gray-50 dark:bg-[#142038]/80 border-b border-gray-200 dark:border-slate-800/90 flex items-center justify-between">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-gray-500 dark:text-slate-400">
                 {language === 'en' ? 'Technical Specifications Matrix' : 'ዝርዝር ቴክኒካዊ መግለጫዎች'}
               </span>
               <span className="text-xs text-gray-400 font-mono">
@@ -514,7 +514,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
               </span>
             </div>
 
-            <div className="divide-y divide-slate-200 dark:divide-zinc-800">
+            <div className="divide-y divide-slate-200 dark:divide-slate-800/90">
               {displayedRows.map((row) => (
                 <div 
                   key={row.id} 
@@ -523,8 +523,8 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
                   }`}
                 >
                   {/* Spec Name / Label */}
-                  <div className="md:col-span-4 flex items-center gap-2.5 text-gray-600 dark:text-zinc-400 font-bold mb-2 md:mb-0">
-                    <span className="p-1.5 rounded-lg bg-gray-100 dark:bg-zinc-800 shrink-0">
+                  <div className="md:col-span-4 flex items-center gap-2.5 text-gray-600 dark:text-slate-400 font-bold mb-2 md:mb-0">
+                    <span className="p-1.5 rounded-lg bg-gray-100 dark:bg-[#16223A] shrink-0">
                       {row.icon}
                     </span>
                     <div>
@@ -540,8 +540,8 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
                   </div>
 
                   {/* Device A Spec Value */}
-                  <div className={`md:col-span-4 p-2.5 rounded-2xl md:border-l border-slate-200 dark:border-zinc-800 font-medium ${
-                    row.highlightA ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-300 font-bold' : 'text-gray-800 dark:text-zinc-200'
+                  <div className={`md:col-span-4 p-2.5 rounded-2xl md:border-l border-slate-200 dark:border-slate-800/90 font-medium ${
+                    row.highlightA ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-300 font-bold' : 'text-gray-800 dark:text-slate-200'
                   }`}>
                     <span className="md:hidden block text-[11px] uppercase font-bold text-gray-400 mb-0.5">
                       {productA ? productA.brand : 'Device 01'}:
@@ -555,8 +555,8 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
                   </div>
 
                   {/* Device B Spec Value */}
-                  <div className={`md:col-span-4 p-2.5 rounded-2xl md:border-l border-slate-200 dark:border-zinc-800 font-medium ${
-                    row.highlightB ? 'bg-purple-50 dark:bg-purple-950/30 text-purple-900 dark:text-purple-300 font-bold' : 'text-gray-800 dark:text-zinc-200'
+                  <div className={`md:col-span-4 p-2.5 rounded-2xl md:border-l border-slate-200 dark:border-slate-800/90 font-medium ${
+                    row.highlightB ? 'bg-purple-50 dark:bg-purple-950/30 text-purple-900 dark:text-purple-300 font-bold' : 'text-gray-800 dark:text-slate-200'
                   }`}>
                     <span className="md:hidden block text-[11px] uppercase font-bold text-gray-400 mb-0.5">
                       {productB ? productB.brand : 'Device 02'}:
@@ -575,8 +575,8 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
         </div>
 
         {/* Modal Footer */}
-        <div className="px-6 py-4 border-t border-slate-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-3 bg-gray-50/70 dark:bg-zinc-850/60 shrink-0">
-          <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-zinc-400">
+        <div className="px-6 py-4 border-t border-slate-200 dark:border-slate-800/90 flex flex-col sm:flex-row items-center justify-between gap-3 bg-gray-50/70 dark:bg-[#142038]/60 shrink-0">
+          <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-slate-400">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
             <span>
               {language === 'en'
@@ -587,7 +587,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
 
           <button
             onClick={onClose}
-            className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gray-200 hover:bg-gray-300 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-gray-800 dark:text-zinc-200 text-xs font-bold transition-all cursor-pointer"
+            className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gray-200 hover:bg-gray-300 dark:bg-[#16223A] dark:hover:bg-[#1E2D4A] text-gray-800 dark:text-slate-200 text-xs font-bold transition-all cursor-pointer"
           >
             {language === 'en' ? 'Close Comparison' : 'ማነጻጸሪያውን ዝጋ'}
           </button>

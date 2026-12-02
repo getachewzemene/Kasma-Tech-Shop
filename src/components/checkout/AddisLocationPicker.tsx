@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useRef, useState, useMemo } from 'react';
+import React, { useEffect, useRef, useState, useMemo } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { 
@@ -346,7 +346,7 @@ export const AddisLocationPicker: React.FC<AddisLocationPickerProps> = ({
       {/* Header with Sub-City Context and Live Map Toggle */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-          <label className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-gray-900 dark:text-zinc-100">
+          <label className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-gray-900 dark:text-slate-100">
             <span className="w-2 h-2 rounded-full bg-[#0052FF] animate-pulse"></span>
             <span>
               {language === 'en' 
@@ -354,7 +354,7 @@ export const AddisLocationPicker: React.FC<AddisLocationPickerProps> = ({
                 : '📍 የአዲስ አበባ መለያ ቦታ እና የግቢ በር ጠቋሚ'}
             </span>
           </label>
-          <p className="text-[11px] text-gray-500 dark:text-zinc-400 mt-0.5">
+          <p className="text-[11px] text-gray-500 dark:text-slate-400 mt-0.5">
             {language === 'en'
               ? 'Street numbers can be ambiguous. Drop the pin directly on your compound gate or building.'
               : 'ባህላዊ የጎዳና ቁጥሮች ግልጽ ስላልሆኑ እባክዎ ጠቋሚውን ትክክለኛ ግቢዎ ወይም መለያ ቦታዎ ላይ ያድርጉ።'}
@@ -367,7 +367,7 @@ export const AddisLocationPicker: React.FC<AddisLocationPickerProps> = ({
             type="button"
             onClick={handleLocateMe}
             disabled={isLocating}
-            className="px-2.5 py-1.5 rounded-xl border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-[11px] font-bold text-gray-700 dark:text-zinc-200 hover:border-[#0052FF] hover:text-[#0052FF] transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
+            className="px-2.5 py-1.5 rounded-xl border border-gray-200 dark:border-slate-700/80 bg-white dark:bg-[#16223A] text-[11px] font-bold text-gray-700 dark:text-slate-200 hover:border-[#0052FF] hover:text-[#0052FF] transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
             title={language === 'en' ? 'Detect current GPS coordinates' : 'የአሁኑን ጂፒኤስ ቦታ ፈልግ'}
           >
             <Crosshair className={`w-3.5 h-3.5 text-[#0052FF] ${isLocating ? 'animate-spin' : ''}`} />
@@ -378,7 +378,7 @@ export const AddisLocationPicker: React.FC<AddisLocationPickerProps> = ({
           <button
             type="button"
             onClick={() => setIsMapExpanded(!isMapExpanded)}
-            className="px-2.5 py-1.5 rounded-xl border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-[11px] font-bold text-gray-700 dark:text-zinc-200 hover:border-gray-300 transition-all flex items-center gap-1 cursor-pointer shadow-2xs"
+            className="px-2.5 py-1.5 rounded-xl border border-gray-200 dark:border-slate-700/80 bg-white dark:bg-[#16223A] text-[11px] font-bold text-gray-700 dark:text-slate-200 hover:border-gray-300 transition-all flex items-center gap-1 cursor-pointer shadow-2xs"
           >
             {isMapExpanded ? (
               <>
@@ -404,12 +404,12 @@ export const AddisLocationPicker: React.FC<AddisLocationPickerProps> = ({
       )}
 
       {/* Interactive Leaflet Map Container */}
-      <div className="relative rounded-2xl overflow-hidden border border-gray-200 dark:border-zinc-800 shadow-inner bg-gray-100 dark:bg-zinc-950 transition-all">
+      <div className="relative rounded-2xl overflow-hidden border border-gray-200 dark:border-slate-800/90 shadow-inner bg-gray-100 dark:bg-[#0B1222] transition-all">
         {/* Top Floating Map Banner */}
         <div className="absolute top-2.5 left-2.5 right-2.5 z-400 pointer-events-none flex items-center justify-between">
-          <div className="bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md px-3 py-1.5 rounded-xl border border-gray-200 dark:border-zinc-800 shadow-sm flex items-center gap-2 pointer-events-auto">
+          <div className="bg-white/95 dark:bg-[#10192D]/95 backdrop-blur-md px-3 py-1.5 rounded-xl border border-gray-200 dark:border-slate-800/90 shadow-sm flex items-center gap-2 pointer-events-auto">
             <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span className="text-[11px] font-bold text-gray-900 dark:text-zinc-100">
+            <span className="text-[11px] font-bold text-gray-900 dark:text-slate-100">
               {activeSubCity.nameEn} ({activeSubCity.nameAm})
             </span>
             <span className="text-[10px] text-gray-400">• Drag pin or tap map</span>
@@ -420,7 +420,7 @@ export const AddisLocationPicker: React.FC<AddisLocationPickerProps> = ({
             href={`https://www.google.com/maps/search/?api=1&query=${currentLat},${currentLng}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md px-2.5 py-1.5 rounded-xl border border-gray-200 dark:border-zinc-800 shadow-sm text-[10px] font-bold text-[#0052FF] hover:bg-blue-50 dark:hover:bg-blue-950/50 flex items-center gap-1 transition-all pointer-events-auto"
+            className="bg-white/95 dark:bg-[#10192D]/95 backdrop-blur-md px-2.5 py-1.5 rounded-xl border border-gray-200 dark:border-slate-800/90 shadow-sm text-[10px] font-bold text-[#0052FF] hover:bg-blue-50 dark:hover:bg-blue-950/50 flex items-center gap-1 transition-all pointer-events-auto"
             title="Preview how courier driver navigates via Google Maps"
           >
             <span>Google Maps</span>
@@ -436,7 +436,7 @@ export const AddisLocationPicker: React.FC<AddisLocationPickerProps> = ({
         />
 
         {/* Bottom Floating Coordinates Dispatch Bar */}
-        <div className="p-2.5 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-t border-gray-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <div className="p-2.5 bg-white/95 dark:bg-[#10192D]/95 backdrop-blur-md border-t border-gray-200 dark:border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-[11px]">
           <div className="flex items-center gap-2 truncate">
             <Compass className="w-3.5 h-3.5 text-[#0052FF] shrink-0" />
             <span className="text-gray-500 font-mono text-[10px]">
@@ -452,7 +452,7 @@ export const AddisLocationPicker: React.FC<AddisLocationPickerProps> = ({
           <button
             type="button"
             onClick={handleCopyCoords}
-            className="px-2 py-1 rounded-lg border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-800 text-[10px] font-bold text-gray-700 dark:text-zinc-200 hover:border-gray-300 flex items-center gap-1 cursor-pointer transition-all"
+            className="px-2 py-1 rounded-lg border border-gray-200 dark:border-slate-700/80 bg-gray-50 dark:bg-[#16223A] text-[10px] font-bold text-gray-700 dark:text-slate-200 hover:border-gray-300 flex items-center gap-1 cursor-pointer transition-all"
           >
             {copiedCoords ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
             <span>{copiedCoords ? (language === 'en' ? 'Copied' : 'ተቀድቷል') : (language === 'en' ? 'Copy GPS' : 'ኮፒ')}</span>
@@ -465,7 +465,7 @@ export const AddisLocationPicker: React.FC<AddisLocationPickerProps> = ({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Building2 className="w-3.5 h-3.5 text-[#0052FF]" />
-            <span className="text-[11px] font-bold text-gray-700 dark:text-zinc-300">
+            <span className="text-[11px] font-bold text-gray-700 dark:text-slate-300">
               {language === 'en' ? 'Addis Visual Landmark Presets:' : 'የሚታወቁ መለያ ቦታዎች፡'}
             </span>
           </div>
@@ -506,7 +506,7 @@ export const AddisLocationPicker: React.FC<AddisLocationPickerProps> = ({
               placeholder={language === 'en' ? 'Search landmarks across Addis Ababa (e.g. Edna Mall, Piassa, Kazanchis)...' : 'መለያ ቦታ ይፈልጉ (ኤድና ሞል፣ ፒያሳ፣ ካዛንቺስ)...'}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+              className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D] text-xs text-gray-900 dark:text-slate-100 outline-none focus:border-[#0052FF]"
             />
           </div>
         )}
@@ -525,7 +525,7 @@ export const AddisLocationPicker: React.FC<AddisLocationPickerProps> = ({
                 className={`px-3 py-1.5 rounded-xl border text-[11px] font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
                   isSelected
                     ? 'border-[#0052FF] bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-300 ring-2 ring-[#0052FF]/20 font-bold'
-                    : 'border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-gray-700 dark:text-zinc-300 hover:border-gray-300'
+                    : 'border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D] text-gray-700 dark:text-slate-300 hover:border-gray-300'
                 }`}
               >
                 <MapPin className="w-3 h-3 text-[#0052FF] shrink-0" />
@@ -537,7 +537,7 @@ export const AddisLocationPicker: React.FC<AddisLocationPickerProps> = ({
       </div>
 
       {/* Compound / Gate Identification Helper */}
-      <div className="space-y-2 pt-1 border-t border-slate-200 dark:border-zinc-800/80">
+      <div className="space-y-2 pt-1 border-t border-slate-200 dark:border-slate-800/90/80">
         <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-500">
           {language === 'en' 
             ? 'Compound Gate & Building Cues (መለያ በር / ግቢ)' 
@@ -551,7 +551,7 @@ export const AddisLocationPicker: React.FC<AddisLocationPickerProps> = ({
               key={idx}
               type="button"
               onClick={() => handleAppendCue(language === 'en' ? cue.en : cue.am)}
-              className="px-2 py-1 rounded-lg border border-dashed border-gray-200 dark:border-zinc-700 hover:border-[#0052FF] bg-gray-50/70 dark:bg-zinc-800/50 text-[10px] text-gray-600 dark:text-zinc-300 hover:text-[#0052FF] transition-all cursor-pointer"
+              className="px-2 py-1 rounded-lg border border-dashed border-gray-200 dark:border-slate-700/80 hover:border-[#0052FF] bg-gray-50/70 dark:bg-[#16223A]/50 text-[10px] text-gray-600 dark:text-slate-300 hover:text-[#0052FF] transition-all cursor-pointer"
             >
               + {language === 'en' ? cue.en : cue.am}
             </button>
@@ -567,7 +567,7 @@ export const AddisLocationPicker: React.FC<AddisLocationPickerProps> = ({
           }
           value={gateNotes}
           onChange={(e) => onGateNotesChange(e.target.value)}
-          className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-semibold text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+          className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#0B1222] text-xs font-semibold text-gray-900 dark:text-slate-100 outline-none focus:border-[#0052FF]"
         />
       </div>
     </div>

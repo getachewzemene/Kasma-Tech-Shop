@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { Order, CartItem, Product } from '../../types';
 import { useShop } from '../../context/ShopContext';
 import { 
@@ -125,17 +125,17 @@ export const PostDeliveryReviewModal: React.FC<PostDeliveryReviewModalProps> = (
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
       <div 
-        className="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-3xl border border-slate-200 dark:border-zinc-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+        className="w-full max-w-lg bg-white dark:bg-[#10192D] rounded-3xl border border-slate-200 dark:border-slate-800/90 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="p-5 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between bg-gray-50/50 dark:bg-zinc-900/50">
+        <div className="p-5 border-b border-slate-200 dark:border-slate-800/90 flex items-center justify-between bg-gray-50/50 dark:bg-[#10192D]/50">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center">
               <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
             </div>
             <div>
-              <h2 className="text-sm font-black uppercase tracking-wider text-gray-900 dark:text-zinc-100 flex items-center gap-1.5">
+              <h2 className="text-sm font-black uppercase tracking-wider text-gray-900 dark:text-slate-100 flex items-center gap-1.5">
                 <span>{language === 'en' ? 'Verified Customer Review' : 'የተረጋገጠ ገዢ ግምገማ'}</span>
                 <span className="text-[10px] bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 px-1.5 py-0.2 rounded font-bold">
                   DELIVERED
@@ -149,7 +149,7 @@ export const PostDeliveryReviewModal: React.FC<PostDeliveryReviewModalProps> = (
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-xl text-gray-400 hover:text-gray-700 dark:hover:text-zinc-200 hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+            className="p-1.5 rounded-xl text-gray-400 hover:text-gray-700 dark:hover:text-slate-200 hover:bg-gray-100 dark:hover:bg-[#16223A] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -186,7 +186,7 @@ export const PostDeliveryReviewModal: React.FC<PostDeliveryReviewModalProps> = (
                         className={`p-2 rounded-xl border text-left flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer ${
                           selectedItemSku === item.sku
                             ? 'border-[#0052FF] bg-blue-50 dark:bg-blue-950/60 ring-2 ring-[#0052FF]/20 text-gray-900 dark:text-white font-bold'
-                            : 'border-gray-200 dark:border-zinc-800 text-gray-600 dark:text-zinc-300'
+                            : 'border-gray-200 dark:border-slate-800/90 text-gray-600 dark:text-slate-300'
                         }`}
                       >
                         <img src={item.product.image} alt="" className="w-7 h-7 rounded-lg object-cover" />
@@ -199,14 +199,14 @@ export const PostDeliveryReviewModal: React.FC<PostDeliveryReviewModalProps> = (
 
               {/* Product Info Preview */}
               {activeItem && (
-                <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-zinc-850/60 border border-slate-200 dark:border-zinc-800 flex items-center gap-3">
+                <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-[#142038]/60 border border-slate-200 dark:border-slate-800/90 flex items-center gap-3">
                   <img
                     src={activeItem.product.image}
                     alt=""
                     className="w-12 h-12 rounded-xl object-cover bg-white shrink-0"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="font-bold text-gray-900 dark:text-zinc-100 truncate text-xs">
+                    <p className="font-bold text-gray-900 dark:text-slate-100 truncate text-xs">
                       {language === 'en' ? activeItem.product.nameEn : activeItem.product.nameAm}
                     </p>
                     <p className="text-[11px] text-gray-400 mt-0.5">
@@ -260,7 +260,7 @@ export const PostDeliveryReviewModal: React.FC<PostDeliveryReviewModalProps> = (
                 <div className="flex items-center gap-2">
                   <Truck className="w-4 h-4 text-[#0052FF]" />
                   <div>
-                    <p className="text-[11px] font-bold text-gray-900 dark:text-zinc-100">
+                    <p className="text-[11px] font-bold text-gray-900 dark:text-slate-100">
                       {language === 'en' ? 'Addis Courier Speed' : 'የማድረሻ ፍጥነት'}
                     </p>
                     <p className="text-[10px] text-gray-400">
@@ -306,7 +306,7 @@ export const PostDeliveryReviewModal: React.FC<PostDeliveryReviewModalProps> = (
                         className={`px-2.5 py-1 rounded-xl text-[10.5px] font-semibold border transition-all cursor-pointer ${
                           isSelected
                             ? 'border-[#0052FF] bg-[#0052FF] text-white shadow-xs font-bold'
-                            : 'border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-gray-700 dark:text-zinc-300 hover:border-gray-300'
+                            : 'border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D] text-gray-700 dark:text-slate-300 hover:border-gray-300'
                         }`}
                       >
                         {tagLabel}
@@ -330,7 +330,7 @@ export const PostDeliveryReviewModal: React.FC<PostDeliveryReviewModalProps> = (
                   }
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
-                  className="w-full p-3 rounded-2xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-medium text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF] resize-none"
+                  className="w-full p-3 rounded-2xl border border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#0B1222] text-xs font-medium text-gray-900 dark:text-slate-100 outline-none focus:border-[#0052FF] resize-none"
                   required
                 />
               </div>

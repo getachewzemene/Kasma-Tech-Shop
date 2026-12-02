@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Order, Merchant } from '../../types';
 import { 
   Package, 
@@ -197,7 +197,7 @@ export default function OrdersTab({
   return (
     <div className="space-y-6">
       {/* Header & Stats Overview */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-zinc-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800/90">
         <div>
           <h2 className="text-xl sm:text-2xl font-black text-gray-950 dark:text-white tracking-tight flex items-center gap-2">
             <Package className="w-6 h-6 text-[#0052FF]" />
@@ -211,13 +211,13 @@ export default function OrdersTab({
         </div>
 
         {/* Status Filters */}
-        <div className="flex items-center gap-1.5 bg-gray-100 dark:bg-zinc-900 p-1 rounded-2xl shrink-0 text-xs font-bold">
+        <div className="flex items-center gap-1.5 bg-gray-100 dark:bg-[#10192D] p-1 rounded-2xl shrink-0 text-xs font-bold">
           <button
             onClick={() => setStatusFilter('ALL')}
             className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
               statusFilter === 'ALL'
-                ? 'bg-white dark:bg-zinc-800 text-gray-950 dark:text-white shadow-xs'
-                : 'text-gray-500 hover:text-gray-800 dark:hover:text-zinc-300'
+                ? 'bg-white dark:bg-[#16223A] text-gray-950 dark:text-white shadow-xs'
+                : 'text-gray-500 hover:text-gray-800 dark:hover:text-slate-300'
             }`}
           >
             {language === 'en' ? 'All' : 'ሁሉም'} ({merchantOrders.length})
@@ -227,7 +227,7 @@ export default function OrdersTab({
             className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
               statusFilter === 'UNFULFILLED'
                 ? 'bg-amber-500 text-white shadow-xs'
-                : 'text-gray-500 hover:text-gray-800 dark:hover:text-zinc-300'
+                : 'text-gray-500 hover:text-gray-800 dark:hover:text-slate-300'
             }`}
           >
             {language === 'en' ? 'Pending & Pack' : 'ማሸግ ያለባቸው'}
@@ -237,7 +237,7 @@ export default function OrdersTab({
             className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
               statusFilter === 'SHIPPED'
                 ? 'bg-blue-600 text-white shadow-xs'
-                : 'text-gray-500 hover:text-gray-800 dark:hover:text-zinc-300'
+                : 'text-gray-500 hover:text-gray-800 dark:hover:text-slate-300'
             }`}
           >
             {language === 'en' ? 'In Transit' : 'በጉዞ ላይ'}
@@ -247,7 +247,7 @@ export default function OrdersTab({
             className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
               statusFilter === 'DELIVERED'
                 ? 'bg-emerald-600 text-white shadow-xs'
-                : 'text-gray-500 hover:text-gray-800 dark:hover:text-zinc-300'
+                : 'text-gray-500 hover:text-gray-800 dark:hover:text-slate-300'
             }`}
           >
             {language === 'en' ? 'Delivered' : 'የደረሱ'}
@@ -263,15 +263,15 @@ export default function OrdersTab({
           placeholder={language === 'en' ? 'Search by Order ID, customer name, phone, address...' : 'የትዕዛዝ ቁጥር፣ ደንበኛ ወይም ስልክ ፈልግ...'}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 text-xs font-semibold outline-none focus:border-[#0052FF]"
+          className="w-full pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-800/90 text-xs font-semibold outline-none focus:border-[#0052FF]"
         />
       </div>
 
       {/* Orders List */}
       {filteredOrders.length === 0 ? (
-        <div className="p-12 text-center rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-3">
+        <div className="p-12 text-center rounded-3xl bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 space-y-3">
           <Package className="w-10 h-10 text-gray-300 mx-auto" />
-          <h3 className="text-sm font-bold text-gray-900 dark:text-zinc-100">
+          <h3 className="text-sm font-bold text-gray-900 dark:text-slate-100">
             {language === 'en' ? 'No orders matching current filter' : 'ምንም ትዕዛዝ አልተገኘም'}
           </h3>
           <p className="text-xs text-gray-400">
@@ -290,10 +290,10 @@ export default function OrdersTab({
             return (
               <div 
                 key={order.id}
-                className="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-gray-300 dark:hover:border-zinc-750 transition-all shadow-xs space-y-4"
+                className="p-5 rounded-2xl bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 hover:border-gray-300 dark:hover:border-zinc-750 transition-all shadow-xs space-y-4"
               >
                 {/* Top Row: Order ID, Status, Date */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-gray-100 dark:border-zinc-800 gap-2">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-gray-100 dark:border-slate-800/90 gap-2">
                   <div className="flex items-center gap-3 flex-wrap">
                     <span className="font-mono font-black text-sm text-gray-950 dark:text-white">
                       #{order.id}
@@ -347,37 +347,37 @@ export default function OrdersTab({
                 {/* Middle Row: Customer Info & Items */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                   {/* Customer & Address Details */}
-                  <div className="space-y-1.5 p-3 rounded-xl bg-gray-50 dark:bg-zinc-950 border border-gray-100 dark:border-zinc-850">
-                    <div className="flex items-center gap-2 text-gray-900 dark:text-zinc-100 font-bold">
+                  <div className="space-y-1.5 p-3 rounded-xl bg-gray-50 dark:bg-[#0B1222] border border-gray-100 dark:border-zinc-850">
+                    <div className="flex items-center gap-2 text-gray-900 dark:text-slate-100 font-bold">
                       <User className="w-3.5 h-3.5 text-[#0052FF]" />
                       <span>{order.customerName}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-gray-600 dark:text-zinc-400">
+                    <div className="flex items-center gap-2 text-gray-600 dark:text-slate-400">
                       <Phone className="w-3.5 h-3.5 text-gray-400" />
                       <a href={`tel:${order.customerPhone}`} className="hover:underline font-mono">
                         {order.customerPhone}
                       </a>
                     </div>
-                    <div className="flex items-start gap-2 text-gray-600 dark:text-zinc-400">
+                    <div className="flex items-start gap-2 text-gray-600 dark:text-slate-400">
                       <MapPin className="w-3.5 h-3.5 text-gray-400 shrink-0 mt-0.5" />
                       <span>{order.shippingAddress} {order.subCity ? `(${order.subCity})` : ''}</span>
                     </div>
                     {order.courierName && (
-                      <div className="pt-2 mt-2 border-t border-gray-200 dark:border-zinc-800 text-[11px]">
+                      <div className="pt-2 mt-2 border-t border-gray-200 dark:border-slate-800/90 text-[11px]">
                         <span className="text-gray-400 font-bold block">Assigned Courier:</span>
-                        <span className="font-semibold text-gray-800 dark:text-zinc-200">{order.courierName}</span>
+                        <span className="font-semibold text-gray-800 dark:text-slate-200">{order.courierName}</span>
                         {order.courierPhone && (
                           <span className="text-gray-500 font-mono ml-2">({order.courierPhone})</span>
                         )}
                       </div>
                     )}
                     {order.dispatchPickupAddress && (
-                      <div className="pt-2 mt-2 border-t border-gray-200 dark:border-zinc-800 text-[11px] text-amber-800 dark:text-amber-300">
+                      <div className="pt-2 mt-2 border-t border-gray-200 dark:border-slate-800/90 text-[11px] text-amber-800 dark:text-amber-300">
                         <span className="font-bold flex items-center gap-1">
                           <Navigation className="w-3 h-3 text-amber-600" />
                           <span>{language === 'en' ? 'Fleet Pickup Station:' : 'የመልዕክተኛ መቀበያ አድራሻ:'}</span>
                         </span>
-                        <span className="font-medium text-gray-800 dark:text-zinc-200 block truncate">{order.dispatchPickupAddress}</span>
+                        <span className="font-medium text-gray-800 dark:text-slate-200 block truncate">{order.dispatchPickupAddress}</span>
                         {order.dispatchPickupCoordinates && (
                           <span className="text-[10px] text-gray-400 font-mono block">
                             GPS: {order.dispatchPickupCoordinates.lat.toFixed(4)}, {order.dispatchPickupCoordinates.lng.toFixed(4)}
@@ -394,16 +394,16 @@ export default function OrdersTab({
                     </p>
                     <div className="space-y-1.5">
                       {order.items.map((item, idx) => (
-                        <div key={idx} className="flex items-center justify-between p-2 rounded-lg bg-gray-50 dark:bg-zinc-950 border border-gray-100 dark:border-zinc-850">
+                        <div key={idx} className="flex items-center justify-between p-2 rounded-lg bg-gray-50 dark:bg-[#0B1222] border border-gray-100 dark:border-zinc-850">
                           <div>
-                            <p className="font-bold text-gray-900 dark:text-zinc-100 line-clamp-1">
+                            <p className="font-bold text-gray-900 dark:text-slate-100 line-clamp-1">
                               {item.product.nameEn}
                             </p>
                             <p className="text-[10px] text-gray-400">
                               {item.variantName || 'Standard'} • Qty: {item.quantity}
                             </p>
                           </div>
-                          <span className="font-mono font-bold text-gray-900 dark:text-zinc-100">
+                          <span className="font-mono font-bold text-gray-900 dark:text-slate-100">
                             {(item.price * item.quantity).toLocaleString()} ETB
                           </span>
                         </div>
@@ -417,10 +417,10 @@ export default function OrdersTab({
                 </div>
 
                 {/* Bottom Row: Fulfillment Workflow Actions (PACK, SHIP, DELIVER) */}
-                <div className="pt-3 border-t border-gray-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
+                <div className="pt-3 border-t border-gray-100 dark:border-slate-800/90 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2 text-xs">
                     <span className="text-gray-400 font-semibold">{language === 'en' ? 'Workflow Step:' : 'የስራ ደረጃ:'}</span>
-                    <span className="font-bold text-gray-800 dark:text-zinc-200">
+                    <span className="font-bold text-gray-800 dark:text-slate-200">
                       {isAwaitingVerification
                         ? (language === 'en' ? '🔒 Locked — Awaiting Admin Payment Verification' : '🔒 ታግዷል — የአስተዳዳሪ ክፍያ ማረጋገጫ ይጠበቃል')
                         : isDelivered 
@@ -521,7 +521,7 @@ export default function OrdersTab({
                     <button
                       type="button"
                       onClick={() => generateCustomerReceiptPDF(order, { language })}
-                      className="px-2.5 py-1.5 rounded-xl border border-gray-200 dark:border-zinc-800 text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-zinc-800 font-bold text-xs flex items-center gap-1 transition-all cursor-pointer"
+                      className="px-2.5 py-1.5 rounded-xl border border-gray-200 dark:border-slate-800/90 text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-[#16223A] font-bold text-xs flex items-center gap-1 transition-all cursor-pointer"
                       title={language === 'en' ? 'Download Official Customer Tax Receipt' : 'የደንበኛ ደረሰኝ አውርድ'}
                     >
                       <FileText className="w-3.5 h-3.5" />
@@ -533,7 +533,7 @@ export default function OrdersTab({
                       href={`/tracking/${order.id}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-xl border border-gray-200 dark:border-zinc-800 text-gray-700 dark:text-zinc-300 font-bold text-xs hover:border-black dark:hover:border-white transition-all flex items-center gap-1.5"
+                      className="px-3 py-1.5 rounded-xl border border-gray-200 dark:border-slate-800/90 text-gray-700 dark:text-slate-300 font-bold text-xs hover:border-black dark:hover:border-white transition-all flex items-center gap-1.5"
                     >
                       <ExternalLink className="w-3 h-3" />
                       <span>{language === 'en' ? 'Track' : 'መከታተያ'}</span>
@@ -554,9 +554,9 @@ export default function OrdersTab({
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-md bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-3xl p-6 shadow-2xl space-y-5"
+              className="w-full max-w-md bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-800/90 rounded-3xl p-6 shadow-2xl space-y-5"
             >
-              <div className="flex items-center justify-between border-b border-slate-200 dark:border-zinc-800 pb-3">
+              <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800/90 pb-3">
                 <div className="flex items-center gap-2">
                   <Truck className="w-5 h-5 text-[#0052FF]" />
                   <h3 className="text-sm font-black text-gray-950 dark:text-white uppercase tracking-wider">
@@ -565,7 +565,7 @@ export default function OrdersTab({
                 </div>
                 <button
                   onClick={() => setSelectedOrderForShip(null)}
-                  className="p-1 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-zinc-200 cursor-pointer"
+                  className="p-1 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-slate-200 cursor-pointer"
                 >
                   ✕
                 </button>
@@ -573,7 +573,7 @@ export default function OrdersTab({
 
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="font-bold text-gray-700 dark:text-zinc-300 block mb-1">
+                  <label className="font-bold text-gray-700 dark:text-slate-300 block mb-1">
                     {language === 'en' ? 'Assigned Courier / Driver Name' : 'የአሽከርካሪ / መልዕክተኛ ስም'}
                   </label>
                   <input
@@ -581,12 +581,12 @@ export default function OrdersTab({
                     value={courierName}
                     onChange={(e) => setCourierName(e.target.value)}
                     placeholder="e.g. Abebe Kebede"
-                    className="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 text-xs font-semibold outline-none focus:border-[#0052FF]"
+                    className="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-[#0B1222] border border-gray-200 dark:border-slate-800/90 text-xs font-semibold outline-none focus:border-[#0052FF]"
                   />
                 </div>
 
                 <div>
-                  <label className="font-bold text-gray-700 dark:text-zinc-300 block mb-1">
+                  <label className="font-bold text-gray-700 dark:text-slate-300 block mb-1">
                     {language === 'en' ? 'Courier Phone Number' : 'የመልዕክተኛ ስልክ ቁጥር'}
                   </label>
                   <input
@@ -594,12 +594,12 @@ export default function OrdersTab({
                     value={courierPhone}
                     onChange={(e) => setCourierPhone(e.target.value)}
                     placeholder="+2519..."
-                    className="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 text-xs font-semibold outline-none focus:border-[#0052FF]"
+                    className="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-[#0B1222] border border-gray-200 dark:border-slate-800/90 text-xs font-semibold outline-none focus:border-[#0052FF]"
                   />
                 </div>
 
                 <div>
-                  <label className="font-bold text-gray-700 dark:text-zinc-300 block mb-1">
+                  <label className="font-bold text-gray-700 dark:text-slate-300 block mb-1">
                     {language === 'en' ? 'Dispatch Notes / Zone' : 'የመላኪያ ማስታወሻ'}
                   </label>
                   <textarea
@@ -607,7 +607,7 @@ export default function OrdersTab({
                     value={trackingNotes}
                     onChange={(e) => setTrackingNotes(e.target.value)}
                     placeholder="e.g. In transit from Bole hub"
-                    className="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 text-xs font-semibold outline-none focus:border-[#0052FF]"
+                    className="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-[#0B1222] border border-gray-200 dark:border-slate-800/90 text-xs font-semibold outline-none focus:border-[#0052FF]"
                   />
                 </div>
 
@@ -621,11 +621,11 @@ export default function OrdersTab({
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-200 dark:border-zinc-800">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800/90">
                 <button
                   type="button"
                   onClick={() => setSelectedOrderForShip(null)}
-                  className="px-4 py-2 rounded-xl border border-gray-200 dark:border-zinc-800 text-xs font-bold text-gray-600 dark:text-zinc-300 hover:bg-gray-50 dark:hover:bg-zinc-800 cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-gray-200 dark:border-slate-800/90 text-xs font-bold text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-[#16223A] cursor-pointer"
                 >
                   {language === 'en' ? 'Cancel' : 'ይቅር'}
                 </button>
@@ -661,10 +661,10 @@ export default function OrdersTab({
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-lg bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-3xl p-6 shadow-2xl space-y-5"
+              className="w-full max-w-lg bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-800/90 rounded-3xl p-6 shadow-2xl space-y-5"
             >
               {/* Header */}
-              <div className="flex items-center justify-between border-b border-slate-200 dark:border-zinc-800 pb-3">
+              <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800/90 pb-3">
                 <div className="flex items-center gap-2.5">
                   <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-500 text-white flex items-center justify-center shadow-xs">
                     <Navigation className="w-5 h-5" />
@@ -682,7 +682,7 @@ export default function OrdersTab({
                 </div>
                 <button
                   onClick={() => setSelectedOrderForDispatch(null)}
-                  className="p-1 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-zinc-200 cursor-pointer"
+                  className="p-1 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-slate-200 cursor-pointer"
                 >
                   ✕
                 </button>
@@ -702,13 +702,13 @@ export default function OrdersTab({
                     </span>
                   </div>
 
-                  <div className="space-y-1 text-gray-800 dark:text-zinc-200">
+                  <div className="space-y-1 text-gray-800 dark:text-slate-200">
                     <p className="font-bold text-xs">{currentMerchant.storeName}</p>
-                    <p className="text-[11px] text-gray-600 dark:text-zinc-400">
+                    <p className="text-[11px] text-gray-600 dark:text-slate-400">
                       {[currentMerchant.building, currentMerchant.shopNumber, currentMerchant.subCity, currentMerchant.woreda].filter(Boolean).join(', ') || currentMerchant.locationAddress || 'Bole, Addis Ababa'}
                     </p>
                     {currentMerchant.landmark && (
-                      <p className="text-[10px] text-gray-500 dark:text-zinc-400">
+                      <p className="text-[10px] text-gray-500 dark:text-slate-400">
                         🏛️ Landmark: {currentMerchant.landmark}
                       </p>
                     )}
@@ -716,7 +716,7 @@ export default function OrdersTab({
                       🧭 GPS Coordinates: {currentMerchant.latitude ? currentMerchant.latitude.toFixed(5) : '8.9953'}° N, {currentMerchant.longitude ? currentMerchant.longitude.toFixed(5) : '38.7885'}° E
                     </p>
                     {currentMerchant.pickupInstructions && (
-                      <p className="text-[10.5px] italic text-gray-500 dark:text-zinc-400 pt-1">
+                      <p className="text-[10.5px] italic text-gray-500 dark:text-slate-400 pt-1">
                         📝 "{currentMerchant.pickupInstructions}"
                       </p>
                     )}
@@ -735,13 +735,13 @@ export default function OrdersTab({
                     </span>
                   </div>
 
-                  <div className="space-y-1 text-gray-800 dark:text-zinc-200">
+                  <div className="space-y-1 text-gray-800 dark:text-slate-200">
                     <p className="font-bold text-xs">{selectedOrderForDispatch.customerName} (📞 {selectedOrderForDispatch.customerPhone})</p>
-                    <p className="text-[11px] text-gray-600 dark:text-zinc-400">
+                    <p className="text-[11px] text-gray-600 dark:text-slate-400">
                       📍 {selectedOrderForDispatch.shippingAddress} {selectedOrderForDispatch.subCity ? `(${selectedOrderForDispatch.subCity})` : ''}
                     </p>
                     {selectedOrderForDispatch.landmark && (
-                      <p className="text-[10px] text-gray-500 dark:text-zinc-400">
+                      <p className="text-[10px] text-gray-500 dark:text-slate-400">
                         🏛️ Customer Landmark: {selectedOrderForDispatch.landmark}
                       </p>
                     )}
@@ -757,7 +757,7 @@ export default function OrdersTab({
                 </div>
 
                 {/* Dispatch SLA Notification Info */}
-                <div className="p-3 rounded-xl bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 text-[11px] text-gray-600 dark:text-zinc-300 flex items-start gap-2">
+                <div className="p-3 rounded-xl bg-gray-50 dark:bg-[#16223A]/50 border border-gray-200 dark:border-slate-700/80 text-[11px] text-gray-600 dark:text-slate-300 flex items-start gap-2">
                   <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" />
                   <span>
                     {language === 'en'
@@ -768,11 +768,11 @@ export default function OrdersTab({
               </div>
 
               {/* Action Buttons */}
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-200 dark:border-zinc-800">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800/90">
                 <button
                   type="button"
                   onClick={() => setSelectedOrderForDispatch(null)}
-                  className="px-4 py-2 rounded-xl border border-gray-200 dark:border-zinc-800 text-xs font-bold text-gray-600 dark:text-zinc-300 hover:bg-gray-50 dark:hover:bg-zinc-800 cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-gray-200 dark:border-slate-800/90 text-xs font-bold text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-[#16223A] cursor-pointer"
                 >
                   {language === 'en' ? 'Cancel' : 'ይቅር'}
                 </button>

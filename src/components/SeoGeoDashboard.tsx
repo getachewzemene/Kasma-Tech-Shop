@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { 
   Globe, 
   Search, 
@@ -266,9 +266,9 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         
         {/* Metric 1: Global SEO Health Score */}
-        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 shadow-xs space-y-3">
+        <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 shadow-xs space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-gray-500 dark:text-zinc-400">SEO Health Audit</span>
+            <span className="text-xs font-extrabold uppercase tracking-wider text-gray-500 dark:text-slate-400">SEO Health Audit</span>
             <div className="p-2 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
               <CheckCircle className="w-4 h-4" />
             </div>
@@ -277,15 +277,15 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
             <span className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white">98 / 100</span>
             <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">Grade A+</span>
           </div>
-          <p className="text-[11px] text-gray-500 dark:text-zinc-400 font-medium">
-            Core Web Vitals LCP: <strong className="text-gray-900 dark:text-zinc-200 font-mono">0.7s</strong> • Mobile UX: <strong className="text-emerald-600 dark:text-emerald-400">100%</strong>
+          <p className="text-[11px] text-gray-500 dark:text-slate-400 font-medium">
+            Core Web Vitals LCP: <strong className="text-gray-900 dark:text-slate-200 font-mono">0.7s</strong> • Mobile UX: <strong className="text-emerald-600 dark:text-emerald-400">100%</strong>
           </p>
         </div>
 
         {/* Metric 2: AI Citation Index (GEO Score) */}
-        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 shadow-xs space-y-3">
+        <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 shadow-xs space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-gray-500 dark:text-zinc-400">AI Engine Citation (GEO)</span>
+            <span className="text-xs font-extrabold uppercase tracking-wider text-gray-500 dark:text-slate-400">AI Engine Citation (GEO)</span>
             <div className="p-2 bg-indigo-50 dark:bg-indigo-950/40 rounded-xl text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
               <Bot className="w-4 h-4" />
             </div>
@@ -294,15 +294,15 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
             <span className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white">96.4%</span>
             <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400">Top Tier</span>
           </div>
-          <p className="text-[11px] text-gray-500 dark:text-zinc-400 font-medium">
-            Active indexing on <strong className="text-gray-900 dark:text-zinc-200 font-mono">Gemini, ChatGPT, Perplexity</strong>
+          <p className="text-[11px] text-gray-500 dark:text-slate-400 font-medium">
+            Active indexing on <strong className="text-gray-900 dark:text-slate-200 font-mono">Gemini, ChatGPT, Perplexity</strong>
           </p>
         </div>
 
         {/* Metric 3: Organic Google Search Traffic */}
-        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 shadow-xs space-y-3">
+        <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 shadow-xs space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-gray-500 dark:text-zinc-400">Organic Search Clicks</span>
+            <span className="text-xs font-extrabold uppercase tracking-wider text-gray-500 dark:text-slate-400">Organic Search Clicks</span>
             <div className="p-2 bg-blue-50 dark:bg-blue-950/40 rounded-xl text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800">
               <TrendingUp className="w-4 h-4" />
             </div>
@@ -311,15 +311,15 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
             <span className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white">18,450</span>
             <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">+24.2%</span>
           </div>
-          <p className="text-[11px] text-gray-500 dark:text-zinc-400 font-medium">
-            Monthly Organic Impressions: <strong className="text-gray-900 dark:text-zinc-200 font-mono">142,800</strong>
+          <p className="text-[11px] text-gray-500 dark:text-slate-400 font-medium">
+            Monthly Organic Impressions: <strong className="text-gray-900 dark:text-slate-200 font-mono">142,800</strong>
           </p>
         </div>
 
         {/* Metric 4: Ethiopian Geo Hub Coverage */}
-        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 shadow-xs space-y-3">
+        <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 shadow-xs space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-gray-500 dark:text-zinc-400">Regional Geo Hubs</span>
+            <span className="text-xs font-extrabold uppercase tracking-wider text-gray-500 dark:text-slate-400">Regional Geo Hubs</span>
             <div className="p-2 bg-amber-50 dark:bg-amber-950/40 rounded-xl text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800">
               <MapPin className="w-4 h-4" />
             </div>
@@ -328,14 +328,14 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
             <span className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white">6 Regions</span>
             <span className="text-xs font-bold text-amber-600 dark:text-amber-400">Addis + 5</span>
           </div>
-          <p className="text-[11px] text-gray-500 dark:text-zinc-400 font-medium">
-            Hreflang Tags: <strong className="text-gray-900 dark:text-zinc-200 font-mono">am_ET / en_ET</strong> (Currency: ETB)
+          <p className="text-[11px] text-gray-500 dark:text-slate-400 font-medium">
+            Hreflang Tags: <strong className="text-gray-900 dark:text-slate-200 font-mono">am_ET / en_ET</strong> (Currency: ETB)
           </p>
         </div>
       </div>
 
       {/* 3. NAVIGATION SUB-TABS */}
-      <div className="flex items-center gap-2 border-b border-gray-200 dark:border-zinc-800 pb-1 overflow-x-auto no-scrollbar">
+      <div className="flex items-center gap-2 border-b border-gray-200 dark:border-slate-800/90 pb-1 overflow-x-auto no-scrollbar">
         {[
           { id: 'SEO', label: 'Search Engine Optimization (SEO)', icon: Search },
           { id: 'GEO_AI', label: 'Generative Engine Optimization (GEO)', icon: Bot },
@@ -351,7 +351,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
               className={`px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2 transition-all cursor-pointer shrink-0 ${
                 isActive
                   ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'bg-white dark:bg-zinc-900 text-gray-600 dark:text-zinc-400 border border-slate-200 dark:border-zinc-800 hover:text-gray-950 dark:hover:text-white'
+                  : 'bg-white dark:bg-[#10192D] text-gray-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800/90 hover:text-gray-950 dark:hover:text-white'
               }`}
             >
               <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-gray-400'}`} />
@@ -369,8 +369,8 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
           <div className="lg:col-span-2 space-y-6">
             
             {/* Meta Tags Form */}
-            <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-5">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-zinc-800">
+            <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl p-6 shadow-xs space-y-5">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800/90">
                 <div className="flex items-center gap-2">
                   <Globe className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                   <h3 className="text-base font-extrabold text-gray-900 dark:text-white uppercase tracking-wider">
@@ -385,27 +385,27 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* English Title */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-gray-700 dark:text-zinc-300">
+                  <label className="text-xs font-bold text-gray-700 dark:text-slate-300">
                     Site Title (English) <span className="text-gray-400 font-normal">({siteTitleEn.length}/60 chars)</span>
                   </label>
                   <input
                     type="text"
                     value={siteTitleEn}
                     onChange={(e) => setSiteTitleEn(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950 text-xs font-semibold focus:outline-none focus:border-indigo-600 text-gray-900 dark:text-white"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#0B1222] text-xs font-semibold focus:outline-none focus:border-indigo-600 text-gray-900 dark:text-white"
                   />
                 </div>
 
                 {/* Amharic Title */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-gray-700 dark:text-zinc-300">
+                  <label className="text-xs font-bold text-gray-700 dark:text-slate-300">
                     Site Title (Amharic - አማርኛ)
                   </label>
                   <input
                     type="text"
                     value={siteTitleAm}
                     onChange={(e) => setSiteTitleAm(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950 text-xs font-semibold focus:outline-none focus:border-indigo-600 text-gray-900 dark:text-white"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#0B1222] text-xs font-semibold focus:outline-none focus:border-indigo-600 text-gray-900 dark:text-white"
                   />
                 </div>
               </div>
@@ -413,26 +413,26 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
               {/* Meta Descriptions */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-gray-700 dark:text-zinc-300">
+                  <label className="text-xs font-bold text-gray-700 dark:text-slate-300">
                     Meta Description (English) <span className="text-gray-400 font-normal">({metaDescEn.length}/160 chars)</span>
                   </label>
                   <textarea
                     rows={3}
                     value={metaDescEn}
                     onChange={(e) => setMetaDescEn(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950 text-xs font-medium focus:outline-none focus:border-indigo-600 text-gray-900 dark:text-white resize-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#0B1222] text-xs font-medium focus:outline-none focus:border-indigo-600 text-gray-900 dark:text-white resize-none"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-gray-700 dark:text-zinc-300">
+                  <label className="text-xs font-bold text-gray-700 dark:text-slate-300">
                     Meta Description (Amharic)
                   </label>
                   <textarea
                     rows={3}
                     value={metaDescAm}
                     onChange={(e) => setMetaDescAm(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950 text-xs font-medium focus:outline-none focus:border-indigo-600 text-indigo-600 dark:text-white resize-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#0B1222] text-xs font-medium focus:outline-none focus:border-indigo-600 text-indigo-600 dark:text-white resize-none"
                   />
                 </div>
               </div>
@@ -440,40 +440,40 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
               {/* Canonical URL & Target Keywords */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-gray-700 dark:text-zinc-300">
+                  <label className="text-xs font-bold text-gray-700 dark:text-slate-300">
                     Canonical Base URL
                   </label>
                   <input
                     type="text"
                     value={canonicalUrl}
                     onChange={(e) => setCanonicalUrl(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950 text-xs font-mono font-bold focus:outline-none focus:border-indigo-600 text-gray-900 dark:text-white"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#0B1222] text-xs font-mono font-bold focus:outline-none focus:border-indigo-600 text-gray-900 dark:text-white"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-gray-700 dark:text-zinc-300">
+                  <label className="text-xs font-bold text-gray-700 dark:text-slate-300">
                     Social OpenGraph Banner Image URL
                   </label>
                   <input
                     type="text"
                     value={ogImageUrl}
                     onChange={(e) => setOgImageUrl(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950 text-xs font-mono focus:outline-none focus:border-indigo-600 text-gray-900 dark:text-white"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#0B1222] text-xs font-mono focus:outline-none focus:border-indigo-600 text-gray-900 dark:text-white"
                   />
                 </div>
               </div>
 
               {/* Keywords */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-gray-700 dark:text-zinc-300">
+                <label className="text-xs font-bold text-gray-700 dark:text-slate-300">
                   Target Search Keywords (Comma Separated)
                 </label>
                 <input
                   type="text"
                   value={keywords}
                   onChange={(e) => setKeywords(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950 text-xs font-semibold focus:outline-none focus:border-indigo-600 text-gray-900 dark:text-white"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#0B1222] text-xs font-semibold focus:outline-none focus:border-indigo-600 text-gray-900 dark:text-white"
                 />
               </div>
 
@@ -489,13 +489,13 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
             </div>
 
             {/* Google Search Live Result Preview Widget */}
-            <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-3">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-gray-500 dark:text-zinc-400 block">
+            <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl p-6 shadow-xs space-y-3">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-gray-500 dark:text-slate-400 block">
                 Google Search Result SERP Preview
               </span>
               
-              <div className="p-4 rounded-2xl bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800/80 space-y-1 font-sans">
-                <div className="flex items-center gap-2 text-xs text-gray-600 dark:text-zinc-400">
+              <div className="p-4 rounded-2xl bg-gray-50 dark:bg-[#0B1222] border border-gray-200 dark:border-slate-800/90/80 space-y-1 font-sans">
+                <div className="flex items-center gap-2 text-xs text-gray-600 dark:text-slate-400">
                   <div className="w-4 h-4 bg-indigo-600 rounded-full flex items-center justify-center text-white text-[11px] font-bold">K</div>
                   <span className="truncate">{canonicalUrl}</span>
                   <span className="text-gray-400">› store</span>
@@ -503,7 +503,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
                 <h4 className="text-base sm:text-lg font-bold text-[#1a0dab] dark:text-[#8ab4f8] hover:underline cursor-pointer leading-snug">
                   {siteTitleEn}
                 </h4>
-                <p className="text-xs text-gray-700 dark:text-zinc-300 leading-relaxed line-clamp-2">
+                <p className="text-xs text-gray-700 dark:text-slate-300 leading-relaxed line-clamp-2">
                   {metaDescEn}
                 </p>
               </div>
@@ -514,8 +514,8 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
           <div className="space-y-6">
             
             {/* Robots.txt Editor */}
-            <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-zinc-800">
+            <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl p-6 shadow-xs space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800/90">
                 <div className="flex items-center gap-2">
                   <FileCode className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                   <h3 className="text-sm font-extrabold text-gray-900 dark:text-white uppercase tracking-wider">
@@ -529,12 +529,12 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
                 rows={10}
                 value={robotsTxt}
                 onChange={(e) => setRobotsTxt(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-zinc-950 text-emerald-400 font-mono text-xs focus:outline-none focus:border-indigo-600 leading-relaxed resize-none"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-zinc-950 text-emerald-400 font-mono text-xs focus:outline-none focus:border-indigo-600 leading-relaxed resize-none"
               />
 
               <button
                 onClick={() => showToast('Robots.txt rules updated and saved!', 'success')}
-                className="w-full py-2.5 bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-800 dark:hover:bg-zinc-700 font-bold text-xs rounded-xl transition-all cursor-pointer shadow-xs flex items-center justify-center gap-2"
+                className="w-full py-2.5 bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-[#16223A] dark:hover:bg-[#1E2D4A] font-bold text-xs rounded-xl transition-all cursor-pointer shadow-xs flex items-center justify-center gap-2"
               >
                 <SaveIcon className="w-3.5 h-3.5 text-emerald-400" />
                 <span>Update Robots.txt</span>
@@ -542,21 +542,21 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
             </div>
 
             {/* XML Sitemap Stats */}
-            <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-4">
-              <h3 className="text-sm font-extrabold text-gray-900 dark:text-white uppercase tracking-wider border-b border-slate-200 dark:border-zinc-800 pb-3">
+            <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl p-6 shadow-xs space-y-4">
+              <h3 className="text-sm font-extrabold text-gray-900 dark:text-white uppercase tracking-wider border-b border-slate-200 dark:border-slate-800/90 pb-3">
                 XML Sitemap Live Index
               </h3>
 
               <div className="space-y-2 text-xs">
-                <div className="flex justify-between py-1.5 border-b border-gray-100 dark:border-zinc-800/60">
+                <div className="flex justify-between py-1.5 border-b border-gray-100 dark:border-slate-800/90/60">
                   <span className="text-gray-500">Products Indexed</span>
                   <span className="font-mono font-bold text-gray-900 dark:text-white">{products.length} items</span>
                 </div>
-                <div className="flex justify-between py-1.5 border-b border-gray-100 dark:border-zinc-800/60">
+                <div className="flex justify-between py-1.5 border-b border-gray-100 dark:border-slate-800/90/60">
                   <span className="text-gray-500">Categories Indexed</span>
                   <span className="font-mono font-bold text-gray-900 dark:text-white">12 categories</span>
                 </div>
-                <div className="flex justify-between py-1.5 border-b border-gray-100 dark:border-zinc-800/60">
+                <div className="flex justify-between py-1.5 border-b border-gray-100 dark:border-slate-800/90/60">
                   <span className="text-gray-500">Merchants Indexed</span>
                   <span className="font-mono font-bold text-gray-900 dark:text-white">6 verified stores</span>
                 </div>
@@ -593,7 +593,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
               </div>
             </div>
 
-            <div className="shrink-0 font-mono text-xs font-bold text-indigo-700 dark:text-indigo-300 bg-white dark:bg-zinc-900 px-4 py-2 rounded-2xl border border-indigo-200 dark:border-indigo-800">
+            <div className="shrink-0 font-mono text-xs font-bold text-indigo-700 dark:text-indigo-300 bg-white dark:bg-[#10192D] px-4 py-2 rounded-2xl border border-indigo-200 dark:border-indigo-800">
               AI CITATION RANK: <span className="text-emerald-500">TOP 100%</span>
             </div>
           </div>
@@ -601,8 +601,8 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             
             {/* AI Bot Crawler Permissions Manager */}
-            <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-5">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-zinc-800">
+            <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl p-6 shadow-xs space-y-5">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800/90">
                 <div className="flex items-center gap-2">
                   <Cpu className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                   <h3 className="text-base font-extrabold text-gray-900 dark:text-white uppercase tracking-wider">
@@ -624,10 +624,10 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
                 ].map(crawler => {
                   const isEnabled = (aiCrawlers as any)[crawler.key];
                   return (
-                    <div key={crawler.key} className="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 dark:border-zinc-800/80 bg-gray-50/50 dark:bg-zinc-950/50">
+                    <div key={crawler.key} className="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800/90/80 bg-gray-50/50 dark:bg-[#0B1222]/50">
                       <div className="space-y-0.5">
                         <span className="text-xs font-extrabold text-gray-900 dark:text-white block">{crawler.name}</span>
-                        <span className="text-[10px] text-gray-500 dark:text-zinc-400 block">{crawler.desc}</span>
+                        <span className="text-[10px] text-gray-500 dark:text-slate-400 block">{crawler.desc}</span>
                       </div>
                       
                       <button
@@ -638,7 +638,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
                         className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer ${
                           isEnabled
                             ? 'bg-emerald-500 text-white shadow-xs'
-                            : 'bg-gray-200 dark:bg-zinc-800 text-gray-600 dark:text-zinc-400'
+                            : 'bg-gray-200 dark:bg-[#16223A] text-gray-600 dark:text-slate-400'
                         }`}
                       >
                         {isEnabled ? 'ALLOWED [ON]' : 'BLOCKED'}
@@ -650,8 +650,8 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
             </div>
 
             {/* AI Answer Engine Simulator */}
-            <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-5">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-zinc-800">
+            <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl p-6 shadow-xs space-y-5">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800/90">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                   <h3 className="text-base font-extrabold text-gray-900 dark:text-white uppercase tracking-wider">
@@ -661,7 +661,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
               </div>
 
               <div className="space-y-3">
-                <label className="text-xs font-bold text-gray-700 dark:text-zinc-300">
+                <label className="text-xs font-bold text-gray-700 dark:text-slate-300">
                   Simulate User Query to Gemini / ChatGPT:
                 </label>
                 <div className="flex gap-2">
@@ -669,7 +669,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
                     type="text"
                     value={simulatedQuery}
                     onChange={(e) => setSimulatedQuery(e.target.value)}
-                    className="flex-1 px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950 text-xs font-medium focus:outline-none focus:border-indigo-600 text-gray-900 dark:text-white"
+                    className="flex-1 px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#0B1222] text-xs font-medium focus:outline-none focus:border-indigo-600 text-gray-900 dark:text-white"
                   />
                   <button
                     onClick={handleSimulateAiSearch}
@@ -700,13 +700,13 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
           </div>
 
           {/* AI Knowledge Base FAQ Feed (Structured Schema Generator) */}
-          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-zinc-800">
+          <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl p-6 shadow-xs space-y-5">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800/90">
               <div>
                 <h3 className="text-base font-extrabold text-gray-900 dark:text-white uppercase tracking-wider">
                   AI Conversational Q&A Feed (FAQPage Schema)
                 </h3>
-                <p className="text-xs text-gray-500 dark:text-zinc-400">
+                <p className="text-xs text-gray-500 dark:text-slate-400">
                   Feed structured Q&A conversational pairs directly into AI model training & web search crawlers.
                 </p>
               </div>
@@ -715,13 +715,13 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
             {/* Existing FAQs list */}
             <div className="space-y-3">
               {faqs.map(item => (
-                <div key={item.id} className="p-4 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950/50 flex items-start justify-between gap-4">
+                <div key={item.id} className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#0B1222]/50 flex items-start justify-between gap-4">
                   <div className="space-y-1.5 flex-1">
                     <div className="flex items-center gap-2">
                       <HelpCircle className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
                       <h4 className="text-xs font-bold text-gray-900 dark:text-white">{item.questionEn}</h4>
                     </div>
-                    <p className="text-xs text-gray-600 dark:text-zinc-300 pl-6 leading-relaxed">{item.answerEn}</p>
+                    <p className="text-xs text-gray-600 dark:text-slate-300 pl-6 leading-relaxed">{item.answerEn}</p>
                   </div>
 
                   <button
@@ -746,7 +746,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
                 placeholder="Question (e.g. Can I pay with CBE Birr on Kasma Shop?)"
                 value={newFaqQ}
                 onChange={(e) => setNewFaqQ(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs font-medium focus:outline-none focus:border-indigo-600 text-gray-900 dark:text-white"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D] text-xs font-medium focus:outline-none focus:border-indigo-600 text-gray-900 dark:text-white"
               />
 
               <textarea
@@ -754,7 +754,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
                 placeholder="Detailed Answer for AI engines..."
                 value={newFaqA}
                 onChange={(e) => setNewFaqA(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs font-medium focus:outline-none focus:border-indigo-600 text-gray-900 dark:text-white resize-none"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D] text-xs font-medium focus:outline-none focus:border-indigo-600 text-gray-900 dark:text-white resize-none"
               />
 
               <div className="flex justify-end">
@@ -774,14 +774,14 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
       {/* SUB-TAB 3: ETHIOPIAN GEO-LOCATION TARGETING */}
       {activeSubTab === 'LOCATION' && (
         <div className="space-y-6">
-          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-zinc-800">
+          <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl p-6 shadow-xs space-y-5">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800/90">
               <div>
                 <h3 className="text-base font-extrabold text-gray-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
                   <MapPin className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                   <span>Ethiopia Regional Geo-Targeting Hubs</span>
                 </h3>
-                <p className="text-xs text-gray-500 dark:text-zinc-400">
+                <p className="text-xs text-gray-500 dark:text-slate-400">
                   Target search engine queries across Ethiopian major economic corridors with Hreflang and local currency ETB.
                 </p>
               </div>
@@ -796,15 +796,15 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
                 { city: 'Bahir Dar', region: 'ET-AM', traffic: '4%', status: 'Amhara Regional Hub' },
                 { city: 'Mekelle', region: 'ET-TI', traffic: '2%', status: 'Northern Distribution Hub' }
               ].map(hub => (
-                <div key={hub.city} className="p-4 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950/50 space-y-2">
+                <div key={hub.city} className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#0B1222]/50 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-black text-gray-900 dark:text-white uppercase tracking-wider">{hub.city}</span>
                     <span className="text-[10px] font-mono font-bold text-indigo-600 bg-indigo-50 dark:bg-indigo-950 px-2 py-0.5 rounded-md border border-indigo-200 dark:border-indigo-800">
                       {hub.region}
                     </span>
                   </div>
-                  <p className="text-[11px] text-gray-500 dark:text-zinc-400 leading-relaxed">{hub.status}</p>
-                  <div className="pt-2 flex items-center justify-between text-[11px] border-t border-slate-200 dark:border-zinc-800">
+                  <p className="text-[11px] text-gray-500 dark:text-slate-400 leading-relaxed">{hub.status}</p>
+                  <div className="pt-2 flex items-center justify-between text-[11px] border-t border-slate-200 dark:border-slate-800/90">
                     <span className="text-gray-400">Search Share:</span>
                     <span className="font-mono font-bold text-gray-900 dark:text-white">{hub.traffic}</span>
                   </div>
@@ -817,14 +817,14 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
 
       {/* SUB-TAB 4: SCHEMA.ORG JSON-LD VISUALIZER */}
       {activeSubTab === 'SCHEMA' && (
-        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 shadow-xs space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-zinc-800">
+        <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl p-6 shadow-xs space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800/90">
             <div>
               <h3 className="text-base font-extrabold text-gray-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
                 <Code className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                 <span>Live Schema.org JSON-LD Output</span>
               </h3>
-              <p className="text-xs text-gray-500 dark:text-zinc-400">
+              <p className="text-xs text-gray-500 dark:text-slate-400">
                 Injected into website HTML &lt;head&gt; script tag for Google Rich Snippets & AI Knowledge Graphs.
               </p>
             </div>

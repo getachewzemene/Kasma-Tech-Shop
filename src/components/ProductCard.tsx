@@ -319,7 +319,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
                 <div className="flex items-center gap-1 min-w-0 mt-0.5">
                   {flashDiscountPct !== undefined ? (
-                    <span className="text-[10px] xs:text-[11px] sm:text-xs font-mono text-gray-400 dark:text-zinc-500 line-through truncate">
+                    <span className="text-[10px] xs:text-[11px] sm:text-xs font-mono text-gray-400 dark:text-slate-500 line-through truncate">
                       {originalPrice.toLocaleString()} ETB
                     </span>
                   ) : remainingQty !== undefined && remainingQty <= 5 ? (
@@ -363,7 +363,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     ? "text-zinc-400 font-bold"
                     : remainingQty !== undefined && remainingQty <= 3
                       ? "text-rose-600 dark:text-rose-400 font-bold"
-                      : "text-zinc-600 dark:text-zinc-400"
+                      : "text-zinc-600 dark:text-slate-400"
                     }`}>
                     <Flame className="w-2 h-2 xs:w-2.5 xs:h-2.5 sm:w-3 sm:h-3 text-[#F97316] fill-[#F97316] shrink-0" />
                     <span className="truncate">
@@ -375,7 +375,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     </span>
                   </span>
                   {claimedPct !== undefined && !isOutOfStock && (
-                    <span className="text-[11px] xs:text-[10px] sm:text-xs text-zinc-500 dark:text-zinc-400 font-mono font-medium shrink-0 whitespace-nowrap">
+                    <span className="text-[11px] xs:text-[10px] sm:text-xs text-zinc-500 dark:text-slate-400 font-mono font-medium shrink-0 whitespace-nowrap">
                       {claimedPct}% {language === 'en' ? 'sold' : 'ተሽጧል'}
                     </span>
                   )}

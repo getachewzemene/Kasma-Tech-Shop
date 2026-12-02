@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sun, Moon, Sparkles } from 'lucide-react';
 
@@ -29,7 +29,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
         type="button"
         aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
         title={isDark ? (isEn ? 'Switch to Light Mode' : 'ወደ ብሩህ ሁነታ ቀይር') : (isEn ? 'Switch to Dark Mode' : 'ወደ ጨለማ ሁነታ ቀይር')}
-        className="relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors cursor-pointer overflow-hidden group focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+        className="relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#16223A]/80 transition-colors cursor-pointer overflow-hidden group focus:outline-none focus:ring-2 focus:ring-blue-500/50"
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
@@ -134,7 +134,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
       </button>
 
       {showLabel && (
-        <span className="text-xs font-bold text-slate-700 dark:text-zinc-200">
+        <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
           {isDark ? (isEn ? 'Dark' : 'ጨለማ') : (isEn ? 'Light' : 'ብርሃን')}
         </span>
       )}

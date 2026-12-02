@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import {
   GitCompare, Share2, Heart, ShieldCheck, Check, Truck, Lock, Sparkles,
   Package, RotateCcw, Star, Box, Scale, Battery, Wifi, MessageCircle,
@@ -133,11 +133,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
     <>
       {selectedProduct && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-0 sm:p-4 backdrop-blur-sm transition-all">
-          <div className="bg-white dark:bg-zinc-900 rounded-none sm:rounded-3xl max-w-4xl w-full h-full sm:h-auto sm:max-h-[90vh] overflow-y-auto shadow-2xl relative border-0 sm:border border-slate-200 dark:border-zinc-800 text-gray-900 dark:text-zinc-100 transition-colors">
+          <div className="bg-white dark:bg-[#10192D] rounded-none sm:rounded-3xl max-w-4xl w-full h-full sm:h-auto sm:max-h-[90vh] overflow-y-auto shadow-2xl relative border-0 sm:border border-slate-200 dark:border-slate-800/90 text-gray-900 dark:text-slate-100 transition-colors">
 
             {/* Mobile Sticky Header Bar */}
-            <div className="sticky top-0 z-50 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md px-3.5 py-2.5 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between sm:hidden gap-2">
-              <span className="text-xs font-bold text-gray-700 dark:text-zinc-300 truncate flex-1 min-w-0">
+            <div className="sticky top-0 z-50 bg-white/95 dark:bg-[#10192D]/95 backdrop-blur-md px-3.5 py-2.5 border-b border-slate-200 dark:border-slate-800/90 flex items-center justify-between sm:hidden gap-2">
+              <span className="text-xs font-bold text-gray-700 dark:text-slate-300 truncate flex-1 min-w-0">
                 {language === 'en' ? selectedProduct.nameEn : selectedProduct.nameAm}
               </span>
               <div className="flex items-center gap-1.5 shrink-0">
@@ -147,7 +147,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   onClick={(e) => onToggleCompare(selectedProduct.id, e)}
                   className={`p-1.5 rounded-full border text-xs cursor-pointer transition-all ${comparedProductIds.includes(selectedProduct.id)
                     ? 'bg-[#0052FF] text-white border-blue-400'
-                    : 'bg-gray-100 dark:bg-zinc-800 text-gray-600 dark:text-zinc-300 border-gray-200 dark:border-zinc-700'
+                    : 'bg-gray-100 dark:bg-[#16223A] text-gray-600 dark:text-slate-300 border-gray-200 dark:border-slate-700/80'
                     }`}
                 >
                   <GitCompare className="w-3.5 h-3.5" />
@@ -159,7 +159,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     e.stopPropagation();
                     onShareProduct(selectedProduct);
                   }}
-                  className="p-1.5 rounded-full border border-gray-200 dark:border-zinc-700 bg-gray-100 dark:bg-zinc-800 text-gray-600 dark:text-zinc-300 cursor-pointer transition-all"
+                  className="p-1.5 rounded-full border border-gray-200 dark:border-slate-700/80 bg-gray-100 dark:bg-[#16223A] text-gray-600 dark:text-slate-300 cursor-pointer transition-all"
                 >
                   <Share2 className="w-3.5 h-3.5 text-indigo-500" />
                 </button>
@@ -169,14 +169,14 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   onClick={(e) => onToggleFavorite(selectedProduct.id, e)}
                   className={`p-1.5 rounded-full border text-xs cursor-pointer transition-all ${favorites.includes(selectedProduct.id)
                     ? 'bg-rose-50/90 dark:bg-rose-950/60 text-rose-500 dark:text-rose-400 border-rose-200 dark:border-rose-800/70 shadow-sm shadow-rose-500/15'
-                    : 'bg-gray-100 dark:bg-zinc-800 text-gray-600 dark:text-zinc-300 border-gray-200 dark:border-zinc-700'
+                    : 'bg-gray-100 dark:bg-[#16223A] text-gray-600 dark:text-slate-300 border-gray-200 dark:border-slate-700/80'
                     }`}
                 >
                   <Heart className={`w-3.5 h-3.5 transition-transform ${favorites.includes(selectedProduct.id) ? 'fill-rose-500/25 text-rose-500 dark:fill-rose-400/30 dark:text-rose-400 scale-110' : ''}`} />
                 </button>
                 <button
                   onClick={() => setSelectedProduct(null)}
-                  className="bg-gray-100 dark:bg-zinc-800 text-gray-600 dark:text-zinc-300 rounded-full p-1.5 text-xs font-bold w-7 h-7 flex items-center justify-center cursor-pointer hover:bg-gray-200 dark:hover:bg-zinc-700 transition-all shrink-0 ml-1"
+                  className="bg-gray-100 dark:bg-[#16223A] text-gray-600 dark:text-slate-300 rounded-full p-1.5 text-xs font-bold w-7 h-7 flex items-center justify-center cursor-pointer hover:bg-gray-200 dark:hover:bg-[#1E2D4A] transition-all shrink-0 ml-1"
                   title="Close"
                 >
                   ✕
@@ -192,7 +192,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 onClick={(e) => onToggleCompare(selectedProduct.id, e)}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all cursor-pointer shadow-xs border text-xs font-bold ${comparedProductIds.includes(selectedProduct.id)
                   ? 'bg-[#0052FF] text-white border-blue-400 shadow-blue-500/30'
-                  : 'bg-white/95 dark:bg-zinc-800 text-gray-700 dark:text-zinc-200 hover:text-[#0052FF] border-gray-200 dark:border-zinc-700 hover:bg-gray-50'
+                  : 'bg-white/95 dark:bg-[#16223A] text-gray-700 dark:text-slate-200 hover:text-[#0052FF] border-gray-200 dark:border-slate-700/80 hover:bg-gray-50'
                   }`}
               >
                 <GitCompare className="w-3.5 h-3.5 text-[#0052FF]" />
@@ -206,7 +206,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   e.stopPropagation();
                   onShareProduct(selectedProduct);
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all cursor-pointer shadow-xs border bg-white/95 dark:bg-zinc-800 text-gray-700 dark:text-zinc-200 hover:text-indigo-600 border-gray-200 dark:border-zinc-700 hover:bg-gray-50 text-xs font-bold"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all cursor-pointer shadow-xs border bg-white/95 dark:bg-[#16223A] text-gray-700 dark:text-slate-200 hover:text-indigo-600 border-gray-200 dark:border-slate-700/80 hover:bg-gray-50 text-xs font-bold"
               >
                 <Share2 className="w-3.5 h-3.5 text-indigo-500" />
                 <span>{language === 'en' ? 'Share' : 'አጋራ'}</span>
@@ -218,7 +218,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 onClick={(e) => onToggleFavorite(selectedProduct.id, e)}
                 className={`p-2 rounded-full transition-all cursor-pointer shadow-xs border ${favorites.includes(selectedProduct.id)
                   ? 'bg-rose-50/90 dark:bg-rose-950/60 text-rose-500 dark:text-rose-400 border-rose-200 dark:border-rose-800/70 shadow-sm shadow-rose-500/15'
-                  : 'bg-white/95 dark:bg-zinc-800 text-gray-600 dark:text-zinc-300 hover:text-rose-500 border-gray-200 dark:border-zinc-700'
+                  : 'bg-white/95 dark:bg-[#16223A] text-gray-600 dark:text-slate-300 hover:text-rose-500 border-gray-200 dark:border-slate-700/80'
                   }`}
               >
                 <Heart className={`w-4 h-4 transition-transform ${favorites.includes(selectedProduct.id) ? 'fill-rose-500/25 text-rose-500 dark:fill-rose-400/30 dark:text-rose-400 scale-110' : ''}`} />
@@ -226,7 +226,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
               <button
                 onClick={() => setSelectedProduct(null)}
-                className="bg-gray-50 hover:bg-gray-100 dark:bg-zinc-800 dark:hover:bg-zinc-750 text-gray-500 dark:text-zinc-400 rounded-full p-2 text-sm font-bold w-9 h-9 flex items-center justify-center transition-all border border-slate-200 dark:border-zinc-800 cursor-pointer shadow-xs ml-1"
+                className="bg-gray-50 hover:bg-gray-100 dark:bg-[#16223A] dark:hover:bg-zinc-750 text-gray-500 dark:text-slate-400 rounded-full p-2 text-sm font-bold w-9 h-9 flex items-center justify-center transition-all border border-slate-200 dark:border-slate-800/90 cursor-pointer shadow-xs ml-1"
                 title="Close"
               >
                 ✕
@@ -244,9 +244,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
               return (
                 <div className="grid grid-cols-1 md:grid-cols-12 w-full min-w-0">
-                  <div className="col-span-full md:col-span-5 w-full min-w-0 bg-gray-50 dark:bg-zinc-950 p-2.5 sm:p-6 flex flex-col space-y-2.5 sm:space-y-4 justify-between border-b md:border-b-0 md:border-r border-slate-200 dark:border-zinc-800">
+                  <div className="col-span-full md:col-span-5 w-full min-w-0 bg-gray-50 dark:bg-[#0B1222] p-2.5 sm:p-6 flex flex-col space-y-2.5 sm:space-y-4 justify-between border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-800/90">
                     <div className="space-y-2.5 sm:space-y-4 w-full min-w-0">
-                      <div className="relative w-full aspect-square rounded-xl sm:rounded-2xl overflow-hidden bg-gray-100 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 shadow-xs group flex items-center justify-center p-0">
+                      <div className="relative w-full aspect-square rounded-xl sm:rounded-2xl overflow-hidden bg-gray-100 dark:bg-[#10192D] border border-gray-200 dark:border-slate-800/90 shadow-xs group flex items-center justify-center p-0">
                         <LazyImage
                           src={mainImg}
                           alt={selectedProduct.nameEn}
@@ -262,9 +262,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           <button
                             key={idx}
                             onClick={() => setActiveGalleryIndex(idx)}
-                            className={`aspect-square w-full rounded-lg sm:rounded-xl overflow-hidden border-2 transition-all relative cursor-pointer flex items-center justify-center bg-gray-100 dark:bg-zinc-900 ${activeGalleryIndex === idx
+                            className={`aspect-square w-full rounded-lg sm:rounded-xl overflow-hidden border-2 transition-all relative cursor-pointer flex items-center justify-center bg-gray-100 dark:bg-[#10192D] ${activeGalleryIndex === idx
                               ? 'border-kasma-blue scale-102 shadow-xs'
-                              : 'border-gray-200 dark:border-zinc-800 hover:border-gray-400 dark:hover:border-zinc-600'
+                              : 'border-gray-200 dark:border-slate-800/90 hover:border-gray-400 dark:hover:border-zinc-600'
                               }`}
                           >
                             <LazyImage src={imgUrl} alt={`Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
@@ -278,17 +278,17 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       </div>
 
                       <div className="hidden md:block space-y-2 pt-1">
-                        <div className="bg-white dark:bg-zinc-900 border border-gray-200/80 dark:border-zinc-800 rounded-2xl p-3.5 space-y-2 shadow-2xs w-full min-w-0">
+                        <div className="bg-white dark:bg-[#10192D] border border-gray-200/80 dark:border-slate-800/90 rounded-2xl p-3.5 space-y-2 shadow-2xs w-full min-w-0">
                           <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
                             <ShieldCheck className="w-4 h-4 shrink-0 text-emerald-500" />
                             <span>{language === 'en' ? 'Verified Quality Guarantee' : 'የተረጋገጠ የጥራት ዋስትና'}</span>
                           </div>
                           <div className="grid grid-cols-2 gap-2 text-xs w-full min-w-0">
-                            <div className="p-2 rounded-xl bg-gray-50 dark:bg-zinc-800/90 border border-slate-200 dark:border-zinc-800 dark:border-zinc-700/80 flex items-center gap-1.5 text-gray-700 dark:text-zinc-200 min-w-0">
+                            <div className="p-2 rounded-xl bg-gray-50 dark:bg-[#16223A]/90 border border-slate-200 dark:border-slate-800/90 dark:border-slate-700/80/80 flex items-center gap-1.5 text-gray-700 dark:text-slate-200 min-w-0">
                               <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                               <span className="font-semibold text-xs truncate">{language === 'en' ? '100% Authentic' : '100% እውነተኛ'}</span>
                             </div>
-                            <div className="p-2 rounded-xl bg-gray-50 dark:bg-zinc-800/90 border border-slate-200 dark:border-zinc-800 dark:border-zinc-700/80 flex items-center gap-1.5 text-gray-700 dark:text-zinc-200 min-w-0">
+                            <div className="p-2 rounded-xl bg-gray-50 dark:bg-[#16223A]/90 border border-slate-200 dark:border-slate-800/90 dark:border-slate-700/80/80 flex items-center gap-1.5 text-gray-700 dark:text-slate-200 min-w-0">
                               <Truck className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
                               <span className="font-semibold text-xs truncate">{language === 'en' ? 'Fast Shipping' : 'ፈጣን ማጓጓዣ'}</span>
                             </div>
@@ -302,11 +302,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   <div className="col-span-full md:col-span-7 w-full min-w-0 p-4 sm:p-6 md:p-8 flex flex-col space-y-4 sm:space-y-5">
                     <div className="space-y-3.5 sm:space-y-4 w-full min-w-0">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs text-gray-500 dark:text-zinc-400 font-semibold truncate max-w-[200px]">
+                        <span className="text-xs text-gray-500 dark:text-slate-400 font-semibold truncate max-w-[200px]">
                           {selectedProduct.brand} • {categories.find(c => c.id === selectedProduct.category)?.nameEn}
                         </span>
 
-                        <div className="flex items-center gap-1.5 bg-gray-50 dark:bg-zinc-850 px-2.5 py-1 rounded-full border border-slate-200 dark:border-zinc-800 shrink-0">
+                        <div className="flex items-center gap-1.5 bg-gray-50 dark:bg-[#142038] px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-800/90 shrink-0">
                           <span className={`w-2 h-2 rounded-full relative flex shrink-0 ${isOutOfStock
                             ? 'bg-red-500'
                             : isLowStock
@@ -317,7 +317,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                               <span className={`absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping ${isLowStock ? 'bg-orange-400' : 'bg-green-400'}`} />
                             )}
                           </span>
-                          <span className="text-xs font-bold text-gray-600 dark:text-zinc-300 whitespace-nowrap">
+                          <span className="text-xs font-bold text-gray-600 dark:text-slate-300 whitespace-nowrap">
                             {isOutOfStock
                               ? (language === 'en' ? 'Out of Stock' : 'ክምችት አልቋል')
                               : isLowStock
@@ -332,7 +332,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       </h3>
 
                       {/* Product Condition & Authenticity */}
-                      <div className="bg-gray-50/90 dark:bg-zinc-850/80 p-3 sm:p-3.5 rounded-2xl border border-gray-200/80 dark:border-zinc-750/70 space-y-2">
+                      <div className="bg-gray-50/90 dark:bg-[#142038]/80 p-3 sm:p-3.5 rounded-2xl border border-gray-200/80 dark:border-zinc-750/70 space-y-2">
                         <div className="flex items-center justify-between gap-2 flex-wrap">
                           <div className="flex items-center gap-2 flex-wrap">
                             {selectedProduct.condition === 'SEALED' ? (
@@ -357,7 +357,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                               </span>
                             )}
 
-                            <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-lg bg-white dark:bg-zinc-800 text-gray-700 dark:text-zinc-300 border border-gray-200 dark:border-zinc-700 font-mono shadow-2xs">
+                            <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-lg bg-white dark:bg-[#16223A] text-gray-700 dark:text-slate-300 border border-gray-200 dark:border-slate-700/80 font-mono shadow-2xs">
                               <ShieldCheck className="w-3 h-3 text-[#0052FF]" />
                               <span>
                                 {language === 'en'
@@ -367,12 +367,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                             </span>
                           </div>
 
-                          <span className="text-xs font-bold text-gray-500 dark:text-zinc-400">
+                          <span className="text-xs font-bold text-gray-500 dark:text-slate-400">
                             {language === 'en' ? 'Condition Verified' : 'ሁኔታው የተረጋገጠ'}
                           </span>
                         </div>
 
-                        <p className="text-xs sm:text-sm text-gray-600 dark:text-zinc-400 leading-snug">
+                        <p className="text-xs sm:text-sm text-gray-600 dark:text-slate-400 leading-snug">
                           {selectedProduct.condition === 'SEALED'
                             ? (language === 'en'
                               ? '🔒 Factory Sealed: Manufacturer original box with intact tamper-evident holographic seal. Never opened, unsealed, or activated.'
@@ -395,7 +395,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       {(() => {
                         const { avg, count } = getProductRatingInfo(selectedProduct);
                         return (
-                          <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500 dark:text-zinc-400">
+                          <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500 dark:text-slate-400">
                             {count > 0 || avg > 0 ? (
                               <>
                                 <div className="flex items-center text-amber-500 font-extrabold gap-0.5">
@@ -422,7 +422,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                 </span>
                               </>
                             ) : (
-                              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-zinc-800 text-gray-500 dark:text-zinc-400 font-bold text-xs border border-gray-200/60 dark:border-zinc-750">
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-[#16223A] text-gray-500 dark:text-slate-400 font-bold text-xs border border-gray-200/60 dark:border-zinc-750">
                                 <span>{language === 'en' ? 'No ratings yet' : 'እስካሁን ምንም ደረጃ አልተሰጠውም'}</span>
                               </span>
                             )}
@@ -431,11 +431,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       })()}
 
                       {/* Detailed Description */}
-                      <div className="bg-gray-50/80 dark:bg-zinc-800/80 p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-zinc-800 dark:border-zinc-700/80 space-y-1.5 shadow-2xs">
-                        <span className="text-xs text-gray-500 dark:text-zinc-400 font-bold block">
+                      <div className="bg-gray-50/80 dark:bg-[#16223A]/80 p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800/90 dark:border-slate-700/80/80 space-y-1.5 shadow-2xs">
+                        <span className="text-xs text-gray-500 dark:text-slate-400 font-bold block">
                           {language === 'en' ? 'Product Overview' : 'የምርት አጠቃላይ መግለጫ'}
                         </span>
-                        <p className="text-gray-700 dark:text-zinc-200 text-sm leading-relaxed">
+                        <p className="text-gray-700 dark:text-slate-200 text-sm leading-relaxed">
                           {highlightText(language === 'en' ? selectedProduct.descriptionEn : selectedProduct.descriptionAm, searchQuery)}
                         </p>
                       </div>
@@ -446,7 +446,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                         if (!specs || specs.length === 0) return null;
                         return (
                           <div className="space-y-2">
-                            <span className="text-xs text-gray-500 dark:text-zinc-400 font-bold flex items-center gap-1.5">
+                            <span className="text-xs text-gray-500 dark:text-slate-400 font-bold flex items-center gap-1.5">
                               <Box className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
                               {language === 'en' ? 'Key Specifications' : 'ዋና ዋና መግለጫዎች'}
                             </span>
@@ -458,9 +458,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                 return (
                                   <div
                                     key={sIdx}
-                                    className="p-2.5 sm:p-3 rounded-xl border bg-white dark:bg-zinc-900 border-gray-200/80 dark:border-zinc-800 flex flex-col justify-between shadow-2xs"
+                                    className="p-2.5 sm:p-3 rounded-xl border bg-white dark:bg-[#10192D] border-gray-200/80 dark:border-slate-800/90 flex flex-col justify-between shadow-2xs"
                                   >
-                                    <div className="flex items-center gap-1.5 text-xs font-semibold text-gray-500 dark:text-zinc-400 mb-0.5">
+                                    <div className="flex items-center gap-1.5 text-xs font-semibold text-gray-500 dark:text-slate-400 mb-0.5">
                                       {isWeight ? (
                                         <Scale className="w-3 h-3 text-amber-500 shrink-0" />
                                       ) : isBattery ? (
@@ -472,7 +472,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                       )}
                                       <span>{language === 'en' ? spec.labelEn : spec.labelAm}</span>
                                     </div>
-                                    <div className="font-semibold text-gray-900 dark:text-zinc-100 text-xs sm:text-sm leading-snug">
+                                    <div className="font-semibold text-gray-900 dark:text-slate-100 text-xs sm:text-sm leading-snug">
                                       {language === 'en' ? spec.valueEn : spec.valueAm}
                                     </div>
                                   </div>
@@ -485,7 +485,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
                       {/* SKU Options Selector */}
                       <div className="space-y-2 pt-1">
-                        <span className="text-xs text-gray-500 dark:text-zinc-400 font-bold block">
+                        <span className="text-xs text-gray-500 dark:text-slate-400 font-bold block">
                           {language === 'en' ? 'Select Option / SKU' : 'የእቃውን አይነት / SKU ይምረጡ'}
                         </span>
                         <div className={`grid gap-2 ${selectedProduct.variants.length === 1 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'}`}>
@@ -502,14 +502,14 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                 className={`w-full p-3 sm:p-3.5 rounded-xl sm:rounded-2xl border text-left text-xs transition-all duration-200 flex justify-between items-center cursor-pointer min-w-0 ${isSelected
                                   ? 'border-kasma-blue bg-blue-50/70 dark:bg-blue-950/40 ring-2 ring-kasma-blue text-gray-950 dark:text-white shadow-xs'
                                   : isVariantOutOfStock
-                                    ? 'border-gray-100 dark:border-zinc-850 bg-gray-50 dark:bg-zinc-900/50 text-gray-300 dark:text-zinc-600 cursor-not-allowed opacity-50'
-                                    : 'border-gray-200 dark:border-zinc-800 hover:border-kasma-blue/70 dark:hover:border-kasma-blue/70 bg-white dark:bg-zinc-900 text-gray-800 dark:text-zinc-200'
+                                    ? 'border-gray-100 dark:border-zinc-850 bg-gray-50 dark:bg-[#10192D]/50 text-gray-300 dark:text-slate-500 cursor-not-allowed opacity-50'
+                                    : 'border-gray-200 dark:border-slate-800/90 hover:border-kasma-blue/70 dark:hover:border-kasma-blue/70 bg-white dark:bg-[#10192D] text-gray-800 dark:text-slate-200'
                                   }`}
                               >
                                 <div className="space-y-0.5 min-w-0 flex-1 pr-2">
                                   <div className="flex items-center gap-1.5 flex-wrap">
                                     <p className="font-bold truncate text-gray-950 dark:text-white">{v.name}</p>
-                                    <span className="text-[11px] sm:text-[11px] font-mono text-gray-500 dark:text-zinc-400 bg-gray-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded shrink-0">
+                                    <span className="text-[11px] sm:text-[11px] font-mono text-gray-500 dark:text-slate-400 bg-gray-100 dark:bg-[#16223A] px-1.5 py-0.5 rounded shrink-0">
                                       {v.sku}
                                     </span>
                                   </div>
@@ -520,7 +520,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                         ? 'bg-orange-400'
                                         : 'bg-green-400'
                                       }`} />
-                                    <p className="text-[11px] sm:text-[10px] text-gray-400 dark:text-zinc-500 truncate">
+                                    <p className="text-[11px] sm:text-[10px] text-gray-400 dark:text-slate-500 truncate">
                                       {v.onHand} {language === 'en' ? 'available' : 'በእጅ ያለ'}
                                     </p>
                                   </div>
@@ -568,7 +568,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       )}
 
                       {/* Delivery Estimate by Area Selector */}
-                      <div className="p-3 sm:p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-gray-200/90 dark:border-zinc-800 shadow-2xs space-y-2">
+                      <div className="p-3 sm:p-3.5 rounded-2xl bg-white dark:bg-[#10192D] border border-gray-200/90 dark:border-slate-800/90 shadow-2xs space-y-2">
                         <div className="flex items-center justify-between gap-2 flex-wrap">
                           <div className="flex items-center gap-1.5 text-xs font-bold text-gray-900 dark:text-white">
                             <Truck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
@@ -579,7 +579,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                             <select
                               value={selectedDeliveryArea}
                               onChange={(e) => setSelectedDeliveryArea(e.target.value)}
-                              className="text-[11px] font-bold bg-gray-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 dark:border-zinc-700 text-gray-800 dark:text-zinc-200 rounded-lg px-2.5 py-1 cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#0052FF]"
+                              className="text-[11px] font-bold bg-gray-50 dark:bg-[#16223A] border border-slate-200 dark:border-slate-700/80 dark:border-slate-700/80 text-gray-800 dark:text-slate-200 rounded-lg px-2.5 py-1 cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#0052FF]"
                             >
                               {ADDIS_DELIVERY_AREAS.map((area) => (
                                 <option key={area.id} value={area.id}>
@@ -627,7 +627,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       </div>
 
                       {/* Verified Seller Trust Card */}
-                      <div className="p-3 sm:p-3.5 rounded-2xl bg-gray-50/90 dark:bg-zinc-850/80 border border-gray-200/80 dark:border-zinc-750/70 flex items-center justify-between gap-3 flex-wrap">
+                      <div className="p-3 sm:p-3.5 rounded-2xl bg-gray-50/90 dark:bg-[#142038]/80 border border-gray-200/80 dark:border-zinc-750/70 flex items-center justify-between gap-3 flex-wrap">
                         <div className="flex items-center gap-2.5 min-w-0">
                           <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0">
                             <Award className="w-5 h-5" />
@@ -641,7 +641,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                 {language === 'en' ? (selectedProduct.sellerBadgeEn || 'Kasma Gold Merchant') : (selectedProduct.sellerBadgeAm || 'ወርቅ የተረጋገጠ ነጋዴ')}
                               </span>
                             </div>
-                            <div className="flex items-center gap-2 text-[10px] text-gray-500 dark:text-zinc-400 mt-0.5">
+                            <div className="flex items-center gap-2 text-[10px] text-gray-500 dark:text-slate-400 mt-0.5">
                               <span className="flex items-center gap-0.5 text-amber-500 font-bold">
                                 <Star className="w-3 h-3 fill-amber-500 text-amber-500" />
                                 <span>{selectedProduct.sellerRating || 4.9}</span>
@@ -678,11 +678,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     </div>
 
                     {/* Footer Actions */}
-                    <div className="pt-3 border-t border-slate-200 dark:border-zinc-800 flex flex-col gap-3">
-                      <div className="bg-gradient-to-b from-gray-50/95 via-gray-50/80 to-slate-50/90 dark:from-zinc-900/90 dark:via-zinc-900/80 dark:to-zinc-950/90 p-4 sm:p-5 rounded-2xl border border-gray-200/90 dark:border-zinc-800 shadow-2xs space-y-3.5">
+                    <div className="pt-3 border-t border-slate-200 dark:border-slate-800/90 flex flex-col gap-3">
+                      <div className="bg-gradient-to-b from-gray-50/95 via-gray-50/80 to-slate-50/90 dark:from-zinc-900/90 dark:via-zinc-900/80 dark:to-zinc-950/90 p-4 sm:p-5 rounded-2xl border border-gray-200/90 dark:border-slate-800/90 shadow-2xs space-y-3.5">
                         <div className="flex items-center justify-between gap-3">
                           <div className="min-w-0">
-                            <span className="text-[10px] sm:text-[11px] text-gray-500 dark:text-zinc-400 font-bold block">
+                            <span className="text-[10px] sm:text-[11px] text-gray-500 dark:text-slate-400 font-bold block">
                               {language === 'en' ? 'Calculated Total' : 'የተሰላ ጠቅላላ ዋጋ'}
                             </span>
                             <div className="flex items-baseline gap-1.5 mt-0.5">
@@ -695,7 +695,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                 ETB
                               </span>
                               {selectedProduct.originalPrice && selectedProduct.originalPrice > (selectedVariant ? selectedProduct.price + selectedVariant.priceOffset : selectedProduct.price) && (
-                                <span className="text-xs font-mono line-through text-gray-400 dark:text-zinc-500 ml-1.5 whitespace-nowrap">
+                                <span className="text-xs font-mono line-through text-gray-400 dark:text-slate-500 ml-1.5 whitespace-nowrap">
                                   {selectedProduct.originalPrice.toLocaleString()} ETB
                                 </span>
                               )}
@@ -734,11 +734,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                               }
                             }}
                             className={`w-full h-11 sm:h-12 px-2.5 sm:px-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer shadow-xs whitespace-nowrap border ${(!selectedVariant || selectedVariant.onHand <= 0)
-                              ? 'bg-gray-100 dark:bg-zinc-800 text-gray-400 dark:text-zinc-600 cursor-not-allowed border-gray-200 dark:border-zinc-800'
-                              : 'bg-white hover:bg-gray-100 dark:bg-zinc-800 dark:hover:bg-zinc-750 text-gray-900 dark:text-zinc-100 border-slate-200 dark:border-zinc-700 dark:border-zinc-700 active:scale-[0.98]'
+                              ? 'bg-gray-100 dark:bg-[#16223A] text-gray-400 dark:text-slate-500 cursor-not-allowed border-gray-200 dark:border-slate-800/90'
+                              : 'bg-white hover:bg-gray-100 dark:bg-[#16223A] dark:hover:bg-zinc-750 text-gray-900 dark:text-slate-100 border-slate-200 dark:border-slate-700/80 dark:border-slate-700/80 active:scale-[0.98]'
                               }`}
                           >
-                            <ShoppingCart className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-gray-700 dark:text-zinc-300 shrink-0" />
+                            <ShoppingCart className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-gray-700 dark:text-slate-300 shrink-0" />
                             <span className="truncate">{language === 'en' ? 'Add to Cart' : 'ወደ ጋሪ አስገባ'}</span>
                           </button>
 
@@ -751,7 +751,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                               }
                             }}
                             className={`w-full h-11 sm:h-12 px-2.5 sm:px-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer shadow-md shadow-blue-500/20 whitespace-nowrap active:scale-[0.98] ${(!selectedVariant || selectedVariant.onHand <= 0)
-                              ? 'bg-gray-100 dark:bg-zinc-800 text-gray-400 dark:text-zinc-600 cursor-not-allowed border border-gray-200 dark:border-zinc-800'
+                              ? 'bg-gray-100 dark:bg-[#16223A] text-gray-400 dark:text-slate-500 cursor-not-allowed border border-gray-200 dark:border-slate-800/90'
                               : 'bg-[#0052FF] hover:bg-blue-600 text-white'
                               }`}
                           >
@@ -761,16 +761,16 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-center flex-wrap gap-1.5 sm:gap-2.5 text-[11px] sm:text-xs text-gray-600 dark:text-zinc-400 font-medium py-1">
-                        <span className="inline-flex items-center gap-1 bg-gray-50 dark:bg-zinc-800/70 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-zinc-800 text-gray-700 dark:text-zinc-300">
+                      <div className="flex items-center justify-center flex-wrap gap-1.5 sm:gap-2.5 text-[11px] sm:text-xs text-gray-600 dark:text-slate-400 font-medium py-1">
+                        <span className="inline-flex items-center gap-1 bg-gray-50 dark:bg-[#16223A]/70 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-800/90 text-gray-700 dark:text-slate-300">
                           <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                           <span>{language === 'en' ? 'Doorstep Inspection' : 'ደጃፍ ላይ ፈትሾ መረከብ'}</span>
                         </span>
-                        <span className="inline-flex items-center gap-1 bg-gray-50 dark:bg-zinc-800/70 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-zinc-800 text-gray-700 dark:text-zinc-300">
+                        <span className="inline-flex items-center gap-1 bg-gray-50 dark:bg-[#16223A]/70 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-800/90 text-gray-700 dark:text-slate-300">
                           <Award className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
                           <span>{language === 'en' ? 'Store Warranty' : 'የሱቅ ዋስትና'}</span>
                         </span>
-                        <span className="inline-flex items-center bg-gray-50 dark:bg-zinc-800/70 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-zinc-800 font-semibold text-gray-700 dark:text-zinc-300">
+                        <span className="inline-flex items-center bg-gray-50 dark:bg-[#16223A]/70 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-800/90 font-semibold text-gray-700 dark:text-slate-300">
                           telebirr / CBE Birr / Chapa / VISA
                         </span>
                       </div>
@@ -779,7 +779,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
                   {/* FREQUENTLY BOUGHT TOGETHER BUNDLE SYSTEM */}
                   {fbtProducts.length > 0 && (
-                    <div className="col-span-full p-3.5 sm:p-6 md:p-8 bg-amber-500/[0.02] dark:bg-amber-500/[0.005] border-t border-slate-200 dark:border-zinc-800 transition-all">
+                    <div className="col-span-full p-3.5 sm:p-6 md:p-8 bg-amber-500/[0.02] dark:bg-amber-500/[0.005] border-t border-slate-200 dark:border-slate-800/90 transition-all">
                       <div className="flex items-center justify-between gap-2 flex-wrap mb-4 sm:mb-5">
                         <h4 className="text-sm sm:text-base font-bold text-gray-900 dark:text-white flex items-center gap-2 text-left">
                           <Sparkles className="w-4 h-4 text-amber-500 animate-pulse shrink-0" />
@@ -795,7 +795,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           ? 'grid-cols-2 sm:grid-cols-4'
                           : 'grid-cols-2 sm:grid-cols-3'
                           } gap-2 sm:gap-4 items-stretch`}>
-                          <div className="h-full flex flex-col justify-between p-2.5 sm:p-4 bg-white dark:bg-zinc-900 rounded-xl sm:rounded-2xl border border-amber-500/40 shadow-2xs hover:shadow-xs transition-all min-w-0">
+                          <div className="h-full flex flex-col justify-between p-2.5 sm:p-4 bg-white dark:bg-[#10192D] rounded-xl sm:rounded-2xl border border-amber-500/40 shadow-2xs hover:shadow-xs transition-all min-w-0">
                             <div>
                               <div className="flex items-center justify-between gap-1 mb-2 sm:mb-3">
                                 <span className="bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-400 text-[10px] font-bold px-2 py-0.5 rounded-md truncate">
@@ -803,7 +803,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                 </span>
                                 <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0" />
                               </div>
-                              <div className="w-full aspect-square rounded-lg sm:rounded-xl overflow-hidden bg-gray-50 dark:bg-zinc-850 border border-gray-100 dark:border-zinc-800 mb-2 sm:mb-3">
+                              <div className="w-full aspect-square rounded-lg sm:rounded-xl overflow-hidden bg-gray-50 dark:bg-[#142038] border border-gray-100 dark:border-slate-800/90 mb-2 sm:mb-3">
                                 <img
                                   src={selectedProduct.image}
                                   alt={selectedProduct.nameEn}
@@ -835,8 +835,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                   }
                                 }}
                                 className={`group h-full flex flex-col justify-between p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border transition-all cursor-pointer shadow-2xs min-w-0 ${isChecked
-                                  ? 'bg-white dark:bg-zinc-900 border-amber-500/40 ring-1 ring-amber-500/20'
-                                  : 'bg-gray-50/80 dark:bg-zinc-950/40 border-gray-200/80 dark:border-zinc-800 opacity-60 hover:opacity-100'
+                                  ? 'bg-white dark:bg-[#10192D] border-amber-500/40 ring-1 ring-amber-500/20'
+                                  : 'bg-gray-50/80 dark:bg-[#0B1222]/40 border-gray-200/80 dark:border-slate-800/90 opacity-60 hover:opacity-100'
                                   }`}
                               >
                                 <div>
@@ -844,18 +844,18 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                     <div className="flex items-center gap-1.5 min-w-0">
                                       <div className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 transition-all ${isChecked
                                         ? 'bg-amber-500 border-amber-500 text-white shadow-2xs'
-                                        : 'border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-900'
+                                        : 'border-gray-300 dark:border-slate-700/80 bg-white dark:bg-[#10192D]'
                                         }`}>
                                         {isChecked && <Check className="w-2.5 h-2.5 stroke-[3]" />}
                                       </div>
-                                      <span className={`text-[10.5px] font-bold truncate ${isChecked ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-zinc-400'}`}>
+                                      <span className={`text-[10.5px] font-bold truncate ${isChecked ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-slate-400'}`}>
                                         {isChecked ? (language === 'en' ? 'Included' : 'ተካቷል') : (language === 'en' ? 'Add' : 'ጨምር')}
                                       </span>
                                     </div>
                                     <span className="text-amber-500 font-black text-xs sm:text-sm shrink-0">+</span>
                                   </div>
 
-                                  <div className="w-full aspect-square rounded-lg sm:rounded-xl overflow-hidden bg-gray-50 dark:bg-zinc-850 border border-gray-100 dark:border-zinc-800 mb-2 sm:mb-3">
+                                  <div className="w-full aspect-square rounded-lg sm:rounded-xl overflow-hidden bg-gray-50 dark:bg-[#142038] border border-gray-100 dark:border-slate-800/90 mb-2 sm:mb-3">
                                     <img
                                       src={p.image}
                                       alt={p.nameEn}
@@ -905,9 +905,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           }));
 
                           return (
-                            <div className="col-span-full lg:col-span-4 bg-white dark:bg-zinc-900 border border-gray-200/80 dark:border-zinc-800 p-4 sm:p-6 rounded-2xl flex flex-col justify-between space-y-4 sm:space-y-5 shadow-2xs h-full">
+                            <div className="col-span-full lg:col-span-4 bg-white dark:bg-[#10192D] border border-gray-200/80 dark:border-slate-800/90 p-4 sm:p-6 rounded-2xl flex flex-col justify-between space-y-4 sm:space-y-5 shadow-2xs h-full">
                               <div className="text-left space-y-2.5 sm:space-y-3">
-                                <span className="text-[11px] font-bold text-[#0052FF] bg-blue-50 dark:bg-zinc-800 px-2.5 py-1 rounded-md w-fit block">
+                                <span className="text-[11px] font-bold text-[#0052FF] bg-blue-50 dark:bg-[#16223A] px-2.5 py-1 rounded-md w-fit block">
                                   {language === 'en' ? 'Bundle Summary' : 'የጥቅል መግለጫ'}
                                 </span>
 
@@ -946,7 +946,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                 disabled={checkedCount === 0}
                                 onClick={() => addBundleToCart(finalItemsWithSaving)}
                                 className={`w-full h-11 sm:h-12 px-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md whitespace-nowrap active:scale-[0.98] ${checkedCount === 0
-                                  ? 'bg-gray-100 dark:bg-zinc-800 text-gray-400 dark:text-zinc-600 cursor-not-allowed border border-gray-200 dark:border-zinc-800'
+                                  ? 'bg-gray-100 dark:bg-[#16223A] text-gray-400 dark:text-slate-500 cursor-not-allowed border border-gray-200 dark:border-slate-800/90'
                                   : 'bg-amber-500 hover:bg-amber-600 text-white shadow-amber-500/20'
                                   }`}
                               >
@@ -965,7 +965,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   )}
 
                   {/* Reviews & Ratings Section */}
-                  <div id="reviews-section" className="col-span-full p-4 sm:p-6 md:p-8 bg-gray-50 dark:bg-zinc-950/40 border-t border-slate-200 dark:border-zinc-800 transition-all">
+                  <div id="reviews-section" className="col-span-full p-4 sm:p-6 md:p-8 bg-gray-50 dark:bg-[#0B1222]/40 border-t border-slate-200 dark:border-slate-800/90 transition-all">
                     <h4 className="text-sm sm:text-base font-bold text-gray-950 dark:text-white mb-6 flex items-center gap-2">
                       <MessageSquare className="w-4 h-4 text-kasma-blue" />
                       {language === 'en' ? 'Ratings & Reviews' : 'ደረጃዎች እና ግምገማዎች'}
@@ -977,7 +977,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           const { avg, count } = getProductRatingInfo(selectedProduct);
                           if (count === 0) {
                             return (
-                              <div className="bg-white dark:bg-zinc-900 rounded-2xl p-6 border border-slate-200 dark:border-zinc-800 text-center text-gray-500 dark:text-zinc-400">
+                              <div className="bg-white dark:bg-[#10192D] rounded-2xl p-6 border border-slate-200 dark:border-slate-800/90 text-center text-gray-500 dark:text-slate-400">
                                 <MessageSquare className="w-8 h-8 text-gray-300 dark:text-zinc-700 mx-auto mb-2" />
                                 <p className="font-extrabold text-xs">
                                   {language === 'en' ? 'No reviews yet' : 'እስካሁን ምንም ግምገማዎች የሉም'}
@@ -999,8 +999,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           });
 
                           return (
-                            <div className="bg-white dark:bg-zinc-900 rounded-2xl p-6 border border-slate-200 dark:border-zinc-800 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
-                              <div className="col-span-full sm:col-span-4 text-center sm:border-r border-slate-200 dark:border-zinc-800 sm:pr-6">
+                            <div className="bg-white dark:bg-[#10192D] rounded-2xl p-6 border border-slate-200 dark:border-slate-800/90 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+                              <div className="col-span-full sm:col-span-4 text-center sm:border-r border-slate-200 dark:border-slate-800/90 sm:pr-6">
                                 <p className="text-4xl font-black text-gray-950 dark:text-white font-mono">{avg}</p>
                                 <div className="flex justify-center text-amber-500 my-1">
                                   {[1, 2, 3, 4, 5].map((s) => (
@@ -1010,7 +1010,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                     />
                                   ))}
                                 </div>
-                                <p className="text-xs text-gray-500 dark:text-zinc-400 font-medium">
+                                <p className="text-xs text-gray-500 dark:text-slate-400 font-medium">
                                   {count} {count === 1 ? 'Review' : 'Reviews'}
                                 </p>
                               </div>
@@ -1020,9 +1020,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                   const percentage = count > 0 ? (countForStar / count) * 100 : 0;
                                   return (
                                     <div key={stars} className="flex items-center gap-3 text-xs">
-                                      <span className="w-3 text-right font-bold text-gray-600 dark:text-zinc-400 font-mono">{stars}</span>
+                                      <span className="w-3 text-right font-bold text-gray-600 dark:text-slate-400 font-mono">{stars}</span>
                                       <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
-                                      <div className="flex-grow bg-gray-100 dark:bg-zinc-800 h-2 rounded-full overflow-hidden">
+                                      <div className="flex-grow bg-gray-100 dark:bg-[#16223A] h-2 rounded-full overflow-hidden">
                                         <div className="bg-amber-500 h-full rounded-full" style={{ width: `${percentage}%` }} />
                                       </div>
                                       <span className="w-8 text-right text-gray-400 font-mono text-[11px]">{countForStar}</span>
@@ -1039,7 +1039,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                             {selectedProduct.reviews.map((rev) => (
                               <div
                                 key={rev.id}
-                                className="bg-white dark:bg-zinc-900 rounded-2xl p-4 border border-slate-200 dark:border-zinc-800 space-y-2.5 transition-all shadow-2xs hover:shadow-xs"
+                                className="bg-white dark:bg-[#10192D] rounded-2xl p-4 border border-slate-200 dark:border-slate-800/90 space-y-2.5 transition-all shadow-2xs hover:shadow-xs"
                               >
                                 <div className="flex justify-between items-start gap-4">
                                   <div>
@@ -1049,7 +1049,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                         <Check className="w-2.5 h-2.5" /> Verified Purchase
                                       </span>
                                     </div>
-                                    <p className="text-[10px] text-gray-400 dark:text-zinc-500 font-mono mt-0.5">
+                                    <p className="text-[10px] text-gray-400 dark:text-slate-500 font-mono mt-0.5">
                                       {new Date(rev.createdAt).toLocaleDateString(undefined, {
                                         year: 'numeric',
                                         month: 'long',
@@ -1066,7 +1066,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                     ))}
                                   </div>
                                 </div>
-                                <p className="text-gray-600 dark:text-zinc-300 text-xs leading-relaxed italic">
+                                <p className="text-gray-600 dark:text-slate-300 text-xs leading-relaxed italic">
                                   "{rev.comment}"
                                 </p>
                                 {rev.photos && rev.photos.length > 0 && (
@@ -1076,7 +1076,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                         type="button"
                                         key={pIdx}
                                         onClick={() => setActiveReviewPhotoModal(photoUrl)}
-                                        className="w-14 h-14 rounded-xl overflow-hidden border border-gray-200 dark:border-zinc-700 hover:scale-105 transition-all shadow-2xs group relative cursor-pointer"
+                                        className="w-14 h-14 rounded-xl overflow-hidden border border-gray-200 dark:border-slate-700/80 hover:scale-105 transition-all shadow-2xs group relative cursor-pointer"
                                         title={language === 'en' ? 'Click to view photo' : 'ፎቶውን ለማየት ጠቅ ያድርጉ'}
                                       >
                                         <img src={photoUrl} alt="Review unboxing photo" className="w-full h-full object-cover" />
@@ -1094,12 +1094,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       </div>
 
                       {/* Submit Form */}
-                      <div className="col-span-full lg:col-span-5 bg-white dark:bg-zinc-900 rounded-3xl p-6 border border-slate-200 dark:border-zinc-800 h-fit space-y-4">
+                      <div className="col-span-full lg:col-span-5 bg-white dark:bg-[#10192D] rounded-3xl p-6 border border-slate-200 dark:border-slate-800/90 h-fit space-y-4">
                         <div>
                           <h5 className="font-bold text-gray-950 dark:text-white text-sm">
                             {language === 'en' ? 'Write a Review' : 'ግምገማ ይጻፉ'}
                           </h5>
-                          <p className="text-[11px] text-gray-400 dark:text-zinc-500 mt-1 mb-3.5">
+                          <p className="text-[11px] text-gray-400 dark:text-slate-500 mt-1 mb-3.5">
                             {language === 'en'
                               ? 'Share your experience to help other buyers. Verified purchase is required.'
                               : 'ሌሎች ገዢዎችን ለመርዳት የእርስዎን ተሞክሮ ያካፍሉ። የተረጋገጠ ግዢ ያስፈልጋል።'}
@@ -1191,7 +1191,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
                         <form onSubmit={(e) => handleReviewSubmit(e, selectedProduct.id)} className="space-y-4">
                           <div className="space-y-1.5">
-                            <label className="text-xs font-bold text-gray-600 dark:text-zinc-300 block">
+                            <label className="text-xs font-bold text-gray-600 dark:text-slate-300 block">
                               {language === 'en' ? 'Your Rating' : 'የእርስዎ ደረጃ'}
                             </label>
                             <div className="flex gap-1.5">
@@ -1211,7 +1211,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           </div>
 
                           <div className="space-y-1.5">
-                            <label className="text-xs font-bold text-gray-600 dark:text-zinc-300 block">
+                            <label className="text-xs font-bold text-gray-600 dark:text-slate-300 block">
                               {language === 'en' ? 'Full Name' : 'ሙሉ ስም'}
                             </label>
                             <input
@@ -1220,12 +1220,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                               placeholder={language === 'en' ? 'e.g. Dawit Abera' : 'ለምሳሌ ዳዊት አበራ'}
                               value={revName}
                               onChange={(e) => setRevName(e.target.value)}
-                              className="w-full border border-gray-155 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950 rounded-xl px-3.5 py-2.5 text-xs text-gray-950 dark:text-white focus:outline-none focus:border-kasma-blue focus:bg-white dark:focus:bg-zinc-900 transition-all"
+                              className="w-full border border-gray-155 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#0B1222] rounded-xl px-3.5 py-2.5 text-xs text-gray-950 dark:text-white focus:outline-none focus:border-kasma-blue focus:bg-white dark:focus:bg-zinc-900 transition-all"
                             />
                           </div>
 
                           <div className="space-y-1.5">
-                            <label className="text-xs font-bold text-gray-600 dark:text-zinc-300 block">
+                            <label className="text-xs font-bold text-gray-600 dark:text-slate-300 block">
                               {language === 'en' ? 'Checkout Mobile Phone' : 'ትእዛዝ የፈጸሙበት ስልክ'}
                             </label>
                             <input
@@ -1234,7 +1234,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                               placeholder="+251912345678"
                               value={revPhone}
                               onChange={(e) => setRevPhone(e.target.value)}
-                              className="w-full border border-gray-155 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950 rounded-xl px-3.5 py-2.5 text-xs text-gray-950 dark:text-white focus:outline-none focus:border-kasma-blue focus:bg-white dark:focus:bg-zinc-900 transition-all font-mono"
+                              className="w-full border border-gray-155 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#0B1222] rounded-xl px-3.5 py-2.5 text-xs text-gray-950 dark:text-white focus:outline-none focus:border-kasma-blue focus:bg-white dark:focus:bg-zinc-900 transition-all font-mono"
                             />
                             <p className="text-[11px] text-gray-400 leading-normal">
                               {language === 'en'
@@ -1244,7 +1244,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           </div>
 
                           <div className="space-y-1.5">
-                            <label className="text-xs font-bold text-gray-600 dark:text-zinc-300 block">
+                            <label className="text-xs font-bold text-gray-600 dark:text-slate-300 block">
                               {language === 'en' ? 'Review Comments' : 'የግምገማው ዝርዝር'}
                             </label>
                             <textarea
@@ -1253,7 +1253,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                               placeholder={language === 'en' ? 'Tell us what you loved or how we can improve...' : 'የወደዱትን ወይም እንድናሻሽል የሚፈልጉትን ይንገሩን...'}
                               value={reviewComment}
                               onChange={(e) => setReviewComment(e.target.value)}
-                              className="w-full border border-gray-155 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950 rounded-xl px-3.5 py-2.5 text-xs text-gray-950 dark:text-white focus:outline-none focus:border-kasma-blue focus:bg-white dark:focus:bg-zinc-900 transition-all leading-relaxed"
+                              className="w-full border border-gray-155 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#0B1222] rounded-xl px-3.5 py-2.5 text-xs text-gray-950 dark:text-white focus:outline-none focus:border-kasma-blue focus:bg-white dark:focus:bg-zinc-900 transition-all leading-relaxed"
                             />
                           </div>
 
@@ -1268,12 +1268,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                 placeholder="https://images.unsplash.com/..."
                                 value={reviewPhotoUrl}
                                 onChange={(e) => setReviewPhotoUrl(e.target.value)}
-                                className="flex-1 border border-gray-155 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950 rounded-xl px-3 py-2 text-xs text-gray-950 dark:text-white focus:outline-none focus:border-kasma-blue focus:bg-white dark:focus:bg-zinc-900 transition-all font-mono"
+                                className="flex-1 border border-gray-155 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#0B1222] rounded-xl px-3 py-2 text-xs text-gray-950 dark:text-white focus:outline-none focus:border-kasma-blue focus:bg-white dark:focus:bg-zinc-900 transition-all font-mono"
                               />
                               <button
                                 type="button"
                                 onClick={() => setReviewPhotoUrl('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80')}
-                                className="px-2.5 py-1.5 rounded-xl border border-gray-200 dark:border-zinc-700 bg-gray-100 dark:bg-zinc-800 text-[10px] font-bold text-gray-700 dark:text-zinc-300 hover:bg-gray-200 cursor-pointer shrink-0"
+                                className="px-2.5 py-1.5 rounded-xl border border-gray-200 dark:border-slate-700/80 bg-gray-100 dark:bg-[#16223A] text-[10px] font-bold text-gray-700 dark:text-slate-300 hover:bg-gray-200 cursor-pointer shrink-0"
                               >
                                 {language === 'en' ? 'Sample Photo' : 'ናሙና ፎቶ'}
                               </button>
@@ -1301,7 +1301,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                             type="submit"
                             disabled={isSubmittingReview}
                             className={`w-full py-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${isSubmittingReview
-                              ? 'bg-gray-100 dark:bg-zinc-800 text-gray-400 dark:text-zinc-600 cursor-not-allowed'
+                              ? 'bg-gray-100 dark:bg-[#16223A] text-gray-400 dark:text-slate-500 cursor-not-allowed'
                               : 'bg-kasma-blue hover:bg-blue-600 text-white shadow-sm'
                               }`}
                           >
@@ -1323,13 +1323,13 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   </div>
 
                   {/* Community Questions & Answers (Q&A) Section */}
-                  <div id="qa-section" className="col-span-full p-4 sm:p-6 md:p-8 bg-white dark:bg-zinc-900 border-t border-slate-200 dark:border-zinc-800 transition-all">
+                  <div id="qa-section" className="col-span-full p-4 sm:p-6 md:p-8 bg-white dark:bg-[#10192D] border-t border-slate-200 dark:border-slate-800/90 transition-all">
                     <div className="flex items-center justify-between gap-4 mb-6 flex-wrap">
                       <h4 className="text-sm sm:text-base font-bold text-gray-950 dark:text-white flex items-center gap-2">
                         <HelpCircle className="w-4.5 h-4.5 text-[#0052FF]" />
                         <span>{language === 'en' ? 'Questions & Answers' : 'ጥያቄዎች እና መልሶች'}</span>
                       </h4>
-                      <span className="text-[11px] font-bold text-gray-500 dark:text-zinc-400 bg-gray-100 dark:bg-zinc-800 px-2.5 py-1 rounded-full border border-gray-200 dark:border-zinc-700">
+                      <span className="text-[11px] font-bold text-gray-500 dark:text-slate-400 bg-gray-100 dark:bg-[#16223A] px-2.5 py-1 rounded-full border border-gray-200 dark:border-slate-700/80">
                         {((selectedProduct.qaItems || []).length + (localQaMap[selectedProduct.id] || []).length)} {language === 'en' ? 'Answered Questions' : 'የተመለሱ ጥያቄዎች'}
                       </span>
                     </div>
@@ -1340,7 +1340,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           const allQas = [...(localQaMap[selectedProduct.id] || []), ...(selectedProduct.qaItems || [])];
                           if (allQas.length === 0) {
                             return (
-                              <div className="bg-gray-50 dark:bg-zinc-850 rounded-2xl p-6 border border-slate-200 dark:border-zinc-800 text-center text-gray-500 dark:text-zinc-400 space-y-2">
+                              <div className="bg-gray-50 dark:bg-[#142038] rounded-2xl p-6 border border-slate-200 dark:border-slate-800/90 text-center text-gray-500 dark:text-slate-400 space-y-2">
                                 <HelpCircle className="w-8 h-8 text-gray-300 dark:text-zinc-700 mx-auto" />
                                 <p className="font-bold text-xs">{language === 'en' ? 'Have a question about this item?' : 'ስለዚህ እቃ ጥያቄ አለዎት?'}</p>
                                 <p className="text-[11px] text-gray-400">{language === 'en' ? 'Ask other customers and the verified seller below.' : 'ከዚህ በታች ሌሎች ገዢዎችን እና የተረጋገጠውን ሻጭ ይጠይቁ።'}</p>
@@ -1350,7 +1350,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           return (
                             <div className="space-y-3.5 max-h-[460px] overflow-y-auto pr-1">
                               {allQas.map((qa) => (
-                                <div key={qa.id} className="p-4 rounded-2xl bg-gray-50/80 dark:bg-zinc-850/80 border border-gray-200/80 dark:border-zinc-800 space-y-2.5 text-left">
+                                <div key={qa.id} className="p-4 rounded-2xl bg-gray-50/80 dark:bg-[#142038]/80 border border-gray-200/80 dark:border-slate-800/90 space-y-2.5 text-left">
                                   <div className="flex items-start gap-2">
                                     <span className="w-5 h-5 rounded-md bg-[#0052FF] text-white flex items-center justify-center font-black text-[10px] shrink-0 mt-0.5">
                                       Q
@@ -1359,7 +1359,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                       <p className="text-xs sm:text-sm font-bold text-gray-900 dark:text-white leading-snug">
                                         {language === 'en' ? qa.questionEn : qa.questionAm}
                                       </p>
-                                      <p className="text-[10px] text-gray-400 dark:text-zinc-500 font-mono mt-0.5">
+                                      <p className="text-[10px] text-gray-400 dark:text-slate-500 font-mono mt-0.5">
                                         {language === 'en' ? `Asked by ${qa.askedBy}` : `የተጠየቀው በ${qa.askedBy}`} • {new Date(qa.createdAt).toLocaleDateString()}
                                       </p>
                                     </div>
@@ -1370,7 +1370,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                       A
                                     </span>
                                     <div className="min-w-0 flex-1">
-                                      <p className="text-xs text-gray-700 dark:text-zinc-300 leading-relaxed">
+                                      <p className="text-xs text-gray-700 dark:text-slate-300 leading-relaxed">
                                         {language === 'en' ? qa.answerEn : qa.answerAm}
                                       </p>
                                       <div className="flex items-center gap-2 mt-1">
@@ -1393,12 +1393,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                         })()}
                       </div>
 
-                      <div className="col-span-full lg:col-span-5 bg-gray-50/90 dark:bg-zinc-850/90 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-zinc-800 h-fit space-y-3.5 text-left">
+                      <div className="col-span-full lg:col-span-5 bg-gray-50/90 dark:bg-[#142038]/90 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800/90 h-fit space-y-3.5 text-left">
                         <div>
                           <h5 className="font-bold text-gray-950 dark:text-white text-xs sm:text-sm">
                             {language === 'en' ? 'Ask a Question' : 'ጥያቄ ይጠይቁ'}
                           </h5>
-                          <p className="text-[11px] text-gray-400 dark:text-zinc-500 mt-1">
+                          <p className="text-[11px] text-gray-400 dark:text-slate-500 mt-1">
                             {language === 'en'
                               ? 'Get fast answers from the verified merchant and our technical team.'
                               : 'ከተረጋገጠው ነጋዴ እና ከቴክኒክ ቡድናችን ፈጣን መልስ ያግኙ።'}
@@ -1407,7 +1407,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
                         <form onSubmit={(e) => handleQuestionSubmit(e, selectedProduct.id)} className="space-y-3">
                           <div className="space-y-1">
-                            <label className="text-xs font-bold text-gray-600 dark:text-zinc-300 block">
+                            <label className="text-xs font-bold text-gray-600 dark:text-slate-300 block">
                               {language === 'en' ? 'Your Name' : 'የእርስዎ ስም'}
                             </label>
                             <input
@@ -1415,12 +1415,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                               placeholder={language === 'en' ? 'e.g. Henok T.' : 'ለምሳሌ ሄኖክ ተ.'}
                               value={newQuestionAskedBy}
                               onChange={(e) => setNewQuestionAskedBy(e.target.value)}
-                              className="w-full border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 rounded-xl px-3.5 py-2 text-xs text-gray-950 dark:text-white focus:outline-none focus:border-kasma-blue"
+                              className="w-full border border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D] rounded-xl px-3.5 py-2 text-xs text-gray-950 dark:text-white focus:outline-none focus:border-kasma-blue"
                             />
                           </div>
 
                           <div className="space-y-1">
-                            <label className="text-xs font-bold text-gray-600 dark:text-zinc-300 block">
+                            <label className="text-xs font-bold text-gray-600 dark:text-slate-300 block">
                               {language === 'en' ? 'Question' : 'ጥያቄዎ'}
                             </label>
                             <textarea
@@ -1429,7 +1429,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                               placeholder={language === 'en' ? 'Is this device compatible with Telebirr eSIM or standard nano-SIM?' : 'ይህ ስልክ ከቴሌብር ኢሲም ወይም ከተለመደው ሲም ካርድ ጋር ይሰራል?'}
                               value={newQuestionText}
                               onChange={(e) => setNewQuestionText(e.target.value)}
-                              className="w-full border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 rounded-xl px-3.5 py-2 text-xs text-gray-950 dark:text-white focus:outline-none focus:border-kasma-blue leading-relaxed"
+                              className="w-full border border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D] rounded-xl px-3.5 py-2 text-xs text-gray-950 dark:text-white focus:outline-none focus:border-kasma-blue leading-relaxed"
                             />
                           </div>
 
@@ -1459,16 +1459,16 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-2xl w-full bg-white dark:bg-zinc-900 rounded-3xl overflow-hidden shadow-2xl border border-gray-200 dark:border-zinc-800 animate-in zoom-in-95 duration-200"
+            className="relative max-w-2xl w-full bg-white dark:bg-[#10192D] rounded-3xl overflow-hidden shadow-2xl border border-gray-200 dark:border-slate-800/90 animate-in zoom-in-95 duration-200"
           >
-            <div className="flex items-center justify-between p-3.5 border-b border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
-              <span className="text-xs font-bold text-gray-700 dark:text-zinc-300 flex items-center gap-1.5">
+            <div className="flex items-center justify-between p-3.5 border-b border-slate-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D]">
+              <span className="text-xs font-bold text-gray-700 dark:text-slate-300 flex items-center gap-1.5">
                 <Camera className="w-3.5 h-3.5 text-[#0052FF]" />
                 {language === 'en' ? 'Verified Buyer Unboxing Photo' : 'የተረጋገጠ ገዢ የተነሳው ፎቶ'}
               </span>
               <button
                 onClick={() => setActiveReviewPhotoModal(null)}
-                className="w-7 h-7 rounded-full bg-gray-100 dark:bg-zinc-800 text-gray-700 dark:text-zinc-300 flex items-center justify-center hover:bg-gray-200 text-xs font-bold cursor-pointer"
+                className="w-7 h-7 rounded-full bg-gray-100 dark:bg-[#16223A] text-gray-700 dark:text-slate-300 flex items-center justify-center hover:bg-gray-200 text-xs font-bold cursor-pointer"
               >
                 ✕
               </button>

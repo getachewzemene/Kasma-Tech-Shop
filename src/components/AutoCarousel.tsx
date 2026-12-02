@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { Product, Variant } from '../types';
 import { ProductCard } from './ProductCard';
 import { SectionHeader } from './SectionHeader';
@@ -65,7 +65,7 @@ export const AutoCarousel: React.FC<AutoCarouselProps> = ({
               <span className="text-[10px] font-bold text-gray-500 uppercase mr-1">
                 {language === 'en' ? 'Ends in:' : 'የቀረው:'}
               </span>
-              <span className="bg-black text-white dark:bg-zinc-800 px-1.5 py-0.5 rounded font-black text-xs">
+              <span className="bg-black text-white dark:bg-[#16223A] px-1.5 py-0.5 rounded font-black text-xs">
                 {String(timeLeft.hours).padStart(2, '0')}:{String(timeLeft.minutes).padStart(2, '0')}:{String(timeLeft.seconds).padStart(2, '0')}
               </span>
             </div>

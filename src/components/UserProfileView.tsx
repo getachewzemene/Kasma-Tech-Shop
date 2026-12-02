@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { 
   User, 
   MapPin, 
@@ -244,7 +244,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
   }, [resendCountdown]);
 
   const getPasswordStrength = (pwd: string) => {
-    if (!pwd) return { score: 0, label: 'None', color: 'bg-gray-200 dark:bg-zinc-700' };
+    if (!pwd) return { score: 0, label: 'None', color: 'bg-gray-200 dark:bg-[#1E2D4A]' };
     let score = 0;
     if (pwd.length >= 6) score += 1;
     if (pwd.length >= 8) score += 1;
@@ -375,7 +375,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
         currentTier: 'SILVER',
         nameEn: 'Silver Club Member',
         nameAm: 'ብር ክለብ አባል',
-        badgeColor: 'bg-slate-200 dark:bg-zinc-700 text-slate-800 dark:text-zinc-100 border-slate-300',
+        badgeColor: 'bg-slate-200 dark:bg-[#1E2D4A] text-slate-800 dark:text-slate-100 border-slate-300',
         perksEn: '3% Kasma Points cashback • Standard order tracking priority',
         perksAm: '3% ነጥብ ተመላሽ • ቅድሚያ የሚሰጠው ትዕዛዝ',
         progressPct: Math.min(100, Math.round(((kasmaPoints - 500) / 700) * 100)),
@@ -862,14 +862,14 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 md:p-6 animate-in fade-in duration-200">
       
       {/* Dialog Frame Container */}
-      <div className="w-full max-w-4xl bg-white dark:bg-zinc-900 text-gray-900 dark:text-zinc-100 rounded-2xl sm:rounded-3xl border border-gray-200/80 dark:border-zinc-800 shadow-2xl flex flex-col max-h-[92vh] overflow-hidden relative">
+      <div className="w-full max-w-4xl bg-white dark:bg-[#10192D] text-gray-900 dark:text-slate-100 rounded-2xl sm:rounded-3xl border border-gray-200/80 dark:border-slate-800/90 shadow-2xl flex flex-col max-h-[92vh] overflow-hidden relative">
         
         {/* Top Sticky Header */}
-        <div className="px-4 sm:px-6 py-3.5 bg-gray-50/90 dark:bg-zinc-850/90 backdrop-blur-md border-b border-gray-200 dark:border-zinc-800 flex items-center justify-between shrink-0">
+        <div className="px-4 sm:px-6 py-3.5 bg-gray-50/90 dark:bg-[#142038]/90 backdrop-blur-md border-b border-gray-200 dark:border-slate-800/90 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={onClose}
-              className="p-2 rounded-xl bg-gray-200/60 dark:bg-zinc-800 text-gray-700 dark:text-zinc-300 hover:bg-gray-300 dark:hover:bg-zinc-700 transition-colors cursor-pointer shrink-0"
+              className="p-2 rounded-xl bg-gray-200/60 dark:bg-[#16223A] text-gray-700 dark:text-slate-300 hover:bg-gray-300 dark:hover:bg-[#1E2D4A] transition-colors cursor-pointer shrink-0"
               title={language === 'en' ? 'Back' : 'ተመለስ'}
             >
               <ArrowLeft className="w-4 h-4" />
@@ -887,7 +887,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                         ? (language === 'en' ? 'Sign In' : 'መለያ መግቢያ') 
                         : (language === 'en' ? 'Create Account' : 'አዲስ መለያ መፍጠሪያ'))}
                 </h2>
-                <p className="text-[10px] text-gray-500 dark:text-zinc-400 font-medium truncate">
+                <p className="text-[10px] text-gray-500 dark:text-slate-400 font-medium truncate">
                   {isLoggedIn 
                     ? `${customerPhone} • ${tierInfo.nameEn}` 
                     : (language === 'en' ? 'Access your Kasma profile & orders' : 'ወደ ካስማ መለያዎ ይግቡ')}
@@ -924,7 +924,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
             <button
               onClick={onClose}
-              className="p-2 rounded-xl bg-gray-200/60 dark:bg-zinc-800 text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors cursor-pointer"
+              className="p-2 rounded-xl bg-gray-200/60 dark:bg-[#16223A] text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -939,14 +939,14 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
             <div className="max-w-md mx-auto py-2 sm:py-4 space-y-5 text-left">
               
               {/* Segmented Auth Form Switcher Tabs */}
-              <div className="flex bg-gray-100 dark:bg-zinc-800/80 p-1.5 rounded-2xl border border-gray-200 dark:border-zinc-700/80 shadow-2xs">
+              <div className="flex bg-gray-100 dark:bg-[#16223A]/80 p-1.5 rounded-2xl border border-gray-200 dark:border-slate-700/80/80 shadow-2xs">
                 <button
                   type="button"
                   onClick={() => { setAuthMode('SIGN_IN'); }}
                   className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                     authMode === 'SIGN_IN'
-                      ? 'bg-white dark:bg-zinc-900 text-[#0052FF] dark:text-blue-400 shadow-xs font-black'
-                      : 'text-gray-500 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white'
+                      ? 'bg-white dark:bg-[#10192D] text-[#0052FF] dark:text-blue-400 shadow-xs font-black'
+                      : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white'
                   }`}
                 >
                   <LogIn className="w-4 h-4" />
@@ -958,8 +958,8 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   onClick={() => { setAuthMode('REGISTER'); }}
                   className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                     authMode === 'REGISTER'
-                      ? 'bg-white dark:bg-zinc-900 text-[#0052FF] dark:text-blue-400 shadow-xs font-black'
-                      : 'text-gray-500 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white'
+                      ? 'bg-white dark:bg-[#10192D] text-[#0052FF] dark:text-blue-400 shadow-xs font-black'
+                      : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white'
                   }`}
                 >
                   <UserPlus className="w-4 h-4" />
@@ -971,8 +971,8 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   onClick={() => { setAuthMode('FORGOT_PASSWORD'); }}
                   className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                     authMode === 'FORGOT_PASSWORD'
-                      ? 'bg-white dark:bg-zinc-900 text-amber-600 dark:text-amber-400 shadow-xs font-black'
-                      : 'text-gray-500 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white'
+                      ? 'bg-white dark:bg-[#10192D] text-amber-600 dark:text-amber-400 shadow-xs font-black'
+                      : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white'
                   }`}
                 >
                   <KeyRound className="w-4 h-4" />
@@ -982,14 +982,14 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
               {authMode === 'SIGN_IN' && (
                 /* FORM 1: USERNAME / EMAIL / PHONE + PASSWORD SIGN IN FORM */
-                <div className="bg-white dark:bg-zinc-900 p-5 sm:p-6 rounded-2xl border border-gray-200 dark:border-zinc-800 space-y-5 shadow-xs">
+                <div className="bg-white dark:bg-[#10192D] p-5 sm:p-6 rounded-2xl border border-gray-200 dark:border-slate-800/90 space-y-5 shadow-xs">
                   
                   <div>
                     <h3 className="text-lg font-black text-gray-950 dark:text-white tracking-tight flex items-center gap-2">
                       <LogIn className="w-5 h-5 text-[#0052FF]" />
                       <span>{language === 'en' ? 'Sign In to Kasma' : 'ወደ ካስማ ይግቡ'}</span>
                     </h3>
-                    <p className="text-xs text-gray-500 dark:text-zinc-400 mt-1 font-medium">
+                    <p className="text-xs text-gray-500 dark:text-slate-400 mt-1 font-medium">
                       {language === 'en' 
                         ? 'Sign in with Google, Facebook, or your mobile phone number via SMS OTP' 
                         : 'በጉግል፣ በፌስቡክ ወይም በስልክ ቁጥርዎ በኤስኤምኤስ ኮድ ይግቡ'}
@@ -1009,7 +1009,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                           onClose();
                         }
                       }}
-                      className="w-full py-2.5 px-3 rounded-xl border border-slate-200 dark:border-zinc-700 dark:border-zinc-750 bg-white dark:bg-zinc-800 text-gray-800 dark:text-zinc-100 text-xs font-bold flex items-center justify-center gap-2.5 hover:bg-gray-50 dark:hover:bg-zinc-750 transition-colors cursor-pointer shadow-2xs"
+                      className="w-full py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700/80 dark:border-zinc-750 bg-white dark:bg-[#16223A] text-gray-800 dark:text-slate-100 text-xs font-bold flex items-center justify-center gap-2.5 hover:bg-gray-50 dark:hover:bg-zinc-750 transition-colors cursor-pointer shadow-2xs"
                     >
                       <GoogleIcon className="w-4.5 h-4.5" />
                       <span>{language === 'en' ? 'Continue with Google' : 'በጉግል (Google) ቀጥል'}</span>
@@ -1034,21 +1034,21 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   </div>
 
                   <div className="relative flex items-center justify-center">
-                    <div className="border-t border-gray-200 dark:border-zinc-800 w-full" />
-                    <span className="bg-white dark:bg-zinc-900 px-2 text-[11px] font-black uppercase text-gray-400 tracking-wider absolute">
+                    <div className="border-t border-gray-200 dark:border-slate-800/90 w-full" />
+                    <span className="bg-white dark:bg-[#10192D] px-2 text-[11px] font-black uppercase text-gray-400 tracking-wider absolute">
                       {language === 'en' ? 'or use phone / password' : 'ወይም በስልክ/ምስጢር ቃል'}
                     </span>
                   </div>
 
                   {/* Phone OTP vs Password Sub-tabs */}
-                  <div className="grid grid-cols-2 gap-1.5 p-1 bg-gray-100 dark:bg-zinc-800/80 rounded-xl text-xs font-bold">
+                  <div className="grid grid-cols-2 gap-1.5 p-1 bg-gray-100 dark:bg-[#16223A]/80 rounded-xl text-xs font-bold">
                     <button
                       type="button"
                       onClick={() => setSignInMethod('SMS_OTP')}
                       className={`py-2 rounded-lg flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                         signInMethod === 'SMS_OTP'
-                          ? 'bg-white dark:bg-zinc-900 text-[#0052FF] dark:text-blue-400 shadow-xs'
-                          : 'text-gray-500 hover:text-gray-800 dark:hover:text-zinc-200'
+                          ? 'bg-white dark:bg-[#10192D] text-[#0052FF] dark:text-blue-400 shadow-xs'
+                          : 'text-gray-500 hover:text-gray-800 dark:hover:text-slate-200'
                       }`}
                     >
                       <Smartphone className="w-3.5 h-3.5" />
@@ -1059,8 +1059,8 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                       onClick={() => setSignInMethod('PASSWORD')}
                       className={`py-2 rounded-lg flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                         signInMethod === 'PASSWORD'
-                          ? 'bg-white dark:bg-zinc-900 text-[#0052FF] dark:text-blue-400 shadow-xs'
-                          : 'text-gray-500 hover:text-gray-800 dark:hover:text-zinc-200'
+                          ? 'bg-white dark:bg-[#10192D] text-[#0052FF] dark:text-blue-400 shadow-xs'
+                          : 'text-gray-500 hover:text-gray-800 dark:hover:text-slate-200'
                       }`}
                     >
                       <Lock className="w-3.5 h-3.5" />
@@ -1072,12 +1072,12 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     <div className="space-y-4">
                       {/* Phone Number Input */}
                       <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-gray-700 dark:text-zinc-300 flex items-center justify-between">
+                        <label className="text-xs font-bold text-gray-700 dark:text-slate-300 flex items-center justify-between">
                           <span>{language === 'en' ? 'Ethiopian Mobile Number' : 'የኢትዮጵያ ሞባይል ስልክ ቁጥር'}</span>
                           <span className="text-[10px] text-emerald-600 font-bold">AfroMessage / Ethio Telecom</span>
                         </label>
                         <div className="relative flex">
-                          <span className="inline-flex items-center px-3 rounded-l-xl border border-r-0 border-gray-200 dark:border-zinc-700 bg-gray-100 dark:bg-zinc-800 text-xs font-bold text-gray-700 dark:text-zinc-300">
+                          <span className="inline-flex items-center px-3 rounded-l-xl border border-r-0 border-gray-200 dark:border-slate-700/80 bg-gray-100 dark:bg-[#16223A] text-xs font-bold text-gray-700 dark:text-slate-300">
                             🇪🇹 +251
                           </span>
                           <input
@@ -1089,7 +1089,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                             }}
                             placeholder="91 122 3344"
                             disabled={isOtpSent}
-                            className="w-full px-3.5 py-2.5 bg-gray-50 dark:bg-zinc-800/60 border border-gray-200 dark:border-zinc-700 rounded-r-xl text-xs font-semibold text-gray-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#0052FF] disabled:opacity-75"
+                            className="w-full px-3.5 py-2.5 bg-gray-50 dark:bg-[#16223A]/60 border border-gray-200 dark:border-slate-700/80 rounded-r-xl text-xs font-semibold text-gray-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0052FF] disabled:opacity-75"
                           />
                         </div>
                         <p className="text-[10px] text-gray-400">
@@ -1127,7 +1127,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                         <form onSubmit={handleVerifySmsOtp} className="space-y-4">
                           <div className="space-y-1.5">
                             <div className="flex justify-between items-center">
-                              <label className="text-xs font-bold text-gray-700 dark:text-zinc-300">
+                              <label className="text-xs font-bold text-gray-700 dark:text-slate-300">
                                 {language === 'en' ? '6-Digit Verification Code' : 'የ6-አሃዝ ማረጋገጫ ኮድ'}
                               </label>
                               {resendCountdown > 0 ? (
@@ -1150,7 +1150,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                               value={otpCodeInput}
                               onChange={(e) => setOtpCodeInput(e.target.value.replace(/\D/g, ''))}
                               placeholder="849201"
-                              className="w-full text-center tracking-[0.4em] text-lg font-mono font-black py-2.5 bg-gray-50 dark:bg-zinc-800/60 border border-gray-200 dark:border-zinc-700 rounded-xl text-gray-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+                              className="w-full text-center tracking-[0.4em] text-lg font-mono font-black py-2.5 bg-gray-50 dark:bg-[#16223A]/60 border border-gray-200 dark:border-slate-700/80 rounded-xl text-gray-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
                               required
                             />
                           </div>
@@ -1159,7 +1159,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                             <button
                               type="button"
                               onClick={() => { setIsOtpSent(false); setOtpCodeInput(''); }}
-                              className="px-3 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-700 text-xs font-bold text-gray-600 dark:text-zinc-300 hover:bg-gray-50 cursor-pointer"
+                              className="px-3 py-2.5 rounded-xl border border-gray-200 dark:border-slate-700/80 text-xs font-bold text-gray-600 dark:text-slate-300 hover:bg-gray-50 cursor-pointer"
                             >
                               {language === 'en' ? 'Change Phone' : 'ስልክ ቀይር'}
                             </button>
@@ -1188,7 +1188,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   <form onSubmit={handlePasswordSignIn} className="space-y-4">
                     {/* Identifier Input */}
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-gray-700 dark:text-zinc-300 flex items-center justify-between">
+                      <label className="text-xs font-bold text-gray-700 dark:text-slate-300 flex items-center justify-between">
                         <span>{language === 'en' ? 'Username, Email or Phone' : 'የተጠቃሚ ስም፣ ኢሜይል ወይም ስልክ'}</span>
                         <span className="text-[10px] text-gray-400 font-normal">Required</span>
                       </label>
@@ -1201,7 +1201,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                           value={loginIdentifierInput}
                           onChange={(e) => setLoginIdentifierInput(e.target.value)}
                           placeholder={language === 'en' ? 'e.g. abebe.bikila, user@example.com, or +251911...' : 'ምሳሌ፡ abebe.bikila, user@example.com, ወይም +251911...'}
-                          className="w-full pl-10 pr-3.5 py-2.5 bg-gray-50 dark:bg-zinc-800/60 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-semibold text-gray-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#0052FF] transition-all"
+                          className="w-full pl-10 pr-3.5 py-2.5 bg-gray-50 dark:bg-[#16223A]/60 border border-gray-200 dark:border-slate-700/80 rounded-xl text-xs font-semibold text-gray-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0052FF] transition-all"
                           required
                         />
                       </div>
@@ -1210,7 +1210,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     {/* Password Input with Toggle */}
                     <div className="space-y-1.5">
                       <div className="flex justify-between items-center">
-                        <label className="text-xs font-bold text-gray-700 dark:text-zinc-300">
+                        <label className="text-xs font-bold text-gray-700 dark:text-slate-300">
                           {language === 'en' ? 'Password' : 'የምስጢር ቃል'}
                         </label>
                         <button
@@ -1235,13 +1235,13 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                           value={loginPasswordInput}
                           onChange={(e) => setLoginPasswordInput(e.target.value)}
                           placeholder="••••••••"
-                          className="w-full pl-10 pr-10 py-2.5 bg-gray-50 dark:bg-zinc-800/60 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-mono font-semibold text-gray-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#0052FF] transition-all"
+                          className="w-full pl-10 pr-10 py-2.5 bg-gray-50 dark:bg-[#16223A]/60 border border-gray-200 dark:border-slate-700/80 rounded-xl text-xs font-mono font-semibold text-gray-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0052FF] transition-all"
                           required
                         />
                         <button
                           type="button"
                           onClick={() => setShowLoginPassword(!showLoginPassword)}
-                          className="absolute right-3 top-2.5 text-gray-400 hover:text-gray-600 dark:hover:text-zinc-200 cursor-pointer p-0.5"
+                          className="absolute right-3 top-2.5 text-gray-400 hover:text-gray-600 dark:hover:text-slate-200 cursor-pointer p-0.5"
                           title={showLoginPassword ? 'Hide password' : 'Show password'}
                         >
                           {showLoginPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -1271,8 +1271,8 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
                   {/* Demo Quick Auto-Fill credentials buttons */}
                   {import.meta.env.DEV && (
-                    <div className="p-3.5 bg-gray-50 dark:bg-zinc-850/70 rounded-xl border border-gray-200/80 dark:border-zinc-800 space-y-2">
-                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-500 dark:text-zinc-400 flex items-center gap-1">
+                    <div className="p-3.5 bg-gray-50 dark:bg-[#142038]/70 rounded-xl border border-gray-200/80 dark:border-slate-800/90 space-y-2">
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-500 dark:text-slate-400 flex items-center gap-1">
                         <Zap className="w-3 h-3 text-amber-500" />
                         <span>{language === 'en' ? 'Quick Test Sign In Options:' : 'ፈጣን የሙከራ መግቢያዎች:'}</span>
                       </span>
@@ -1283,7 +1283,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                             setLoginIdentifierInput('abebe.bikila');
                             setLoginPasswordInput('kasma1234');
                           }}
-                          className="px-2.5 py-1.5 bg-white dark:bg-zinc-900 text-gray-700 dark:text-zinc-300 rounded-lg text-[10px] font-mono font-bold border border-gray-200 dark:border-zinc-700 hover:border-[#0052FF] cursor-pointer flex items-center justify-between transition-all"
+                          className="px-2.5 py-1.5 bg-white dark:bg-[#10192D] text-gray-700 dark:text-slate-300 rounded-lg text-[10px] font-mono font-bold border border-gray-200 dark:border-slate-700/80 hover:border-[#0052FF] cursor-pointer flex items-center justify-between transition-all"
                         >
                           <span>abebe.bikila</span>
                           <span className="text-[11px] text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 px-1.5 py-0.2 rounded font-sans">Username</span>
@@ -1295,7 +1295,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                             setLoginIdentifierInput('+251911223344');
                             setLoginPasswordInput('kasma1234');
                           }}
-                          className="px-2.5 py-1.5 bg-white dark:bg-zinc-900 text-gray-700 dark:text-zinc-300 rounded-lg text-[10px] font-mono font-bold border border-gray-200 dark:border-zinc-700 hover:border-[#0052FF] cursor-pointer flex items-center justify-between transition-all"
+                          className="px-2.5 py-1.5 bg-white dark:bg-[#10192D] text-gray-700 dark:text-slate-300 rounded-lg text-[10px] font-mono font-bold border border-gray-200 dark:border-slate-700/80 hover:border-[#0052FF] cursor-pointer flex items-center justify-between transition-all"
                         >
                           <span>+251911223344</span>
                           <span className="text-[11px] text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-1.5 py-0.2 rounded font-sans">Phone</span>
@@ -1305,7 +1305,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   )}
 
                   {/* Security badge */}
-                  <div className="flex items-center justify-between pt-2 text-[11px] text-gray-400 dark:text-zinc-500 border-t border-gray-100 dark:border-zinc-800">
+                  <div className="flex items-center justify-between pt-2 text-[11px] text-gray-400 dark:text-slate-500 border-t border-gray-100 dark:border-slate-800/90">
                     <span className="flex items-center gap-1 font-medium">
                       <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
                       256-Bit Encrypted Session
@@ -1324,14 +1324,14 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
               {authMode === 'FORGOT_PASSWORD' && (
                 /* FORM 2: ENHANCED PASSWORD RECOVERY WIZARD */
-                <div className="bg-white dark:bg-zinc-900 p-5 sm:p-6 rounded-2xl border border-gray-200 dark:border-zinc-800 space-y-5 shadow-xs">
+                <div className="bg-white dark:bg-[#10192D] p-5 sm:p-6 rounded-2xl border border-gray-200 dark:border-slate-800/90 space-y-5 shadow-xs">
                   
                   <div>
                     <h3 className="text-lg font-black text-gray-950 dark:text-white tracking-tight flex items-center gap-2">
                       <KeyRound className="w-5 h-5 text-amber-500" />
                       <span>{language === 'en' ? 'Account Password Recovery' : 'የምስጢር ቃል መመለሻ'}</span>
                     </h3>
-                    <p className="text-xs text-gray-500 dark:text-zinc-400 mt-1 font-medium">
+                    <p className="text-xs text-gray-500 dark:text-slate-400 mt-1 font-medium">
                       {language === 'en' 
                         ? 'Recover access to your account via Mobile Phone SMS or Email verification' 
                         : 'በስልክ ቁጥር ወይም በኢሜይል መለያዎን ይመልሱ'}
@@ -1352,7 +1352,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     <div className={`py-1.5 rounded-lg border flex items-center justify-center gap-1 ${
                       recoveryOtpSent 
                         ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-800' 
-                        : 'bg-gray-50 dark:bg-zinc-800 text-gray-400 border-gray-200 dark:border-zinc-700'
+                        : 'bg-gray-50 dark:bg-[#16223A] text-gray-400 border-gray-200 dark:border-slate-700/80'
                     }`}>
                       <span>2. Verify Code & Reset</span>
                     </div>
@@ -1361,13 +1361,13 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   {!recoveryOtpSent ? (
                     <form onSubmit={handleSendRecoveryCode} className="space-y-4">
                       {/* Method Selection: Phone vs Email */}
-                      <div className="flex bg-gray-100 dark:bg-zinc-800/80 p-1 rounded-xl border border-gray-200 dark:border-zinc-700">
+                      <div className="flex bg-gray-100 dark:bg-[#16223A]/80 p-1 rounded-xl border border-gray-200 dark:border-slate-700/80">
                         <button
                           type="button"
                           onClick={() => setRecoveryMethod('PHONE')}
                           className={`flex-1 py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                             recoveryMethod === 'PHONE'
-                              ? 'bg-white dark:bg-zinc-900 text-gray-900 dark:text-white shadow-xs font-black'
+                              ? 'bg-white dark:bg-[#10192D] text-gray-900 dark:text-white shadow-xs font-black'
                               : 'text-gray-500 hover:text-gray-900 dark:hover:text-white'
                           }`}
                         >
@@ -1379,7 +1379,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                           onClick={() => setRecoveryMethod('EMAIL')}
                           className={`flex-1 py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                             recoveryMethod === 'EMAIL'
-                              ? 'bg-white dark:bg-zinc-900 text-gray-900 dark:text-white shadow-xs font-black'
+                              ? 'bg-white dark:bg-[#10192D] text-gray-900 dark:text-white shadow-xs font-black'
                               : 'text-gray-500 hover:text-gray-900 dark:hover:text-white'
                           }`}
                         >
@@ -1389,7 +1389,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-gray-700 dark:text-zinc-300">
+                        <label className="text-xs font-bold text-gray-700 dark:text-slate-300">
                           {recoveryMethod === 'PHONE' 
                             ? (language === 'en' ? 'Mobile Phone Number' : 'የስልክ ቁጥር') 
                             : (language === 'en' ? 'Email Address' : 'የኢሜይል አድራሻ')}
@@ -1403,7 +1403,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                             value={recoveryTargetInput}
                             onChange={(e) => setRecoveryTargetInput(e.target.value)}
                             placeholder={recoveryMethod === 'PHONE' ? '+251 911 223 344' : 'user@example.com'}
-                            className="w-full pl-10 pr-3.5 py-2.5 bg-gray-50 dark:bg-zinc-800/60 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-semibold text-gray-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"
+                            className="w-full pl-10 pr-3.5 py-2.5 bg-gray-50 dark:bg-[#16223A]/60 border border-gray-200 dark:border-slate-700/80 rounded-xl text-xs font-semibold text-gray-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"
                             required
                           />
                         </div>
@@ -1440,7 +1440,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                       {/* Code Input & Resend Button */}
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between">
-                          <label className="text-xs font-bold text-gray-700 dark:text-zinc-300">
+                          <label className="text-xs font-bold text-gray-700 dark:text-slate-300">
                             {language === 'en' ? '4-Digit Verification Code' : 'የማረጋገጫ ኮድ'}
                           </label>
                           <button
@@ -1458,14 +1458,14 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                           onChange={(e) => setRecoveryOtpCode(e.target.value)}
                           placeholder="8842"
                           maxLength={4}
-                          className="w-full px-4 py-2.5 bg-gray-50 dark:bg-zinc-800/60 border border-gray-200 dark:border-zinc-700 rounded-xl text-center text-xl font-mono font-black tracking-widest text-amber-600 dark:text-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                          className="w-full px-4 py-2.5 bg-gray-50 dark:bg-[#16223A]/60 border border-gray-200 dark:border-slate-700/80 rounded-xl text-center text-xl font-mono font-black tracking-widest text-amber-600 dark:text-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-500"
                           required
                         />
                       </div>
 
                       {/* New Password & Strength Gauge */}
                       <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-gray-700 dark:text-zinc-300">
+                        <label className="text-xs font-bold text-gray-700 dark:text-slate-300">
                           {language === 'en' ? 'New Password' : 'አዲስ የምስጢር ቃል'}
                         </label>
                         <div className="relative">
@@ -1474,7 +1474,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                             value={newPasswordInput}
                             onChange={(e) => setNewPasswordInput(e.target.value)}
                             placeholder="••••••••"
-                            className="w-full px-3.5 py-2.5 bg-gray-50 dark:bg-zinc-800/60 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-amber-500"
+                            className="w-full px-3.5 py-2.5 bg-gray-50 dark:bg-[#16223A]/60 border border-gray-200 dark:border-slate-700/80 rounded-xl text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-amber-500"
                             required
                           />
                           <button
@@ -1495,7 +1495,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                                 {getPasswordStrength(newPasswordInput).label}
                               </span>
                             </div>
-                            <div className="w-full bg-gray-200 dark:bg-zinc-700 h-1.5 rounded-full overflow-hidden">
+                            <div className="w-full bg-gray-200 dark:bg-[#1E2D4A] h-1.5 rounded-full overflow-hidden">
                               <div
                                 className={`h-full transition-all duration-300 ${getPasswordStrength(newPasswordInput).color}`}
                                 style={{ width: `${(getPasswordStrength(newPasswordInput).score / 3) * 100}%` }}
@@ -1506,7 +1506,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-gray-700 dark:text-zinc-300">
+                        <label className="text-xs font-bold text-gray-700 dark:text-slate-300">
                           {language === 'en' ? 'Confirm New Password' : 'አዲስ የምስጢር ቃል ያረጋግጡ'}
                         </label>
                         <input
@@ -1514,7 +1514,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                           value={confirmNewPasswordInput}
                           onChange={(e) => setConfirmNewPasswordInput(e.target.value)}
                           placeholder="••••••••"
-                          className="w-full px-3.5 py-2.5 bg-gray-50 dark:bg-zinc-800/60 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-amber-500"
+                          className="w-full px-3.5 py-2.5 bg-gray-50 dark:bg-[#16223A]/60 border border-gray-200 dark:border-slate-700/80 rounded-xl text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-amber-500"
                           required
                         />
                       </div>
@@ -1531,7 +1531,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   )}
 
                   {/* Back Link */}
-                  <div className="pt-2 text-center text-xs text-gray-500 dark:text-zinc-400 border-t border-gray-100 dark:border-zinc-800">
+                  <div className="pt-2 text-center text-xs text-gray-500 dark:text-slate-400 border-t border-gray-100 dark:border-slate-800/90">
                     <button
                       type="button"
                       onClick={() => setAuthMode('SIGN_IN')}
@@ -1546,14 +1546,14 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
               {authMode === 'REGISTER' && (
                 /* FORM 3: CLEAN CREATE ACCOUNT REGISTRATION FORM WITH GLOBAL PHONE & ADDRESS */
-                <div className="bg-white dark:bg-zinc-900 p-5 sm:p-6 rounded-2xl border border-gray-200 dark:border-zinc-800 space-y-5 shadow-xs">
+                <div className="bg-white dark:bg-[#10192D] p-5 sm:p-6 rounded-2xl border border-gray-200 dark:border-slate-800/90 space-y-5 shadow-xs">
                   
                   <div>
                     <h3 className="text-lg font-black text-gray-950 dark:text-white tracking-tight flex items-center gap-2">
                       <UserPlus className="w-5 h-5 text-[#0052FF]" />
                       <span>{language === 'en' ? 'Create an Account' : 'አዲስ መለያ ይፍጠሩ'}</span>
                     </h3>
-                    <p className="text-xs text-gray-500 dark:text-zinc-400 mt-1 font-medium">
+                    <p className="text-xs text-gray-500 dark:text-slate-400 mt-1 font-medium">
                       {language === 'en' 
                         ? 'Join Kasma worldwide to save delivery destinations and track orders' 
                         : 'የማድረሻ አድራሻ ለማስቀመጥ እና ትዕዛዝ ለመከታተል ይመዝገቡ'}
@@ -1562,7 +1562,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
                   <form onSubmit={handleRegisterSubmit} className="space-y-4">
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-gray-700 dark:text-zinc-300">
+                      <label className="text-xs font-bold text-gray-700 dark:text-slate-300">
                         {language === 'en' ? 'Full Name' : 'ሙሉ ስም'}
                       </label>
                       <input
@@ -1570,21 +1570,21 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                         value={regNameInput}
                         onChange={(e) => setRegNameInput(e.target.value)}
                         placeholder={language === 'en' ? 'Enter your full name' : 'ሙሉ ስምዎን ያስገቡ'}
-                        className="w-full px-3.5 py-2.5 bg-gray-50 dark:bg-zinc-800/60 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-medium text-gray-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+                        className="w-full px-3.5 py-2.5 bg-gray-50 dark:bg-[#16223A]/60 border border-gray-200 dark:border-slate-700/80 rounded-xl text-xs font-medium text-gray-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
                         required
                       />
                     </div>
 
                     {/* Mobile Phone Number with Country Code Picker */}
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-gray-700 dark:text-zinc-300">
+                      <label className="text-xs font-bold text-gray-700 dark:text-slate-300">
                         {language === 'en' ? 'Mobile Phone Number' : 'የስልክ ቁጥር'}
                       </label>
                       <div className="flex gap-2">
                         <select
                           value={selectedCountryCode}
                           onChange={(e) => setSelectedCountryCode(e.target.value)}
-                          className="px-2.5 py-2.5 bg-gray-50 dark:bg-zinc-800/80 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-mono font-bold text-gray-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#0052FF] cursor-pointer"
+                          className="px-2.5 py-2.5 bg-gray-50 dark:bg-[#16223A]/80 border border-gray-200 dark:border-slate-700/80 rounded-xl text-xs font-mono font-bold text-gray-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0052FF] cursor-pointer"
                         >
                           {COUNTRY_CODES.map((c) => (
                             <option key={c.code} value={c.code}>
@@ -1597,7 +1597,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                           value={regPhoneInput.replace(/^\+\d+\s?/, '')}
                           onChange={(e) => setRegPhoneInput(`${selectedCountryCode} ${e.target.value}`)}
                           placeholder="912 345 678"
-                          className="flex-1 px-3.5 py-2.5 bg-gray-50 dark:bg-zinc-800/60 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-mono font-semibold text-gray-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+                          className="flex-1 px-3.5 py-2.5 bg-gray-50 dark:bg-[#16223A]/60 border border-gray-200 dark:border-slate-700/80 rounded-xl text-xs font-mono font-semibold text-gray-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
                           required
                         />
                       </div>
@@ -1605,7 +1605,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-gray-700 dark:text-zinc-300">
+                        <label className="text-xs font-bold text-gray-700 dark:text-slate-300">
                           {language === 'en' ? 'Email Address' : 'ኢሜይል አድራሻ'}
                         </label>
                         <input
@@ -1613,12 +1613,12 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                           value={regEmailInput}
                           onChange={(e) => setRegEmailInput(e.target.value)}
                           placeholder="you@example.com"
-                          className="w-full px-3.5 py-2.5 bg-gray-50 dark:bg-zinc-800/60 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-medium text-gray-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+                          className="w-full px-3.5 py-2.5 bg-gray-50 dark:bg-[#16223A]/60 border border-gray-200 dark:border-slate-700/80 rounded-xl text-xs font-medium text-gray-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
                         />
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-gray-700 dark:text-zinc-300">
+                        <label className="text-xs font-bold text-gray-700 dark:text-slate-300">
                           {language === 'en' ? 'City / Region / Country' : 'ከተማ / ክልል / አገር'}
                         </label>
                         <input
@@ -1626,13 +1626,13 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                           value={regSubCityInput}
                           onChange={(e) => setRegSubCityInput(e.target.value)}
                           placeholder={language === 'en' ? 'e.g. Addis Ababa, Hawassa, London, Dubai' : 'ምሳሌ፡ አዲስ አበባ፣ ሐዋሳ፣ ለንደን፣ ዱባይ'}
-                          className="w-full px-3.5 py-2.5 bg-gray-50 dark:bg-zinc-800/60 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-medium text-gray-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+                          className="w-full px-3.5 py-2.5 bg-gray-50 dark:bg-[#16223A]/60 border border-gray-200 dark:border-slate-700/80 rounded-xl text-xs font-medium text-gray-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
                         />
                       </div>
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-gray-700 dark:text-zinc-300">
+                      <label className="text-xs font-bold text-gray-700 dark:text-slate-300">
                         {language === 'en' ? 'Create Account Password' : 'የምስጢር ቃል ፍጠር'}
                       </label>
                       <div className="relative">
@@ -1644,13 +1644,13 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                           value={regPasswordInput}
                           onChange={(e) => setRegPasswordInput(e.target.value)}
                           placeholder="••••••••"
-                          className="w-full pl-10 pr-10 py-2.5 bg-gray-50 dark:bg-zinc-800/60 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-mono font-semibold text-gray-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+                          className="w-full pl-10 pr-10 py-2.5 bg-gray-50 dark:bg-[#16223A]/60 border border-gray-200 dark:border-slate-700/80 rounded-xl text-xs font-mono font-semibold text-gray-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
                           required
                         />
                         <button
                           type="button"
                           onClick={() => setShowLoginPassword(!showLoginPassword)}
-                          className="absolute right-3 top-2.5 text-gray-400 hover:text-gray-600 dark:hover:text-zinc-200 cursor-pointer p-0.5"
+                          className="absolute right-3 top-2.5 text-gray-400 hover:text-gray-600 dark:hover:text-slate-200 cursor-pointer p-0.5"
                         >
                           {showLoginPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                         </button>
@@ -1658,7 +1658,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
                       {regPasswordInput && (
                         <div className="pt-1">
-                          <div className="w-full bg-gray-200 dark:bg-zinc-700 h-1.5 rounded-full overflow-hidden">
+                          <div className="w-full bg-gray-200 dark:bg-[#1E2D4A] h-1.5 rounded-full overflow-hidden">
                             <div
                               className={`h-full transition-all duration-300 ${getPasswordStrength(regPasswordInput).color}`}
                               style={{ width: `${(getPasswordStrength(regPasswordInput).score / 3) * 100}%` }}
@@ -1676,7 +1676,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                         onChange={(e) => setRegAgreeTerms(e.target.checked)}
                         className="w-4 h-4 rounded text-[#0052FF] accent-[#0052FF] cursor-pointer"
                       />
-                      <label htmlFor="regTerms" className="text-xs text-gray-600 dark:text-zinc-400 font-medium cursor-pointer">
+                      <label htmlFor="regTerms" className="text-xs text-gray-600 dark:text-slate-400 font-medium cursor-pointer">
                         {language === 'en' ? 'I agree to the Terms of Service & Privacy Policy' : 'በአገልግሎት ደንብ እና ውል እስማማለሁ'}
                       </label>
                     </div>
@@ -1698,7 +1698,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   </form>
 
                   {/* Trust footer */}
-                  <div className="pt-3 flex items-center justify-between text-[10px] text-gray-400 dark:text-zinc-500 border-t border-gray-100 dark:border-zinc-800">
+                  <div className="pt-3 flex items-center justify-between text-[10px] text-gray-400 dark:text-slate-500 border-t border-gray-100 dark:border-slate-800/90">
                     <span className="flex items-center gap-1">
                       <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
                       Zero-Spam Guarantee
@@ -1779,8 +1779,8 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
               {/* Quick Metrics Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="p-3.5 bg-gray-50 dark:bg-zinc-850/60 rounded-xl border border-gray-200 dark:border-zinc-800 space-y-1">
-                  <span className="text-[10px] font-bold text-gray-500 dark:text-zinc-400 uppercase tracking-wider flex items-center gap-1">
+                <div className="p-3.5 bg-gray-50 dark:bg-[#142038]/60 rounded-xl border border-gray-200 dark:border-slate-800/90 space-y-1">
+                  <span className="text-[10px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1">
                     <Sparkles className="w-3 h-3 text-amber-500" />
                     <span>{language === 'en' ? 'Kasma Points' : 'የካስማ ነጥቦች'}</span>
                   </span>
@@ -1790,42 +1790,42 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">≈ {(kasmaPoints * 0.1).toFixed(0)} ETB Value</p>
                 </div>
 
-                <div className="p-3.5 bg-gray-50 dark:bg-zinc-850/60 rounded-xl border border-gray-200 dark:border-zinc-800 space-y-1">
-                  <span className="text-[10px] font-bold text-gray-500 dark:text-zinc-400 uppercase tracking-wider flex items-center gap-1">
+                <div className="p-3.5 bg-gray-50 dark:bg-[#142038]/60 rounded-xl border border-gray-200 dark:border-slate-800/90 space-y-1">
+                  <span className="text-[10px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1">
                     <Trophy className="w-3 h-3 text-blue-500" />
                     <span>{language === 'en' ? 'Discount Tier' : 'የቅናሽ ደረጃ'}</span>
                   </span>
                   <p className="text-sm font-black text-gray-900 dark:text-white truncate">
                     {tierInfo.currentTier} VIP
                   </p>
-                  <p className="text-[10px] text-gray-500 dark:text-zinc-400 font-medium truncate">{tierInfo.progressPct}% to Next Level</p>
+                  <p className="text-[10px] text-gray-500 dark:text-slate-400 font-medium truncate">{tierInfo.progressPct}% to Next Level</p>
                 </div>
 
-                <div className="p-3.5 bg-gray-50 dark:bg-zinc-850/60 rounded-xl border border-gray-200 dark:border-zinc-800 space-y-1">
-                  <span className="text-[10px] font-bold text-gray-500 dark:text-zinc-400 uppercase tracking-wider flex items-center gap-1">
+                <div className="p-3.5 bg-gray-50 dark:bg-[#142038]/60 rounded-xl border border-gray-200 dark:border-slate-800/90 space-y-1">
+                  <span className="text-[10px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1">
                     <MapPin className="w-3 h-3 text-emerald-500" />
                     <span>{language === 'en' ? 'Destinations' : 'አድራሻዎች'}</span>
                   </span>
                   <p className="text-lg font-black text-gray-900 dark:text-white font-mono">
                     {addresses.length}
                   </p>
-                  <p className="text-[10px] text-gray-500 dark:text-zinc-400 font-medium">Addis Ababa Saved</p>
+                  <p className="text-[10px] text-gray-500 dark:text-slate-400 font-medium">Addis Ababa Saved</p>
                 </div>
 
-                <div className="p-3.5 bg-gray-50 dark:bg-zinc-850/60 rounded-xl border border-gray-200 dark:border-zinc-800 space-y-1">
-                  <span className="text-[10px] font-bold text-gray-500 dark:text-zinc-400 uppercase tracking-wider flex items-center gap-1">
+                <div className="p-3.5 bg-gray-50 dark:bg-[#142038]/60 rounded-xl border border-gray-200 dark:border-slate-800/90 space-y-1">
+                  <span className="text-[10px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1">
                     <ShieldCheck className="w-3 h-3 text-purple-500" />
                     <span>{language === 'en' ? 'Payment Methods' : 'የክፍያ መንገዶች'}</span>
                   </span>
                   <p className="text-lg font-black text-gray-900 dark:text-white font-mono">
                     {paymentMethods.length}
                   </p>
-                  <p className="text-[10px] text-gray-500 dark:text-zinc-400 font-medium">AES-256 Encrypted</p>
+                  <p className="text-[10px] text-gray-500 dark:text-slate-400 font-medium">AES-256 Encrypted</p>
                 </div>
               </div>
 
               {/* Nav Tabs Ribbon */}
-              <div className="flex items-center gap-1.5 border-b border-gray-200 dark:border-zinc-800 overflow-x-auto pb-2 scrollbar-none">
+              <div className="flex items-center gap-1.5 border-b border-gray-200 dark:border-slate-800/90 overflow-x-auto pb-2 scrollbar-none">
                 {[
                   { id: 'TRACKING', labelEn: 'Track Order', labelAm: 'ትዕዛዝ መከታተያ', icon: Truck, count: displayOrders.length, badge: (orders && orders.length > 0) ? 'LIVE' : 'DEMO' },
                   { id: 'POINTS', labelEn: 'Rewards & Perks', labelAm: 'የካስማ ነጥቦች', icon: Sparkles, badge: `${kasmaPoints} PTS` },
@@ -1843,7 +1843,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                       className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
                         isSelected 
                           ? 'bg-[#0052FF] text-white shadow-xs' 
-                          : 'text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-zinc-800'
+                          : 'text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#16223A]'
                       }`}
                     >
                       <TabIcon className={`w-3.5 h-3.5 ${isSelected ? 'text-white' : 'text-gray-400'}`} />
@@ -1857,7 +1857,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                       )}
                       {tab.count !== undefined && (
                         <span className={`text-[11px] font-mono px-1.5 py-0.2 rounded-full ${
-                          isSelected ? 'bg-white/20 text-white' : 'bg-gray-200 dark:bg-zinc-800 text-gray-700 dark:text-zinc-300'
+                          isSelected ? 'bg-white/20 text-white' : 'bg-gray-200 dark:bg-[#16223A] text-gray-700 dark:text-slate-300'
                         }`}>
                           {tab.count}
                         </span>
@@ -1874,7 +1874,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   {/* Order Selector Strip (If multiple orders exist) */}
                   {displayOrders.length > 1 && (
                     <div className="space-y-2">
-                      <p className="text-[11px] font-extrabold uppercase tracking-wider text-gray-500 dark:text-zinc-400">
+                      <p className="text-[11px] font-extrabold uppercase tracking-wider text-gray-500 dark:text-slate-400">
                         {language === 'en' ? 'Select Active Order to Track:' : 'መከታተል የሚፈልጉትን ትዕዛዝ ይምረጡ:'}
                       </p>
                       <div className="flex items-center gap-2 overflow-x-auto pb-2 custom-scrollbar-x">
@@ -1888,7 +1888,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                               className={`px-3.5 py-2 rounded-xl text-xs font-black transition-all border flex items-center gap-2 cursor-pointer shrink-0 ${
                                 isSel
                                   ? 'bg-[#0052FF] text-white border-2 border-[#0052FF] shadow-md ring-2 ring-[#0052FF]/30'
-                                  : 'bg-gray-50 dark:bg-zinc-800/60 text-gray-700 dark:text-zinc-300 border-gray-200/80 dark:border-zinc-700/80 hover:bg-gray-100'
+                                  : 'bg-gray-50 dark:bg-[#16223A]/60 text-gray-700 dark:text-slate-300 border-gray-200/80 dark:border-slate-700/80/80 hover:bg-gray-100'
                               }`}
                             >
                               <Package className={`w-3.5 h-3.5 ${isSel ? 'text-white' : 'text-gray-400'}`} />
@@ -1917,10 +1917,10 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   )}
 
                   {/* Order Card with Header & Visualizer */}
-                  <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200/80 dark:border-zinc-800 p-4 sm:p-5 shadow-xs space-y-4">
+                  <div className="bg-white dark:bg-[#10192D] rounded-2xl border border-gray-200/80 dark:border-slate-800/90 p-4 sm:p-5 shadow-xs space-y-4">
                     
                     {/* Header Info Bar */}
-                    <div className="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-gray-100 dark:border-zinc-800">
+                    <div className="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-gray-100 dark:border-slate-800/90">
                       <div>
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="text-sm font-black text-gray-950 dark:text-white">
@@ -1932,7 +1932,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-gray-500 dark:text-zinc-400 mt-0.5 font-medium">
+                        <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5 font-medium">
                           {language === 'en' ? 'Placed on' : 'የተመዘገበበት ቀን'}: {new Date(selectedOrder.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} • {selectedOrder.items.length} {language === 'en' ? 'item(s)' : 'ዕቃዎች'}
                         </p>
                       </div>
@@ -1941,7 +1941,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                         <span className="text-sm font-black text-[#0052FF] dark:text-blue-400 font-mono block">
                           {selectedOrder.total.toLocaleString()} ETB
                         </span>
-                        <p className="text-[10px] text-gray-500 dark:text-zinc-400 font-medium font-mono">
+                        <p className="text-[10px] text-gray-500 dark:text-slate-400 font-medium font-mono">
                           Method: {selectedOrder.paymentMethod}
                         </p>
                       </div>
@@ -1955,23 +1955,23 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     />
 
                     {/* Order Item Thumbnails Summary */}
-                    <div className="pt-3 border-t border-gray-100 dark:border-zinc-800 space-y-2">
-                      <p className="text-[11px] font-extrabold uppercase tracking-wider text-gray-500 dark:text-zinc-400">
+                    <div className="pt-3 border-t border-gray-100 dark:border-slate-800/90 space-y-2">
+                      <p className="text-[11px] font-extrabold uppercase tracking-wider text-gray-500 dark:text-slate-400">
                         {language === 'en' ? 'Package Contents:' : 'በትዕዛዙ ውስጥ ያሉ ዕቃዎች:'}
                       </p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {selectedOrder.items.map((item, idx) => (
-                          <div key={idx} className="flex items-center gap-2.5 p-2 rounded-xl bg-gray-50 dark:bg-zinc-850/60 border border-gray-200/60 dark:border-zinc-800">
+                          <div key={idx} className="flex items-center gap-2.5 p-2 rounded-xl bg-gray-50 dark:bg-[#142038]/60 border border-gray-200/60 dark:border-slate-800/90">
                             <img 
                               src={item.product.image} 
                               alt={item.product.nameEn} 
-                              className="w-10 h-10 object-cover rounded-lg shrink-0 border border-gray-200 dark:border-zinc-700"
+                              className="w-10 h-10 object-cover rounded-lg shrink-0 border border-gray-200 dark:border-slate-700/80"
                             />
                             <div className="min-w-0 flex-1">
                               <p className="text-xs font-bold text-gray-900 dark:text-white truncate">
                                 {language === 'en' ? item.product.nameEn : item.product.nameAm}
                               </p>
-                              <p className="text-[10px] text-gray-500 dark:text-zinc-400 font-mono">
+                              <p className="text-[10px] text-gray-500 dark:text-slate-400 font-mono">
                                 Qty: {item.quantity} • {item.variantName}
                               </p>
                             </div>
@@ -1984,7 +1984,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     </div>
 
                     {/* Order Action Buttons: PDF Receipt, Warranty Pass, Open Orders Hub */}
-                    <div className="pt-3 border-t border-gray-100 dark:border-zinc-800 flex items-center justify-between flex-wrap gap-2">
+                    <div className="pt-3 border-t border-gray-100 dark:border-slate-800/90 flex items-center justify-between flex-wrap gap-2">
                       <div className="flex items-center gap-2 flex-wrap">
                         <button
                           type="button"
@@ -2054,7 +2054,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                         <MapPin className="w-4 h-4 text-emerald-500" />
                         <span>{language === 'en' ? 'Saved Delivery Addresses' : 'የተቀመጡ የመድረሻ አድራሻዎች'}</span>
                       </h4>
-                      <p className="text-[11px] text-gray-500 dark:text-zinc-400 font-medium">
+                      <p className="text-[11px] text-gray-500 dark:text-slate-400 font-medium">
                         {language === 'en' ? 'Default address is pre-filled during Checkout for worldwide shipping.' : 'በመክፈያ ገጽ ላይ በራስ ሰር የሚሞላ አድራሻ።'}
                       </p>
                     </div>
@@ -2070,7 +2070,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {addresses.length === 0 ? (
-                      <div className="sm:col-span-2 p-8 text-center bg-gray-50 dark:bg-zinc-850/60 rounded-2xl border border-gray-200 dark:border-zinc-800 space-y-2">
+                      <div className="sm:col-span-2 p-8 text-center bg-gray-50 dark:bg-[#142038]/60 rounded-2xl border border-gray-200 dark:border-slate-800/90 space-y-2">
                         <MapPin className="w-8 h-8 text-gray-300 mx-auto" />
                         <p className="text-xs text-gray-500 font-bold">No saved addresses found</p>
                       </div>
@@ -2078,14 +2078,14 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                       addresses.map((addr) => (
                         <div
                           key={addr.id}
-                          className={`p-4 rounded-xl border transition-all space-y-2 relative bg-white dark:bg-zinc-850 ${
+                          className={`p-4 rounded-xl border transition-all space-y-2 relative bg-white dark:bg-[#142038] ${
                             addr.isDefault 
                               ? 'border-2 border-[#0052FF] ring-2 ring-[#0052FF]/30 shadow-md bg-blue-50/20 dark:bg-blue-950/20' 
                               : 'border-gray-200 dark:border-zinc-750 hover:border-gray-300'
                           }`}
                         >
                           <div className="flex items-center justify-between text-xs">
-                            <span className="font-extrabold text-gray-900 dark:text-white uppercase bg-gray-100 dark:bg-zinc-700 px-2 py-0.5 rounded">
+                            <span className="font-extrabold text-gray-900 dark:text-white uppercase bg-gray-100 dark:bg-[#1E2D4A] px-2 py-0.5 rounded">
                               {addr.label}
                             </span>
                             {addr.isDefault && (
@@ -2095,16 +2095,16 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                             )}
                           </div>
 
-                          <div className="text-xs space-y-0.5 text-gray-700 dark:text-zinc-300">
+                          <div className="text-xs space-y-0.5 text-gray-700 dark:text-slate-300">
                             <p className="font-bold text-gray-950 dark:text-white">{addr.fullName}</p>
                             <p className="font-mono text-gray-500 text-[11px]">{addr.phone}</p>
-                            <p className="text-[11px] text-gray-600 dark:text-zinc-400">
-                              <span className="font-semibold text-gray-800 dark:text-zinc-200">{addr.subCity}</span>
+                            <p className="text-[11px] text-gray-600 dark:text-slate-400">
+                              <span className="font-semibold text-gray-800 dark:text-slate-200">{addr.subCity}</span>
                               {addr.woreda ? ` • ${addr.woreda}` : ''} • {addr.streetAddress}
                             </p>
                           </div>
 
-                          <div className="pt-1 flex items-center justify-between border-t border-gray-100 dark:border-zinc-800 text-[11px]">
+                          <div className="pt-1 flex items-center justify-between border-t border-gray-100 dark:border-slate-800/90 text-[11px]">
                             {!addr.isDefault ? (
                               <button
                                 onClick={() => onSetDefaultAddress(addr.id)}
@@ -2137,7 +2137,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                         <CreditCard className="w-4 h-4 text-purple-500" />
                         <span>{language === 'en' ? 'Saved Payment Vault' : 'የተቀመጡ የክፍያ መንገዶች'}</span>
                       </h4>
-                      <p className="text-[11px] text-gray-500 dark:text-zinc-400 font-medium">
+                      <p className="text-[11px] text-gray-500 dark:text-slate-400 font-medium">
                         {language === 'en' ? 'AES-256 encrypted payment credentials for 1-click checkout.' : 'በAES-256 የተመስጠሩ የክፍያ መረጃዎች።'}
                       </p>
                     </div>
@@ -2153,7 +2153,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {paymentMethods.length === 0 ? (
-                      <div className="sm:col-span-2 p-8 text-center bg-gray-50 dark:bg-zinc-850/60 rounded-2xl border border-gray-200 dark:border-zinc-800 space-y-2">
+                      <div className="sm:col-span-2 p-8 text-center bg-gray-50 dark:bg-[#142038]/60 rounded-2xl border border-gray-200 dark:border-slate-800/90 space-y-2">
                         <CreditCard className="w-8 h-8 text-gray-300 mx-auto" />
                         <p className="text-xs text-gray-500 font-bold">No saved payment methods</p>
                       </div>
@@ -2161,7 +2161,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                       paymentMethods.map((pm) => (
                         <div
                           key={pm.id}
-                          className={`p-4 rounded-xl border transition-all space-y-2 relative bg-white dark:bg-zinc-850 ${
+                          className={`p-4 rounded-xl border transition-all space-y-2 relative bg-white dark:bg-[#142038] ${
                             pm.isDefault 
                               ? 'border-[#0052FF] ring-1 ring-[#0052FF]/20' 
                               : 'border-gray-200 dark:border-zinc-750'
@@ -2180,11 +2180,11 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
                           <div>
                             <p className="font-bold text-xs text-gray-950 dark:text-white">{pm.title}</p>
-                            <p className="font-mono text-xs font-bold text-gray-700 dark:text-zinc-300">{pm.accountMasked}</p>
+                            <p className="font-mono text-xs font-bold text-gray-700 dark:text-slate-300">{pm.accountMasked}</p>
                             <p className="text-[11px] font-mono text-gray-400 truncate">Token: {pm.encryptedToken}</p>
                           </div>
 
-                          <div className="pt-1 flex items-center justify-between border-t border-gray-100 dark:border-zinc-800 text-[11px]">
+                          <div className="pt-1 flex items-center justify-between border-t border-gray-100 dark:border-slate-800/90 text-[11px]">
                             {!pm.isDefault ? (
                               <button
                                 onClick={() => onSetDefaultPaymentMethod(pm.id)}
@@ -2210,7 +2210,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
               {/* TAB 4: ACCOUNT SETTINGS */}
               {activeTab === 'PROFILE' && (
-                <div className="p-5 bg-gray-50 dark:bg-zinc-850/60 rounded-2xl border border-gray-200 dark:border-zinc-800 space-y-4 animate-in fade-in duration-150">
+                <div className="p-5 bg-gray-50 dark:bg-[#142038]/60 rounded-2xl border border-gray-200 dark:border-slate-800/90 space-y-4 animate-in fade-in duration-150">
                   <h4 className="text-xs sm:text-sm font-bold text-gray-900 dark:text-white flex items-center gap-1.5">
                     <User className="w-4 h-4 text-[#0052FF]" />
                     <span>{language === 'en' ? 'Personal Information' : 'የግል መረጃዎች'}</span>
@@ -2218,32 +2218,32 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div className="space-y-1">
-                      <label className="font-bold text-gray-600 dark:text-zinc-400">Full Name</label>
+                      <label className="font-bold text-gray-600 dark:text-slate-400">Full Name</label>
                       <input
                         type="text"
                         value={customerName}
                         onChange={(e) => setCustomerName(e.target.value)}
-                        className="w-full px-3.5 py-2 bg-white dark:bg-zinc-900 border border-gray-300 dark:border-zinc-700 rounded-xl font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+                        className="w-full px-3.5 py-2 bg-white dark:bg-[#10192D] border border-gray-300 dark:border-slate-700/80 rounded-xl font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
                       />
                     </div>
 
                     <div className="space-y-1">
-                      <label className="font-bold text-gray-600 dark:text-zinc-400">Phone Number (+251)</label>
+                      <label className="font-bold text-gray-600 dark:text-slate-400">Phone Number (+251)</label>
                       <input
                         type="text"
                         value={customerPhone}
                         onChange={(e) => setCustomerPhone(e.target.value)}
-                        className="w-full px-3.5 py-2 bg-white dark:bg-zinc-900 border border-gray-300 dark:border-zinc-700 rounded-xl font-mono font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+                        className="w-full px-3.5 py-2 bg-white dark:bg-[#10192D] border border-gray-300 dark:border-slate-700/80 rounded-xl font-mono font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
                       />
                     </div>
 
                     <div className="space-y-1 sm:col-span-2">
-                      <label className="font-bold text-gray-600 dark:text-zinc-400">Email Address</label>
+                      <label className="font-bold text-gray-600 dark:text-slate-400">Email Address</label>
                       <input
                         type="email"
                         value={customerEmail}
                         onChange={(e) => setCustomerEmail && setCustomerEmail(e.target.value)}
-                        className="w-full px-3.5 py-2 bg-white dark:bg-zinc-900 border border-gray-300 dark:border-zinc-700 rounded-xl font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+                        className="w-full px-3.5 py-2 bg-white dark:bg-[#10192D] border border-gray-300 dark:border-slate-700/80 rounded-xl font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
                       />
                     </div>
                   </div>
@@ -2270,8 +2270,8 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
         </div>
 
         {/* Modal Bottom Footer */}
-        <div className="px-4 sm:px-6 py-3 bg-gray-50 dark:bg-zinc-850/80 border-t border-gray-200 dark:border-zinc-800 flex items-center justify-between shrink-0 text-xs">
-          <div className="flex items-center gap-1.5 text-gray-500 dark:text-zinc-400 font-medium text-[11px]">
+        <div className="px-4 sm:px-6 py-3 bg-gray-50 dark:bg-[#142038]/80 border-t border-gray-200 dark:border-slate-800/90 flex items-center justify-between shrink-0 text-xs">
+          <div className="flex items-center gap-1.5 text-gray-500 dark:text-slate-400 font-medium text-[11px]">
             <Shield className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
             <span>Kasma Encrypted Session Protocol</span>
           </div>
@@ -2289,10 +2289,10 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
       {/* Add Address Modal Sub-Dialog */}
       {isAddressModalOpen && (
         <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-in fade-in duration-150">
-          <div className="bg-white dark:bg-zinc-900 text-gray-900 dark:text-zinc-100 rounded-2xl w-full max-w-md p-5 space-y-4 border border-gray-200 dark:border-zinc-800 shadow-2xl relative">
+          <div className="bg-white dark:bg-[#10192D] text-gray-900 dark:text-slate-100 rounded-2xl w-full max-w-md p-5 space-y-4 border border-gray-200 dark:border-slate-800/90 shadow-2xl relative">
             <button
               onClick={() => setIsAddressModalOpen(false)}
-              className="absolute top-4 right-4 p-1.5 rounded-full bg-gray-100 dark:bg-zinc-800 hover:bg-gray-200 text-gray-500 cursor-pointer"
+              className="absolute top-4 right-4 p-1.5 rounded-full bg-gray-100 dark:bg-[#16223A] hover:bg-gray-200 text-gray-500 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -2312,7 +2312,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     className={`py-1.5 rounded-lg border text-center transition-all cursor-pointer ${
                       addrLabel === lbl
                         ? 'bg-[#0052FF] text-white border-[#0052FF]'
-                        : 'bg-gray-50 dark:bg-zinc-800 text-gray-600 dark:text-zinc-300 border-gray-200 dark:border-zinc-700'
+                        : 'bg-gray-50 dark:bg-[#16223A] text-gray-600 dark:text-slate-300 border-gray-200 dark:border-slate-700/80'
                     }`}
                   >
                     {lbl}
@@ -2326,7 +2326,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   type="text"
                   value={addrFullName}
                   onChange={(e) => setAddrFullName(e.target.value)}
-                  className="w-full px-3 py-2 bg-gray-50 dark:bg-zinc-850 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-bold"
+                  className="w-full px-3 py-2 bg-gray-50 dark:bg-[#142038] border border-gray-200 dark:border-slate-700/80 rounded-xl text-xs font-bold"
                   required
                 />
               </div>
@@ -2338,7 +2338,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     type="text"
                     value={addrPhone}
                     onChange={(e) => setAddrPhone(e.target.value)}
-                    className="w-full px-3 py-2 bg-gray-50 dark:bg-zinc-850 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-mono font-bold"
+                    className="w-full px-3 py-2 bg-gray-50 dark:bg-[#142038] border border-gray-200 dark:border-slate-700/80 rounded-xl text-xs font-mono font-bold"
                     required
                   />
                 </div>
@@ -2350,7 +2350,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     value={addrSubCity}
                     onChange={(e) => setAddrSubCity(e.target.value)}
                     placeholder={language === 'en' ? 'e.g. Addis Ababa, Hawassa, London, Dubai' : 'ምሳሌ፡ አዲስ አበባ፣ ሐዋሳ፣ ለንደን፣ ዱባይ'}
-                    className="w-full px-3 py-2 bg-gray-50 dark:bg-zinc-850 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-bold"
+                    className="w-full px-3 py-2 bg-gray-50 dark:bg-[#142038] border border-gray-200 dark:border-slate-700/80 rounded-xl text-xs font-bold"
                     required
                   />
                 </div>
@@ -2362,7 +2362,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   type="text"
                   value={addrWoreda}
                   onChange={(e) => setAddrWoreda(e.target.value)}
-                  className="w-full px-3 py-2 bg-gray-50 dark:bg-zinc-850 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-bold"
+                  className="w-full px-3 py-2 bg-gray-50 dark:bg-[#142038] border border-gray-200 dark:border-slate-700/80 rounded-xl text-xs font-bold"
                   placeholder="Woreda 03"
                 />
               </div>
@@ -2373,7 +2373,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   value={addrStreet}
                   onChange={(e) => setAddrStreet(e.target.value)}
                   rows={2}
-                  className="w-full px-3 py-2 bg-gray-50 dark:bg-zinc-850 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-medium"
+                  className="w-full px-3 py-2 bg-gray-50 dark:bg-[#142038] border border-gray-200 dark:border-slate-700/80 rounded-xl text-xs font-medium"
                   placeholder="Atlas Road, Near Skylight Hotel, House #402"
                   required
                 />
@@ -2393,10 +2393,10 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
       {/* Add Payment Method Sub-Dialog */}
       {isPaymentModalOpen && (
         <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-in fade-in duration-150">
-          <div className="bg-white dark:bg-zinc-900 text-gray-900 dark:text-zinc-100 rounded-2xl w-full max-w-sm p-5 space-y-4 border border-gray-200 dark:border-zinc-800 shadow-2xl relative">
+          <div className="bg-white dark:bg-[#10192D] text-gray-900 dark:text-slate-100 rounded-2xl w-full max-w-sm p-5 space-y-4 border border-gray-200 dark:border-slate-800/90 shadow-2xl relative">
             <button
               onClick={() => setIsPaymentModalOpen(false)}
-              className="absolute top-4 right-4 p-1.5 rounded-full bg-gray-100 dark:bg-zinc-800 hover:bg-gray-200 text-gray-500 cursor-pointer"
+              className="absolute top-4 right-4 p-1.5 rounded-full bg-gray-100 dark:bg-[#16223A] hover:bg-gray-200 text-gray-500 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -2412,7 +2412,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                 <select
                   value={pmType}
                   onChange={(e) => setPmType(e.target.value as any)}
-                  className="w-full px-3 py-2 bg-gray-50 dark:bg-zinc-850 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-bold cursor-pointer"
+                  className="w-full px-3 py-2 bg-gray-50 dark:bg-[#142038] border border-gray-200 dark:border-slate-700/80 rounded-xl text-xs font-bold cursor-pointer"
                 >
                   <option value="TELEBIRR">Telebirr Wallet</option>
                   <option value="CHAPA">Chapa Card / Bank</option>
@@ -2428,7 +2428,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   value={pmTitle}
                   onChange={(e) => setPmTitle(e.target.value)}
                   placeholder="My Telebirr Account"
-                  className="w-full px-3 py-2 bg-gray-50 dark:bg-zinc-850 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-bold"
+                  className="w-full px-3 py-2 bg-gray-50 dark:bg-[#142038] border border-gray-200 dark:border-slate-700/80 rounded-xl text-xs font-bold"
                   required
                 />
               </div>
@@ -2440,7 +2440,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   value={pmAccountInput}
                   onChange={(e) => setPmAccountInput(e.target.value)}
                   placeholder="+251 911 223 344"
-                  className="w-full px-3 py-2 bg-gray-50 dark:bg-zinc-850 border border-gray-200 dark:border-zinc-700 rounded-xl text-xs font-mono font-bold"
+                  className="w-full px-3 py-2 bg-gray-50 dark:bg-[#142038] border border-gray-200 dark:border-slate-700/80 rounded-xl text-xs font-mono font-bold"
                   required
                 />
               </div>

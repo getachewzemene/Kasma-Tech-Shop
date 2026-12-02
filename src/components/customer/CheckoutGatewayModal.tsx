@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import {
   Package, MapPin, Info, Truck, ShieldCheck, Building2, Send, MessageCircle,
   RefreshCw, CreditCard, QrCode, Smartphone, CheckCircle2, Copy, Phone,
@@ -142,18 +142,18 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
 
   return (
     <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-2 sm:p-4 backdrop-blur-xs overflow-y-auto">
-      <div className="bg-white dark:bg-zinc-900 rounded-3xl w-full max-w-lg max-h-[92vh] sm:max-h-[88vh] flex flex-col overflow-hidden shadow-2xl border border-gray-100 dark:border-zinc-800 relative animate-in fade-in zoom-in-95 duration-200 my-auto">
+      <div className="bg-white dark:bg-[#10192D] rounded-3xl w-full max-w-lg max-h-[92vh] sm:max-h-[88vh] flex flex-col overflow-hidden shadow-2xl border border-gray-100 dark:border-slate-800/90 relative animate-in fade-in zoom-in-95 duration-200 my-auto">
 
         {/* Header */}
-        <div className="p-4 sm:p-5 bg-white dark:bg-zinc-900 text-gray-900 dark:text-zinc-100 border-b border-gray-100 dark:border-zinc-800 flex justify-between items-center shrink-0">
+        <div className="p-4 sm:p-5 bg-white dark:bg-[#10192D] text-gray-900 dark:text-slate-100 border-b border-gray-100 dark:border-slate-800/90 flex justify-between items-center shrink-0">
           <div>
             <h3 className="font-bold text-xs sm:text-sm uppercase tracking-wider text-gray-900 dark:text-white">{language === 'en' ? 'Secure Checkout Portal' : 'ደህንነቱ የተጠበቀ መክፈያ'}</h3>
-            <p className="text-[10px] text-gray-400 dark:text-zinc-400 mt-0.5">{language === 'en' ? 'Powered by Kasma Gateway Services' : 'በካስማ የክፍያ አገልግሎት የሚሰራ'}</p>
+            <p className="text-[10px] text-gray-400 dark:text-slate-400 mt-0.5">{language === 'en' ? 'Powered by Kasma Gateway Services' : 'በካስማ የክፍያ አገልግሎት የሚሰራ'}</p>
           </div>
           {paymentStep !== 'GATEWAY' && paymentStep !== 'OTP' && (
             <button
               onClick={closeCheckoutFlow}
-              className="text-gray-400 hover:text-black dark:text-zinc-400 dark:hover:text-white font-bold p-1 rounded-full transition-colors cursor-pointer"
+              className="text-gray-400 hover:text-black dark:text-slate-400 dark:hover:text-white font-bold p-1 rounded-full transition-colors cursor-pointer"
             >
               ✕
             </button>
@@ -177,7 +177,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                 </div>
                 <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
                   {cart.map((it) => (
-                    <div key={it.sku} className="flex items-center gap-1.5 bg-white dark:bg-zinc-900 px-2 py-1 rounded-xl border border-slate-200 dark:border-zinc-800 shrink-0 shadow-2xs">
+                    <div key={it.sku} className="flex items-center gap-1.5 bg-white dark:bg-[#10192D] px-2 py-1 rounded-xl border border-slate-200 dark:border-slate-800/90 shrink-0 shadow-2xs">
                       <img src={it.product.image} alt={it.product.nameEn} className="w-6 h-6 object-cover rounded-md" />
                       <div className="text-[11px] max-w-[120px] truncate">
                         <span className="font-bold text-gray-900 dark:text-white truncate block">{language === 'en' ? it.product.nameEn : it.product.nameAm}</span>
@@ -188,8 +188,8 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                 </div>
               </div>
 
-              <div className="flex items-center justify-between border-b border-gray-100 dark:border-zinc-800 pb-2">
-                <h4 className="font-bold text-gray-900 dark:text-zinc-200 text-[10px] uppercase tracking-widest flex items-center gap-1.5">
+              <div className="flex items-center justify-between border-b border-gray-100 dark:border-slate-800/90 pb-2">
+                <h4 className="font-bold text-gray-900 dark:text-slate-200 text-[10px] uppercase tracking-widest flex items-center gap-1.5">
                   <MapPin className="w-3.5 h-3.5 text-[#0052FF]" />
                   <span>{language === 'en' ? '1. Recipient & Ethiopian Delivery Address' : '1. የተቀባይ እና የአድራሻ መረጃ'}</span>
                 </h4>
@@ -208,7 +208,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
               {/* Row 1: Full Name and Mobile Phone Number */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-gray-400 dark:text-zinc-400 uppercase tracking-widest flex items-center justify-between">
+                  <label className="text-[11px] font-bold text-gray-400 dark:text-slate-400 uppercase tracking-widest flex items-center justify-between">
                     <span>{language === 'en' ? 'Recipient Full Name *' : 'ሙሉ ስም *'}</span>
                   </label>
                   <input
@@ -217,11 +217,11 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                     placeholder={language === 'en' ? 'e.g. Dawit Abera' : 'ለምሳሌ ዳዊት አበራ'}
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
-                    className="w-full border border-gray-200 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#0052FF] text-gray-900 dark:text-white transition-all font-semibold"
+                    className="w-full border border-gray-200 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#0B1222] rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#0052FF] text-gray-900 dark:text-white transition-all font-semibold"
                   />
                 </div>
                 <div className="space-y-1">
-                  <div className="flex items-center justify-between text-[11px] font-bold text-gray-400 dark:text-zinc-400 uppercase tracking-widest">
+                  <div className="flex items-center justify-between text-[11px] font-bold text-gray-400 dark:text-slate-400 uppercase tracking-widest">
                     <span>{language === 'en' ? 'Ethiopian Mobile Phone *' : 'የስልክ ቁጥር *'}</span>
                     {customerPhone.startsWith('+2519') || customerPhone.startsWith('09') ? (
                       <span className="text-[8.5px] font-extrabold text-emerald-600 dark:text-emerald-400">Ethio telecom (Telebirr)</span>
@@ -235,7 +235,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                     placeholder="+251912345678 or 0912345678"
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
-                    className="w-full border border-gray-200 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#0052FF] text-gray-900 dark:text-white transition-all font-mono font-bold"
+                    className="w-full border border-gray-200 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#0B1222] rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#0052FF] text-gray-900 dark:text-white transition-all font-mono font-bold"
                   />
                 </div>
               </div>
@@ -243,7 +243,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
               {/* Row 2: Sub-City Selection & Estimated Delivery */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-gray-400 dark:text-zinc-400 uppercase tracking-widest flex items-center justify-between">
+                  <label className="text-[11px] font-bold text-gray-400 dark:text-slate-400 uppercase tracking-widest flex items-center justify-between">
                     <span>{language === 'en' ? 'Sub-City / Area (Addis Ababa) *' : 'ክፍለ ከተማ / አካባቢ *'}</span>
                     <span className="text-[#0052FF] font-bold">
                       +{SUB_CITIES.find(sc => sc.id === selectedSubCity)?.fee || 100} ETB
@@ -253,7 +253,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                     required
                     value={selectedSubCity}
                     onChange={(e) => setSelectedSubCity(e.target.value)}
-                    className="w-full border border-gray-200 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#0052FF] text-gray-900 dark:text-white transition-all font-bold cursor-pointer"
+                    className="w-full border border-gray-200 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#0B1222] rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#0052FF] text-gray-900 dark:text-white transition-all font-bold cursor-pointer"
                   >
                     {SUB_CITIES.map((sc) => (
                       <option key={sc.id} value={sc.id}>
@@ -264,10 +264,10 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-gray-400 dark:text-zinc-400 uppercase tracking-widest">
+                  <label className="text-[11px] font-bold text-gray-400 dark:text-slate-400 uppercase tracking-widest">
                     {language === 'en' ? 'Estimated Courier Dispatch' : 'ግምታዊ የማድረሻ ጊዜ'}
                   </label>
-                  <div className="w-full border border-gray-200 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950 rounded-xl px-3 py-2 text-xs text-gray-700 dark:text-zinc-300 font-bold flex items-center justify-between h-[34px]">
+                  <div className="w-full border border-gray-200 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#0B1222] rounded-xl px-3 py-2 text-xs text-gray-700 dark:text-slate-300 font-bold flex items-center justify-between h-[34px]">
                     <div className="flex items-center gap-1.5 truncate">
                       <Truck className="w-3.5 h-3.5 text-[#0052FF] shrink-0" />
                       <span className="truncate">
@@ -286,7 +286,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
               {/* Row 3: Prominent Landmark */}
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
-                  <label className="text-[11px] font-bold text-gray-400 dark:text-zinc-400 uppercase tracking-widest flex items-center gap-1">
+                  <label className="text-[11px] font-bold text-gray-400 dark:text-slate-400 uppercase tracking-widest flex items-center gap-1">
                     <MapPin className="w-3 h-3 text-emerald-600" />
                     <span>{language === 'en' ? 'Prominent Landmark / Area Description *' : 'የሚታወቅ መለያ ቦታ / አካባቢ *'}</span>
                   </label>
@@ -300,7 +300,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                     : 'ለምሳሌ፡ ከኤድና ሞል ጀርባ፣ ከመድኃኔዓለም ቤተክርስቲያን አጠገብ፣ ከአትላስ ሲቢኢ ቅርንጫፍ ጎን'}
                   value={customerLandmark}
                   onChange={(e) => setCustomerLandmark(e.target.value)}
-                  className="w-full border border-gray-200 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#0052FF] text-gray-900 dark:text-white transition-all font-semibold"
+                  className="w-full border border-gray-200 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#0B1222] rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#0052FF] text-gray-900 dark:text-white transition-all font-semibold"
                 />
                 <p className="text-[8.5px] text-gray-400 leading-tight">
                   {language === 'en'
@@ -311,7 +311,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
 
               {/* Row 4: Specific Door / Street / Floor Notes */}
               <div className="space-y-1">
-                <label className="text-[11px] font-bold text-gray-400 dark:text-zinc-400 uppercase tracking-widest flex items-center justify-between">
+                <label className="text-[11px] font-bold text-gray-400 dark:text-slate-400 uppercase tracking-widest flex items-center justify-between">
                   <span>{language === 'en' ? 'House #, Floor or Delivery Instructions (Optional)' : 'የቤት ቁጥር፣ ፎቅ ወይም ተጨማሪ መመሪያ (አማራጭ)'}</span>
                 </label>
                 <textarea
@@ -319,7 +319,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                   rows={2}
                   value={shippingAddress}
                   onChange={(e) => setShippingAddress(e.target.value)}
-                  className="w-full border border-gray-200 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-950 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#0052FF] text-gray-900 dark:text-white transition-all"
+                  className="w-full border border-gray-200 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#0B1222] rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#0052FF] text-gray-900 dark:text-white transition-all"
                 />
               </div>
 
@@ -333,7 +333,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                     <span className="text-xs font-black text-gray-900 dark:text-white block leading-tight">
                       {language === 'en' ? 'Secured Escrow Checkout Protection' : 'የተረጋገጠ የካስማ ኤስክሮው ክፍያ ዋስትና'}
                     </span>
-                    <span className="text-[10px] text-gray-500 dark:text-zinc-400 block leading-tight mt-0.5">
+                    <span className="text-[10px] text-gray-500 dark:text-slate-400 block leading-tight mt-0.5">
                       {language === 'en' ? 'Funds held in escrow custody until doorstep inspection & courier PIN code entry' : 'እቃው ደጃፍዎ ደርሶ በፒን እስኪረጋገጥ ክፍያዎ በባንክ ዋስትና ይቆያል'}
                     </span>
                   </div>
@@ -346,7 +346,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
               </div>
 
               {/* Section 2: Integrated Payment Methods */}
-              <h4 className="font-bold text-gray-900 dark:text-zinc-200 text-[10px] border-b border-gray-100 dark:border-zinc-800 pb-2 uppercase tracking-widest pt-2">
+              <h4 className="font-bold text-gray-900 dark:text-slate-200 text-[10px] border-b border-gray-100 dark:border-slate-800/90 pb-2 uppercase tracking-widest pt-2">
                 {language === 'en' ? '2. Integrated Payment Methods & Gateways' : '2. የተቀናጁ የክፍያ መንገዶች'}
               </h4>
 
@@ -357,7 +357,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                   onClick={() => setPaymentMethod('TELEBIRR')}
                   className={`p-2.5 rounded-2xl border text-center transition-all flex flex-col items-center justify-center gap-1.5 cursor-pointer ${paymentMethod === 'TELEBIRR'
                     ? 'border-[#004C61] bg-[#004C61]/10 dark:bg-[#004C61]/25 ring-2 ring-[#004C61]/30 shadow-xs'
-                    : 'border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-gray-50 dark:hover:bg-zinc-800/60'
+                    : 'border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D] hover:bg-gray-50 dark:hover:bg-[#16223A]/60'
                     }`}
                 >
                   <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#003B4A] via-[#005B73] to-[#00A3E0] text-white font-mono font-black text-xs flex items-center justify-center shadow-xs border border-white/30">
@@ -365,7 +365,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                     <span className="text-white font-black">b</span>
                   </div>
                   <span className="font-extrabold text-[11px] text-gray-900 dark:text-white truncate">telebirr</span>
-                  <span className="text-[8.5px] text-gray-400 dark:text-zinc-400 font-medium">*127# Push</span>
+                  <span className="text-[8.5px] text-gray-400 dark:text-slate-400 font-medium">*127# Push</span>
                 </button>
 
                 <button
@@ -374,7 +374,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                   onClick={() => setPaymentMethod('BANK')}
                   className={`p-2.5 rounded-2xl border text-center transition-all flex flex-col items-center justify-center gap-1.5 cursor-pointer ${paymentMethod === 'BANK'
                     ? 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/40 ring-2 ring-indigo-600/30 shadow-xs'
-                    : 'border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-gray-50 dark:hover:bg-zinc-800/60'
+                    : 'border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D] hover:bg-gray-50 dark:hover:bg-[#16223A]/60'
                     }`}
                 >
                   <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-900 via-blue-900 to-indigo-950 text-white font-mono font-black text-xs flex items-center justify-center shadow-xs border border-white/20">
@@ -390,14 +390,14 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                   onClick={() => setPaymentMethod('COD')}
                   className={`p-2.5 rounded-2xl border text-center transition-all flex flex-col items-center justify-center gap-1.5 cursor-pointer ${paymentMethod === 'COD'
                     ? 'border-[#229ED9] bg-[#229ED9]/10 dark:bg-[#229ED9]/25 ring-2 ring-[#229ED9]/30 shadow-xs'
-                    : 'border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-gray-50 dark:hover:bg-zinc-800/60'
+                    : 'border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D] hover:bg-gray-50 dark:hover:bg-[#16223A]/60'
                     }`}
                 >
                   <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#229ED9] via-sky-600 to-blue-700 text-white font-black text-xs flex items-center justify-center shadow-xs border border-white/30">
                     <Truck className="w-4 h-4 text-white" />
                   </div>
                   <span className="font-extrabold text-[11px] text-gray-900 dark:text-white truncate">Cash / CoD</span>
-                  <span className="text-[8.5px] text-gray-400 dark:text-zinc-400 font-medium">Telegram Deal</span>
+                  <span className="text-[8.5px] text-gray-400 dark:text-slate-400 font-medium">Telegram Deal</span>
                 </button>
 
                 <button
@@ -406,7 +406,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                   onClick={() => setPaymentMethod('CBE_BIRR')}
                   className={`p-2.5 rounded-2xl border text-center transition-all flex flex-col items-center justify-center gap-1.5 cursor-pointer ${paymentMethod === 'CBE_BIRR'
                     ? 'border-purple-800 bg-purple-50 dark:bg-purple-950/30 ring-2 ring-purple-600/30 shadow-xs'
-                    : 'border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-gray-50 dark:hover:bg-zinc-800/60'
+                    : 'border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D] hover:bg-gray-50 dark:hover:bg-[#16223A]/60'
                     }`}
                 >
                   <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-purple-950 via-purple-900 to-indigo-950 text-amber-300 font-mono font-black text-[11px] flex items-center justify-center shadow-xs border border-amber-400/40">
@@ -422,14 +422,14 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                   onClick={() => setPaymentMethod('CHAPA')}
                   className={`p-2.5 rounded-2xl border text-center transition-all flex flex-col items-center justify-center gap-1.5 cursor-pointer ${paymentMethod === 'CHAPA'
                     ? 'border-emerald-600 bg-emerald-50/50 dark:bg-emerald-950/30 ring-2 ring-emerald-600/30 shadow-xs'
-                    : 'border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-gray-50 dark:hover:bg-zinc-800/60'
+                    : 'border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D] hover:bg-gray-50 dark:hover:bg-[#16223A]/60'
                     }`}
                 >
                   <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-800 via-teal-700 to-emerald-500 text-white font-mono font-black text-xs flex items-center justify-center shadow-xs border border-white/30">
                     <span className="text-[#00FF9D] tracking-tighter font-extrabold">Ch</span>
                   </div>
                   <span className="font-extrabold text-[11px] text-gray-900 dark:text-white truncate">Chapa (ጫፓ)</span>
-                  <span className="text-[8.5px] text-gray-400 dark:text-zinc-400 font-medium">Cards & Banks</span>
+                  <span className="text-[8.5px] text-gray-400 dark:text-slate-400 font-medium">Cards & Banks</span>
                 </button>
               </div>
 
@@ -504,10 +504,10 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                 </div>
               )}
 
-              <div className="pt-3 border-t border-gray-100 dark:border-zinc-800 space-y-1.5 text-xs">
-                <div className="flex justify-between text-gray-500 dark:text-zinc-400 font-medium">
+              <div className="pt-3 border-t border-gray-100 dark:border-slate-800/90 space-y-1.5 text-xs">
+                <div className="flex justify-between text-gray-500 dark:text-slate-400 font-medium">
                   <span>{language === 'en' ? 'Cart Subtotal:' : 'የእቃዎች ድምር:'}</span>
-                  <span className="font-mono text-gray-900 dark:text-zinc-200 font-bold">{cartSubtotal.toLocaleString()} ETB</span>
+                  <span className="font-mono text-gray-900 dark:text-slate-200 font-bold">{cartSubtotal.toLocaleString()} ETB</span>
                 </div>
                 {activeDiscount > 0 && (
                   <div className="flex justify-between text-emerald-600 dark:text-emerald-400 font-bold">
@@ -515,11 +515,11 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                     <span className="font-mono">-{activeDiscount.toLocaleString()} ETB</span>
                   </div>
                 )}
-                <div className="flex justify-between text-gray-500 dark:text-zinc-400 font-medium">
+                <div className="flex justify-between text-gray-500 dark:text-slate-400 font-medium">
                   <span>{language === 'en' ? 'Shipping Fee:' : 'የማጓጓዣ ዋጋ:'}</span>
-                  <span className="font-mono text-gray-900 dark:text-zinc-200 font-bold">{shippingFee.toLocaleString()} ETB</span>
+                  <span className="font-mono text-gray-900 dark:text-slate-200 font-bold">{shippingFee.toLocaleString()} ETB</span>
                 </div>
-                <div className="flex justify-between font-extrabold text-gray-900 dark:text-white text-sm pt-2 border-t border-gray-100 dark:border-zinc-800 items-center">
+                <div className="flex justify-between font-extrabold text-gray-900 dark:text-white text-sm pt-2 border-t border-gray-100 dark:border-slate-800/90 items-center">
                   <span>{language === 'en' ? 'Total Payable:' : 'ጠቅላላ ክፍያ:'}</span>
                   <span className="text-lg font-black text-[#0052FF] dark:text-blue-400 font-mono">{cartTotal.toLocaleString()} ETB</span>
                 </div>
@@ -553,14 +553,14 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
           {paymentStep === 'GATEWAY' && (
             <div className="py-2 space-y-5 text-left">
               <div className="space-y-4">
-                <div className="flex bg-gray-100 dark:bg-zinc-800 p-1 rounded-2xl border border-gray-200/70 dark:border-zinc-700">
+                <div className="flex bg-gray-100 dark:bg-[#16223A] p-1 rounded-2xl border border-gray-200/70 dark:border-slate-700/80">
                   <button
                     type="button"
                     id="tab-qr-code"
                     onClick={() => setGatewayPaymentTab('QR')}
                     className={`flex-1 py-2 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${gatewayPaymentTab === 'QR'
-                      ? 'bg-white dark:bg-zinc-900 text-gray-950 dark:text-white shadow-xs border border-gray-200/80 dark:border-zinc-700 font-black'
-                      : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-200'
+                      ? 'bg-white dark:bg-[#10192D] text-gray-950 dark:text-white shadow-xs border border-gray-200/80 dark:border-slate-700/80 font-black'
+                      : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-200'
                       }`}
                   >
                     <QrCode className="w-3.5 h-3.5 text-[#0052FF]" />
@@ -571,8 +571,8 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                     id="tab-direct-mobile"
                     onClick={() => setGatewayPaymentTab('DIRECT')}
                     className={`flex-1 py-2 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${gatewayPaymentTab === 'DIRECT'
-                      ? 'bg-white dark:bg-zinc-900 text-gray-950 dark:text-white shadow-xs border border-gray-200/80 dark:border-zinc-700 font-black'
-                      : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-200'
+                      ? 'bg-white dark:bg-[#10192D] text-gray-950 dark:text-white shadow-xs border border-gray-200/80 dark:border-slate-700/80 font-black'
+                      : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-200'
                       }`}
                   >
                     <Smartphone className="w-3.5 h-3.5 text-emerald-600" />
@@ -583,8 +583,8 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                     id="tab-bank-slip-upload"
                     onClick={() => setGatewayPaymentTab('BANK_RECEIPT')}
                     className={`flex-1 py-2 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${gatewayPaymentTab === 'BANK_RECEIPT'
-                      ? 'bg-white dark:bg-zinc-900 text-gray-950 dark:text-white shadow-xs border border-gray-200/80 dark:border-zinc-700 font-black'
-                      : 'text-gray-500 hover:text-gray-900 dark:hover:text-zinc-200'
+                      ? 'bg-white dark:bg-[#10192D] text-gray-950 dark:text-white shadow-xs border border-gray-200/80 dark:border-slate-700/80 font-black'
+                      : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-200'
                       }`}
                   >
                     <Building2 className="w-3.5 h-3.5 text-indigo-600" />
@@ -633,8 +633,8 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                       </div>
                     </div>
 
-                    <div className="bg-gray-50/70 dark:bg-zinc-800/50 border border-gray-200/80 dark:border-zinc-700/70 rounded-3xl p-5 text-center space-y-4 relative overflow-hidden">
-                      <div className="bg-white dark:bg-zinc-900 p-3 rounded-2xl border border-gray-200/80 dark:border-zinc-800 space-y-2 shadow-2xs">
+                    <div className="bg-gray-50/70 dark:bg-[#16223A]/50 border border-gray-200/80 dark:border-slate-700/80/70 rounded-3xl p-5 text-center space-y-4 relative overflow-hidden">
+                      <div className="bg-white dark:bg-[#10192D] p-3 rounded-2xl border border-gray-200/80 dark:border-slate-800/90 space-y-2 shadow-2xs">
                         <div className="flex items-center justify-between text-[10px] font-black uppercase text-gray-400 tracking-wider">
                           <span>{language === 'en' ? 'Active Gateway Rails' : 'ገቢር የክፍያ መንገዶች'}</span>
                           <span className="text-emerald-600 font-bold flex items-center gap-1">
@@ -646,7 +646,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                         <div className="flex items-center justify-center gap-2 flex-wrap pt-0.5">
                           <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border transition-all ${paymentMethod === 'TELEBIRR'
                             ? 'bg-[#004C61]/10 border-[#004C61] ring-1 ring-[#004C61]/30 text-[#004C61] font-black'
-                            : 'bg-gray-50 dark:bg-zinc-800 border-gray-200 dark:border-zinc-700 text-gray-600 dark:text-zinc-400 opacity-70'
+                            : 'bg-gray-50 dark:bg-[#16223A] border-gray-200 dark:border-slate-700/80 text-gray-600 dark:text-slate-400 opacity-70'
                             }`}>
                             <div className="w-5 h-5 rounded-lg bg-gradient-to-br from-[#003B4A] via-[#005B73] to-[#00A3E0] text-white font-mono font-black text-[10px] flex items-center justify-center shrink-0 border border-white/20">
                               <span className="text-[#FFD23F] font-black">t</span>
@@ -658,7 +658,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
 
                           <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border transition-all ${paymentMethod === 'CBE_BIRR'
                             ? 'bg-purple-50 dark:bg-purple-950/40 border-purple-800 ring-1 ring-purple-600/30 text-purple-900 dark:text-purple-300 font-black'
-                            : 'bg-gray-50 dark:bg-zinc-800 border-gray-200 dark:border-zinc-700 text-gray-600 dark:text-zinc-400 opacity-70'
+                            : 'bg-gray-50 dark:bg-[#16223A] border-gray-200 dark:border-slate-700/80 text-gray-600 dark:text-slate-400 opacity-70'
                             }`}>
                             <div className="w-5 h-5 rounded-lg bg-purple-900 text-amber-400 font-mono font-black text-[11px] flex items-center justify-center shrink-0 border border-purple-700">
                               CBE
@@ -669,7 +669,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
 
                           <div className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border transition-all ${paymentMethod === 'CHAPA'
                             ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-600 ring-1 ring-emerald-600/30 text-emerald-800 dark:text-emerald-300 font-black'
-                            : 'bg-gray-50 dark:bg-zinc-800 border-gray-200 dark:border-zinc-700 text-gray-600 dark:text-zinc-400 opacity-70'
+                            : 'bg-gray-50 dark:bg-[#16223A] border-gray-200 dark:border-slate-700/80 text-gray-600 dark:text-slate-400 opacity-70'
                             }`}>
                             <div className="w-5 h-5 rounded-lg bg-gradient-to-br from-emerald-800 via-teal-700 to-emerald-500 text-white font-mono font-black text-[10px] flex items-center justify-center shrink-0 border border-white/20">
                               <span className="text-[#00FF9D] tracking-tighter font-black">Ch</span>
@@ -678,7 +678,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                             {paymentMethod === 'CHAPA' && <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />}
                           </div>
 
-                          <div className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-zinc-300 text-[10.5px] font-bold">
+                          <div className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-gray-50 dark:bg-[#16223A] border border-gray-200 dark:border-slate-700/80 text-gray-700 dark:text-slate-300 text-[10.5px] font-bold">
                             <CreditCard className="w-3.5 h-3.5 text-blue-600" />
                             <span>Cards</span>
                           </div>
@@ -713,14 +713,14 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-center gap-2 text-xs text-gray-600 dark:text-zinc-300 font-semibold bg-white/90 dark:bg-zinc-900 py-1.5 px-3 rounded-full border border-gray-200/60 dark:border-zinc-700 max-w-xs mx-auto shadow-2xs">
+                      <div className="flex items-center justify-center gap-2 text-xs text-gray-600 dark:text-slate-300 font-semibold bg-white/90 dark:bg-[#10192D] py-1.5 px-3 rounded-full border border-gray-200/60 dark:border-slate-700/80 max-w-xs mx-auto shadow-2xs">
                         <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
                         <span className="text-[11px] truncate">
                           {language === 'en' ? 'Awaiting camera scan / mobile authorization...' : 'የስልክ ስካን / ፈቃድ በመጠባበቅ ላይ...'}
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-2 text-[11px] bg-white dark:bg-zinc-900 p-2.5 rounded-xl border border-gray-200/70 dark:border-zinc-800 text-left">
+                      <div className="grid grid-cols-2 gap-2 text-[11px] bg-white dark:bg-[#10192D] p-2.5 rounded-xl border border-gray-200/70 dark:border-slate-800/90 text-left">
                         <div>
                           <span className="text-gray-400 block text-[11px] uppercase font-bold">{language === 'en' ? 'Merchant / Rail' : 'የነጋዴ ስም'}</span>
                           <span className="font-extrabold text-gray-900 dark:text-white truncate block">
@@ -752,7 +752,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                             );
                             setTimeout(() => setCopiedQrLink(false), 2500);
                           }}
-                          className="px-3.5 py-1.5 bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 hover:bg-gray-100 text-gray-700 dark:text-zinc-200 text-[10px] font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                          className="px-3.5 py-1.5 bg-white dark:bg-[#16223A] border border-gray-200 dark:border-slate-700/80 hover:bg-gray-100 text-gray-700 dark:text-slate-200 text-[10px] font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
                         >
                           {copiedQrLink ? (
                             <>
@@ -795,7 +795,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                                 : `https://checkout.chapa.co/pay/ch_tx_${qrReferenceTx}?amount=${cartTotal}`);
                             window.open(link, '_blank');
                           }}
-                          className="px-3.5 py-1.5 bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 hover:bg-gray-100 text-gray-700 dark:text-zinc-200 text-[10px] font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                          className="px-3.5 py-1.5 bg-white dark:bg-[#16223A] border border-gray-200 dark:border-slate-700/80 hover:bg-gray-100 text-gray-700 dark:text-slate-200 text-[10px] font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
                         >
                           <ExternalLink className="w-3.5 h-3.5 text-gray-500" />
                           <span>{language === 'en' ? 'Open App Checkout' : 'በአፕሊኬሽን ክፈት'}</span>
@@ -835,7 +835,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                           <h4 className="font-extrabold text-[#2563EB] text-lg">telebirr Direct Push Gateway</h4>
                           <p className="text-xs text-gray-500 mt-1">Secure instant connection to ethio telecom mobile payment system.</p>
                         </div>
-                        <div className="bg-gray-50 dark:bg-zinc-800 p-4 rounded-2xl border border-gray-200 dark:border-zinc-700 text-left text-xs space-y-2">
+                        <div className="bg-gray-50 dark:bg-[#16223A] p-4 rounded-2xl border border-gray-200 dark:border-slate-700/80 text-left text-xs space-y-2">
                           <div className="flex justify-between"><span className="text-gray-500">Merchant Name:</span><span className="font-bold">KASMA SHOP LTD</span></div>
                           <div className="flex justify-between"><span className="text-gray-500">Payer Phone:</span><span className="font-bold font-mono">{customerPhone}</span></div>
                           <div className="flex justify-between"><span className="text-gray-500">USSD Direct Code:</span><span className="font-mono font-bold text-[#0052FF]">*127# (Option 3: Pay Merchant)</span></div>
@@ -851,7 +851,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                           <h4 className="font-extrabold text-purple-900 dark:text-purple-300 text-lg">CBE Birr Instant Direct Gateway</h4>
                           <p className="text-xs text-gray-500 mt-1">Commercial Bank of Ethiopia payment rail via Chapa/ArifPay API.</p>
                         </div>
-                        <div className="bg-gray-50 dark:bg-zinc-800 p-4 rounded-2xl border border-gray-200 dark:border-zinc-700 text-left text-xs space-y-2">
+                        <div className="bg-gray-50 dark:bg-[#16223A] p-4 rounded-2xl border border-gray-200 dark:border-slate-700/80 text-left text-xs space-y-2">
                           <div className="flex justify-between"><span className="text-gray-500">CBE Birr Merchant:</span><span className="font-bold">KASMA SHOP LTD (CBE Pay)</span></div>
                           <div className="flex justify-between"><span className="text-gray-500">Payer Phone:</span><span className="font-bold font-mono">{customerPhone}</span></div>
                           <div className="flex justify-between"><span className="text-gray-500">CBE USSD Code:</span><span className="font-mono font-bold text-purple-700">*847# (Pay Bill / Merchant)</span></div>
@@ -867,7 +867,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                           <h4 className="font-extrabold text-emerald-700 text-lg">Chapa (ጫፓ) Gateway</h4>
                           <p className="text-xs text-gray-500 mt-1">Supports CBE Birr, Awash Bank, and international credit cards.</p>
                         </div>
-                        <div className="bg-gray-50 dark:bg-zinc-800 p-4 rounded-2xl border border-gray-200 dark:border-zinc-700 text-left text-xs space-y-2">
+                        <div className="bg-gray-50 dark:bg-[#16223A] p-4 rounded-2xl border border-gray-200 dark:border-slate-700/80 text-left text-xs space-y-2">
                           <div className="flex justify-between"><span className="text-gray-500">Chapa Reference:</span><span className="font-mono font-semibold">{activePaymentSession?.txRef || qrReferenceTx}</span></div>
                           <div className="flex justify-between"><span className="text-gray-500">Total Amount:</span><span className="font-black text-emerald-700 font-mono">{cartTotal.toLocaleString()} ETB</span></div>
                           <div className="flex justify-between"><span className="text-gray-500">Customer Delivery:</span><span className="font-semibold">{selectedSubCity} • {customerLandmark}</span></div>
@@ -908,37 +908,37 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                         onClick={() => setSelectedBank('CBE')}
                         className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer ${selectedBank === 'CBE'
                           ? 'border-purple-600 bg-purple-50 dark:bg-purple-950/50 ring-2 ring-purple-500/30'
-                          : 'border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900'
+                          : 'border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D]'
                           }`}
                       >
                         <span className="font-black text-xs text-purple-900 dark:text-purple-300 block">CBE</span>
-                        <span className="text-[11px] text-gray-500 dark:text-zinc-400">Commercial Bank</span>
+                        <span className="text-[11px] text-gray-500 dark:text-slate-400">Commercial Bank</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => setSelectedBank('BOA')}
                         className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer ${selectedBank === 'BOA'
                           ? 'border-amber-600 bg-amber-50 dark:bg-amber-950/50 ring-2 ring-amber-500/30'
-                          : 'border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900'
+                          : 'border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D]'
                           }`}
                       >
                         <span className="font-black text-xs text-amber-900 dark:text-amber-300 block">Abyssinia</span>
-                        <span className="text-[11px] text-gray-500 dark:text-zinc-400">Bank of Abyssinia</span>
+                        <span className="text-[11px] text-gray-500 dark:text-slate-400">Bank of Abyssinia</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => setSelectedBank('AWASH')}
                         className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer ${selectedBank === 'AWASH'
                           ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/50 ring-2 ring-blue-500/30'
-                          : 'border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900'
+                          : 'border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D]'
                           }`}
                       >
                         <span className="font-black text-xs text-blue-900 dark:text-blue-300 block">Awash</span>
-                        <span className="text-[11px] text-gray-500 dark:text-zinc-400">Awash Bank</span>
+                        <span className="text-[11px] text-gray-500 dark:text-slate-400">Awash Bank</span>
                       </button>
                     </div>
 
-                    <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-zinc-800/60 border border-gray-200/80 dark:border-zinc-700 space-y-2">
+                    <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-[#16223A]/60 border border-gray-200/80 dark:border-slate-700/80 space-y-2">
                       <div className="flex items-center justify-between text-xs">
                         <div>
                           <span className="text-[11px] font-bold uppercase text-gray-400 block">
@@ -947,8 +947,8 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                           <span className="font-mono font-black text-sm text-gray-900 dark:text-white">
                             {BUSINESS_BANK_ACCOUNTS[selectedBank].accountNumber}
                           </span>
-                          <span className="text-[10px] text-gray-500 dark:text-zinc-400 block">
-                            Account Holder: <strong className="text-gray-800 dark:text-zinc-200">{BUSINESS_BANK_ACCOUNTS[selectedBank].accountHolder}</strong>
+                          <span className="text-[10px] text-gray-500 dark:text-slate-400 block">
+                            Account Holder: <strong className="text-gray-800 dark:text-slate-200">{BUSINESS_BANK_ACCOUNTS[selectedBank].accountHolder}</strong>
                           </span>
                         </div>
                         <button
@@ -958,7 +958,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                             navigator.clipboard.writeText(acc);
                             showToast(language === 'en' ? `Account #${acc} copied to clipboard!` : `የሂሳብ ቁጥር ${acc} ተቀድቷል!`, 'success');
                           }}
-                          className="px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-zinc-200 hover:bg-gray-100 text-[10px] font-bold flex items-center gap-1 cursor-pointer shadow-2xs"
+                          className="px-3 py-1.5 rounded-xl bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-700/80 text-gray-700 dark:text-slate-200 hover:bg-gray-100 text-[10px] font-bold flex items-center gap-1 cursor-pointer shadow-2xs"
                         >
                           <Copy className="w-3.5 h-3.5 text-gray-500" />
                           <span>{language === 'en' ? 'Copy Account #' : 'ቁጥሩን ቅዳ'}</span>
@@ -967,7 +967,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                     </div>
 
                     <div className="space-y-2">
-                      <label className="text-[10px] font-bold text-gray-500 dark:text-zinc-400 uppercase tracking-widest flex items-center justify-between">
+                      <label className="text-[10px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-widest flex items-center justify-between">
                         <span className="flex items-center gap-1.5">
                           <Upload className="w-3.5 h-3.5 text-blue-600" />
                           <span>{language === 'en' ? 'Upload Payment Screenshot / Transfer Slip *' : 'የክፍያ ደረሰኝ ስክሪንሾት ይጫኑ *'}</span>
@@ -1009,7 +1009,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                             <button
                               type="button"
                               onClick={() => document.getElementById('payment-screenshot-file-input')?.click()}
-                              className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-zinc-900 border border-emerald-300 text-[10px] font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 cursor-pointer"
+                              className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#10192D] border border-emerald-300 text-[10px] font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 cursor-pointer"
                             >
                               {language === 'en' ? 'Change' : 'ቀይር'}
                             </button>
@@ -1029,13 +1029,13 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                       ) : (
                         <div
                           onClick={() => document.getElementById('payment-screenshot-file-input')?.click()}
-                          className="border-2 border-dashed border-gray-300 dark:border-zinc-700 hover:border-[#0052FF] p-4 rounded-2xl text-center space-y-2 cursor-pointer bg-gray-50/50 dark:bg-zinc-900/50 transition-all hover:bg-blue-50/20"
+                          className="border-2 border-dashed border-gray-300 dark:border-slate-700/80 hover:border-[#0052FF] p-4 rounded-2xl text-center space-y-2 cursor-pointer bg-gray-50/50 dark:bg-[#10192D]/50 transition-all hover:bg-blue-50/20"
                         >
                           <div className="w-10 h-10 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] flex items-center justify-center mx-auto">
                             <Upload className="w-5 h-5" />
                           </div>
                           <div>
-                            <p className="text-xs font-bold text-gray-800 dark:text-zinc-200">
+                            <p className="text-xs font-bold text-gray-800 dark:text-slate-200">
                               {language === 'en' ? 'Click to upload payment screenshot (JPEG/PNG)' : 'የደረሰኝ ስክሪንሾት ለመጫን እዚህ ይጫኑ'}
                             </p>
                             <p className="text-[10px] text-gray-400">
@@ -1066,7 +1066,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-[10px] font-bold text-gray-500 dark:text-zinc-400 uppercase tracking-widest">
+                      <label className="text-[10px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-widest">
                         {language === 'en' ? 'Bank Transfer Reference / Transaction ID' : 'የባንክ መለያ ቁጥር (Transaction Ref)'}
                       </label>
                       <input
@@ -1075,7 +1075,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                         placeholder="e.g. FT2610294820 or CBE-984210"
                         value={bankReference}
                         onChange={(e) => setBankReference(e.target.value)}
-                        className="w-full border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 rounded-xl px-3 py-2 text-xs font-mono font-bold text-gray-900 dark:text-white focus:outline-none focus:border-[#0052FF]"
+                        className="w-full border border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#0B1222] rounded-xl px-3 py-2 text-xs font-mono font-bold text-gray-900 dark:text-white focus:outline-none focus:border-[#0052FF]"
                       />
                     </div>
                   </div>
@@ -1087,7 +1087,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setPaymentStep('FORM')}
-                  className="px-5 py-2.5 border border-gray-200 dark:border-zinc-700 rounded-full text-xs font-bold text-gray-500 hover:bg-gray-50 dark:hover:bg-zinc-800 cursor-pointer transition-all"
+                  className="px-5 py-2.5 border border-gray-200 dark:border-slate-700/80 rounded-full text-xs font-bold text-gray-500 hover:bg-gray-50 dark:hover:bg-[#16223A] cursor-pointer transition-all"
                 >
                   {language === 'en' ? 'Back to Address' : 'ወደ አድራሻ ተመለስ'}
                 </button>
@@ -1157,7 +1157,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                   placeholder="e.g. 840294"
                   value={telebirrOtp}
                   onChange={(e) => setTelebirrOtp(e.target.value.replace(/\D/g, ''))}
-                  className="w-full border border-slate-200 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-900 rounded-xl px-4 py-3 text-center text-lg font-mono font-bold tracking-widest focus:outline-none focus:border-[#0052FF] focus:bg-white dark:focus:bg-zinc-900 text-gray-900 dark:text-zinc-100"
+                  className="w-full border border-slate-200 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#10192D] rounded-xl px-4 py-3 text-center text-lg font-mono font-bold tracking-widest focus:outline-none focus:border-[#0052FF] focus:bg-white dark:focus:bg-zinc-900 text-gray-900 dark:text-slate-100"
                 />
               </div>
 
@@ -1267,7 +1267,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-1">
-                  <div className="p-2.5 rounded-xl bg-white/80 dark:bg-zinc-900/80 border border-emerald-200/60 dark:border-emerald-900/40 space-y-0.5">
+                  <div className="p-2.5 rounded-xl bg-white/80 dark:bg-[#10192D]/80 border border-emerald-200/60 dark:border-emerald-900/40 space-y-0.5">
                     <span className="text-[11px] text-gray-400 uppercase font-bold block">{language === 'en' ? 'Courier Mobile' : 'የመልዕክተኛ ስልክ'}</span>
                     {(lastPlacedOrder?.deliveryPersonnel?.phone || lastPlacedOrder?.courierPhone) ? (
                       <a href={`tel:${lastPlacedOrder?.deliveryPersonnel?.phone || lastPlacedOrder?.courierPhone}`} className="font-mono font-bold text-[#0052FF] hover:underline flex items-center gap-1">
@@ -1275,21 +1275,21 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                         <span>{lastPlacedOrder?.deliveryPersonnel?.phone || lastPlacedOrder?.courierPhone}</span>
                       </a>
                     ) : (
-                      <span className="font-semibold text-gray-500 dark:text-zinc-400">
+                      <span className="font-semibold text-gray-500 dark:text-slate-400">
                         {language === 'en' ? 'Assigned via Telegram Dispatch' : 'በቴሌግራም ይመደባል'}
                       </span>
                     )}
                   </div>
-                  <div className="p-2.5 rounded-xl bg-white/80 dark:bg-zinc-900/80 border border-emerald-200/60 dark:border-emerald-900/40 space-y-0.5">
+                  <div className="p-2.5 rounded-xl bg-white/80 dark:bg-[#10192D]/80 border border-emerald-200/60 dark:border-emerald-900/40 space-y-0.5">
                     <span className="text-[11px] text-gray-400 uppercase font-bold block">{language === 'en' ? 'Vehicle & Plate' : 'ተሽከርካሪ እና ታርጋ'}</span>
-                    <span className="font-semibold text-gray-800 dark:text-zinc-200 truncate block">
+                    <span className="font-semibold text-gray-800 dark:text-slate-200 truncate block">
                       {lastPlacedOrder?.deliveryPersonnel?.vehicle || 'TVS Apache Electric Scooter (AA-3-48192)'}
                     </span>
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between text-xs pt-1 border-t border-emerald-500/20">
-                  <span className="text-gray-600 dark:text-zinc-300 font-medium">
+                  <span className="text-gray-600 dark:text-slate-300 font-medium">
                     {language === 'en' ? 'Estimated Arrival in Addis Ababa:' : 'የሚደርስበት ግምት፡'}
                   </span>
                   <span className="font-mono font-black text-emerald-600 dark:text-emerald-400">
@@ -1299,30 +1299,30 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
               </div>
 
               {/* Purchased Item Details Summary */}
-              <div id="purchased-items-summary-card" className="text-left p-4 rounded-2xl bg-gray-50 dark:bg-zinc-950 border border-gray-200/80 dark:border-zinc-800 space-y-2.5">
+              <div id="purchased-items-summary-card" className="text-left p-4 rounded-2xl bg-gray-50 dark:bg-[#0B1222] border border-gray-200/80 dark:border-slate-800/90 space-y-2.5">
                 <div className="flex items-center justify-between text-xs font-black uppercase text-gray-400 tracking-wider">
                   <span>{language === 'en' ? 'Purchased Items Summary' : 'የተገዙ እቃዎች ዝርዝር'}</span>
                   <span className="font-mono text-gray-900 dark:text-white">{lastPlacedOrder ? lastPlacedOrder.total.toLocaleString() : cartTotal.toLocaleString()} ETB</span>
                 </div>
 
-                <div className="divide-y divide-slate-200 dark:divide-zinc-800/80 max-h-40 overflow-y-auto pr-1">
+                <div className="divide-y divide-slate-200 dark:divide-slate-800/90/80 max-h-40 overflow-y-auto pr-1">
                   {(lastPlacedOrder?.items || cart).map((item, idx) => (
                     <div key={idx} className="py-2 flex items-center justify-between text-xs gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <img src={item.product?.image} alt="" className="w-8 h-8 rounded-lg object-cover bg-white shrink-0 border border-gray-200 dark:border-zinc-800" />
+                        <img src={item.product?.image} alt="" className="w-8 h-8 rounded-lg object-cover bg-white shrink-0 border border-gray-200 dark:border-slate-800/90" />
                         <div className="min-w-0">
                           <p className="font-bold text-gray-900 dark:text-white truncate text-[11px]">{item.product?.nameEn}</p>
                           <p className="text-[10px] text-gray-400">Qty: {item.quantity} • {item.variantName}</p>
                         </div>
                       </div>
-                      <span className="font-mono font-bold text-gray-900 dark:text-zinc-200 text-xs shrink-0">
+                      <span className="font-mono font-bold text-gray-900 dark:text-slate-200 text-xs shrink-0">
                         {(item.price * item.quantity).toLocaleString()} ETB
                       </span>
                     </div>
                   ))}
                 </div>
 
-                <div className="pt-2 border-t border-gray-200 dark:border-zinc-800 flex justify-between items-center text-xs">
+                <div className="pt-2 border-t border-gray-200 dark:border-slate-800/90 flex justify-between items-center text-xs">
                   <span className="text-gray-500 font-medium">{language === 'en' ? 'Payment Method:' : 'የክፍያ መንገድ፡'}</span>
                   <span className="font-black text-gray-900 dark:text-white uppercase font-mono">{lastPlacedOrder?.paymentMethod || paymentMethod}</span>
                 </div>
@@ -1335,7 +1335,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                     <span>📧</span>
                     <span>{language === 'en' ? 'Email Dispatched' : 'ኢሜይል ተልኳል'}</span>
                   </div>
-                  <p className="text-[10px] text-gray-600 dark:text-zinc-400 truncate">
+                  <p className="text-[10px] text-gray-600 dark:text-slate-400 truncate">
                     {customerEmail || 'abebe@gmail.com'}
                   </p>
                 </div>
@@ -1345,7 +1345,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                     <span>📱</span>
                     <span>{language === 'en' ? 'SMS Dispatched' : 'ኤስኤምኤስ ተልኳል'}</span>
                   </div>
-                  <p className="text-[10px] text-gray-600 dark:text-zinc-400 truncate">
+                  <p className="text-[10px] text-gray-600 dark:text-slate-400 truncate">
                     {customerPhone || '+251 91 122 3344'}
                   </p>
                 </div>
@@ -1355,7 +1355,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                     <span>✈️</span>
                     <span>{language === 'en' ? 'Telegram / WhatsApp' : 'ቴሌግራም/ዋትስአፕ'}</span>
                   </div>
-                  <p className="text-[10px] text-gray-600 dark:text-zinc-400 truncate">
+                  <p className="text-[10px] text-gray-600 dark:text-slate-400 truncate">
                     @KasmaShopBot Alert
                   </p>
                 </div>
@@ -1391,7 +1391,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                   <span className="font-bold text-sky-800 dark:text-sky-300 block">
                     {language === 'en' ? '📲 Telegram Receipt & Live Tracking Dispatched!' : '📲 የቴሌግራም ደረሰኝ እና የትራንስፖርት መከታተያ ተልኳል!'}
                   </span>
-                  <p className="text-gray-600 dark:text-zinc-400 text-[11px] leading-tight">
+                  <p className="text-gray-600 dark:text-slate-400 text-[11px] leading-tight">
                     {language === 'en'
                       ? `Order #${lastPlacedOrderId || 'latest'} receipt & live dispatch link sent to your Telegram via @KasmaShopBot.`
                       : `የትዕዛዝ #${lastPlacedOrderId || 'እነሆ'} ማረጋገጫ በቴሌግራም ቦት @KasmaShopBot ተልኳል።`}

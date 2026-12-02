@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { ShieldAlert, ArrowLeft } from 'lucide-react';
 import { useShop } from '../../context/ShopContext';
@@ -58,21 +58,21 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   }
 
   return (
-    <div className="max-w-md mx-auto my-16 p-8 bg-white dark:bg-zinc-900 border border-red-200 dark:border-red-900/60 rounded-3xl shadow-xl text-center space-y-4">
+    <div className="max-w-md mx-auto my-16 p-8 bg-white dark:bg-[#10192D] border border-red-200 dark:border-red-900/60 rounded-3xl shadow-xl text-center space-y-4">
       <div className="w-12 h-12 bg-red-100 dark:bg-red-950/60 text-red-600 rounded-2xl flex items-center justify-center mx-auto">
         <ShieldAlert className="w-6 h-6" />
       </div>
-      <h2 className="text-lg font-black text-gray-900 dark:text-zinc-100">
+      <h2 className="text-lg font-black text-gray-900 dark:text-slate-100">
         {language === 'en' ? 'Access Restricted' : 'መዳረሻ ተከልክሏል'}
       </h2>
-      <p className="text-xs text-gray-500 dark:text-zinc-400">
+      <p className="text-xs text-gray-500 dark:text-slate-400">
         {language === 'en'
           ? `This area requires a verified ${requiredRole.toUpperCase()} account.`
           : `ይህ ክፍል የተረጋገጠ የ${requiredRole.toUpperCase()} መለያ ያስፈልገዋል።`}
       </p>
       <a
         href="/"
-        className="inline-flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-zinc-800 hover:bg-gray-200 dark:hover:bg-zinc-700 text-xs font-bold rounded-xl transition-colors text-gray-700 dark:text-zinc-300"
+        className="inline-flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-[#16223A] hover:bg-gray-200 dark:hover:bg-[#1E2D4A] text-xs font-bold rounded-xl transition-colors text-gray-700 dark:text-slate-300"
       >
         <ArrowLeft className="w-4 h-4" />
         {language === 'en' ? 'Return to Home' : 'ወደ መነሻ ተመለስ'}

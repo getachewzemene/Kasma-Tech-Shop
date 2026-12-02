@@ -1,4 +1,4 @@
-﻿import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MessageCircle, Send, Phone, X, Headphones, Sparkles, ChevronRight, CheckCircle2 } from 'lucide-react';
 import { useShop } from '../../context/ShopContext';
@@ -57,7 +57,7 @@ export const FloatingSupportHub: React.FC = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.85, y: 15 }}
             transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-            className="mb-3 w-[300px] sm:w-[340px] bg-white dark:bg-[#111726] rounded-3xl border border-gray-200/90 dark:border-zinc-800 shadow-2xl overflow-hidden backdrop-blur-xl"
+            className="mb-3 w-[300px] sm:w-[340px] bg-white dark:bg-[#111726] rounded-3xl border border-gray-200/90 dark:border-slate-800/90 shadow-2xl overflow-hidden backdrop-blur-xl"
           >
             {/* Header Bar */}
             <div className="bg-gradient-to-r from-[#0052FF] via-blue-600 to-indigo-700 p-4 text-white relative">
@@ -122,7 +122,7 @@ export const FloatingSupportHub: React.FC = () => {
                         Fastest
                       </span>
                     </div>
-                    <span className="text-[10px] text-gray-500 dark:text-zinc-400 block mt-0.5">
+                    <span className="text-[10px] text-gray-500 dark:text-slate-400 block mt-0.5">
                       {isEn ? 'Chat directly with support team' : 'ከድጋፍ ሰጪ ቡድኑ ጋር በቀጥታ ያውሩ'}
                     </span>
                   </div>
@@ -151,7 +151,7 @@ export const FloatingSupportHub: React.FC = () => {
                         Bot + Human
                       </span>
                     </div>
-                    <span className="text-[10px] text-gray-500 dark:text-zinc-400 block mt-0.5">
+                    <span className="text-[10px] text-gray-500 dark:text-slate-400 block mt-0.5">
                       @KasmaShopSupport
                     </span>
                   </div>
@@ -162,14 +162,14 @@ export const FloatingSupportHub: React.FC = () => {
               {/* Direct Phone Call */}
               <a
                 href="tel:+251911223344"
-                className="group p-2.5 rounded-xl bg-gray-50 dark:bg-zinc-800/80 hover:bg-gray-100 dark:hover:bg-zinc-800 border border-gray-200/80 dark:border-zinc-700/80 flex items-center justify-between transition-all cursor-pointer"
+                className="group p-2.5 rounded-xl bg-gray-50 dark:bg-[#16223A]/80 hover:bg-gray-100 dark:hover:bg-[#16223A] border border-gray-200/80 dark:border-slate-700/80/80 flex items-center justify-between transition-all cursor-pointer"
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="w-7 h-7 rounded-lg bg-gray-200 dark:bg-zinc-700 text-gray-700 dark:text-zinc-200 flex items-center justify-center shrink-0">
+                  <div className="w-7 h-7 rounded-lg bg-gray-200 dark:bg-[#1E2D4A] text-gray-700 dark:text-slate-200 flex items-center justify-center shrink-0">
                     <Phone className="w-3.5 h-3.5" />
                   </div>
                   <div>
-                    <span className="text-[11px] font-bold text-gray-800 dark:text-zinc-200 block">
+                    <span className="text-[11px] font-bold text-gray-800 dark:text-slate-200 block">
                       {isEn ? 'Call Dispatch Hotline' : 'የስልክ ጥሪ መስመር'}
                     </span>
                     <span className="text-[10px] text-gray-400 font-mono">
@@ -183,8 +183,8 @@ export const FloatingSupportHub: React.FC = () => {
               </a>
 
               {/* Suggested Questions */}
-              <div className="pt-1.5 border-t border-slate-200 dark:border-zinc-800">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-zinc-500 block mb-1.5">
+              <div className="pt-1.5 border-t border-slate-200 dark:border-slate-800/90">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-slate-500 block mb-1.5">
                   {isEn ? 'Common Inquiries' : 'ተደጋጋሚ ጥያቄዎች'}
                 </span>
                 <div className="space-y-1">
@@ -195,7 +195,7 @@ export const FloatingSupportHub: React.FC = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setIsOpen(false)}
-                      className="text-[10.5px] p-1.5 rounded-lg bg-gray-50 dark:bg-zinc-800/50 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-gray-700 dark:text-zinc-300 hover:text-[#0052FF] dark:hover:text-blue-400 block transition-colors truncate"
+                      className="text-[10.5px] p-1.5 rounded-lg bg-gray-50 dark:bg-[#16223A]/50 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-gray-700 dark:text-slate-300 hover:text-[#0052FF] dark:hover:text-blue-400 block transition-colors truncate"
                     >
                       {isEn ? topic.labelEn : topic.labelAm}
                     </a>
@@ -239,7 +239,7 @@ export const FloatingSupportHub: React.FC = () => {
 
         {/* Cart Item Badge */}
         {totalCartCount > 0 && (
-          <span className="absolute -top-1.5 -left-1.5 bg-amber-400 text-black text-[11px] font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-white dark:border-zinc-900 shadow-xs">
+          <span className="absolute -top-1.5 -left-1.5 bg-amber-400 text-black text-[11px] font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-white dark:border-[#10192D] shadow-xs">
             {totalCartCount}
           </span>
         )}

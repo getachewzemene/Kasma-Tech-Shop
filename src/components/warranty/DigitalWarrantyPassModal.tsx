@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { 
   ShieldCheck, 
@@ -70,21 +70,21 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm overflow-y-auto animate-fade-in">
       <div 
-        className="relative w-full max-w-xl bg-white dark:bg-zinc-900 rounded-3xl shadow-2xl border border-gray-200 dark:border-zinc-800 overflow-hidden my-auto"
+        className="relative w-full max-w-xl bg-white dark:bg-[#10192D] rounded-3xl shadow-2xl border border-gray-200 dark:border-slate-800/90 overflow-hidden my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Decorative Cryptographic Bar */}
         <div className="h-2.5 bg-gradient-to-r from-[#0052FF] via-indigo-500 to-emerald-400" />
 
         {/* Modal Header */}
-        <div className="p-4 sm:p-5 flex items-center justify-between border-b border-slate-200 dark:border-zinc-800 bg-gray-50/60 dark:bg-zinc-950/40">
+        <div className="p-4 sm:p-5 flex items-center justify-between border-b border-slate-200 dark:border-slate-800/90 bg-gray-50/60 dark:bg-[#0B1222]/40">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-[#0052FF]/10 text-[#0052FF] flex items-center justify-center font-black">
               <FileBadge className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-black text-sm text-gray-900 dark:text-zinc-100 tracking-tight">
+                <h3 className="font-black text-sm text-gray-900 dark:text-slate-100 tracking-tight">
                   KASMA CARE™ DIGITAL PASS
                 </h3>
                 <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950/80 text-[#0052FF] dark:text-blue-300">
@@ -100,7 +100,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl text-gray-400 hover:text-gray-700 dark:hover:text-zinc-200 hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+            className="p-2 rounded-xl text-gray-400 hover:text-gray-700 dark:hover:text-slate-200 hover:bg-gray-100 dark:hover:bg-[#16223A] transition-colors cursor-pointer"
             title="Close"
           >
             <X className="w-5 h-5" />
@@ -182,14 +182,14 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
 
           {/* Hardware Identifiers Box */}
           <div className="space-y-3">
-            <h4 className="text-xs font-black uppercase tracking-wider text-gray-500 dark:text-zinc-400 flex items-center gap-1.5">
+            <h4 className="text-xs font-black uppercase tracking-wider text-gray-500 dark:text-slate-400 flex items-center gap-1.5">
               <Cpu className="w-3.5 h-3.5 text-[#0052FF]" />
               <span>{language === 'en' ? 'Hardware Identifiers & Serial Registry' : 'የመሳሪያው መለያ እና የመመዝገቢያ ቁጥሮች'}</span>
             </h4>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {/* Serial Number */}
-              <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 space-y-1">
+              <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-[#0B1222] border border-gray-200 dark:border-slate-800/90 space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
                     {language === 'en' ? 'Serial Number (S/N)' : 'መለያ ቁጥር (S/N)'}
@@ -207,7 +207,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
                     )}
                   </button>
                 </div>
-                <p className="font-mono font-bold text-xs text-gray-900 dark:text-zinc-100 select-all truncate">
+                <p className="font-mono font-bold text-xs text-gray-900 dark:text-slate-100 select-all truncate">
                   {warranty.serialNumber}
                 </p>
                 <span className="text-[9.5px] text-emerald-600 font-semibold flex items-center gap-1">
@@ -218,7 +218,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
 
               {/* IMEI if available */}
               {warranty.imei ? (
-                <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 space-y-1">
+                <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-[#0B1222] border border-gray-200 dark:border-slate-800/90 space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
                       {language === 'en' ? 'Cellular IMEI 1' : 'ሴሉላር IMEI 1'}
@@ -236,7 +236,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
                       )}
                     </button>
                   </div>
-                  <p className="font-mono font-bold text-xs text-gray-900 dark:text-zinc-100 select-all truncate">
+                  <p className="font-mono font-bold text-xs text-gray-900 dark:text-slate-100 select-all truncate">
                     {warranty.imei}
                   </p>
                   <span className="text-[9.5px] text-blue-600 font-semibold flex items-center gap-1">
@@ -245,11 +245,11 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
                   </span>
                 </div>
               ) : (
-                <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 space-y-1">
+                <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-[#0B1222] border border-gray-200 dark:border-slate-800/90 space-y-1">
                   <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
                     {language === 'en' ? 'Merchant Source' : 'የነጋዴው ምንጭ'}
                   </span>
-                  <p className="font-bold text-xs text-gray-900 dark:text-zinc-100 truncate">
+                  <p className="font-bold text-xs text-gray-900 dark:text-slate-100 truncate">
                     {warranty.merchantName}
                   </p>
                   <span className="text-[9.5px] text-purple-600 font-semibold flex items-center gap-1">
@@ -268,7 +268,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
                   <p className="text-[10px] font-bold text-blue-900 dark:text-blue-300 uppercase tracking-wider">
                     {language === 'en' ? 'Cryptographic Tamper-Proof Seal' : 'የማይቀየር የደህንነት ማረጋገጫ ቁጥር'}
                   </p>
-                  <p className="text-[11px] font-mono font-bold text-gray-800 dark:text-zinc-200 truncate select-all">
+                  <p className="text-[11px] font-mono font-bold text-gray-800 dark:text-slate-200 truncate select-all">
                     {warranty.tamperProofHash}
                   </p>
                 </div>
@@ -285,13 +285,13 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
           </div>
 
           {/* Scope of Coverage & Ethiopia Service Protocol */}
-          <div className="p-4 rounded-2xl bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 space-y-2.5 text-xs">
-            <h5 className="font-bold text-gray-900 dark:text-zinc-100 flex items-center gap-2">
+          <div className="p-4 rounded-2xl bg-gray-50 dark:bg-[#0B1222] border border-gray-200 dark:border-slate-800/90 space-y-2.5 text-xs">
+            <h5 className="font-bold text-gray-900 dark:text-slate-100 flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-amber-500" />
               <span>{language === 'en' ? 'Ethiopian Warranty Service Protection' : 'በኢትዮጵያ ውስጥ የዋስትና አገልግሎት ጥበቃ'}</span>
             </h5>
             
-            <ul className="space-y-1.5 text-[11px] text-gray-600 dark:text-zinc-300">
+            <ul className="space-y-1.5 text-[11px] text-gray-600 dark:text-slate-300">
               <li className="flex items-start gap-2">
                 <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                 <span>
@@ -318,7 +318,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
               </li>
             </ul>
 
-            <div className="pt-2 border-t border-gray-200 dark:border-zinc-800 flex items-center justify-between text-[10px] text-gray-500">
+            <div className="pt-2 border-t border-gray-200 dark:border-slate-800/90 flex items-center justify-between text-[10px] text-gray-500">
               <span className="flex items-center gap-1">
                 <Phone className="w-3 h-3 text-[#0052FF]" />
                 <span>+251 91 123 4567</span>
@@ -336,7 +336,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
               type="button"
               onClick={handleDownloadPdf}
               disabled={isDownloading}
-              className="flex-1 py-3 px-4 rounded-xl border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-gray-50 dark:hover:bg-zinc-750 text-gray-900 dark:text-zinc-100 font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer disabled:opacity-50"
+              className="flex-1 py-3 px-4 rounded-xl border border-gray-200 dark:border-slate-700/80 bg-white dark:bg-[#16223A] hover:bg-gray-50 dark:hover:bg-zinc-750 text-gray-900 dark:text-slate-100 font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer disabled:opacity-50"
             >
               <Download className="w-4 h-4 text-[#0052FF]" />
               <span>

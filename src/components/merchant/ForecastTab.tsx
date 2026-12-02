@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Product, Variant, Order, StockMovementLog, Merchant } from '../../types';
 import { 
   TrendingUp, 
@@ -402,10 +402,10 @@ export default function ForecastTab({
       </AnimatePresence>
 
       {/* SECTION 1: URGENT RESTOCK LIST (Top 5 Products) */}
-      <div className="bg-white dark:bg-zinc-950 border border-red-150/60 dark:border-red-950/40 rounded-3xl p-6 shadow-xs relative overflow-hidden">
+      <div className="bg-white dark:bg-[#0B1222] border border-red-150/60 dark:border-red-950/40 rounded-3xl p-6 shadow-xs relative overflow-hidden">
         <div className="absolute top-0 left-0 w-1.5 h-full bg-red-500" />
         
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-gray-100 dark:border-zinc-900 pb-4 mb-5">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-gray-100 dark:border-[#10192D] pb-4 mb-5">
           <div className="flex items-center gap-2.5">
             <span className="p-2 bg-red-50 dark:bg-red-950/20 text-red-600 dark:text-red-400 rounded-xl">
               <AlertTriangle className="w-5 h-5 animate-bounce" />
@@ -414,7 +414,7 @@ export default function ForecastTab({
               <h3 className="font-extrabold text-sm text-zinc-900 dark:text-white uppercase tracking-wider">
                 {language === 'en' ? '⚠️ Urgent Restock (Next 14 Days Forecast)' : '⚠️ አስቸኳይ ክምችት መሙላት (ቀጣይ 14 ቀናት)'}
               </h3>
-              <p className="text-[11px] text-gray-400 dark:text-zinc-500 font-medium">
+              <p className="text-[11px] text-gray-400 dark:text-slate-500 font-medium">
                 {language === 'en' 
                   ? 'Linear trend projection shows these top 5 products will fully deplete in under 14 days based on current burn rate.' 
                   : 'የሽያጭ ሂደቱ ትንበያ እንደሚያሳየው እነዚህ 5 ምርቶች በአሁኑ የሽያጭ ፍጥነት ከ14 ቀናት ባነሰ ጊዜ ውስጥ ሙሉ በሙሉ ያልቃሉ።'}
@@ -423,13 +423,13 @@ export default function ForecastTab({
           </div>
           
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-bold text-gray-400 dark:text-zinc-500 uppercase tracking-wider">
+            <span className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-wider">
               {language === 'en' ? 'Forecast Window:' : 'የትንበያ ክልል:'}
             </span>
             <select
               value={windowDays}
               onChange={(e) => setWindowDays(Number(e.target.value))}
-              className="px-2.5 py-1 text-xs font-bold border border-slate-200 dark:border-zinc-700 dark:border-zinc-800 rounded-xl bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200"
+              className="px-2.5 py-1 text-xs font-bold border border-slate-200 dark:border-slate-700/80 dark:border-slate-800/90 rounded-xl bg-white dark:bg-[#10192D] text-zinc-800 dark:text-slate-200"
             >
               <option value={7}>{language === 'en' ? '7 Days History' : 'የ7 ቀን ታሪክ'}</option>
               <option value={14}>{language === 'en' ? '14 Days History' : 'የ14 ቀን ታሪክ'}</option>
@@ -446,7 +446,7 @@ export default function ForecastTab({
             <h4 className="font-bold text-xs text-zinc-900 dark:text-white">
               {language === 'en' ? 'All Inventory Runway Safe!' : 'ሁሉም የክምችት መጠን አስተማማኝ ነው!'}
             </h4>
-            <p className="text-[10px] text-gray-400 dark:text-zinc-500 max-w-md mx-auto leading-relaxed">
+            <p className="text-[10px] text-gray-400 dark:text-slate-500 max-w-md mx-auto leading-relaxed">
               {language === 'en'
                 ? 'No registered products are predicted to deplete within the next 14 days at the current checkout velocity. Keep up the good work!'
                 : 'ሁሉም ምርቶችዎ በቀጣዮቹ 14 ቀናት ውስጥ አያልቁም። ምንም አስቸኳይ ክምችት መሙላት አያስፈልግም።'}
@@ -456,7 +456,7 @@ export default function ForecastTab({
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-gray-100 dark:border-zinc-900 text-gray-400 dark:text-zinc-500 font-bold uppercase tracking-widest text-[11px]">
+                <tr className="border-b border-gray-100 dark:border-[#10192D] text-gray-400 dark:text-slate-500 font-bold uppercase tracking-widest text-[11px]">
                   <th className="py-3 px-2">{language === 'en' ? 'Product & SKU' : 'ምርት እና መለያ'}</th>
                   <th className="py-3 px-2">{language === 'en' ? 'Current Stock' : 'ያለው ክምችት'}</th>
                   <th className="py-3 px-2">{language === 'en' ? 'Burn Velocity' : 'የሽያጭ ፍጥነት (በቀን)'}</th>
@@ -484,7 +484,7 @@ export default function ForecastTab({
                   return (
                     <tr 
                       key={item.variant.sku}
-                      className={`hover:bg-gray-50/50 dark:hover:bg-zinc-900/30 transition-all ${
+                      className={`hover:bg-gray-50/50 dark:hover:bg-[#10192D]/30 transition-all ${
                         isSelected ? 'bg-indigo-600/5 dark:bg-indigo-500/5' : ''
                       }`}
                     >
@@ -494,14 +494,14 @@ export default function ForecastTab({
                           <img 
                             src={item.image} 
                             alt={item.productNameEn} 
-                            className="w-10 h-10 object-cover rounded-xl border border-slate-200 dark:border-zinc-800 shrink-0"
+                            className="w-10 h-10 object-cover rounded-xl border border-slate-200 dark:border-slate-800/90 shrink-0"
                             referrerPolicy="no-referrer"
                           />
                           <div className="truncate max-w-[200px]">
                             <span className="font-bold text-zinc-900 dark:text-white block hover:underline cursor-pointer" onClick={() => setSelectedSku(item.variant.sku)}>
                               {language === 'en' ? item.productNameEn : item.productNameAm}
                             </span>
-                            <span className="text-[10px] text-gray-400 dark:text-zinc-500 font-mono block">
+                            <span className="text-[10px] text-gray-400 dark:text-slate-500 font-mono block">
                               SKU: {item.variant.sku} • {item.variant.name}
                             </span>
                           </div>
@@ -527,14 +527,14 @@ export default function ForecastTab({
                           <span className="font-bold text-rose-600 dark:text-rose-400">
                             {Math.round(item.forecast.dailyBurnRate * 100) / 100}
                           </span>
-                          <span className="text-[11px] text-gray-400 dark:text-zinc-500">/day</span>
+                          <span className="text-[11px] text-gray-400 dark:text-slate-500">/day</span>
                         </div>
                       </td>
 
                       {/* R^2 Precision Coefficient */}
                       <td className="py-3.5 px-2 font-mono">
                         <div>
-                          <span className="font-semibold text-zinc-800 dark:text-zinc-300 block">
+                          <span className="font-semibold text-zinc-800 dark:text-slate-300 block">
                             {Math.round(item.forecast.rSquared * 100)}%
                           </span>
                           <span className="text-[11px] text-gray-400 dark:text-zinc-550 block">
@@ -560,7 +560,7 @@ export default function ForecastTab({
                         <div className="flex justify-end gap-1.5">
                           <button
                             onClick={() => setSelectedSku(item.variant.sku)}
-                            className="px-2.5 py-1.5 border border-slate-200 dark:border-zinc-700 dark:border-zinc-800 hover:border-black dark:hover:border-white text-zinc-900 dark:text-zinc-100 rounded-lg text-[10px] font-bold transition-all cursor-pointer"
+                            className="px-2.5 py-1.5 border border-slate-200 dark:border-slate-700/80 dark:border-slate-800/90 hover:border-black dark:hover:border-white text-zinc-900 dark:text-slate-100 rounded-lg text-[10px] font-bold transition-all cursor-pointer"
                           >
                             {language === 'en' ? 'Inspect Plot' : 'ፕሎት አሳይ'}
                           </button>
@@ -591,7 +591,7 @@ export default function ForecastTab({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           
           {/* Regression plot frame (Left 8 columns) */}
-          <div className="lg:col-span-8 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 dark:border-zinc-900 rounded-3xl p-6 shadow-xs flex flex-col justify-between">
+          <div className="lg:col-span-8 bg-white dark:bg-[#0B1222] border border-slate-200 dark:border-slate-800/90 dark:border-[#10192D] rounded-3xl p-6 shadow-xs flex flex-col justify-between">
             
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
               <div>
@@ -605,7 +605,7 @@ export default function ForecastTab({
               </div>
 
               <div className="text-right">
-                <span className="text-[9.5px] text-gray-400 dark:text-zinc-500 font-semibold block uppercase">
+                <span className="text-[9.5px] text-gray-400 dark:text-slate-500 font-semibold block uppercase">
                   {language === 'en' ? 'Predicted Depletion date' : 'ክምችቱ የሚያልቅበት ቀን'}
                 </span>
                 <span className="font-mono font-black text-sm text-rose-600 dark:text-rose-400">
@@ -684,17 +684,17 @@ export default function ForecastTab({
             </div>
 
             {/* Quick Chart Legend details */}
-            <div className="mt-4 flex flex-col sm:flex-row justify-between items-start sm:items-center bg-gray-50 dark:bg-zinc-900 rounded-2xl p-4 gap-4 border border-gray-100 dark:border-zinc-800">
+            <div className="mt-4 flex flex-col sm:flex-row justify-between items-start sm:items-center bg-gray-50 dark:bg-[#10192D] rounded-2xl p-4 gap-4 border border-gray-100 dark:border-slate-800/90">
               <div className="flex gap-4 text-xs">
                 <div>
-                  <span className="text-gray-400 dark:text-zinc-500 block text-[9.5px] uppercase font-bold">{language === 'en' ? 'Daily Sales Rate:' : 'የቀን ሽያጭ መጠን:'}</span>
+                  <span className="text-gray-400 dark:text-slate-500 block text-[9.5px] uppercase font-bold">{language === 'en' ? 'Daily Sales Rate:' : 'የቀን ሽያጭ መጠን:'}</span>
                   <span className="font-bold text-zinc-900 dark:text-white font-mono flex items-center gap-1">
                     <TrendingUp className="w-3.5 h-3.5 text-indigo-500" />
                     {Math.round(activeForecast.dailyBurnRate * 100) / 100} units/day
                   </span>
                 </div>
                 <div>
-                  <span className="text-gray-400 dark:text-zinc-500 block text-[9.5px] uppercase font-bold">{language === 'en' ? 'Weekly Volume:' : 'ሳምንታዊ ሽያጭ:'}</span>
+                  <span className="text-gray-400 dark:text-slate-500 block text-[9.5px] uppercase font-bold">{language === 'en' ? 'Weekly Volume:' : 'ሳምንታዊ ሽያጭ:'}</span>
                   <span className="font-bold text-zinc-900 dark:text-white font-mono">
                     {Math.round(activeForecast.dailyBurnRate * 7)} units
                   </span>
@@ -719,9 +719,9 @@ export default function ForecastTab({
           </div>
 
           {/* OLS Mathematical Equations and Details (Right 4 columns) */}
-          <div className="lg:col-span-4 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 dark:border-zinc-900 rounded-3xl p-6 shadow-xs flex flex-col justify-between">
+          <div className="lg:col-span-4 bg-white dark:bg-[#0B1222] border border-slate-200 dark:border-slate-800/90 dark:border-[#10192D] rounded-3xl p-6 shadow-xs flex flex-col justify-between">
             <div className="space-y-4">
-              <div className="flex items-center gap-2 border-b border-gray-100 dark:border-zinc-900 pb-3">
+              <div className="flex items-center gap-2 border-b border-gray-100 dark:border-[#10192D] pb-3">
                 <Brain className="w-5 h-5 text-indigo-600" />
                 <h4 className="font-extrabold text-sm text-zinc-900 dark:text-white uppercase tracking-wider">
                   {language === 'en' ? 'Statistical Ledger' : 'የስታቲስቲክስ ስሌት'}
@@ -734,11 +734,11 @@ export default function ForecastTab({
                   {language === 'en' ? 'Fitted Equation Model' : 'የሬግሬሽን እኩልታ'}
                 </p>
                 
-                <div className="font-mono text-center py-2.5 bg-white dark:bg-zinc-900 rounded-xl border border-indigo-100/60 dark:border-indigo-900/30 text-sm font-extrabold text-indigo-950 dark:text-indigo-300">
+                <div className="font-mono text-center py-2.5 bg-white dark:bg-[#10192D] rounded-xl border border-indigo-100/60 dark:border-indigo-900/30 text-sm font-extrabold text-indigo-950 dark:text-indigo-300">
                   y = {Math.round(activeForecast.slope * 100) / 100}x + {Math.round(activeForecast.intercept * 10) / 10}
                 </div>
 
-                <div className="mt-3 space-y-1.5 text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+                <div className="mt-3 space-y-1.5 text-[11px] leading-relaxed text-zinc-600 dark:text-slate-400">
                   <p>• <b className="font-bold">x</b> = {language === 'en' ? 'Timeline Day index (0 to 27)' : 'የቀን መለያ ቁጥር (ከ0 እስከ 27)'}</p>
                   <p>• <b className="font-bold">y</b> = {language === 'en' ? 'Predicted Stock Inventory level' : 'የሚገመተው የእቃ ክምችት መጠን'}</p>
                   <p>• <b className="font-bold">Slope (β₁)</b> = {Math.round(activeForecast.slope * 100) / 100} {language === 'en' ? '(Daily stock change rate)' : '(የቀን ክምችት ለውጥ መጠን)'}</p>
@@ -748,19 +748,19 @@ export default function ForecastTab({
 
               {/* Statistical Precision Metrics */}
               <div className="space-y-2 text-xs">
-                <span className="text-[9.5px] font-bold text-gray-400 dark:text-zinc-500 uppercase tracking-widest block">
+                <span className="text-[9.5px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest block">
                   {language === 'en' ? 'Model Accuracy Indices' : 'የሞዴል ትክክለኛነት መለኪያ'}
                 </span>
 
                 <div className="grid grid-cols-2 gap-3.5">
-                  <div className="p-3 border border-slate-200 dark:border-zinc-800 dark:border-zinc-900 rounded-xl bg-gray-50/50 dark:bg-zinc-900/30">
+                  <div className="p-3 border border-slate-200 dark:border-slate-800/90 dark:border-[#10192D] rounded-xl bg-gray-50/50 dark:bg-[#10192D]/30">
                     <span className="text-[11px] text-gray-450 block uppercase font-bold">{language === 'en' ? 'R² Coefficient:' : 'R² ተስማሚነት:'}</span>
                     <span className="text-sm font-extrabold text-zinc-900 dark:text-white font-mono block mt-1">
                       {Math.round(activeForecast.rSquared * 100)}%
                     </span>
                   </div>
 
-                  <div className="p-3 border border-slate-200 dark:border-zinc-800 dark:border-zinc-900 rounded-xl bg-gray-50/50 dark:bg-zinc-900/30">
+                  <div className="p-3 border border-slate-200 dark:border-slate-800/90 dark:border-[#10192D] rounded-xl bg-gray-50/50 dark:bg-[#10192D]/30">
                     <span className="text-[11px] text-gray-450 block uppercase font-bold">{language === 'en' ? 'Confidence:' : 'እርግጠኝነት:'}</span>
                     <span className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 font-mono block mt-1">
                       {activeForecast.rSquared > 0.8 ? 'High' : activeForecast.rSquared > 0.5 ? 'Medium' : 'Low'}
@@ -777,7 +777,7 @@ export default function ForecastTab({
                     <span className="font-bold text-amber-800 dark:text-amber-400 block uppercase text-[10px] tracking-wide">
                       {language === 'en' ? 'Restock Strategy Advice' : 'የክምችት መሙያ ስልት ምክር'}
                     </span>
-                    <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                    <p className="text-zinc-700 dark:text-slate-300 leading-relaxed">
                       {activeForecast.daysRemaining <= 3 ? (
                         language === 'en' 
                           ? 'Critical threat! Stockout predicted in under 72 hours. Ship replenishment products immediately to prevent order cancellations.'
@@ -798,7 +798,7 @@ export default function ForecastTab({
 
             </div>
 
-            <div className="pt-4 border-t border-gray-100 dark:border-zinc-900 mt-4 text-[10px] text-gray-400 dark:text-zinc-500 font-semibold text-center font-mono">
+            <div className="pt-4 border-t border-gray-100 dark:border-[#10192D] mt-4 text-[10px] text-gray-400 dark:text-slate-500 font-semibold text-center font-mono">
               {language === 'en' ? 'Calculated via least-squares solver' : 'በትንሹ ካሬዎች ዘዴ የተሰላ'}
             </div>
           </div>
@@ -807,7 +807,7 @@ export default function ForecastTab({
       )}
 
       {/* SECTION 3: ALL PRODUCTS FORECASTS DIRECTORY TABLE */}
-      <div className="bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 dark:border-zinc-900 rounded-3xl p-6 shadow-xs">
+      <div className="bg-white dark:bg-[#0B1222] border border-slate-200 dark:border-slate-800/90 dark:border-[#10192D] rounded-3xl p-6 shadow-xs">
         
         {/* Table Controls */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
@@ -815,7 +815,7 @@ export default function ForecastTab({
             <h4 className="font-extrabold text-sm text-zinc-900 dark:text-white uppercase tracking-wider">
               {language === 'en' ? 'All Products Runway Audit' : 'የሁሉ ምርቶች ክምችት ኦዲት መዝገብ'}
             </h4>
-            <p className="text-[11px] text-gray-400 dark:text-zinc-500 font-medium">
+            <p className="text-[11px] text-gray-400 dark:text-slate-500 font-medium">
               {language === 'en' ? 'Complete database directory of active product variant stock runways.' : 'ሁሉም ንቁ የምርት ዓይነቶችና የሚቀራቸው ቀናት ዝርዝር መዝገብ።'}
             </p>
           </div>
@@ -827,20 +827,20 @@ export default function ForecastTab({
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder={language === 'en' ? 'Filter by name or SKU...' : 'በስም ወይም መለያ ፈልግ...'}
-              className="w-full pl-9 pr-4 py-2 bg-gray-50/50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-xl text-xs font-bold focus:outline-none focus:border-indigo-500 text-zinc-800 dark:text-zinc-200"
+              className="w-full pl-9 pr-4 py-2 bg-gray-50/50 dark:bg-[#10192D] border border-gray-200 dark:border-slate-800/90 rounded-xl text-xs font-bold focus:outline-none focus:border-indigo-500 text-zinc-800 dark:text-slate-200"
             />
           </div>
         </div>
 
         {allForecastItems.length === 0 ? (
-          <div className="text-center py-10 text-gray-400 dark:text-zinc-500 text-xs">
+          <div className="text-center py-10 text-gray-400 dark:text-slate-500 text-xs">
             {language === 'en' ? 'No products matching criteria.' : 'ምንም የተገኘ ምርት የለም።'}
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-gray-100 dark:border-zinc-900 text-gray-400 dark:text-zinc-500 font-bold uppercase tracking-widest text-[11px] bg-slate-50 dark:bg-zinc-800/40 dark:bg-zinc-900/10">
+                <tr className="border-b border-gray-100 dark:border-[#10192D] text-gray-400 dark:text-slate-500 font-bold uppercase tracking-widest text-[11px] bg-slate-50 dark:bg-[#16223A]/40 dark:bg-[#10192D]/10">
                   <th className="py-2 px-2.5">{language === 'en' ? 'Product Detail' : 'የምርት ዝርዝር'}</th>
                   <th className="py-2 px-2.5">{language === 'en' ? 'Variant / SKU' : 'የእቃ ዓይነት / መለያ'}</th>
                   <th className="py-2 px-2.5">{language === 'en' ? 'Stock On Hand' : 'ያለው ክምችት'}</th>
@@ -867,7 +867,7 @@ export default function ForecastTab({
                   return (
                     <tr 
                       key={item.variant.sku}
-                      className={`hover:bg-gray-50/50 dark:hover:bg-zinc-900/30 transition-all ${
+                      className={`hover:bg-gray-50/50 dark:hover:bg-[#10192D]/30 transition-all ${
                         isSelected ? 'bg-indigo-600/5 dark:bg-indigo-500/5 font-semibold' : ''
                       }`}
                     >
@@ -875,14 +875,14 @@ export default function ForecastTab({
                         <span className="font-bold text-zinc-900 dark:text-white block hover:underline cursor-pointer" onClick={() => setSelectedSku(item.variant.sku)}>
                           {language === 'en' ? item.productNameEn : item.productNameAm}
                         </span>
-                        <span className="text-[10px] text-gray-400 dark:text-zinc-500 uppercase tracking-widest text-[11px] block mt-0.5 font-bold">
+                        <span className="text-[10px] text-gray-400 dark:text-slate-500 uppercase tracking-widest text-[11px] block mt-0.5 font-bold">
                           {item.category}
                         </span>
                       </td>
 
                       <td className="py-3 px-2.5 font-mono">
-                        <span className="text-zinc-800 dark:text-zinc-300 block font-bold">{item.variant.sku}</span>
-                        <span className="text-[10px] text-gray-400 dark:text-zinc-500">{item.variant.name}</span>
+                        <span className="text-zinc-800 dark:text-slate-300 block font-bold">{item.variant.sku}</span>
+                        <span className="text-[10px] text-gray-400 dark:text-slate-500">{item.variant.name}</span>
                       </td>
 
                       <td className="py-3 px-2.5 font-mono text-sm font-extrabold text-zinc-900 dark:text-white">
@@ -890,7 +890,7 @@ export default function ForecastTab({
                       </td>
 
                       <td className="py-3 px-2.5 font-mono">
-                        <span className="font-bold text-zinc-800 dark:text-zinc-300 block">
+                        <span className="font-bold text-zinc-800 dark:text-slate-300 block">
                           {Math.round(item.forecast.dailyBurnRate * 100) / 100} units
                         </span>
                         <span className="text-[11px] text-gray-450 dark:text-zinc-550 block">per day rate</span>
@@ -901,7 +901,7 @@ export default function ForecastTab({
                           <span className={`px-2 py-0.5 text-[11px] font-black border rounded-full font-mono ${runwayBadgeColor}`}>
                             {daysLeft === 999 ? '99+ DAYS' : `${daysLeft} DAYS`}
                           </span>
-                          <span className="text-[11px] text-gray-400 dark:text-zinc-500 mt-1 uppercase font-bold">
+                          <span className="text-[11px] text-gray-400 dark:text-slate-500 mt-1 uppercase font-bold">
                             {runwayText}
                           </span>
                         </div>
@@ -911,7 +911,7 @@ export default function ForecastTab({
                         <div className="flex justify-end gap-1.5">
                           <button
                             onClick={() => setSelectedSku(item.variant.sku)}
-                            className="px-2.5 py-1 border border-slate-200 dark:border-zinc-700 dark:border-zinc-800 hover:border-black dark:hover:border-white text-zinc-800 dark:text-zinc-200 rounded-lg text-[10px] font-bold cursor-pointer"
+                            className="px-2.5 py-1 border border-slate-200 dark:border-slate-700/80 dark:border-slate-800/90 hover:border-black dark:hover:border-white text-zinc-800 dark:text-slate-200 rounded-lg text-[10px] font-bold cursor-pointer"
                           >
                             {language === 'en' ? 'Inspect' : 'ምርምር'}
                           </button>
@@ -932,7 +932,7 @@ export default function ForecastTab({
           <motion.div
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4"
+            className="bg-white dark:bg-[#0B1222] border border-slate-200 dark:border-slate-800/90 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4"
           >
             <div className="flex justify-between items-start">
               <div className="flex items-center gap-2">
@@ -945,14 +945,14 @@ export default function ForecastTab({
               </div>
               <button 
                 onClick={() => setReplenishSku(null)}
-                className="p-1 hover:bg-gray-100 dark:hover:bg-zinc-900 rounded-lg text-gray-400 cursor-pointer"
+                className="p-1 hover:bg-gray-100 dark:hover:bg-[#10192D] rounded-lg text-gray-400 cursor-pointer"
               >
                 ✕
               </button>
             </div>
 
             <div className="space-y-3.5 text-xs">
-              <div className="bg-gray-50 dark:bg-zinc-900 p-3.5 rounded-2xl space-y-1">
+              <div className="bg-gray-50 dark:bg-[#10192D] p-3.5 rounded-2xl space-y-1">
                 <span className="text-[10px] text-gray-400 uppercase tracking-wider block font-bold">{language === 'en' ? 'Target Product SKU' : 'የምርት መለያ'}</span>
                 <p className="font-extrabold text-zinc-900 dark:text-white text-sm">{replenishSku.productName}</p>
                 <p className="font-mono text-zinc-500 font-bold">SKU: {replenishSku.sku} • On Hand: {replenishSku.currentStock} units</p>
@@ -960,24 +960,24 @@ export default function ForecastTab({
 
               <form onSubmit={handleReplenishSubmit} className="space-y-4">
                 <div className="space-y-1.5">
-                  <label className="font-bold text-zinc-700 dark:text-zinc-300 block">{language === 'en' ? 'Replenish Quantity (Units)' : 'የሚጨመረው መጠን'}</label>
+                  <label className="font-bold text-zinc-700 dark:text-slate-300 block">{language === 'en' ? 'Replenish Quantity (Units)' : 'የሚጨመረው መጠን'}</label>
                   <input
                     type="number"
                     value={replenishQty}
                     onChange={(e) => setReplenishQty(Math.max(1, Number(e.target.value)))}
-                    className="w-full p-2.5 border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 rounded-xl font-mono font-bold text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-600"
+                    className="w-full p-2.5 border border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D] rounded-xl font-mono font-bold text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-600"
                     required
                   />
                   <p className="text-[10px] text-gray-450">{language === 'en' ? 'Enter the exact quantity physical shipment arrived at Addis Ababa warehouse.' : 'የአዲስ አበባ መጋዘን የገባውን ትክክለኛ የእቃ ብዛት ያስገቡ።'}</p>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="font-bold text-zinc-700 dark:text-zinc-300 block">{language === 'en' ? 'Audit Logs Reason' : 'ለኦዲት መዝገብ ምክንያት'}</label>
+                  <label className="font-bold text-zinc-700 dark:text-slate-300 block">{language === 'en' ? 'Audit Logs Reason' : 'ለኦዲት መዝገብ ምክንያት'}</label>
                   <input
                     type="text"
                     value={replenishReason}
                     onChange={(e) => setReplenishReason(e.target.value)}
-                    className="w-full p-2.5 border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 rounded-xl font-semibold text-zinc-800 dark:text-zinc-200 focus:outline-none focus:border-indigo-600"
+                    className="w-full p-2.5 border border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D] rounded-xl font-semibold text-zinc-800 dark:text-slate-200 focus:outline-none focus:border-indigo-600"
                     required
                   />
                 </div>
@@ -986,7 +986,7 @@ export default function ForecastTab({
                   <button
                     type="button"
                     onClick={() => setReplenishSku(null)}
-                    className="flex-1 py-2.5 border border-slate-200 dark:border-zinc-700 dark:border-zinc-800 hover:border-black dark:hover:border-white font-bold rounded-xl text-zinc-700 dark:text-zinc-300 cursor-pointer transition-all"
+                    className="flex-1 py-2.5 border border-slate-200 dark:border-slate-700/80 dark:border-slate-800/90 hover:border-black dark:hover:border-white font-bold rounded-xl text-zinc-700 dark:text-slate-300 cursor-pointer transition-all"
                   >
                     {language === 'en' ? 'Cancel' : 'አቋርጥ'}
                   </button>

@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Link, useSearchParams } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
 import {
@@ -100,12 +100,12 @@ ${itemsList}
         <div className="w-16 h-16 rounded-3xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto shadow-md">
           <CheckCircle className="w-9 h-9" />
         </div>
-        <h1 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-zinc-100 tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-slate-100 tracking-tight">
           {order?.paymentMethod === 'COD'
             ? (language === 'en' ? 'Cash On Delivery Order Confirmed!' : 'የእጅ በእጅ ክፍያ ትዕዛዝ ተረጋግጧል!')
             : (language === 'en' ? 'Order Confirmed & Escrow Secured!' : 'ትዕዛዝዎ ተረጋግጧል!')}
         </h1>
-        <p className="text-xs text-gray-500 dark:text-zinc-400 max-w-md mx-auto leading-relaxed">
+        <p className="text-xs text-gray-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
           {language === 'en'
             ? 'Your purchase has been routed to the merchant. An Addis Ababa express courier has been assigned for fulfillment.'
             : 'ትዕዛዝዎ ወደ ነጋዴው ተልኳል። ፈጣን የማድረሻ መልዕክተኛ ተመድቦ ወደ እርስዎ ይላካል።'}
@@ -169,7 +169,7 @@ ${itemsList}
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
               <span>{language === 'en' ? 'Chapa Gateway Session Active' : 'የጫፓ ክፍያ ገጽ ዝግጁ ነው'}</span>
             </span>
-            <p className="text-[11px] text-gray-600 dark:text-zinc-400">
+            <p className="text-[11px] text-gray-600 dark:text-slate-400">
               {language === 'en'
                 ? 'Complete payment via Telebirr, CBE Birr, Awash, or Card on Chapa\'s secure hosted checkout.'
                 : 'በቴሌብር፣ በሲቢኢ ብር፣ በአዋሽ ወይም በባንክ ካርድ በጫፓ ደህንነቱ በተጠበቀ ገጽ ይክፈሉ።'}
@@ -188,12 +188,12 @@ ${itemsList}
       )}
 
       {/* Main Order Voucher Card */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-6 shadow-sm">
+      <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 space-y-6 shadow-sm">
         {/* Header row */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-200 dark:border-zinc-800 gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-200 dark:border-slate-800/90 gap-4">
           <div>
             <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400">Order Reference</span>
-            <p className="text-base font-black text-gray-900 dark:text-zinc-100 font-mono">
+            <p className="text-base font-black text-gray-900 dark:text-slate-100 font-mono">
               #{order ? order.id : id}
             </p>
           </div>
@@ -201,9 +201,9 @@ ${itemsList}
             {/* Courier Verification PIN */}
             <div className="p-2.5 px-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-center">
               <span className="text-[10px] font-black uppercase text-amber-600 dark:text-amber-400 tracking-wider block">Handover PIN</span>
-              <span className="text-sm font-black font-mono text-gray-900 dark:text-zinc-100">{handoverPin}</span>
+              <span className="text-sm font-black font-mono text-gray-900 dark:text-slate-100">{handoverPin}</span>
             </div>
-            <div className="p-2 rounded-xl bg-gray-100 dark:bg-zinc-800">
+            <div className="p-2 rounded-xl bg-gray-100 dark:bg-[#16223A]">
               <QRCodeSVG value={`https://kasma.et/tracking/${order ? order.id : id}`} size={44} />
             </div>
           </div>
@@ -211,12 +211,12 @@ ${itemsList}
 
         {/* Delivery Details */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 rounded-2xl bg-gray-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 space-y-1">
+          <div className="p-4 rounded-2xl bg-gray-50 dark:bg-[#0B1222] border border-slate-200 dark:border-slate-800/90 space-y-1">
             <span className="font-bold text-gray-500 uppercase text-[10px] flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-[#0052FF]" />
               <span>{language === 'en' ? 'Shipping Destination' : 'የማድረሻ አድራሻ'}</span>
             </span>
-            <p className="font-bold text-gray-900 dark:text-zinc-100 mt-1">
+            <p className="font-bold text-gray-900 dark:text-slate-100 mt-1">
               {order?.shippingAddress || 'Bole, Addis Ababa'}
             </p>
             {order?.coordinates && (
@@ -240,17 +240,17 @@ ${itemsList}
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-gray-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 space-y-1">
+          <div className="p-4 rounded-2xl bg-gray-50 dark:bg-[#0B1222] border border-slate-200 dark:border-slate-800/90 space-y-1">
             <span className="font-bold text-gray-500 uppercase text-[10px] flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-emerald-600" />
               <span>{language === 'en' ? 'Estimated Delivery' : 'የሚደርስበት ግምት'}</span>
             </span>
-            <p className="font-bold text-gray-900 dark:text-zinc-100 mt-1">
+            <p className="font-bold text-gray-900 dark:text-slate-100 mt-1">
               {order?.deliveryPersonnel?.eta || '35-45 Minutes (Express Courier)'}
             </p>
             <p className="text-[11px] text-gray-400">
               Payment Rail:{' '}
-              <span className="font-semibold text-gray-700 dark:text-zinc-300">
+              <span className="font-semibold text-gray-700 dark:text-slate-300">
                 {order?.paymentMethod === 'COD'
                   ? (language === 'en' ? 'Cash on Delivery (COD)' : 'በዕቃ ርክክብ ጊዜ (COD)')
                   : (language === 'en' ? `Bank Transfer ${order?.paymentReference ? `(Ref: ${order.paymentReference})` : ''}` : `የባንክ ዝውውር ${order?.paymentReference ? `(${order.paymentReference})` : ''}`)}
@@ -286,16 +286,16 @@ ${itemsList}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-            <div className="p-2.5 rounded-xl bg-white/80 dark:bg-zinc-900/80 border border-emerald-200/60 dark:border-emerald-900/40 space-y-0.5">
+            <div className="p-2.5 rounded-xl bg-white/80 dark:bg-[#10192D]/80 border border-emerald-200/60 dark:border-emerald-900/40 space-y-0.5">
               <span className="text-[11px] text-gray-400 uppercase font-bold block">{language === 'en' ? 'Courier Mobile' : 'የመልዕክተኛ ስልክ'}</span>
               <a href={`tel:${order?.deliveryPersonnel?.phone || '+251911998877'}`} className="font-mono font-bold text-[#0052FF] hover:underline flex items-center gap-1">
                 <Phone className="w-3 h-3" />
                 <span>{order?.deliveryPersonnel?.phone || '+251 91 199 8877'}</span>
               </a>
             </div>
-            <div className="p-2.5 rounded-xl bg-white/80 dark:bg-zinc-900/80 border border-emerald-200/60 dark:border-emerald-900/40 space-y-0.5">
+            <div className="p-2.5 rounded-xl bg-white/80 dark:bg-[#10192D]/80 border border-emerald-200/60 dark:border-emerald-900/40 space-y-0.5">
               <span className="text-[11px] text-gray-400 uppercase font-bold block">{language === 'en' ? 'Vehicle & Plate' : 'ተሽከርካሪ እና ታርጋ'}</span>
-              <span className="font-semibold text-gray-800 dark:text-zinc-200 truncate block">
+              <span className="font-semibold text-gray-800 dark:text-slate-200 truncate block">
                 {order?.deliveryPersonnel?.vehicle || 'TVS Apache Electric Scooter (AA-3-48192)'}
               </span>
             </div>
@@ -306,41 +306,41 @@ ${itemsList}
         <div id="dispatch-notifications-status-card" className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
           <div className="p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200/60 dark:border-blue-900/40 space-y-0.5">
             <span className="text-[10px] font-bold text-blue-700 dark:text-blue-300 uppercase block">📧 Email Dispatched</span>
-            <p className="text-[11px] text-gray-600 dark:text-zinc-400 truncate">{customerEmail || 'abebe@gmail.com'}</p>
+            <p className="text-[11px] text-gray-600 dark:text-slate-400 truncate">{customerEmail || 'abebe@gmail.com'}</p>
           </div>
           <div className="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-900/40 space-y-0.5">
             <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 uppercase block">📱 SMS Dispatched</span>
-            <p className="text-[11px] text-gray-600 dark:text-zinc-400 truncate">{order?.customerPhone || customerPhone || '+251 91 122 3344'}</p>
+            <p className="text-[11px] text-gray-600 dark:text-slate-400 truncate">{order?.customerPhone || customerPhone || '+251 91 122 3344'}</p>
           </div>
           <div className="p-3 rounded-xl bg-sky-50/70 dark:bg-sky-950/40 border border-sky-200/60 dark:border-sky-900/40 space-y-0.5">
             <span className="text-[10px] font-bold text-sky-700 dark:text-sky-300 uppercase block">✈️ Telegram Alert</span>
-            <p className="text-[11px] text-gray-600 dark:text-zinc-400 truncate">@KasmaShopBot Sent</p>
+            <p className="text-[11px] text-gray-600 dark:text-slate-400 truncate">@KasmaShopBot Sent</p>
           </div>
         </div>
 
         {/* Ordered Items */}
         <div className="space-y-3 pt-2">
-          <h3 className="text-xs font-black uppercase tracking-wider text-gray-900 dark:text-zinc-100">
+          <h3 className="text-xs font-black uppercase tracking-wider text-gray-900 dark:text-slate-100">
             {language === 'en' ? 'Items in this Shipment' : 'በትዕዛዙ ውስጥ ያሉ እቃዎች'}
           </h3>
-          <div className="divide-y divide-gray-100 dark:divide-zinc-800">
+          <div className="divide-y divide-gray-100 dark:divide-slate-800/90">
             {order?.items.map((item, idx) => (
               <div key={idx} className="py-3 flex items-center justify-between text-xs gap-3">
                 <div className="flex items-center gap-3">
                   <img src={item.product.image} alt="" className="w-10 h-10 rounded-xl object-cover bg-gray-100" />
                   <div>
-                    <p className="font-bold text-gray-900 dark:text-zinc-100">{item.product.nameEn}</p>
+                    <p className="font-bold text-gray-900 dark:text-slate-100">{item.product.nameEn}</p>
                     <p className="text-[10px] text-gray-400">Variant: {item.variantName} • Qty: {item.quantity}</p>
                   </div>
                 </div>
-                <span className="font-black text-gray-900 dark:text-zinc-100">
+                <span className="font-black text-gray-900 dark:text-slate-100">
                   {(item.price * item.quantity).toLocaleString()} ETB
                 </span>
               </div>
             ))}
           </div>
 
-          <div className="pt-3 border-t border-slate-200 dark:border-zinc-800 flex justify-between text-sm font-black text-gray-900 dark:text-zinc-100">
+          <div className="pt-3 border-t border-slate-200 dark:border-slate-800/90 flex justify-between text-sm font-black text-gray-900 dark:text-slate-100">
             <span>{language === 'en' ? 'Total Paid Amount' : 'የተከፈለው ጠቅላላ'}</span>
             <span className="text-[#0052FF]">{order?.total ? order.total.toLocaleString() : '0'} ETB</span>
           </div>
@@ -371,7 +371,7 @@ ${itemsList}
           <button
             type="button"
             onClick={() => order && generateCustomerReceiptPDF(order, { language })}
-            className="w-full py-3.5 px-4 rounded-xl border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-gray-50 dark:hover:bg-zinc-750 text-gray-900 dark:text-zinc-100 font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer group"
+            className="w-full py-3.5 px-4 rounded-xl border border-gray-200 dark:border-slate-700/80 bg-white dark:bg-[#16223A] hover:bg-gray-50 dark:hover:bg-zinc-750 text-gray-900 dark:text-slate-100 font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer group"
           >
             <Download className="w-4 h-4 text-[#0052FF] group-hover:-translate-y-0.5 transition-transform" />
             <span>{language === 'en' ? 'Download Official Tax Receipt & Warranty (PDF)' : 'ህጋዊ የሽያጭ ደረሰኝ እና የዋስትና ሰነድ አውርድ (PDF)'}</span>
@@ -397,7 +397,7 @@ ${itemsList}
             </Link>
             <Link
               to="/"
-              className="flex-1 py-3.5 px-4 rounded-xl bg-gray-100 dark:bg-zinc-800 hover:bg-gray-200 text-gray-900 dark:text-zinc-100 font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="flex-1 py-3.5 px-4 rounded-xl bg-gray-100 dark:bg-[#16223A] hover:bg-gray-200 text-gray-900 dark:text-slate-100 font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>{language === 'en' ? 'Continue Shopping' : 'ግዢ ቀጥል'}</span>
               <ArrowRight className="w-4 h-4" />

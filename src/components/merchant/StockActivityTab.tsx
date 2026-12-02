@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Product, Merchant, StockMovementLog, Order } from '../../types';
 import {
   History,
@@ -356,7 +356,7 @@ export default function StockActivityTab({
     <div className="space-y-6">
       
       {/* Top Banner Header */}
-      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 sm:p-7 shadow-xs">
+      <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl p-6 sm:p-7 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
@@ -373,7 +373,7 @@ export default function StockActivityTab({
               <History className="w-6 h-6 text-[#0052FF]" />
               {language === 'en' ? 'Stock Activity & Movement Log' : 'የክምችት እንቅስቃሴ እና የታሪክ ኦዲት'}
             </h2>
-            <p className="text-xs text-gray-500 dark:text-zinc-400 font-medium max-w-2xl">
+            <p className="text-xs text-gray-500 dark:text-slate-400 font-medium max-w-2xl">
               {language === 'en'
                 ? 'Comprehensive real-time ledger of all historical manual stock adjustments, automated order sales decrements, restocks, and cycle counts sorted chronologically.'
                 : 'በእጅ የተደረጉ የክምችት ማሻሻያዎች፣ የራስ-ሰር የትዕዛዝ ሽያጭ ቅናሾች እና የዕቃ ግዢዎች ሙሉ ታሪክ መዝገብ።'}
@@ -393,7 +393,7 @@ export default function StockActivityTab({
             {/* Action: Export CSV */}
             <button
               onClick={exportAuditCsv}
-              className="bg-gray-100 dark:bg-zinc-800 hover:bg-gray-200 dark:hover:bg-zinc-700 text-gray-900 dark:text-white font-extrabold text-xs px-3.5 py-2.5 rounded-2xl transition-all flex items-center gap-2 cursor-pointer"
+              className="bg-gray-100 dark:bg-[#16223A] hover:bg-gray-200 dark:hover:bg-[#1E2D4A] text-gray-900 dark:text-white font-extrabold text-xs px-3.5 py-2.5 rounded-2xl transition-all flex items-center gap-2 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5 text-gray-500" />
               <span>{language === 'en' ? 'Export CSV' : 'ኦዲት አውርድ'}</span>
@@ -406,9 +406,9 @@ export default function StockActivityTab({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         
         {/* KPI 1: Total Movements */}
-        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden">
+        <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-zinc-500">
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-slate-500">
               {language === 'en' ? 'Total Audit Records' : 'ጠቅላላ የኦዲት መዝገብ'}
             </span>
             <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-[#0052FF] flex items-center justify-center font-bold">
@@ -419,7 +419,7 @@ export default function StockActivityTab({
             <h3 className="text-2xl font-black text-gray-900 dark:text-white font-mono tracking-tight">
               {kpiStats.totalLogs} <span className="text-xs font-semibold text-gray-400">{language === 'en' ? 'events' : 'ክስተቶች'}</span>
             </h3>
-            <p className="text-[11px] text-gray-500 dark:text-zinc-400 font-semibold pt-1">
+            <p className="text-[11px] text-gray-500 dark:text-slate-400 font-semibold pt-1">
               {kpiStats.manualCount} {language === 'en' ? 'manual' : 'በእጅ'} • {kpiStats.automatedCount} {language === 'en' ? 'auto' : 'በሲስተም'}
             </p>
           </div>
@@ -427,9 +427,9 @@ export default function StockActivityTab({
         </div>
 
         {/* KPI 2: Total Restock Inbound */}
-        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden">
+        <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-zinc-500">
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-slate-500">
               {language === 'en' ? 'Total Restock Additions (+)' : 'አጠቃላይ የተጨመረ ክምችት (+)'}
             </span>
             <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 flex items-center justify-center font-bold">
@@ -448,9 +448,9 @@ export default function StockActivityTab({
         </div>
 
         {/* KPI 3: Total Outbound Sales / Decrements */}
-        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden">
+        <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-zinc-500">
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-slate-500">
               {language === 'en' ? 'Total Sales Outbound (-)' : 'አጠቃላይ የተሸጠ / የተቀነሰ (-)'}
             </span>
             <div className="w-8 h-8 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 flex items-center justify-center font-bold">
@@ -469,9 +469,9 @@ export default function StockActivityTab({
         </div>
 
         {/* KPI 4: Audit Integrity Status */}
-        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden">
+        <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-zinc-500">
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-slate-500">
               {language === 'en' ? 'Audit Ledger Health' : 'የኦዲት መዝገብ ሁኔታ'}
             </span>
             <div className="w-8 h-8 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600 flex items-center justify-center font-bold">
@@ -493,10 +493,10 @@ export default function StockActivityTab({
       </div>
 
       {/* Main Stock Activity Audit Table Container */}
-      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 space-y-5 shadow-xs">
+      <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl p-6 space-y-5 shadow-xs">
         
         {/* Table Filters & Toolbar */}
-        <div className="space-y-4 border-b border-gray-100 dark:border-zinc-800 pb-5">
+        <div className="space-y-4 border-b border-gray-100 dark:border-slate-800/90 pb-5">
           
           {/* Row 1: Primary Search, Reason Filter, SKU & Movement Type Pills */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -510,7 +510,7 @@ export default function StockActivityTab({
                   placeholder={language === 'en' ? 'Search reason, SKU, product, actor...' : 'ምክንያት፣ SKU፣ ምርት፣ ተዋናይ ፈልግ...'}
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-9 pr-8 py-2.5 rounded-2xl border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-950 text-xs font-semibold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+                  className="w-full pl-9 pr-8 py-2.5 rounded-2xl border border-gray-200 dark:border-slate-800/90 bg-gray-50 dark:bg-[#0B1222] text-xs font-semibold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
                 />
                 {searchTerm && (
                   <button 
@@ -527,7 +527,7 @@ export default function StockActivityTab({
                 <select
                   value={selectedReason}
                   onChange={(e) => setSelectedReason(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-2xl border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-950 text-xs font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+                  className="w-full px-3 py-2.5 rounded-2xl border border-gray-200 dark:border-slate-800/90 bg-gray-50 dark:bg-[#0B1222] text-xs font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
                 >
                   <option value="ALL">{language === 'en' ? 'Filter by Reason (All)' : 'በምክንያት አጣራ (ሁሉም)'}</option>
                   <option value="Manual Inventory Audit">{language === 'en' ? 'Audit Adjustment' : 'የክምችት ኦዲት ማስተካከያ'}</option>
@@ -542,12 +542,12 @@ export default function StockActivityTab({
               </div>
 
               {/* Category Filter Pills */}
-              <div className="bg-gray-100 dark:bg-zinc-800 p-1 rounded-2xl flex items-center text-[11px] font-bold">
+              <div className="bg-gray-100 dark:bg-[#16223A] p-1 rounded-2xl flex items-center text-[11px] font-bold">
                 <button
                   onClick={() => setSelectedCategory('ALL')}
                   className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
                     selectedCategory === 'ALL'
-                      ? 'bg-white dark:bg-zinc-950 text-gray-900 dark:text-white shadow-xs font-black'
+                      ? 'bg-white dark:bg-[#0B1222] text-gray-900 dark:text-white shadow-xs font-black'
                       : 'text-gray-500 hover:text-gray-900'
                   }`}
                 >
@@ -557,7 +557,7 @@ export default function StockActivityTab({
                   onClick={() => setSelectedCategory('RESTOCK')}
                   className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
                     selectedCategory === 'RESTOCK'
-                      ? 'bg-white dark:bg-zinc-950 text-emerald-600 shadow-xs font-black'
+                      ? 'bg-white dark:bg-[#0B1222] text-emerald-600 shadow-xs font-black'
                       : 'text-gray-500 hover:text-gray-900'
                   }`}
                 >
@@ -567,7 +567,7 @@ export default function StockActivityTab({
                   onClick={() => setSelectedCategory('DECREMENT')}
                   className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
                     selectedCategory === 'DECREMENT'
-                      ? 'bg-white dark:bg-zinc-950 text-red-600 shadow-xs font-black'
+                      ? 'bg-white dark:bg-[#0B1222] text-red-600 shadow-xs font-black'
                       : 'text-gray-500 hover:text-gray-900'
                   }`}
                 >
@@ -577,7 +577,7 @@ export default function StockActivityTab({
                   onClick={() => setSelectedCategory('MANUAL')}
                   className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
                     selectedCategory === 'MANUAL'
-                      ? 'bg-white dark:bg-zinc-950 text-purple-600 shadow-xs font-black'
+                      ? 'bg-white dark:bg-[#0B1222] text-purple-600 shadow-xs font-black'
                       : 'text-gray-500 hover:text-gray-900'
                   }`}
                 >
@@ -591,7 +591,7 @@ export default function StockActivityTab({
               <select
                 value={selectedSku}
                 onChange={(e) => setSelectedSku(e.target.value)}
-                className="px-3 py-2.5 rounded-2xl border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-950 text-xs font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+                className="px-3 py-2.5 rounded-2xl border border-gray-200 dark:border-slate-800/90 bg-gray-50 dark:bg-[#0B1222] text-xs font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
               >
                 <option value="ALL">{language === 'en' ? 'Filter by All SKUs' : 'ሁሉም SKU'}</option>
                 {allMerchantVariants.map(v => (
@@ -605,11 +605,11 @@ export default function StockActivityTab({
           </div>
 
           {/* Row 2: Date Range Controls & Presets */}
-          <div className="bg-gray-50/80 dark:bg-zinc-950/60 p-3.5 rounded-2xl border border-gray-200/80 dark:border-zinc-800/80 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="bg-gray-50/80 dark:bg-[#0B1222]/60 p-3.5 rounded-2xl border border-gray-200/80 dark:border-slate-800/90/80 flex flex-col md:flex-row md:items-center justify-between gap-3">
             
             {/* Start & End Date Pickers */}
-            <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-gray-700 dark:text-zinc-300">
-              <div className="flex items-center gap-1.5 text-gray-500 dark:text-zinc-400 font-extrabold uppercase text-[10px] tracking-wider pr-1">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-gray-700 dark:text-slate-300">
+              <div className="flex items-center gap-1.5 text-gray-500 dark:text-slate-400 font-extrabold uppercase text-[10px] tracking-wider pr-1">
                 <Calendar className="w-3.5 h-3.5 text-[#0052FF]" />
                 <span>{language === 'en' ? 'Date Range:' : 'የቀን ገደብ:'}</span>
               </div>
@@ -622,7 +622,7 @@ export default function StockActivityTab({
                     setStartDate(e.target.value);
                     setTimeframe('ALL');
                   }}
-                  className="px-3 py-1.5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs font-mono font-bold text-gray-900 dark:text-white focus:outline-none focus:border-[#0052FF]"
+                  className="px-3 py-1.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D] text-xs font-mono font-bold text-gray-900 dark:text-white focus:outline-none focus:border-[#0052FF]"
                 />
                 <span className="text-gray-400 font-bold">➔</span>
                 <input
@@ -632,7 +632,7 @@ export default function StockActivityTab({
                     setEndDate(e.target.value);
                     setTimeframe('ALL');
                   }}
-                  className="px-3 py-1.5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs font-mono font-bold text-gray-900 dark:text-white focus:outline-none focus:border-[#0052FF]"
+                  className="px-3 py-1.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D] text-xs font-mono font-bold text-gray-900 dark:text-white focus:outline-none focus:border-[#0052FF]"
                 />
               </div>
 
@@ -641,28 +641,28 @@ export default function StockActivityTab({
                 <button
                   type="button"
                   onClick={() => applyDatePreset('TODAY')}
-                  className="px-2 py-1 rounded-lg text-[10px] font-bold bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-700 dark:text-zinc-300 transition-all cursor-pointer"
+                  className="px-2 py-1 rounded-lg text-[10px] font-bold bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-800/90 hover:bg-gray-100 dark:hover:bg-[#16223A] text-gray-700 dark:text-slate-300 transition-all cursor-pointer"
                 >
                   {language === 'en' ? 'Today' : 'ዛሬ'}
                 </button>
                 <button
                   type="button"
                   onClick={() => applyDatePreset('7D')}
-                  className="px-2 py-1 rounded-lg text-[10px] font-bold bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-700 dark:text-zinc-300 transition-all cursor-pointer"
+                  className="px-2 py-1 rounded-lg text-[10px] font-bold bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-800/90 hover:bg-gray-100 dark:hover:bg-[#16223A] text-gray-700 dark:text-slate-300 transition-all cursor-pointer"
                 >
                   7D
                 </button>
                 <button
                   type="button"
                   onClick={() => applyDatePreset('30D')}
-                  className="px-2 py-1 rounded-lg text-[10px] font-bold bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-700 dark:text-zinc-300 transition-all cursor-pointer"
+                  className="px-2 py-1 rounded-lg text-[10px] font-bold bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-800/90 hover:bg-gray-100 dark:hover:bg-[#16223A] text-gray-700 dark:text-slate-300 transition-all cursor-pointer"
                 >
                   30D
                 </button>
                 <button
                   type="button"
                   onClick={() => applyDatePreset('THIS_MONTH')}
-                  className="px-2 py-1 rounded-lg text-[10px] font-bold bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-700 dark:text-zinc-300 transition-all cursor-pointer"
+                  className="px-2 py-1 rounded-lg text-[10px] font-bold bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-800/90 hover:bg-gray-100 dark:hover:bg-[#16223A] text-gray-700 dark:text-slate-300 transition-all cursor-pointer"
                 >
                   {language === 'en' ? 'This Month' : 'በዚህ ወር'}
                 </button>
@@ -690,7 +690,7 @@ export default function StockActivityTab({
                     setEndDate('');
                   }
                 }}
-                className="px-3 py-1.5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs font-bold text-gray-900 dark:text-white focus:outline-none focus:border-[#0052FF]"
+                className="px-3 py-1.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D] text-xs font-bold text-gray-900 dark:text-white focus:outline-none focus:border-[#0052FF]"
               >
                 <option value="ALL">{language === 'en' ? 'All Time Preset' : 'ሁሉንም ጊዜ'}</option>
                 <option value="TODAY">{language === 'en' ? 'Last 24 Hours' : 'የመጨረሻ 24 ሰዓታት'}</option>
@@ -701,7 +701,7 @@ export default function StockActivityTab({
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
-                className="px-3 py-1.5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs font-bold text-gray-900 dark:text-white focus:outline-none focus:border-[#0052FF]"
+                className="px-3 py-1.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D] text-xs font-bold text-gray-900 dark:text-white focus:outline-none focus:border-[#0052FF]"
               >
                 <option value="NEWEST">{language === 'en' ? 'Sort: Newest First' : 'ቀን፡ ከአዲሱ ጀምሮ'}</option>
                 <option value="OLDEST">{language === 'en' ? 'Sort: Oldest First' : 'ቀን፡ ከቀደመው ጀምሮ'}</option>
@@ -716,7 +716,7 @@ export default function StockActivityTab({
           {activeFiltersCount > 0 && (
             <div className="flex flex-wrap items-center justify-between gap-2 pt-1 px-1">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="text-[11px] font-black text-gray-500 dark:text-zinc-400 uppercase tracking-wider">
+                <span className="text-[11px] font-black text-gray-500 dark:text-slate-400 uppercase tracking-wider">
                   {language === 'en' ? 'Active Filters:' : 'ተግባራዊ የተደረጉ ማጣሪያዎች:'}
                 </span>
 
@@ -787,7 +787,7 @@ export default function StockActivityTab({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-zinc-800 text-[10px] font-black uppercase tracking-wider text-gray-400 dark:text-zinc-500">
+              <tr className="border-b border-slate-200 dark:border-slate-800/90 text-[10px] font-black uppercase tracking-wider text-gray-400 dark:text-slate-500">
                 <th className="py-3 px-3">{language === 'en' ? 'Timestamp & Date' : 'ቀን እና ሰዓት'}</th>
                 <th className="py-3 px-3">{language === 'en' ? 'Product & SKU' : 'ምርት እና SKU'}</th>
                 <th className="py-3 px-3">{language === 'en' ? 'Adjustment Type' : 'የማስተካከያ አይነት'}</th>
@@ -798,7 +798,7 @@ export default function StockActivityTab({
                 <th className="py-3 px-3 text-center">{language === 'en' ? 'Audit' : 'ዝርዝር'}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100 dark:divide-zinc-800/60 font-medium">
+            <tbody className="divide-y divide-gray-100 dark:divide-slate-800/90/60 font-medium">
               {processedLogs.map((log) => {
                 const isAuto = log.actor.toLowerCase().includes('system') || 
                                log.reason.toLowerCase().includes('auto') || 
@@ -809,7 +809,7 @@ export default function StockActivityTab({
                 const matchingVariant = allMerchantVariants.find(v => v.sku === log.sku);
 
                 return (
-                  <tr key={log.id} className="hover:bg-gray-50/80 dark:hover:bg-zinc-800/50 transition-colors">
+                  <tr key={log.id} className="hover:bg-gray-50/80 dark:hover:bg-[#16223A]/50 transition-colors">
                     
                     {/* Timestamp */}
                     <td className="py-3.5 px-3 whitespace-nowrap">
@@ -832,10 +832,10 @@ export default function StockActivityTab({
                           <img 
                             src={matchingVariant.image} 
                             alt={log.productName} 
-                            className="w-8 h-8 rounded-lg object-cover border border-gray-200 dark:border-zinc-800 shrink-0" 
+                            className="w-8 h-8 rounded-lg object-cover border border-gray-200 dark:border-slate-800/90 shrink-0" 
                           />
                         ) : (
-                          <div className="w-8 h-8 rounded-lg bg-gray-100 dark:bg-zinc-800 flex items-center justify-center shrink-0">
+                          <div className="w-8 h-8 rounded-lg bg-gray-100 dark:bg-[#16223A] flex items-center justify-center shrink-0">
                             <Package className="w-4 h-4 text-gray-400" />
                           </div>
                         )}
@@ -880,20 +880,20 @@ export default function StockActivityTab({
                     {/* Previous -> New */}
                     <td className="py-3.5 px-3 text-right whitespace-nowrap font-mono text-xs">
                       <span className="text-gray-400">{log.previousQty}</span>
-                      <span className="text-gray-300 dark:text-zinc-600 mx-1">➔</span>
+                      <span className="text-gray-300 dark:text-slate-500 mx-1">➔</span>
                       <span className="font-bold text-gray-900 dark:text-white">{log.newQty} pcs</span>
                     </td>
 
                     {/* Reason */}
                     <td className="py-3.5 px-3 max-w-[220px]">
-                      <p className="text-xs text-gray-800 dark:text-zinc-200 truncate font-medium" title={log.reason}>
+                      <p className="text-xs text-gray-800 dark:text-slate-200 truncate font-medium" title={log.reason}>
                         {log.reason}
                       </p>
                     </td>
 
                     {/* Actor */}
                     <td className="py-3.5 px-3 whitespace-nowrap">
-                      <div className="flex items-center gap-1.5 text-xs text-gray-600 dark:text-zinc-400 font-semibold">
+                      <div className="flex items-center gap-1.5 text-xs text-gray-600 dark:text-slate-400 font-semibold">
                         {isAuto ? (
                           <Cpu className="w-3.5 h-3.5 text-blue-500 shrink-0" />
                         ) : (
@@ -907,7 +907,7 @@ export default function StockActivityTab({
                     <td className="py-3.5 px-3 text-center whitespace-nowrap">
                       <button
                         onClick={() => setSelectedLog(log)}
-                        className="p-1.5 hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-400 hover:text-gray-900 dark:hover:text-white rounded-lg transition-colors cursor-pointer"
+                        className="p-1.5 hover:bg-gray-100 dark:hover:bg-[#16223A] text-gray-400 hover:text-gray-900 dark:hover:text-white rounded-lg transition-colors cursor-pointer"
                         title="View Detailed Log Card"
                       >
                         <Eye className="w-4 h-4" />
@@ -935,8 +935,8 @@ export default function StockActivityTab({
       {/* Audit Detail Modal */}
       {selectedLog && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 max-w-lg w-full space-y-5 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-gray-100 dark:border-zinc-800 pb-3">
+          <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl p-6 max-w-lg w-full space-y-5 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-gray-100 dark:border-slate-800/90 pb-3">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-[#0052FF]" />
                 <h3 className="font-extrabold text-base text-gray-900 dark:text-white">
@@ -945,14 +945,14 @@ export default function StockActivityTab({
               </div>
               <button 
                 onClick={() => setSelectedLog(null)}
-                className="p-1 hover:bg-gray-100 dark:hover:bg-zinc-800 rounded-xl text-gray-400 hover:text-gray-900 dark:hover:text-white"
+                className="p-1 hover:bg-gray-100 dark:hover:bg-[#16223A] rounded-xl text-gray-400 hover:text-gray-900 dark:hover:text-white"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="space-y-4 text-xs">
-              <div className="bg-gray-50 dark:bg-zinc-950 p-4 rounded-2xl border border-gray-200/50 dark:border-zinc-800 space-y-2">
+              <div className="bg-gray-50 dark:bg-[#0B1222] p-4 rounded-2xl border border-gray-200/50 dark:border-slate-800/90 space-y-2">
                 <div className="flex justify-between items-center text-[10px] font-mono text-gray-400 uppercase tracking-widest">
                   <span>Log Reference ID: {selectedLog.id}</span>
                   <span>{new Date(selectedLog.timestamp).toLocaleString()}</span>
@@ -966,17 +966,17 @@ export default function StockActivityTab({
               </div>
 
               <div className="grid grid-cols-3 gap-3 text-center">
-                <div className="bg-gray-50 dark:bg-zinc-950 p-3 rounded-2xl border border-gray-200/50 dark:border-zinc-800">
+                <div className="bg-gray-50 dark:bg-[#0B1222] p-3 rounded-2xl border border-gray-200/50 dark:border-slate-800/90">
                   <span className="text-[11px] font-extrabold uppercase text-gray-400 block">Previous Stock</span>
                   <span className="font-mono font-bold text-sm text-gray-900 dark:text-white">{selectedLog.previousQty} pcs</span>
                 </div>
-                <div className="bg-gray-50 dark:bg-zinc-950 p-3 rounded-2xl border border-gray-200/50 dark:border-zinc-800">
+                <div className="bg-gray-50 dark:bg-[#0B1222] p-3 rounded-2xl border border-gray-200/50 dark:border-slate-800/90">
                   <span className="text-[11px] font-extrabold uppercase text-gray-400 block">Quantity Delta</span>
                   <span className={`font-mono font-black text-sm ${selectedLog.difference > 0 ? 'text-emerald-600' : 'text-red-600'}`}>
                     {selectedLog.difference > 0 ? `+${selectedLog.difference}` : selectedLog.difference} pcs
                   </span>
                 </div>
-                <div className="bg-gray-50 dark:bg-zinc-950 p-3 rounded-2xl border border-gray-200/50 dark:border-zinc-800">
+                <div className="bg-gray-50 dark:bg-[#0B1222] p-3 rounded-2xl border border-gray-200/50 dark:border-slate-800/90">
                   <span className="text-[11px] font-extrabold uppercase text-gray-400 block">New Ledger Stock</span>
                   <span className="font-mono font-bold text-sm text-gray-900 dark:text-white">{selectedLog.newQty} pcs</span>
                 </div>
@@ -985,13 +985,13 @@ export default function StockActivityTab({
               <div className="space-y-2 pt-1">
                 <div>
                   <span className="text-[10px] font-extrabold uppercase text-gray-400 block">Reason Description</span>
-                  <p className="font-bold text-gray-900 dark:text-white bg-gray-50 dark:bg-zinc-950 p-3 rounded-xl border border-gray-200/50 dark:border-zinc-800">
+                  <p className="font-bold text-gray-900 dark:text-white bg-gray-50 dark:bg-[#0B1222] p-3 rounded-xl border border-gray-200/50 dark:border-slate-800/90">
                     {selectedLog.reason}
                   </p>
                 </div>
                 <div>
                   <span className="text-[10px] font-extrabold uppercase text-gray-400 block">Executing Actor / Source</span>
-                  <p className="font-semibold text-gray-700 dark:text-zinc-300">
+                  <p className="font-semibold text-gray-700 dark:text-slate-300">
                     {selectedLog.actor}
                   </p>
                 </div>
@@ -1013,8 +1013,8 @@ export default function StockActivityTab({
       {/* Manual Stock Adjustment Trigger Modal */}
       {isAdjustModalOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 max-w-lg w-full space-y-5 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-gray-100 dark:border-zinc-800 pb-3">
+          <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl p-6 max-w-lg w-full space-y-5 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-gray-100 dark:border-slate-800/90 pb-3">
               <div className="flex items-center gap-2">
                 <PlusCircle className="w-5 h-5 text-[#0052FF]" />
                 <h3 className="font-extrabold text-base text-gray-900 dark:text-white">
@@ -1023,7 +1023,7 @@ export default function StockActivityTab({
               </div>
               <button 
                 onClick={() => setIsAdjustModalOpen(false)}
-                className="p-1 hover:bg-gray-100 dark:hover:bg-zinc-800 rounded-xl text-gray-400 hover:text-gray-900 dark:hover:text-white"
+                className="p-1 hover:bg-gray-100 dark:hover:bg-[#16223A] rounded-xl text-gray-400 hover:text-gray-900 dark:hover:text-white"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1049,7 +1049,7 @@ export default function StockActivityTab({
                     }
                   }}
                   required
-                  className="w-full px-3 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-950 font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+                  className="w-full px-3 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-gray-50 dark:bg-[#0B1222] font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
                 >
                   <option value="">{language === 'en' ? '-- Select Product --' : '-- ምርት ይምረጡ --'}</option>
                   {merchantProducts.map(p => (
@@ -1068,7 +1068,7 @@ export default function StockActivityTab({
                     value={adjSku}
                     onChange={(e) => setAdjSku(e.target.value)}
                     required
-                    className="w-full px-3 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-950 font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+                    className="w-full px-3 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-gray-50 dark:bg-[#0B1222] font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
                   >
                     {merchantProducts.find(p => p.id === adjProductId)?.variants.map(v => (
                       <option key={v.sku} value={v.sku}>
@@ -1091,7 +1091,7 @@ export default function StockActivityTab({
                     onChange={(e) => setAdjQty(Number(e.target.value))}
                     required
                     placeholder="+10 or -2"
-                    className="w-full px-3 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-950 font-mono font-bold text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+                    className="w-full px-3 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-gray-50 dark:bg-[#0B1222] font-mono font-bold text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
                   />
                   <div className="flex gap-1 shrink-0">
                     <button
@@ -1123,7 +1123,7 @@ export default function StockActivityTab({
                   onChange={(e) => setAdjReason(e.target.value)}
                   required
                   placeholder="e.g. Supplier Air Freight Restock Batch #2"
-                  className="w-full px-3 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-950 font-medium text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+                  className="w-full px-3 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-gray-50 dark:bg-[#0B1222] font-medium text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
                 />
               </div>
 
@@ -1131,7 +1131,7 @@ export default function StockActivityTab({
                 <button
                   type="button"
                   onClick={() => setIsAdjustModalOpen(false)}
-                  className="px-4 py-2.5 rounded-xl text-gray-500 font-extrabold hover:bg-gray-100 dark:hover:bg-zinc-800 cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl text-gray-500 font-extrabold hover:bg-gray-100 dark:hover:bg-[#16223A] cursor-pointer"
                 >
                   {language === 'en' ? 'Cancel' : 'ሰርዝ'}
                 </button>

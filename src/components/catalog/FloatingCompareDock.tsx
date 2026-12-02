@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { useShop } from '../../context/ShopContext';
 import { Scale, ArrowRight, X, Trash2 } from 'lucide-react';
 
@@ -22,7 +22,7 @@ export const FloatingCompareDock: React.FC = () => {
 
   return (
     <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-xl animate-fade-in-up">
-      <div className="bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl border border-gray-200/90 dark:border-zinc-750/90 rounded-2xl shadow-2xl p-3 sm:p-4 flex items-center justify-between gap-3 text-xs">
+      <div className="bg-white/95 dark:bg-[#10192D]/95 backdrop-blur-xl border border-gray-200/90 dark:border-zinc-750/90 rounded-2xl shadow-2xl p-3 sm:p-4 flex items-center justify-between gap-3 text-xs">
         {/* Device Badges Left */}
         <div className="flex items-center gap-3 min-w-0">
           <div className="w-10 h-10 rounded-xl bg-[#0052FF] text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-500/20">
@@ -43,7 +43,7 @@ export const FloatingCompareDock: React.FC = () => {
               </span>
             </div>
 
-            <p className="text-[10px] text-gray-500 dark:text-zinc-400 truncate">
+            <p className="text-[10px] text-gray-500 dark:text-slate-400 truncate">
               {isFull 
                 ? (language === 'en' ? '2 devices ready to compare side-by-side' : '2 እቃዎች ተመርጠዋል')
                 : (language === 'en' ? 'Pick 1 more laptop or smartphone' : '1 ተጨማሪ እቃ ይምረጡ')}
@@ -56,7 +56,7 @@ export const FloatingCompareDock: React.FC = () => {
           {comparedProducts.map((p) => (
             <div 
               key={p!.id} 
-              className="relative group w-9 h-9 rounded-full border-2 border-white dark:border-zinc-800 bg-white dark:bg-zinc-800 overflow-hidden shadow-xs shrink-0"
+              className="relative group w-9 h-9 rounded-full border-2 border-white dark:border-slate-800/90 bg-white dark:bg-[#16223A] overflow-hidden shadow-xs shrink-0"
               title={language === 'en' ? p!.nameEn : p!.nameAm}
             >
               <img 

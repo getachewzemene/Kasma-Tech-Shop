@@ -158,7 +158,7 @@ export const SocialFooterSection: React.FC<SocialFooterSectionProps> = ({ langua
                   <span className="font-extrabold text-gray-900 dark:text-white text-xs sm:text-sm lg:text-[14px] leading-tight block group-hover:text-[#0052FF] dark:group-hover:text-blue-400 transition-colors whitespace-nowrap">
                     {platform.name}
                   </span>
-                  <span className="hidden sm:block text-xs text-gray-400 dark:text-zinc-500 font-mono font-medium whitespace-nowrap leading-tight mt-0.5">
+                  <span className="hidden sm:block text-xs text-gray-400 dark:text-slate-500 font-mono font-medium whitespace-nowrap leading-tight mt-0.5">
                     {platform.handle}
                   </span>
                 </div>
@@ -173,7 +173,7 @@ export const SocialFooterSection: React.FC<SocialFooterSectionProps> = ({ langua
                 <button
                   type="button"
                   onClick={(e) => handleCopyHandle(e, platform)}
-                  className="hidden sm:inline-flex p-1 text-gray-400 dark:text-zinc-500 hover:text-gray-700 dark:hover:text-zinc-200 transition-colors rounded cursor-pointer"
+                  className="hidden sm:inline-flex p-1 text-gray-400 dark:text-slate-500 hover:text-gray-700 dark:hover:text-slate-200 transition-colors rounded cursor-pointer"
                   title={`Copy ${platform.handle}`}
                 >
                   <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

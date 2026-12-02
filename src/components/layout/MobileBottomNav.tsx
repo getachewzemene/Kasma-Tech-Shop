@@ -228,7 +228,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           className={`flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl transition-all cursor-pointer min-h-[48px] h-12 flex-1 relative active:scale-95 ${
             isHomeActive
               ? 'text-[#0052FF] dark:text-blue-400 font-black bg-blue-50/80 dark:bg-blue-950/60 before:absolute before:-top-1 before:w-6 before:h-1 before:bg-[#0052FF] before:rounded-full'
-              : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-zinc-200 font-medium'
+              : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-200 font-medium'
           }`}
           aria-label={language === 'en' ? 'Home' : 'ዋና ገጽ'}
         >
@@ -243,7 +243,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           className={`flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl transition-all cursor-pointer min-h-[48px] h-12 flex-1 relative active:scale-95 ${
             isCategoriesActive
               ? 'text-[#0052FF] dark:text-blue-400 font-black bg-blue-50/80 dark:bg-blue-950/60 before:absolute before:-top-1 before:w-6 before:h-1 before:bg-[#0052FF] before:rounded-full'
-              : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-zinc-200 font-medium'
+              : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-200 font-medium'
           }`}
           aria-label={language === 'en' ? 'Categories' : 'ምድቦች'}
         >
@@ -255,7 +255,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
         <button
           type="button"
           onClick={handleSearchClick}
-          className="flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl transition-all cursor-pointer min-h-[48px] h-12 flex-1 text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-zinc-200 font-medium active:scale-95"
+          className="flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl transition-all cursor-pointer min-h-[48px] h-12 flex-1 text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-200 font-medium active:scale-95"
           aria-label={language === 'en' ? 'Search' : 'ፈልግ'}
         >
           <Search className="w-5 h-5 mb-0.5 stroke-[2.2px]" />
@@ -269,7 +269,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           className={`flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl transition-all cursor-pointer min-h-[48px] h-12 flex-1 relative active:scale-95 ${
             isCartActive
               ? 'text-[#0052FF] dark:text-blue-400 font-black bg-blue-50/80 dark:bg-blue-950/60 before:absolute before:-top-1 before:w-6 before:h-1 before:bg-[#0052FF] before:rounded-full'
-              : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-zinc-200 font-medium'
+              : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-200 font-medium'
           }`}
           aria-label={language === 'en' ? 'Cart' : 'ጋሪ'}
         >
@@ -291,7 +291,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           className={`flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl transition-all cursor-pointer min-h-[48px] h-12 flex-1 relative active:scale-95 ${
             isProfileOpen
               ? 'text-[#0052FF] dark:text-blue-400 font-black bg-blue-50/80 dark:bg-blue-950/60 before:absolute before:-top-1 before:w-6 before:h-1 before:bg-[#0052FF] before:rounded-full'
-              : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-zinc-200 font-medium'
+              : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-200 font-medium'
           }`}
           aria-label={language === 'en' ? 'Account' : 'መለያ'}
         >

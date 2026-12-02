@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
 import { Order } from '../../types';
@@ -216,10 +216,10 @@ export const OrderTrackingPage: React.FC = () => {
           <Truck className="w-3.5 h-3.5" />
           <span>{language === 'en' ? 'Addis Ababa Express Logistics' : 'አዲስ አበባ ፈጣን ማድረስ'}</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-zinc-100 tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-slate-100 tracking-tight">
           {language === 'en' ? 'Public Order & Courier Tracking' : 'የህዝብ ትዕዛዝ እና መልዕክተኛ መከታተያ'}
         </h1>
-        <p className="text-xs text-gray-500 dark:text-zinc-400 max-w-lg mx-auto">
+        <p className="text-xs text-gray-500 dark:text-slate-400 max-w-lg mx-auto">
           {language === 'en'
             ? 'Track real-time delivery status using your Ethiopian phone number and Order ID.'
             : 'የትዕዛዝዎን ሁኔታ በስልክ ቁጥርዎ እና በትዕዛዝ መለያ ቁጥርዎ በቀጥታ ይከታተሉ።'}
@@ -227,7 +227,7 @@ export const OrderTrackingPage: React.FC = () => {
       </div>
 
       {/* Dual Search Input Bar: Order ID + Phone */}
-      <form onSubmit={handleSearchSubmit} className="max-w-2xl mx-auto bg-white dark:bg-zinc-900 p-3 sm:p-4 rounded-3xl border border-gray-200 dark:border-zinc-800 shadow-sm space-y-3">
+      <form onSubmit={handleSearchSubmit} className="max-w-2xl mx-auto bg-white dark:bg-[#10192D] p-3 sm:p-4 rounded-3xl border border-gray-200 dark:border-slate-800/90 shadow-sm space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           {/* Order ID Input */}
           <div className="relative">
@@ -237,7 +237,7 @@ export const OrderTrackingPage: React.FC = () => {
               placeholder={language === 'en' ? 'Order ID (e.g. ord-1718...)' : 'የትዕዛዝ መለያ (ለምሳሌ ord-...)'}
               value={orderIdInput}
               onChange={(e) => setOrderIdInput(e.target.value)}
-              className="w-full pl-10 pr-3 py-2.5 rounded-2xl bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 text-xs font-semibold text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+              className="w-full pl-10 pr-3 py-2.5 rounded-2xl bg-gray-50 dark:bg-[#0B1222] border border-gray-200 dark:border-slate-800/90 text-xs font-semibold text-gray-900 dark:text-slate-100 outline-none focus:border-[#0052FF]"
             />
           </div>
 
@@ -249,7 +249,7 @@ export const OrderTrackingPage: React.FC = () => {
               placeholder={language === 'en' ? 'Phone (e.g. 0911223344)' : 'ስልክ ቁጥር (ለምሳሌ 0911...)'}
               value={phoneInput}
               onChange={(e) => setPhoneInput(e.target.value)}
-              className="w-full pl-10 pr-3 py-2.5 rounded-2xl bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 text-xs font-semibold text-gray-900 dark:text-zinc-100 outline-none focus:border-[#0052FF]"
+              className="w-full pl-10 pr-3 py-2.5 rounded-2xl bg-gray-50 dark:bg-[#0B1222] border border-gray-200 dark:border-slate-800/90 text-xs font-semibold text-gray-900 dark:text-slate-100 outline-none focus:border-[#0052FF]"
             />
           </div>
         </div>
@@ -281,18 +281,18 @@ export const OrderTrackingPage: React.FC = () => {
 
       {/* Tracking Card Display */}
       {activeOrder && (
-        <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-8 shadow-sm">
+        <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 space-y-8 shadow-sm">
           {/* Header Summary */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-200 dark:border-zinc-800 gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-200 dark:border-slate-800/90 gap-4">
             <div>
               <div className="flex items-center gap-2.5 flex-wrap">
-                <span className="text-base font-black text-gray-900 dark:text-zinc-100 font-mono">
+                <span className="text-base font-black text-gray-900 dark:text-slate-100 font-mono">
                   #{activeOrder.id}
                 </span>
                 <button
                   type="button"
                   onClick={copyOrderId}
-                  className="p-1 rounded-md text-gray-400 hover:text-gray-700 dark:hover:text-zinc-200 text-[10px] flex items-center gap-1 cursor-pointer"
+                  className="p-1 rounded-md text-gray-400 hover:text-gray-700 dark:hover:text-slate-200 text-[10px] flex items-center gap-1 cursor-pointer"
                   title="Copy Order ID"
                 >
                   <Copy className="w-3 h-3" />
@@ -324,7 +324,7 @@ export const OrderTrackingPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => generateCustomerReceiptPDF(activeOrder, { language })}
-                  className="px-3 py-1.5 rounded-xl border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-gray-50 dark:hover:bg-zinc-750 text-gray-800 dark:text-zinc-200 font-bold text-[11px] flex items-center gap-1.5 transition-all shadow-xs cursor-pointer group"
+                  className="px-3 py-1.5 rounded-xl border border-gray-200 dark:border-slate-700/80 bg-white dark:bg-[#16223A] hover:bg-gray-50 dark:hover:bg-zinc-750 text-gray-800 dark:text-slate-200 font-bold text-[11px] flex items-center gap-1.5 transition-all shadow-xs cursor-pointer group"
                   title="Download Tax Receipt & Warranty PDF"
                 >
                   <Download className="w-3.5 h-3.5 text-[#0052FF] group-hover:-translate-y-0.5 transition-transform" />
@@ -450,21 +450,21 @@ export const OrderTrackingPage: React.FC = () => {
 
           {/* Stepper Timeline */}
           <div className="space-y-6">
-            <h2 className="text-xs font-black uppercase tracking-wider text-gray-900 dark:text-zinc-100">
+            <h2 className="text-xs font-black uppercase tracking-wider text-gray-900 dark:text-slate-100">
               {language === 'en' ? 'Delivery Lifecycle Status' : 'የትዕዛዝ ጉዞ ደረጃዎች'}
             </h2>
 
-            <div className="relative pl-7 sm:pl-9 border-l-2 border-gray-200 dark:border-zinc-800 space-y-8">
+            <div className="relative pl-7 sm:pl-9 border-l-2 border-gray-200 dark:border-slate-800/90 space-y-8">
               {/* Step 1: Placed & Escrow Held */}
               <div className="relative">
                 <div className="absolute -left-[32px] sm:-left-[40px] top-0 w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold ring-4 ring-white dark:ring-zinc-900">
                   ✓
                 </div>
                 <div>
-                  <h3 className="text-xs font-bold text-gray-900 dark:text-zinc-100">
+                  <h3 className="text-xs font-bold text-gray-900 dark:text-slate-100">
                     {language === 'en' ? 'Order Placed & Escrow Secured' : 'ትዕዛዝ ተረጋግጧል & ክፍያ ተይዟል'}
                   </h3>
-                  <p className="text-[11px] text-gray-500 dark:text-zinc-400 mt-0.5">
+                  <p className="text-[11px] text-gray-500 dark:text-slate-400 mt-0.5">
                     {language === 'en' 
                       ? `Protected checkout completed via ${activeOrder.paymentMethod}. Ref: ${activeOrder.paymentId || activeOrder.id}.`
                       : `በ${activeOrder.paymentMethod} የተረጋገጠ ክፍያ። መለያ: ${activeOrder.paymentId || activeOrder.id}`}
@@ -477,15 +477,15 @@ export const OrderTrackingPage: React.FC = () => {
                 <div className={`absolute -left-[32px] sm:-left-[40px] top-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ring-4 ring-white dark:ring-zinc-900 ${
                   getStepStatus(1, activeOrder.status) === 'completed'
                     ? 'bg-emerald-500 text-white'
-                    : 'bg-gray-200 dark:bg-zinc-800 text-gray-500'
+                    : 'bg-gray-200 dark:bg-[#16223A] text-gray-500'
                 }`}>
                   {getStepStatus(1, activeOrder.status) === 'completed' ? '✓' : '2'}
                 </div>
                 <div>
-                  <h3 className="text-xs font-bold text-gray-900 dark:text-zinc-100">
+                  <h3 className="text-xs font-bold text-gray-900 dark:text-slate-100">
                     {language === 'en' ? 'Merchant Quality Check & Packing' : 'የእቃ ጥራት ምርመራ እና ማሸግ'}
                   </h3>
-                  <p className="text-[11px] text-gray-500 dark:text-zinc-400 mt-0.5">
+                  <p className="text-[11px] text-gray-500 dark:text-slate-400 mt-0.5">
                     {activeOrder.packedAt
                       ? (language === 'en' ? `Packed on ${new Date(activeOrder.packedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} with tamper-evident seal.` : `በፋብሪካ ማሸጊያ ታሽጓል።`)
                       : (language === 'en' ? 'Hardware serial logging & tamper-evident packaging by merchant.' : 'የምርት መለያ ተመዝግቦ በመታሸግ ላይ።')}
@@ -500,15 +500,15 @@ export const OrderTrackingPage: React.FC = () => {
                     ? 'bg-emerald-500 text-white'
                     : activeOrder.status === 'SHIPPED'
                     ? 'bg-blue-600 text-white animate-pulse'
-                    : 'bg-gray-200 dark:bg-zinc-800 text-gray-500'
+                    : 'bg-gray-200 dark:bg-[#16223A] text-gray-500'
                 }`}>
                   {getStepStatus(2, activeOrder.status) === 'completed' ? '✓' : '3'}
                 </div>
                 <div>
-                  <h3 className="text-xs font-bold text-gray-900 dark:text-zinc-100">
+                  <h3 className="text-xs font-bold text-gray-900 dark:text-slate-100">
                     {language === 'en' ? 'Addis Ababa Courier En Route' : 'መልዕክተኛው በማድረስ ላይ ነው'}
                   </h3>
-                  <p className="text-[11px] text-gray-500 dark:text-zinc-400 mt-0.5">
+                  <p className="text-[11px] text-gray-500 dark:text-slate-400 mt-0.5">
                     {activeOrder.courierName ? (
                       <span>
                         {language === 'en' ? 'Courier:' : 'መልዕክተኛ:'} <b>{activeOrder.courierName}</b> 
@@ -527,13 +527,13 @@ export const OrderTrackingPage: React.FC = () => {
                 <div className={`absolute -left-[32px] sm:-left-[40px] top-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ring-4 ring-white dark:ring-zinc-900 ${
                   getStepStatus(3, activeOrder.status) === 'completed'
                     ? 'bg-emerald-500 text-white'
-                    : 'bg-gray-200 dark:bg-zinc-800 text-gray-500'
+                    : 'bg-gray-200 dark:bg-[#16223A] text-gray-500'
                 }`}>
                   {getStepStatus(3, activeOrder.status) === 'completed' ? '✓' : '4'}
                 </div>
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="text-xs font-bold text-gray-900 dark:text-zinc-100">
+                    <h3 className="text-xs font-bold text-gray-900 dark:text-slate-100">
                       {language === 'en' ? 'Physical Inspection & Escrow Release' : 'የእቃ ፍተሻ & የእምነት ሂሳብ መልቀቂያ'}
                     </h3>
                     <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
@@ -546,7 +546,7 @@ export const OrderTrackingPage: React.FC = () => {
                         : (language === 'en' ? '🔒 Held in Escrow (PIN Protected)' : '🔒 ክፍያ በእግድ ተይዟል (በፒን የተጠበቀ)')}
                     </span>
                   </div>
-                  <p className="text-[11px] text-gray-500 dark:text-zinc-400">
+                  <p className="text-[11px] text-gray-500 dark:text-slate-400">
                     {activeOrder.deliveredAt || activeOrder.escrowStatus === 'RELEASED_TO_MERCHANT'
                       ? (language === 'en' 
                           ? `Device inspection confirmed and 4-digit PIN verified. Warranty and serial protection active!` 
@@ -566,7 +566,7 @@ export const OrderTrackingPage: React.FC = () => {
               <div className="flex items-center gap-3">
                 <Truck className="w-5 h-5 text-[#0052FF]" />
                 <div>
-                  <p className="font-bold text-gray-900 dark:text-zinc-100">
+                  <p className="font-bold text-gray-900 dark:text-slate-100">
                     {activeOrder.courierName || 'Addis Express Courier'}
                   </p>
                   <p className="text-[11px] text-gray-500">{activeOrder.courierPhone}</p>
@@ -575,7 +575,7 @@ export const OrderTrackingPage: React.FC = () => {
               <div className="flex items-center gap-2">
                 <Link
                   to={`/courier/${activeOrder.id}`}
-                  className="px-3 py-2 rounded-xl bg-slate-900 dark:bg-zinc-800 hover:bg-slate-800 text-slate-200 font-bold transition-all text-xs flex items-center gap-1.5 border border-slate-700"
+                  className="px-3 py-2 rounded-xl bg-slate-900 dark:bg-[#16223A] hover:bg-slate-800 text-slate-200 font-bold transition-all text-xs flex items-center gap-1.5 border border-slate-700"
                   title="Driver Route Portal View"
                 >
                   <Truck className="w-3.5 h-3.5 text-amber-400" />
@@ -602,7 +602,7 @@ export const OrderTrackingPage: React.FC = () => {
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h3 className="text-xs font-black uppercase tracking-wider text-gray-900 dark:text-zinc-100">
+                      <h3 className="text-xs font-black uppercase tracking-wider text-gray-900 dark:text-slate-100">
                         {language === 'en' ? 'Verified Post-Delivery Review & Rating' : 'የተረጋገጠ የገዢ ደረጃ እና አስተያየት'}
                       </h3>
                       {activeOrder.reviewed && (
@@ -612,7 +612,7 @@ export const OrderTrackingPage: React.FC = () => {
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] text-gray-600 dark:text-zinc-300 mt-0.5">
+                    <p className="text-[11px] text-gray-600 dark:text-slate-300 mt-0.5">
                       {activeOrder.reviewed
                         ? (language === 'en' 
                             ? 'Thank you! Your verified review helps other Ethiopian tech shoppers.' 
@@ -641,7 +641,7 @@ export const OrderTrackingPage: React.FC = () => {
               {activeOrder.orderReviews && activeOrder.orderReviews.length > 0 && (
                 <div className="pt-2 border-t border-amber-500/20 space-y-2">
                   {activeOrder.orderReviews.map((rev, rIdx) => (
-                    <div key={rIdx} className="p-3 rounded-2xl bg-white/80 dark:bg-zinc-900/80 border border-amber-200/50 dark:border-amber-900/30 text-xs flex items-center justify-between">
+                    <div key={rIdx} className="p-3 rounded-2xl bg-white/80 dark:bg-[#10192D]/80 border border-amber-200/50 dark:border-amber-900/30 text-xs flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <div className="flex items-center">
                           {[1, 2, 3, 4, 5].map((s) => (
@@ -651,7 +651,7 @@ export const OrderTrackingPage: React.FC = () => {
                             />
                           ))}
                         </div>
-                        <span className="font-bold text-gray-800 dark:text-zinc-200">
+                        <span className="font-bold text-gray-800 dark:text-slate-200">
                           {rev.rating}/5
                         </span>
                         <span className="text-gray-500 italic truncate max-w-xs">
@@ -669,11 +669,11 @@ export const OrderTrackingPage: React.FC = () => {
           )}
 
           {/* Destination Details */}
-          <div className="p-4 rounded-2xl bg-gray-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs">
+          <div className="p-4 rounded-2xl bg-gray-50 dark:bg-[#0B1222] border border-slate-200 dark:border-slate-800/90 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs">
             <div className="flex items-center gap-3">
               <MapPin className="w-5 h-5 text-[#0052FF] shrink-0" />
               <div>
-                <p className="font-bold text-gray-900 dark:text-zinc-100">{activeOrder.shippingAddress}</p>
+                <p className="font-bold text-gray-900 dark:text-slate-100">{activeOrder.shippingAddress}</p>
                 <p className="text-[11px] text-gray-500">
                   {language === 'en' ? 'Recipient:' : 'ተቀባይ:'} {activeOrder.customerName} ({activeOrder.customerPhone})
                 </p>
@@ -689,7 +689,7 @@ export const OrderTrackingPage: React.FC = () => {
                   href={`https://www.google.com/maps/search/?api=1&query=${activeOrder.coordinates.lat},${activeOrder.coordinates.lng}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-2.5 py-1 rounded-lg border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-[11px] font-bold text-[#0052FF] hover:bg-blue-50 flex items-center gap-1 transition-all"
+                  className="px-2.5 py-1 rounded-lg border border-gray-200 dark:border-slate-700/80 bg-white dark:bg-[#10192D] text-[11px] font-bold text-[#0052FF] hover:bg-blue-50 flex items-center gap-1 transition-all"
                   title="Open exact courier destination in Google Maps"
                 >
                   <span>Google Maps</span>
@@ -713,24 +713,24 @@ export const OrderTrackingPage: React.FC = () => {
                   || createDigitalWarrantyPass(activeOrder, item);
 
                 return (
-                  <div key={idx} className="p-3.5 rounded-2xl bg-gray-50 dark:bg-zinc-950 border border-gray-100 dark:border-zinc-850 space-y-2 text-xs">
+                  <div key={idx} className="p-3.5 rounded-2xl bg-gray-50 dark:bg-[#0B1222] border border-gray-100 dark:border-zinc-850 space-y-2 text-xs">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="font-bold text-gray-900 dark:text-zinc-100">{item.product.nameEn}</p>
+                        <p className="font-bold text-gray-900 dark:text-slate-100">{item.product.nameEn}</p>
                         <p className="text-[11px] text-gray-400">
                           {item.variantName || 'Standard'} • Qty: {item.quantity}
                         </p>
                       </div>
-                      <span className="font-mono font-bold text-gray-900 dark:text-zinc-100">
+                      <span className="font-mono font-bold text-gray-900 dark:text-slate-100">
                         {(item.price * item.quantity).toLocaleString()} ETB
                       </span>
                     </div>
 
                     {/* Tamper-Evident Warranty Pass Action Bar */}
-                    <div className="pt-2 border-t border-slate-200 dark:border-zinc-800 flex items-center justify-between gap-2 flex-wrap">
+                    <div className="pt-2 border-t border-slate-200 dark:border-slate-800/90 flex items-center justify-between gap-2 flex-wrap">
                       <div className="flex items-center gap-1.5 text-[10.5px] font-mono text-gray-500">
                         <span className="font-bold text-gray-400">S/N:</span>
-                        <span className="font-bold text-gray-800 dark:text-zinc-200 bg-white dark:bg-zinc-900 px-2 py-0.5 rounded-md border border-gray-200 dark:border-zinc-800">
+                        <span className="font-bold text-gray-800 dark:text-slate-200 bg-white dark:bg-[#10192D] px-2 py-0.5 rounded-md border border-gray-200 dark:border-slate-800/90">
                           {itemWarranty.serialNumber}
                         </span>
                         {itemWarranty.imei && (
@@ -759,7 +759,7 @@ export const OrderTrackingPage: React.FC = () => {
                             setSelectedWarranty(itemWarranty);
                             setIsWarrantyClaimModalOpen(true);
                           }}
-                          className="px-2 py-1.5 rounded-xl bg-gray-100 dark:bg-zinc-850 hover:bg-gray-200 dark:hover:bg-zinc-800 text-gray-700 dark:text-zinc-300 font-bold text-[11px] transition-all flex items-center gap-1 cursor-pointer"
+                          className="px-2 py-1.5 rounded-xl bg-gray-100 dark:bg-[#142038] hover:bg-gray-200 dark:hover:bg-[#16223A] text-gray-700 dark:text-slate-300 font-bold text-[11px] transition-all flex items-center gap-1 cursor-pointer"
                           title="File Claim"
                         >
                           <Wrench className="w-3 h-3 text-amber-500" />
@@ -789,14 +789,14 @@ export const OrderTrackingPage: React.FC = () => {
 
                 <div className="space-y-2">
                   {activeOrder.warrantyClaims.map((claim) => (
-                    <div key={claim.id} className="p-3 rounded-xl bg-white/90 dark:bg-zinc-900/90 border border-amber-200/60 dark:border-amber-900/40 text-xs space-y-1">
+                    <div key={claim.id} className="p-3 rounded-xl bg-white/90 dark:bg-[#10192D]/90 border border-amber-200/60 dark:border-amber-900/40 text-xs space-y-1">
                       <div className="flex items-center justify-between">
-                        <span className="font-mono font-bold text-gray-900 dark:text-zinc-100">{claim.id}</span>
+                        <span className="font-mono font-bold text-gray-900 dark:text-slate-100">{claim.id}</span>
                         <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300 uppercase">
                           {claim.status}
                         </span>
                       </div>
-                      <p className="text-[11px] text-gray-600 dark:text-zinc-300">
+                      <p className="text-[11px] text-gray-600 dark:text-slate-300">
                         {claim.issueType} • {claim.serviceMethod === 'COURIER_PICKUP' ? '🛵 Free Courier Pickup' : '🏢 Bole Hub Walk-in'}
                       </p>
                       <p className="text-[10px] text-gray-400 italic">
@@ -808,7 +808,7 @@ export const OrderTrackingPage: React.FC = () => {
               </div>
             )}
 
-            <div className="pt-3 border-t border-slate-200 dark:border-zinc-800 space-y-1 text-xs">
+            <div className="pt-3 border-t border-slate-200 dark:border-slate-800/90 space-y-1 text-xs">
               <div className="flex justify-between text-gray-500">
                 <span>{language === 'en' ? 'Subtotal' : 'የእቃ ዋጋ'}</span>
                 <span>{activeOrder.subtotal.toLocaleString()} ETB</span>
@@ -827,7 +827,7 @@ export const OrderTrackingPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => generateCustomerReceiptPDF(activeOrder, { language })}
-                className="w-full py-3 px-4 rounded-xl border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-gray-50 dark:hover:bg-zinc-750 text-gray-900 dark:text-zinc-100 font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer group"
+                className="w-full py-3 px-4 rounded-xl border border-gray-200 dark:border-slate-700/80 bg-white dark:bg-[#16223A] hover:bg-gray-50 dark:hover:bg-zinc-750 text-gray-900 dark:text-slate-100 font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer group"
               >
                 <Download className="w-4 h-4 text-[#0052FF] group-hover:-translate-y-0.5 transition-transform" />
                 <span>{language === 'en' ? 'Download Official Tax Receipt & Warranty (PDF)' : 'ህጋዊ የሽያጭ ደረሰኝ እና የዋስትና ሰነድ አውርድ (PDF)'}</span>
@@ -873,7 +873,7 @@ export const OrderTrackingPage: React.FC = () => {
       {/* Customer Cancel Order Confirmation Modal */}
       {isCancelModalOpen && activeOrder && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5">
+          <div className="bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-800/90 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5">
             <div className="flex items-start gap-3.5">
               <div className="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
                 <AlertTriangle className="w-6 h-6" />
@@ -882,7 +882,7 @@ export const OrderTrackingPage: React.FC = () => {
                 <h3 className="text-lg font-black text-gray-900 dark:text-white">
                   {language === 'en' ? `Cancel Order #${activeOrder.id}?` : `ትዕዛዝ #${activeOrder.id} ይሰረዝ?`}
                 </h3>
-                <p className="text-xs text-gray-500 dark:text-zinc-400 mt-1 leading-relaxed">
+                <p className="text-xs text-gray-500 dark:text-slate-400 mt-1 leading-relaxed">
                   {language === 'en'
                     ? 'Are you sure you want to cancel this order? Reserved items will be released back to the store, and your escrow payment will be marked for refund.'
                     : 'እርግጠኛ ነዎት ይህንን ትዕዛዝ መሰረዝ ይፈልጋሉ? የተያዘው እቃ ወደ መደብሩ ይመለሳል እንዲሁም ክፍያዎ ተመላሽ እንዲሆን ይመዘገባል።'}
@@ -892,13 +892,13 @@ export const OrderTrackingPage: React.FC = () => {
 
             {/* Reason selector */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-gray-700 dark:text-zinc-300">
+              <label className="text-xs font-bold text-gray-700 dark:text-slate-300">
                 {language === 'en' ? 'Reason for Cancellation:' : 'የስረዛ ምክንያት፡'}
               </label>
               <select
                 value={cancelReason}
                 onChange={(e) => setCancelReason(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-800 text-xs font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500 cursor-pointer"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-slate-700/80 bg-gray-50 dark:bg-[#16223A] text-xs font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500 cursor-pointer"
               >
                 <option value="Ordered wrong model/variant">
                   {language === 'en' ? 'Ordered wrong model / variant' : 'የተሳሳተ ሞዴል / ምርት መርጬ ነው'}
@@ -924,7 +924,7 @@ export const OrderTrackingPage: React.FC = () => {
                 type="button"
                 onClick={() => setIsCancelModalOpen(false)}
                 disabled={isCancelling}
-                className="px-4 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-700 text-xs font-bold text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                className="px-4 py-2.5 rounded-xl border border-gray-200 dark:border-slate-700/80 text-xs font-bold text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-[#16223A] transition-colors cursor-pointer"
               >
                 {language === 'en' ? 'Keep Order' : 'ይቅር'}
               </button>

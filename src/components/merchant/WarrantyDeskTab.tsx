@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Order, Merchant, DigitalWarrantyPass, WarrantyClaim } from '../../types';
 import { 
   ShieldCheck, 
@@ -205,7 +205,7 @@ export default function WarrantyDeskTab({
   return (
     <div className="space-y-6">
       {/* Header & Desk Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-zinc-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800/90">
         <div>
           <h2 className="text-xl sm:text-2xl font-black text-gray-950 dark:text-white tracking-tight flex items-center gap-2.5">
             <ShieldCheck className="w-6 h-6 text-[#0052FF]" />
@@ -227,7 +227,7 @@ export default function WarrantyDeskTab({
             className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-xs ${
               scanMode === 'QR_SCANNER'
                 ? 'bg-gradient-to-r from-[#0052FF] to-blue-600 text-white'
-                : 'bg-white dark:bg-zinc-800 text-gray-700 dark:text-zinc-200 border border-gray-200 dark:border-zinc-700 hover:bg-gray-50'
+                : 'bg-white dark:bg-[#16223A] text-gray-700 dark:text-slate-200 border border-gray-200 dark:border-slate-700/80 hover:bg-gray-50'
             }`}
           >
             <Camera className="w-4 h-4" />
@@ -283,8 +283,8 @@ export default function WarrantyDeskTab({
       )}
 
       {/* Manual Search Bar & Quick Sample Serials */}
-      <div className="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-3 shadow-xs">
-        <label className="block text-xs font-bold text-gray-700 dark:text-zinc-300">
+      <div className="p-5 rounded-2xl bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 space-y-3 shadow-xs">
+        <label className="block text-xs font-bold text-gray-700 dark:text-slate-300">
           {language === 'en' ? 'Lookup by Serial Number, IMEI, or Certificate Pass ID' : 'በመለያ ቁጥር (S/N)፣ IMEI ወይም የዋስትና ቁጥር ይፈልጉ'}
         </label>
         
@@ -297,7 +297,7 @@ export default function WarrantyDeskTab({
               value={lookupQuery}
               onChange={(e) => setLookupQuery(e.target.value.toUpperCase())}
               onKeyDown={(e) => e.key === 'Enter' && handlePerformLookup()}
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 text-xs font-mono font-bold uppercase outline-none focus:border-[#0052FF]"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-gray-50 dark:bg-[#0B1222] border border-gray-200 dark:border-slate-800/90 text-xs font-mono font-bold uppercase outline-none focus:border-[#0052FF]"
             />
           </div>
 
@@ -325,7 +325,7 @@ export default function WarrantyDeskTab({
                 setLookupQuery(s.serial);
                 handlePerformLookup(s.serial);
               }}
-              className="px-2 py-0.5 rounded-md bg-gray-100 dark:bg-zinc-800 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-gray-700 dark:text-zinc-300 font-mono text-[10px] font-bold border border-gray-200 dark:border-zinc-700 cursor-pointer transition-colors"
+              className="px-2 py-0.5 rounded-md bg-gray-100 dark:bg-[#16223A] hover:bg-blue-50 dark:hover:bg-blue-950/40 text-gray-700 dark:text-slate-300 font-mono text-[10px] font-bold border border-gray-200 dark:border-slate-700/80 cursor-pointer transition-colors"
             >
               {s.serial} ({s.name.slice(0, 14)}...)
             </button>
@@ -338,10 +338,10 @@ export default function WarrantyDeskTab({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: Verified Digital Warranty Pass Profile */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-sm space-y-5">
+            <div className="p-6 rounded-3xl bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 shadow-sm space-y-5">
               
               {/* Status Header */}
-              <div className="flex items-start justify-between gap-3 border-b border-gray-100 dark:border-zinc-800 pb-4">
+              <div className="flex items-start justify-between gap-3 border-b border-gray-100 dark:border-slate-800/90 pb-4">
                 <div>
                   <div className="flex items-center gap-2">
                     <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
@@ -380,14 +380,14 @@ export default function WarrantyDeskTab({
 
               {/* Coverage Progress Bar */}
               {coverage && (
-                <div className="space-y-1.5 bg-gray-50 dark:bg-zinc-950 p-3.5 rounded-2xl border border-gray-100 dark:border-zinc-850">
+                <div className="space-y-1.5 bg-gray-50 dark:bg-[#0B1222] p-3.5 rounded-2xl border border-gray-100 dark:border-zinc-850">
                   <div className="flex justify-between items-center text-xs font-bold">
                     <span className="text-gray-500">{language === 'en' ? 'Coverage Validity:' : 'የዋስትና ጊዜ:'}</span>
                     <span className="font-mono text-[#0052FF]">
                       {coverage.daysRemaining} {language === 'en' ? 'Days Left' : 'ቀናት ቀርተዋል'} ({coverage.percentageRemaining}%)
                     </span>
                   </div>
-                  <div className="w-full h-2 bg-gray-200 dark:bg-zinc-800 rounded-full overflow-hidden">
+                  <div className="w-full h-2 bg-gray-200 dark:bg-[#16223A] rounded-full overflow-hidden">
                     <div 
                       className={`h-full rounded-full transition-all duration-500 ${
                         coverage.percentageRemaining > 30 ? 'bg-emerald-500' : 'bg-amber-500'
@@ -404,31 +404,31 @@ export default function WarrantyDeskTab({
 
               {/* Hardware Identifiers & Serial Numbers */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="p-3 rounded-xl bg-gray-50 dark:bg-zinc-950 border border-gray-100 dark:border-zinc-850 space-y-1">
+                <div className="p-3 rounded-xl bg-gray-50 dark:bg-[#0B1222] border border-gray-100 dark:border-zinc-850 space-y-1">
                   <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">
                     Serial Number (S/N)
                   </span>
-                  <span className="font-mono font-black text-xs text-gray-900 dark:text-zinc-100 block truncate">
+                  <span className="font-mono font-black text-xs text-gray-900 dark:text-slate-100 block truncate">
                     {activeWarranty.serialNumber}
                   </span>
                 </div>
 
-                <div className="p-3 rounded-xl bg-gray-50 dark:bg-zinc-950 border border-gray-100 dark:border-zinc-850 space-y-1">
+                <div className="p-3 rounded-xl bg-gray-50 dark:bg-[#0B1222] border border-gray-100 dark:border-zinc-850 space-y-1">
                   <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">
                     Cellular IMEI / Hardware ID
                   </span>
-                  <span className="font-mono font-black text-xs text-gray-900 dark:text-zinc-100 block truncate">
+                  <span className="font-mono font-black text-xs text-gray-900 dark:text-slate-100 block truncate">
                     {activeWarranty.imei || 'N/A (Wi-Fi Unit)'}
                   </span>
                 </div>
               </div>
 
               {/* Customer & Origin Order Info */}
-              <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-zinc-950 border border-gray-100 dark:border-zinc-850 space-y-2 text-xs">
+              <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-[#0B1222] border border-gray-100 dark:border-zinc-850 space-y-2 text-xs">
                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">
                   Registered Customer & Purchase Details
                 </span>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-gray-800 dark:text-zinc-200">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-gray-800 dark:text-slate-200">
                   <div className="flex items-center gap-1.5">
                     <User className="w-3.5 h-3.5 text-gray-400 shrink-0" />
                     <span className="font-bold">{activeWarranty.customerName}</span>
@@ -464,8 +464,8 @@ export default function WarrantyDeskTab({
             </div>
 
             {/* Claims & Repair History Ledger for this Device */}
-            <div className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-sm space-y-4">
-              <div className="flex items-center justify-between border-b border-gray-100 dark:border-zinc-800 pb-3">
+            <div className="p-6 rounded-3xl bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 shadow-sm space-y-4">
+              <div className="flex items-center justify-between border-b border-gray-100 dark:border-slate-800/90 pb-3">
                 <div className="flex items-center gap-2">
                   <Wrench className="w-4 h-4 text-[#0052FF]" />
                   <h4 className="text-xs font-black uppercase tracking-wider text-gray-950 dark:text-white">
@@ -481,7 +481,7 @@ export default function WarrantyDeskTab({
                 {existingClaims.map((claim) => (
                   <div 
                     key={claim.id}
-                    className="p-3 rounded-xl bg-gray-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 space-y-1.5 text-xs"
+                    className="p-3 rounded-xl bg-gray-50 dark:bg-[#0B1222] border border-slate-200 dark:border-slate-800/90 space-y-1.5 text-xs"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-mono font-bold text-[#0052FF]">#{claim.id}</span>
@@ -498,14 +498,14 @@ export default function WarrantyDeskTab({
                       </span>
                     </div>
 
-                    <p className="font-bold text-gray-800 dark:text-zinc-200">
+                    <p className="font-bold text-gray-800 dark:text-slate-200">
                       Issue: {claim.issueType}
                     </p>
-                    <p className="text-[11px] text-gray-600 dark:text-zinc-400 italic">
+                    <p className="text-[11px] text-gray-600 dark:text-slate-400 italic">
                       "{claim.resolutionNotes || claim.description}"
                     </p>
 
-                    <div className="flex items-center justify-between text-[10px] text-gray-400 pt-1 border-t border-gray-200/50 dark:border-zinc-800/50">
+                    <div className="flex items-center justify-between text-[10px] text-gray-400 pt-1 border-t border-gray-200/50 dark:border-slate-800/90/50">
                       <span>Tech: {claim.technicianName || 'Kasma Care Tech'}</span>
                       <span>{new Date(claim.updatedAt || claim.createdAt).toLocaleDateString()}</span>
                     </div>
@@ -529,8 +529,8 @@ export default function WarrantyDeskTab({
 
           {/* Right Column: Log Repair / Replacement Intake Form */}
           <div className="lg:col-span-5 space-y-4">
-            <form onSubmit={handleSubmitServiceAction} className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-sm space-y-4">
-              <div className="flex items-center gap-2 border-b border-gray-100 dark:border-zinc-800 pb-3">
+            <form onSubmit={handleSubmitServiceAction} className="p-6 rounded-3xl bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 shadow-sm space-y-4">
+              <div className="flex items-center gap-2 border-b border-gray-100 dark:border-slate-800/90 pb-3">
                 <Wrench className="w-4 h-4 text-[#0052FF]" />
                 <h4 className="text-xs font-black uppercase tracking-wider text-gray-950 dark:text-white">
                   {language === 'en' ? 'Log Repair / Replacement Service Action' : 'የጥገና ወይም የመተካት እርምጃ መዝግብ'}
@@ -539,7 +539,7 @@ export default function WarrantyDeskTab({
 
               {/* Service Action Selector */}
               <div>
-                <label className="block text-[11px] font-bold text-gray-600 dark:text-zinc-400 mb-1.5 uppercase tracking-wider">
+                <label className="block text-[11px] font-bold text-gray-600 dark:text-slate-400 mb-1.5 uppercase tracking-wider">
                   {language === 'en' ? 'Service Resolution Action *' : 'የተወሰደው የጥገና እርምጃ *'}
                 </label>
                 <div className="grid grid-cols-2 gap-2 text-xs font-bold">
@@ -549,7 +549,7 @@ export default function WarrantyDeskTab({
                     className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                       serviceAction === 'APPROVED_REPAIR'
                         ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-800 dark:text-emerald-300'
-                        : 'border-gray-200 dark:border-zinc-800 hover:bg-gray-50 text-gray-600 dark:text-zinc-400'
+                        : 'border-gray-200 dark:border-slate-800/90 hover:bg-gray-50 text-gray-600 dark:text-slate-400'
                     }`}
                   >
                     <span>🔧 Repair Device</span>
@@ -562,7 +562,7 @@ export default function WarrantyDeskTab({
                     className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                       serviceAction === 'APPROVED_REPLACEMENT'
                         ? 'bg-blue-50 dark:bg-blue-950/40 border-blue-500 text-blue-800 dark:text-blue-300'
-                        : 'border-gray-200 dark:border-zinc-800 hover:bg-gray-50 text-gray-600 dark:text-zinc-400'
+                        : 'border-gray-200 dark:border-slate-800/90 hover:bg-gray-50 text-gray-600 dark:text-slate-400'
                     }`}
                   >
                     <span>🔄 Replace Unit</span>
@@ -575,7 +575,7 @@ export default function WarrantyDeskTab({
                     className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                       serviceAction === 'UNDER_REVIEW'
                         ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-500 text-amber-800 dark:text-amber-300'
-                        : 'border-gray-200 dark:border-zinc-800 hover:bg-gray-50 text-gray-600 dark:text-zinc-400'
+                        : 'border-gray-200 dark:border-slate-800/90 hover:bg-gray-50 text-gray-600 dark:text-slate-400'
                     }`}
                   >
                     <span>⏳ Diagnostics</span>
@@ -588,7 +588,7 @@ export default function WarrantyDeskTab({
                     className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                       serviceAction === 'REJECTED'
                         ? 'bg-red-50 dark:bg-red-950/40 border-red-500 text-red-800 dark:text-red-300'
-                        : 'border-gray-200 dark:border-zinc-800 hover:bg-gray-50 text-gray-600 dark:text-zinc-400'
+                        : 'border-gray-200 dark:border-slate-800/90 hover:bg-gray-50 text-gray-600 dark:text-slate-400'
                     }`}
                   >
                     <span>✗ Void / Reject</span>
@@ -609,7 +609,7 @@ export default function WarrantyDeskTab({
                     placeholder="e.g. SN-KASM-982103-REP"
                     value={replacementSerial}
                     onChange={(e) => setReplacementSerial(e.target.value.toUpperCase())}
-                    className="w-full px-3 py-2 rounded-lg bg-white dark:bg-zinc-900 border border-blue-300 dark:border-blue-800 text-xs font-mono font-bold outline-none focus:border-[#0052FF]"
+                    className="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#10192D] border border-blue-300 dark:border-blue-800 text-xs font-mono font-bold outline-none focus:border-[#0052FF]"
                   />
                   <p className="text-[10px] text-blue-700 dark:text-blue-400">
                     The digital warranty certificate will be updated to track this replacement hardware serial.
@@ -619,13 +619,13 @@ export default function WarrantyDeskTab({
 
               {/* Issue Category */}
               <div>
-                <label className="block text-[11px] font-bold text-gray-600 dark:text-zinc-400 mb-1 uppercase tracking-wider">
+                <label className="block text-[11px] font-bold text-gray-600 dark:text-slate-400 mb-1 uppercase tracking-wider">
                   {language === 'en' ? 'Hardware Defect Category' : 'የችግሩ አይነት'}
                 </label>
                 <select
                   value={issueCategory}
                   onChange={(e) => setIssueCategory(e.target.value as any)}
-                  className="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 text-xs font-semibold outline-none focus:border-[#0052FF]"
+                  className="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-[#0B1222] border border-gray-200 dark:border-slate-800/90 text-xs font-semibold outline-none focus:border-[#0052FF]"
                 >
                   <option value="SCREEN_DISPLAY">Screen Display / OLED Panel / Dead Pixels</option>
                   <option value="BATTERY_CHARGING">Battery Degradation / Charging Port / Power IC</option>
@@ -638,7 +638,7 @@ export default function WarrantyDeskTab({
 
               {/* Technician Name */}
               <div>
-                <label className="block text-[11px] font-bold text-gray-600 dark:text-zinc-400 mb-1 uppercase tracking-wider">
+                <label className="block text-[11px] font-bold text-gray-600 dark:text-slate-400 mb-1 uppercase tracking-wider">
                   {language === 'en' ? 'Assigned Hardware Technician' : 'የቴክኒሻን ስም'}
                 </label>
                 <input
@@ -647,13 +647,13 @@ export default function WarrantyDeskTab({
                   value={technicianName}
                   onChange={(e) => setTechnicianName(e.target.value)}
                   placeholder="e.g. Dawit M. (Senior Tech)"
-                  className="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 text-xs font-semibold outline-none focus:border-[#0052FF]"
+                  className="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-[#0B1222] border border-gray-200 dark:border-slate-800/90 text-xs font-semibold outline-none focus:border-[#0052FF]"
                 />
               </div>
 
               {/* Resolution & Diagnostic Notes */}
               <div>
-                <label className="block text-[11px] font-bold text-gray-600 dark:text-zinc-400 mb-1 uppercase tracking-wider">
+                <label className="block text-[11px] font-bold text-gray-600 dark:text-slate-400 mb-1 uppercase tracking-wider">
                   {language === 'en' ? 'Diagnostic Findings & Parts Replaced *' : 'የተገኙ ችግሮች እና የተተኩ እቃዎች *'}
                 </label>
                 <textarea
@@ -662,7 +662,7 @@ export default function WarrantyDeskTab({
                   value={resolutionNotes}
                   onChange={(e) => setResolutionNotes(e.target.value)}
                   placeholder="Detail test results, genuine parts used, and calibration checks..."
-                  className="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 text-xs font-semibold outline-none focus:border-[#0052FF]"
+                  className="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-[#0B1222] border border-gray-200 dark:border-slate-800/90 text-xs font-semibold outline-none focus:border-[#0052FF]"
                 />
               </div>
 

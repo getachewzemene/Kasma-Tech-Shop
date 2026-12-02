@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Product, Variant } from '../../types';
 import {
   Eye,
@@ -83,13 +83,13 @@ export const QuickBuyModal: React.FC<QuickBuyModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white dark:bg-zinc-900 rounded-t-3xl sm:rounded-3xl max-w-3xl w-full shadow-2xl relative border-t sm:border border-slate-200 dark:border-zinc-800 text-gray-900 dark:text-zinc-100 max-h-[92vh] sm:max-h-[88vh] flex flex-col overflow-hidden animate-in slide-in-from-bottom-4 sm:zoom-in-95 duration-200 my-0 sm:my-auto"
+        className="bg-white dark:bg-[#10192D] rounded-t-3xl sm:rounded-3xl max-w-3xl w-full shadow-2xl relative border-t sm:border border-slate-200 dark:border-slate-800/90 text-gray-900 dark:text-slate-100 max-h-[92vh] sm:max-h-[88vh] flex flex-col overflow-hidden animate-in slide-in-from-bottom-4 sm:zoom-in-95 duration-200 my-0 sm:my-auto"
       >
         {/* Mobile Sheet Handle */}
-        <div className="w-10 h-1 bg-gray-300 dark:bg-zinc-700 rounded-full mx-auto mt-2.5 sm:hidden shrink-0" />
+        <div className="w-10 h-1 bg-gray-300 dark:bg-[#1E2D4A] rounded-full mx-auto mt-2.5 sm:hidden shrink-0" />
 
         {/* Modal Fixed Header Bar */}
-        <div className="flex items-center justify-between px-3.5 py-2.5 sm:px-6 sm:py-4 border-b border-gray-100 dark:border-zinc-800 shrink-0 bg-white dark:bg-zinc-900 z-10">
+        <div className="flex items-center justify-between px-3.5 py-2.5 sm:px-6 sm:py-4 border-b border-gray-100 dark:border-slate-800/90 shrink-0 bg-white dark:bg-[#10192D] z-10">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-400 flex items-center justify-center font-bold shrink-0">
               <Eye className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -114,7 +114,7 @@ export const QuickBuyModal: React.FC<QuickBuyModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="bg-gray-100 hover:bg-gray-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-gray-500 dark:text-zinc-400 rounded-full p-1.5 sm:p-2 transition-all cursor-pointer hover:scale-110 active:scale-95 shadow-xs shrink-0 ml-2"
+            className="bg-gray-100 hover:bg-gray-200 dark:bg-[#16223A] dark:hover:bg-[#1E2D4A] text-gray-500 dark:text-slate-400 rounded-full p-1.5 sm:p-2 transition-all cursor-pointer hover:scale-110 active:scale-95 shadow-xs shrink-0 ml-2"
             title={language === 'en' ? 'Close Preview' : 'እይታ ዝጋ'}
           >
             <X className="w-4 h-4" />
@@ -148,7 +148,7 @@ export const QuickBuyModal: React.FC<QuickBuyModalProps> = ({
               </div>
 
               {/* Image Frame */}
-              <div className="relative aspect-[4/3] sm:aspect-square h-44 xs:h-52 sm:h-auto w-full rounded-2xl overflow-hidden bg-gray-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 group shadow-inner">
+              <div className="relative aspect-[4/3] sm:aspect-square h-44 xs:h-52 sm:h-auto w-full rounded-2xl overflow-hidden bg-gray-50 dark:bg-[#0B1222] border border-slate-200 dark:border-slate-800/90 group shadow-inner">
                 <LazyImage
                   src={currentImg}
                   alt={product.nameEn}
@@ -170,7 +170,7 @@ export const QuickBuyModal: React.FC<QuickBuyModalProps> = ({
                     className={`p-1.5 sm:p-2 rounded-full backdrop-blur-md transition-all cursor-pointer shadow-md hover:scale-110 active:scale-95 border ${
                       comparedProductIds.includes(product.id)
                         ? 'bg-[#0052FF] text-white border-blue-400 shadow-blue-500/30'
-                        : 'bg-white/90 dark:bg-zinc-900/90 text-gray-600 dark:text-zinc-300 hover:text-[#0052FF] border-white/80 dark:border-zinc-700'
+                        : 'bg-white/90 dark:bg-[#10192D]/90 text-gray-600 dark:text-slate-300 hover:text-[#0052FF] border-white/80 dark:border-slate-700/80'
                     }`}
                   >
                     <GitCompare
@@ -188,7 +188,7 @@ export const QuickBuyModal: React.FC<QuickBuyModalProps> = ({
                       e.stopPropagation();
                       onShareProduct(product);
                     }}
-                    className="p-1.5 sm:p-2 rounded-full backdrop-blur-md transition-all cursor-pointer shadow-md hover:scale-110 active:scale-95 bg-white/90 dark:bg-zinc-900/90 text-gray-600 dark:text-zinc-300 hover:text-indigo-600 border border-white/80 dark:border-zinc-700"
+                    className="p-1.5 sm:p-2 rounded-full backdrop-blur-md transition-all cursor-pointer shadow-md hover:scale-110 active:scale-95 bg-white/90 dark:bg-[#10192D]/90 text-gray-600 dark:text-slate-300 hover:text-indigo-600 border border-white/80 dark:border-slate-700/80"
                   >
                     <Share2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-500" />
                   </button>
@@ -201,7 +201,7 @@ export const QuickBuyModal: React.FC<QuickBuyModalProps> = ({
                     className={`p-1.5 sm:p-2 rounded-full backdrop-blur-md transition-all cursor-pointer shadow-md hover:scale-110 active:scale-95 border ${
                       favorites.includes(product.id)
                         ? 'bg-rose-50/90 dark:bg-rose-950/60 text-rose-500 dark:text-rose-400 border-rose-200 dark:border-rose-800/70 shadow-sm shadow-rose-500/15'
-                        : 'bg-white/90 dark:bg-zinc-900/90 text-gray-500 hover:text-rose-500 border border-white/80 dark:border-zinc-700'
+                        : 'bg-white/90 dark:bg-[#10192D]/90 text-gray-500 hover:text-rose-500 border border-white/80 dark:border-slate-700/80'
                     }`}
                   >
                     <Heart
@@ -221,10 +221,10 @@ export const QuickBuyModal: React.FC<QuickBuyModalProps> = ({
                       key={idx}
                       type="button"
                       onClick={() => setQuickViewImageIndex(idx)}
-                      className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl overflow-hidden border-2 transition-all cursor-pointer shrink-0 bg-gray-100 dark:bg-zinc-900 ${
+                      className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl overflow-hidden border-2 transition-all cursor-pointer shrink-0 bg-gray-100 dark:bg-[#10192D] ${
                         quickViewImageIndex === idx
                           ? 'border-[#0052FF] scale-105 shadow-xs'
-                          : 'border-gray-200 dark:border-zinc-800 opacity-70 hover:opacity-100'
+                          : 'border-gray-200 dark:border-slate-800/90 opacity-70 hover:opacity-100'
                       }`}
                     >
                       <LazyImage src={imgUrl} alt={`Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
@@ -234,8 +234,8 @@ export const QuickBuyModal: React.FC<QuickBuyModalProps> = ({
               )}
 
               {/* Trust & Guarantee Badges (Desktop View) */}
-              <div className="hidden md:block p-3 bg-gray-50 dark:bg-zinc-950 rounded-2xl border border-slate-200 dark:border-zinc-800 dark:border-zinc-855 space-y-2 mt-1">
-                <div className="flex items-center gap-2 text-gray-600 dark:text-zinc-400 text-xs font-bold">
+              <div className="hidden md:block p-3 bg-gray-50 dark:bg-[#0B1222] rounded-2xl border border-slate-200 dark:border-slate-800/90 dark:border-zinc-855 space-y-2 mt-1">
+                <div className="flex items-center gap-2 text-gray-600 dark:text-slate-400 text-xs font-bold">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                   <span>
                     {language === 'en'
@@ -243,7 +243,7 @@ export const QuickBuyModal: React.FC<QuickBuyModalProps> = ({
                       : '100% ኦሪጅናል ጥራት ዋስትና'}
                   </span>
                 </div>
-                <div className="flex items-center gap-2 text-gray-600 dark:text-zinc-400 text-xs font-bold">
+                <div className="flex items-center gap-2 text-gray-600 dark:text-slate-400 text-xs font-bold">
                   <Truck className="w-3.5 h-3.5 text-blue-500 shrink-0" />
                   <span>
                     {language === 'en'
@@ -251,7 +251,7 @@ export const QuickBuyModal: React.FC<QuickBuyModalProps> = ({
                       : 'ፈጣን ኤክስፕረስ ማድረሻ በአዲስ አበባ'}
                   </span>
                 </div>
-                <div className="flex items-center gap-2 text-gray-600 dark:text-zinc-400 text-xs font-bold">
+                <div className="flex items-center gap-2 text-gray-600 dark:text-slate-400 text-xs font-bold">
                   <RotateCcw className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                   <span>
                     {language === 'en' ? 'Easy Return & Protection' : 'ቀላል ተመላሽ እና ጥበቃ'}
@@ -292,9 +292,9 @@ export const QuickBuyModal: React.FC<QuickBuyModalProps> = ({
                 </div>
 
                 {/* Price Banner */}
-                <div className="p-3 sm:p-3.5 bg-gradient-to-r from-blue-50/70 via-indigo-50/40 to-transparent dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950 rounded-2xl border border-blue-100/80 dark:border-zinc-800 flex items-center justify-between gap-2.5">
+                <div className="p-3 sm:p-3.5 bg-gradient-to-r from-blue-50/70 via-indigo-50/40 to-transparent dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950 rounded-2xl border border-blue-100/80 dark:border-slate-800/90 flex items-center justify-between gap-2.5">
                   <div className="min-w-0">
-                    <span className="text-xs font-semibold text-gray-500 dark:text-zinc-400 block">
+                    <span className="text-xs font-semibold text-gray-500 dark:text-slate-400 block">
                       {language === 'en' ? 'Calculated Price' : 'የተሰላ ዋጋ'}
                     </span>
                     <div className="flex items-baseline gap-1.5 mt-0.5 whitespace-nowrap">
@@ -332,8 +332,8 @@ export const QuickBuyModal: React.FC<QuickBuyModalProps> = ({
                 </div>
 
                 {/* Product Description Snippet: inner <p> prevents line-clamp padding clipping */}
-                <div className="bg-gray-50/70 dark:bg-zinc-950/50 p-2.5 sm:p-3 rounded-2xl border border-gray-100 dark:border-zinc-800/80">
-                  <p className="text-xs sm:text-sm text-gray-600 dark:text-zinc-300 leading-relaxed line-clamp-2 sm:line-clamp-3">
+                <div className="bg-gray-50/70 dark:bg-[#0B1222]/50 p-2.5 sm:p-3 rounded-2xl border border-gray-100 dark:border-slate-800/90/80">
+                  <p className="text-xs sm:text-sm text-gray-600 dark:text-slate-300 leading-relaxed line-clamp-2 sm:line-clamp-3">
                     {language === 'en' ? product.descriptionEn : product.descriptionAm}
                   </p>
                 </div>
@@ -341,7 +341,7 @@ export const QuickBuyModal: React.FC<QuickBuyModalProps> = ({
                 {/* Variant Selection Grid */}
                 {product.variants && product.variants.length > 0 && (
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-gray-600 dark:text-zinc-300 block">
+                    <label className="text-xs font-semibold text-gray-600 dark:text-slate-300 block">
                       {language === 'en' ? 'Select Variant / Color' : 'አማራጭ / ቀለም ይምረጡ'}
                     </label>
                     <div
@@ -363,7 +363,7 @@ export const QuickBuyModal: React.FC<QuickBuyModalProps> = ({
                             className={`p-2.5 sm:p-3 rounded-xl sm:rounded-2xl text-left border transition-all cursor-pointer flex flex-col justify-between min-w-0 ${
                               isSelected
                                 ? 'border-[#0052FF] bg-blue-50/40 dark:bg-blue-950/30 ring-1 ring-[#0052FF]'
-                                : 'border-slate-200 dark:border-zinc-800 hover:bg-gray-50 dark:hover:bg-zinc-800/50'
+                                : 'border-slate-200 dark:border-slate-800/90 hover:bg-gray-50 dark:hover:bg-[#16223A]/50'
                             }`}
                           >
                             <div className="flex items-center justify-between gap-1 min-w-0">
@@ -373,7 +373,7 @@ export const QuickBuyModal: React.FC<QuickBuyModalProps> = ({
                               {isSelected && <Check className="w-3.5 h-3.5 text-[#0052FF] shrink-0" />}
                             </div>
                             <div className="flex justify-between items-center mt-1.5 gap-1">
-                              <span className="text-xs font-mono font-bold text-gray-700 dark:text-zinc-300 whitespace-nowrap">
+                              <span className="text-xs font-mono font-bold text-gray-700 dark:text-slate-300 whitespace-nowrap">
                                 {totalCost.toLocaleString()} ETB
                               </span>
                               <span
@@ -394,18 +394,18 @@ export const QuickBuyModal: React.FC<QuickBuyModalProps> = ({
                 )}
 
                 {/* Quantity Controller */}
-                <div className="flex items-center justify-between p-2.5 sm:p-3 border border-slate-200 dark:border-zinc-800 rounded-2xl">
+                <div className="flex items-center justify-between p-2.5 sm:p-3 border border-slate-200 dark:border-slate-800/90 rounded-2xl">
                   <div>
-                    <span className="text-xs font-semibold text-gray-600 dark:text-zinc-300 block">
+                    <span className="text-xs font-semibold text-gray-600 dark:text-slate-300 block">
                       {language === 'en' ? 'Select Quantity' : 'ብዛት ይምረጡ'}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2.5 bg-gray-100 dark:bg-zinc-950 p-1 sm:p-1.5 rounded-xl border border-gray-200/60 dark:border-zinc-800">
+                  <div className="flex items-center gap-2.5 bg-gray-100 dark:bg-[#0B1222] p-1 sm:p-1.5 rounded-xl border border-gray-200/60 dark:border-slate-800/90">
                     <button
                       type="button"
                       onClick={() => setQuickBuyQuantity((prev) => Math.max(1, prev - 1))}
-                      className="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center font-black text-gray-700 dark:text-zinc-300 bg-white dark:bg-zinc-800 rounded-lg shadow-xs hover:bg-gray-50 transition-colors cursor-pointer select-none text-sm"
+                      className="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center font-black text-gray-700 dark:text-slate-300 bg-white dark:bg-[#16223A] rounded-lg shadow-xs hover:bg-gray-50 transition-colors cursor-pointer select-none text-sm"
                     >
                       −
                     </button>
@@ -427,7 +427,7 @@ export const QuickBuyModal: React.FC<QuickBuyModalProps> = ({
                           setQuickBuyQuantity((prev) => prev + 1);
                         }
                       }}
-                      className="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center font-black text-gray-700 dark:text-zinc-300 bg-white dark:bg-zinc-800 rounded-lg shadow-xs hover:bg-gray-50 transition-colors cursor-pointer select-none text-sm"
+                      className="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center font-black text-gray-700 dark:text-slate-300 bg-white dark:bg-[#16223A] rounded-lg shadow-xs hover:bg-gray-50 transition-colors cursor-pointer select-none text-sm"
                     >
                       +
                     </button>
@@ -436,7 +436,7 @@ export const QuickBuyModal: React.FC<QuickBuyModalProps> = ({
               </div>
 
               {/* Primary Action Buttons */}
-              <div className="space-y-2.5 pt-2 border-t border-gray-100 dark:border-zinc-800">
+              <div className="space-y-2.5 pt-2 border-t border-gray-100 dark:border-slate-800/90">
                 <div className="grid grid-cols-2 gap-2.5 sm:gap-3 w-full">
                   {/* Add to Cart Button */}
                   <button
@@ -455,7 +455,7 @@ export const QuickBuyModal: React.FC<QuickBuyModalProps> = ({
                     }}
                     className={`h-11 sm:h-12 w-full px-3 sm:px-4 rounded-xl sm:rounded-2xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs whitespace-nowrap ${
                       !quickBuyVariant || quickBuyVariant.onHand <= 0
-                        ? 'bg-gray-100 dark:bg-zinc-800 text-gray-400 dark:text-zinc-600 cursor-not-allowed border border-gray-200 dark:border-zinc-800'
+                        ? 'bg-gray-100 dark:bg-[#16223A] text-gray-400 dark:text-slate-500 cursor-not-allowed border border-gray-200 dark:border-slate-800/90'
                         : 'bg-[#0052FF] hover:bg-blue-600 text-white shadow-md shadow-blue-500/20 active:scale-[0.98]'
                     }`}
                   >
@@ -478,7 +478,7 @@ export const QuickBuyModal: React.FC<QuickBuyModalProps> = ({
                     }}
                     className={`h-11 sm:h-12 w-full px-3 sm:px-4 rounded-xl sm:rounded-2xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer border whitespace-nowrap shadow-xs active:scale-[0.98] ${
                       !quickBuyVariant || quickBuyVariant.onHand <= 0
-                        ? 'bg-gray-100 dark:bg-zinc-800 border-transparent text-gray-400 dark:text-zinc-600 cursor-not-allowed'
+                        ? 'bg-gray-100 dark:bg-[#16223A] border-transparent text-gray-400 dark:text-slate-500 cursor-not-allowed'
                         : 'bg-amber-400 hover:bg-amber-500 text-black border-amber-500 shadow-md shadow-amber-500/20'
                     }`}
                   >
@@ -488,16 +488,16 @@ export const QuickBuyModal: React.FC<QuickBuyModalProps> = ({
                 </div>
 
                 {/* Compact Mobile Trust Ribbon */}
-                <div className="md:hidden grid grid-cols-3 gap-1.5 text-[10.5px] text-gray-600 dark:text-zinc-400 font-semibold pt-2 border-t border-gray-100 dark:border-zinc-800/80 text-center">
-                  <span className="inline-flex items-center justify-center gap-1 bg-gray-50 dark:bg-zinc-800/60 py-1.5 px-1 rounded-lg">
+                <div className="md:hidden grid grid-cols-3 gap-1.5 text-[10.5px] text-gray-600 dark:text-slate-400 font-semibold pt-2 border-t border-gray-100 dark:border-slate-800/90/80 text-center">
+                  <span className="inline-flex items-center justify-center gap-1 bg-gray-50 dark:bg-[#16223A]/60 py-1.5 px-1 rounded-lg">
                     <ShieldCheck className="w-3 h-3 text-emerald-500 shrink-0" />
                     <span className="truncate">{language === 'en' ? 'Authentic' : 'ኦሪጅናል'}</span>
                   </span>
-                  <span className="inline-flex items-center justify-center gap-1 bg-gray-50 dark:bg-zinc-800/60 py-1.5 px-1 rounded-lg">
+                  <span className="inline-flex items-center justify-center gap-1 bg-gray-50 dark:bg-[#16223A]/60 py-1.5 px-1 rounded-lg">
                     <Truck className="w-3 h-3 text-[#0052FF] shrink-0" />
                     <span className="truncate">{language === 'en' ? 'Fast Delivery' : 'ፈጣን ማድረሻ'}</span>
                   </span>
-                  <span className="inline-flex items-center justify-center gap-1 bg-gray-50 dark:bg-zinc-800/60 py-1.5 px-1 rounded-lg">
+                  <span className="inline-flex items-center justify-center gap-1 bg-gray-50 dark:bg-[#16223A]/60 py-1.5 px-1 rounded-lg">
                     <RotateCcw className="w-3 h-3 text-amber-500 shrink-0" />
                     <span className="truncate">{language === 'en' ? 'Easy Returns' : 'ቀላል ተመላሽ'}</span>
                   </span>
@@ -510,7 +510,7 @@ export const QuickBuyModal: React.FC<QuickBuyModalProps> = ({
                     onClose();
                     onOpenProduct(product);
                   }}
-                  className="w-full py-2.5 bg-gray-50 dark:bg-zinc-850 hover:bg-gray-100 dark:hover:bg-zinc-800 border border-slate-200 dark:border-zinc-800 text-gray-800 dark:text-zinc-200 rounded-xl font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                  className="w-full py-2.5 bg-gray-50 dark:bg-[#142038] hover:bg-gray-100 dark:hover:bg-[#16223A] border border-slate-200 dark:border-slate-800/90 text-gray-800 dark:text-slate-200 rounded-xl font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5"
                 >
                   <span>
                     {language === 'en' ? 'View Full Page & Reviews' : 'ሙሉ ገጽ እና ግምገማዎችን እይ'}

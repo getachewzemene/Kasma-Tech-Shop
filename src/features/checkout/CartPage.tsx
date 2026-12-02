@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { LazyImage } from '../../components/LazyImage';
 import { Link, useNavigate } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
@@ -54,10 +54,10 @@ export const CartPage: React.FC = () => {
           <ShoppingBag className="w-10 h-10" />
         </div>
         <div className="space-y-2">
-          <h1 className="text-2xl font-black text-gray-900 dark:text-zinc-100">
+          <h1 className="text-2xl font-black text-gray-900 dark:text-slate-100">
             {language === 'en' ? 'Your Shopping Cart is Empty' : 'የግዢ ጋሪዎ ባዶ ነው'}
           </h1>
-          <p className="text-xs text-gray-500 dark:text-zinc-400 max-w-sm mx-auto leading-relaxed">
+          <p className="text-xs text-gray-500 dark:text-slate-400 max-w-sm mx-auto leading-relaxed">
             {language === 'en'
               ? 'Discover Ethiopian tech listings including sealed smartphones, laptops, and original electronics.'
               : 'ኦሪጅናል ስልኮችን፣ ላፕቶፖችን እና የኤሌክትሮኒክስ እቃዎችን በመደብሩ ውስጥ ይፈልጉ።'}
@@ -79,10 +79,10 @@ export const CartPage: React.FC = () => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-zinc-100 tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-slate-100 tracking-tight">
             {language === 'en' ? 'Shopping Cart' : 'የግዢ ጋሪ'}
           </h1>
-          <p className="text-xs text-gray-500 dark:text-zinc-400 mt-1">
+          <p className="text-xs text-gray-500 dark:text-slate-400 mt-1">
             {cartCount} {language === 'en' ? 'items currently in your cart' : 'እቃዎች በጋሪዎ ውስጥ አሉ'}
           </p>
         </div>
@@ -100,46 +100,46 @@ export const CartPage: React.FC = () => {
           {cart.map((item) => (
             <div
               key={item.sku}
-              className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex items-center gap-4 transition-all"
+              className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 flex items-center gap-4 transition-all"
             >
               <LazyImage
                 src={item.product.image}
                 alt={item.product.nameEn}
                 className="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-xl shrink-0"
-                containerClassName="w-20 h-20 sm:w-24 sm:h-24 rounded-xl shrink-0 bg-gray-100 dark:bg-zinc-800"
+                containerClassName="w-20 h-20 sm:w-24 sm:h-24 rounded-xl shrink-0 bg-gray-100 dark:bg-[#16223A]"
               />
 
               <div className="flex-1 min-w-0 space-y-1">
                 <Link
                   to={`/product/${item.product.id}`}
-                  className="text-sm font-black text-gray-900 dark:text-zinc-100 hover:text-[#0052FF] transition-colors truncate block"
+                  className="text-sm font-black text-gray-900 dark:text-slate-100 hover:text-[#0052FF] transition-colors truncate block"
                 >
                   {language === 'en' ? item.product.nameEn : item.product.nameAm}
                 </Link>
-                <p className="text-[11px] text-gray-500 dark:text-zinc-400">
-                  Variant: <span className="font-semibold text-gray-700 dark:text-zinc-300">{item.variantName}</span>
+                <p className="text-[11px] text-gray-500 dark:text-slate-400">
+                  Variant: <span className="font-semibold text-gray-700 dark:text-slate-300">{item.variantName}</span>
                 </p>
-                <p className="text-xs font-black text-gray-900 dark:text-zinc-100">
+                <p className="text-xs font-black text-gray-900 dark:text-slate-100">
                   {item.price.toLocaleString()} ETB
                 </p>
               </div>
 
               {/* Quantity Controls */}
-              <div className="flex items-center border border-gray-200 dark:border-zinc-800 rounded-xl bg-gray-50 dark:bg-zinc-950 p-1">
+              <div className="flex items-center border border-gray-200 dark:border-slate-800/90 rounded-xl bg-gray-50 dark:bg-[#0B1222] p-1">
                 <button
                   type="button"
                   onClick={() => updateCartQuantity(item.sku, item.quantity - 1)}
-                  className="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-gray-600 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 cursor-pointer"
+                  className="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-gray-600 dark:text-slate-300 hover:bg-white dark:hover:bg-[#16223A] cursor-pointer"
                 >
                   -
                 </button>
-                <span className="w-8 text-center font-bold text-xs text-gray-900 dark:text-zinc-100">
+                <span className="w-8 text-center font-bold text-xs text-gray-900 dark:text-slate-100">
                   {item.quantity}
                 </span>
                 <button
                   type="button"
                   onClick={() => updateCartQuantity(item.sku, item.quantity + 1)}
-                  className="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-gray-600 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800 cursor-pointer"
+                  className="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-gray-600 dark:text-slate-300 hover:bg-white dark:hover:bg-[#16223A] cursor-pointer"
                 >
                   +
                 </button>
@@ -169,8 +169,8 @@ export const CartPage: React.FC = () => {
 
         {/* Order Summary Column */}
         <div className="lg:col-span-4 space-y-4">
-          <div className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-5 shadow-sm">
-            <h2 className="text-sm font-bold text-gray-900 dark:text-zinc-100">
+          <div className="p-6 rounded-3xl bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 space-y-5 shadow-sm">
+            <h2 className="text-sm font-bold text-gray-900 dark:text-slate-100">
               {language === 'en' ? 'Order Summary' : 'የትዕዛዝ ማጠቃለያ'}
             </h2>
 
@@ -185,7 +185,7 @@ export const CartPage: React.FC = () => {
                   placeholder="e.g. KASMA2026"
                   value={promoInput}
                   onChange={(e) => setPromoInput(e.target.value)}
-                  className="flex-1 px-3 py-2 rounded-xl text-xs bg-gray-100 dark:bg-zinc-800 border border-transparent focus:border-[#0052FF] outline-none uppercase font-bold text-gray-900 dark:text-zinc-100"
+                  className="flex-1 px-3 py-2 rounded-xl text-xs bg-gray-100 dark:bg-[#16223A] border border-transparent focus:border-[#0052FF] outline-none uppercase font-bold text-gray-900 dark:text-slate-100"
                 />
                 <button
                   type="submit"
@@ -212,14 +212,14 @@ export const CartPage: React.FC = () => {
               )}
             </form>
 
-            <div className="border-t border-slate-200 dark:border-zinc-800 pt-4 space-y-2 text-xs">
-              <div className="flex justify-between text-gray-600 dark:text-zinc-400">
+            <div className="border-t border-slate-200 dark:border-slate-800/90 pt-4 space-y-2 text-xs">
+              <div className="flex justify-between text-gray-600 dark:text-slate-400">
                 <span>{language === 'en' ? 'Subtotal' : 'ድምር'}</span>
-                <span className="font-bold text-gray-900 dark:text-zinc-100">{cartSubtotal.toLocaleString()} ETB</span>
+                <span className="font-bold text-gray-900 dark:text-slate-100">{cartSubtotal.toLocaleString()} ETB</span>
               </div>
-              <div className="flex justify-between text-gray-600 dark:text-zinc-400">
+              <div className="flex justify-between text-gray-600 dark:text-slate-400">
                 <span>{language === 'en' ? 'Est. Courier Delivery' : 'የማጓጓዣ ግምት'}</span>
-                <span className="font-bold text-gray-900 dark:text-zinc-100">+{estimatedShipping} ETB</span>
+                <span className="font-bold text-gray-900 dark:text-slate-100">+{estimatedShipping} ETB</span>
               </div>
               {discountAmount > 0 && (
                 <div className="flex justify-between text-emerald-600 font-bold">
@@ -227,7 +227,7 @@ export const CartPage: React.FC = () => {
                   <span>-{discountAmount.toLocaleString()} ETB</span>
                 </div>
               )}
-              <div className="border-t border-slate-200 dark:border-zinc-800 pt-3 flex justify-between text-sm font-black text-gray-900 dark:text-zinc-100">
+              <div className="border-t border-slate-200 dark:border-slate-800/90 pt-3 flex justify-between text-sm font-black text-gray-900 dark:text-slate-100">
                 <span>{language === 'en' ? 'Grand Total' : 'ጠቅላላ ድምር'}</span>
                 <span className="text-base text-[#0052FF]">{grandTotal.toLocaleString()} ETB</span>
               </div>
