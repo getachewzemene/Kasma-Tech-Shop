@@ -13,6 +13,39 @@ function badRequest(res: Response, details: string[]) {
   });
 }
 
+function stripControlChars(value: unknown): unknown {
+  if (typeof value === 'string') {
+    // Strip null bytes (which cause PostgreSQL UTF8 errors) and non-printable ASCII control chars, keeping \t, \n, \r & UTF-8
+    return value.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '');
+  }
+  if (Array.isArray(value)) {
+    return value.map(stripControlChars);
+  }
+  if (value && typeof value === 'object') {
+    const cleaned: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+      cleaned[k] = stripControlChars(v);
+    }
+    return cleaned;
+  }
+  return value;
+}
+
+/**
+ * Global /api sanitizer: strips null bytes and unsafe control characters from req.body and req.query.
+ */
+export function sanitizeApiInputs(req: Request, _res: Response, next: NextFunction) {
+  if (req.body && typeof req.body === 'object' && !Buffer.isBuffer(req.body)) {
+    req.body = stripControlChars(req.body);
+  }
+  if (req.query && typeof req.query === 'object') {
+    for (const [k, v] of Object.entries(req.query)) {
+      (req.query as Record<string, unknown>)[k] = stripControlChars(v);
+    }
+  }
+  next();
+}
+
 export function validateOrderPayload(req: Request, res: Response, next: NextFunction) {
   const body = req.body;
   const errors: string[] = [];
@@ -142,6 +175,110 @@ export function validateMerchantProfilePayload(req: Request, res: Response, next
     errors.push('Field "lng" must be a finite number.');
   }
 
+  if (errors.length > 0) {
+    badRequest(res, errors);
+    return;
+  }
+  next();
+}
+
+export function validateAuthRegisterPayload(req: Request, res: Response, next: NextFunction) {
+  const body = req.body;
+  const errors: string[] = [];
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    badRequest(res, ['Request body must be a JSON object.']);
+    return;
+  }
+  if (!body.phone && !body.email) errors.push('Valid phone number or email is required.');
+  if (body.email !== undefined && body.email !== null && (typeof body.email !== 'string' || body.email.length > 160)) {
+    errors.push('Email must be a string up to 160 characters.');
+  }
+  if (body.phone !== undefined && body.phone !== null && (typeof body.phone !== 'string' || body.phone.length > 30)) {
+    errors.push('Phone must be a string up to 30 characters.');
+  }
+  if (body.name !== undefined && body.name !== null && (typeof body.name !== 'string' || body.name.length > 120)) {
+    errors.push('Name must be a string up to 120 characters.');
+  }
+  if (typeof body.password !== 'string' || body.password.length < 6 || body.password.length > 128) {
+    errors.push('Password must be between 6 and 128 characters.');
+  }
+  if (errors.length > 0) {
+    badRequest(res, errors);
+    return;
+  }
+  next();
+}
+
+export function validateReviewPayload(req: Request, res: Response, next: NextFunction) {
+  const body = req.body;
+  const errors: string[] = [];
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    badRequest(res, ['Request body must be a JSON object.']);
+    return;
+  }
+  const numericRating = Number(body.rating);
+  if (!Number.isFinite(numericRating) || numericRating < 1 || numericRating > 5) {
+    errors.push('Rating must be a number between 1 and 5.');
+  }
+  if (!isNonEmptyString(body.reviewerName, 100)) {
+    errors.push('reviewerName is required (max 100 chars).');
+  }
+  if (!isNonEmptyString(body.comment, 1500)) {
+    errors.push('comment is required (max 1500 chars).');
+  }
+  if (body.reviewerPhone !== undefined && body.reviewerPhone !== null && (typeof body.reviewerPhone !== 'string' || body.reviewerPhone.length > 30)) {
+    errors.push('reviewerPhone must be up to 30 chars.');
+  }
+  if (errors.length > 0) {
+    badRequest(res, errors);
+    return;
+  }
+  next();
+}
+
+export function validateFlashDealPayload(req: Request, res: Response, next: NextFunction) {
+  const body = req.body;
+  const errors: string[] = [];
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    badRequest(res, ['Request body must be a JSON object.']);
+    return;
+  }
+  if (!isNonEmptyString(body.productId, 80)) errors.push('productId is required.');
+  const discountPct = Number(body.discountPct);
+  if (!Number.isFinite(discountPct) || discountPct < 1 || discountPct > 95) {
+    errors.push('discountPct must be between 1 and 95.');
+  }
+  const dealStock = Number(body.dealStock);
+  if (!Number.isInteger(dealStock) || dealStock < 1 || dealStock > 100_000) {
+    errors.push('dealStock must be a positive integer.');
+  }
+  if (body.bannerTag !== undefined && body.bannerTag !== null && (typeof body.bannerTag !== 'string' || body.bannerTag.length > 60)) {
+    errors.push('bannerTag must be up to 60 chars.');
+  }
+  if (body.campaignTitle !== undefined && body.campaignTitle !== null && (typeof body.campaignTitle !== 'string' || body.campaignTitle.length > 120)) {
+    errors.push('campaignTitle must be up to 120 chars.');
+  }
+  if (errors.length > 0) {
+    badRequest(res, errors);
+    return;
+  }
+  next();
+}
+
+export function validateWarrantyClaimPayload(req: Request, res: Response, next: NextFunction) {
+  const body = req.body;
+  const errors: string[] = [];
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    badRequest(res, ['Request body must be a JSON object.']);
+    return;
+  }
+  if (!isNonEmptyString(body.customerName, 120)) errors.push('customerName is required (max 120 chars).');
+  if (!isNonEmptyString(body.customerPhone, 30)) errors.push('customerPhone is required (max 30 chars).');
+  if (!isNonEmptyString(body.issueType, 80)) errors.push('issueType is required.');
+  if (!isNonEmptyString(body.description, 2000)) errors.push('description is required (max 2000 chars).');
+  if (body.serialNumber !== undefined && body.serialNumber !== null && (typeof body.serialNumber !== 'string' || body.serialNumber.length > 100)) {
+    errors.push('serialNumber must be up to 100 chars.');
+  }
   if (errors.length > 0) {
     badRequest(res, errors);
     return;

@@ -14,7 +14,16 @@ import { Product, Order, Merchant, DigitalWarrantyPass, WarrantyClaim, FlashDeal
 import { createDigitalWarrantyPass, generateTamperProofHash } from './src/lib/warrantyService.ts';
 import { requireAuth, requireAdmin, requireMerchant, getOptionalAuthUser, AuthRequest } from './src/middleware/auth.ts';
 import { authRateLimiter, otpRateLimiter, ordersRateLimiter, apiRateLimiter, uploadRateLimiter, heavyApiRateLimiter } from './src/middleware/rateLimit.ts';
-import { validateOrderPayload, validateProductPayload, validateMerchantProfilePayload } from './src/middleware/validate.ts';
+import {
+  sanitizeApiInputs,
+  validateOrderPayload,
+  validateProductPayload,
+  validateMerchantProfilePayload,
+  validateAuthRegisterPayload,
+  validateReviewPayload,
+  validateFlashDealPayload,
+  validateWarrantyClaimPayload,
+} from './src/middleware/validate.ts';
 import { generateToken, hashPassword, comparePassword } from './src/lib/jwt.ts';
 import { db as pgDb } from './src/db/index.ts';
 import { users as usersTable } from './src/db/schema.ts';
@@ -80,8 +89,8 @@ async function startServer() {
     next();
   });
 
-  // Global DDoS / flood protection across /api routes
-  app.use('/api', apiRateLimiter);
+  // Global DDoS / flood protection & input control-char sanitization across /api routes
+  app.use('/api', apiRateLimiter, sanitizeApiInputs);
 
   // Middleware for body-parsing with explicit size cap and rawBody preservation for HMAC signature checks
   app.use(express.json({
@@ -236,7 +245,7 @@ async function startServer() {
   app.use('/api/auth', authRateLimiter);
 
   // 1. Customer / User Registration
-  app.post('/api/auth/register', authRateLimiter, async (req, res) => {
+  app.post('/api/auth/register', authRateLimiter, validateAuthRegisterPayload, async (req, res) => {
     try {
       const { name, email, phone, password, role = 'customer' } = req.body || {};
 
@@ -1202,7 +1211,7 @@ Return STRICTLY a JSON object with this exact structure, without any markdown ba
     });
   });
 
-  app.post('/api/products/:id/reviews', (req, res) => {
+  app.post('/api/products/:id/reviews', validateReviewPayload, (req, res) => {
     const { rating, comment, reviewerName, reviewerPhone } = req.body;
     if (rating === undefined || !reviewerName || !comment) {
       res.status(400).json({ error: 'Missing rating, reviewerName, or comment.' });
@@ -1679,7 +1688,7 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
     res.json({ success: true, flashDeals: deals });
   });
 
-  app.post('/api/merchants/:id/flash-deals', requireMerchant, (req: AuthRequest, res) => {
+  app.post('/api/merchants/:id/flash-deals', requireMerchant, validateFlashDealPayload, (req: AuthRequest, res) => {
     const { productId, discountPct, dealStock, durationHours, bannerTag, campaignTitle, notes } = req.body || {};
     if (!productId || discountPct === undefined || dealStock === undefined) {
       res.status(400).json({ error: 'Product ID, discount percentage (e.g. 15%), and deal stock quantity are required.' });
@@ -2610,7 +2619,7 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
   });
 
   // 2. Submit Warranty Repair/Replacement Claim
-  app.post('/api/warranties/claim', (req, res) => {
+  app.post('/api/warranties/claim', validateWarrantyClaimPayload, (req, res) => {
     try {
       const {
         warrantyId,
