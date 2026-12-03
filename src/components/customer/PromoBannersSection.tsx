@@ -73,6 +73,8 @@ export const PromoBannersSection: React.FC<PromoBannersSectionProps> = ({
             <LazyImage
               src="https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=1200&q=80"
               alt="Marshall Speaker"
+              targetWidth={760}
+              sizes="(max-width: 1024px) 100vw, 50vw"
               className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
               containerClassName="h-full w-full !bg-transparent"
             />
@@ -93,6 +95,7 @@ export const PromoBannersSection: React.FC<PromoBannersSectionProps> = ({
             <LazyImage
               src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=300&q=80"
               alt="Power bank"
+              targetWidth={240}
               className="w-full h-full object-cover"
             />
           </div>
@@ -109,6 +112,7 @@ export const PromoBannersSection: React.FC<PromoBannersSectionProps> = ({
             <LazyImage
               src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=300&q=80"
               alt="Nintendo Switch controller"
+              targetWidth={240}
               className="w-full h-full object-cover"
             />
           </div>

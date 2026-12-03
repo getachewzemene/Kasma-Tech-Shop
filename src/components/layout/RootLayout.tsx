@@ -1,10 +1,10 @@
-﻿import React, { useState } from 'react';
+import React, { Suspense, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { MobileBottomNav } from './MobileBottomNav';
-import { UserProfileView } from '../UserProfileView';
-import { MyOrdersView } from '../MyOrdersView';
+const UserProfileView = React.lazy(() => import('../UserProfileView').then(m => ({ default: m.UserProfileView })));
+const MyOrdersView = React.lazy(() => import('../MyOrdersView').then(m => ({ default: m.MyOrdersView })));
 import { PwaInstallPrompt } from '../pwa/PwaInstallPrompt';
 import { ResponsiveDeviceTester } from '../dev/ResponsiveDeviceTester';
 import { FloatingSupportHub } from '../common/FloatingSupportHub';
@@ -81,57 +81,65 @@ export const RootLayout: React.FC = () => {
             />
           )}
 
-          {/* Global User Profile Modal */}
-          <UserProfileView
-            isOpen={isProfileOpen}
-            onClose={() => setIsProfileOpen(false)}
-            language={language}
-            isLoggedIn={isCustomerLoggedIn}
-            onLogin={(phone, name) => {
-              loginCustomer(phone, name);
-              setIsProfileOpen(false);
-            }}
-            onLoginWithSocial={async (provider) => {
-              await loginWithSocial(provider);
-              setIsProfileOpen(false);
-            }}
-            onLogout={logoutCustomer}
-            customerName={customerName}
-            setCustomerName={setCustomerName}
-            customerPhone={customerPhone}
-            setCustomerPhone={setPhone => setCustomerPhone(setPhone)}
-            customerEmail={customerEmail}
-            setCustomerEmail={setEmail => setCustomerEmail(setEmail)}
-            addresses={addresses}
-            onAddAddress={addAddress}
-            onDeleteAddress={deleteAddress}
-            onSetDefaultAddress={setDefaultAddress}
-            paymentMethods={paymentMethods}
-            onAddPaymentMethod={addPaymentMethod}
-            onDeletePaymentMethod={deletePaymentMethod}
-            onSetDefaultPaymentMethod={setDefaultPaymentMethod}
-            kasmaPoints={kasmaPoints}
-            onAddPoints={addPoints}
-            pointsLogs={pointsLogs}
-            onRedeemReward={redeemReward}
-            onOpenMyOrders={() => {
-              setIsProfileOpen(false);
-              setIsOrdersOpen(true);
-            }}
-            orders={orders}
-            showToast={showToast}
-          />
+          {/* Global User Profile Modal (Lazy-loaded on open) */}
+          {isProfileOpen && (
+            <Suspense fallback={null}>
+              <UserProfileView
+                isOpen={isProfileOpen}
+                onClose={() => setIsProfileOpen(false)}
+                language={language}
+                isLoggedIn={isCustomerLoggedIn}
+                onLogin={(phone, name) => {
+                  loginCustomer(phone, name);
+                  setIsProfileOpen(false);
+                }}
+                onLoginWithSocial={async (provider) => {
+                  await loginWithSocial(provider);
+                  setIsProfileOpen(false);
+                }}
+                onLogout={logoutCustomer}
+                customerName={customerName}
+                setCustomerName={setCustomerName}
+                customerPhone={customerPhone}
+                setCustomerPhone={setPhone => setCustomerPhone(setPhone)}
+                customerEmail={customerEmail}
+                setCustomerEmail={setEmail => setCustomerEmail(setEmail)}
+                addresses={addresses}
+                onAddAddress={addAddress}
+                onDeleteAddress={deleteAddress}
+                onSetDefaultAddress={setDefaultAddress}
+                paymentMethods={paymentMethods}
+                onAddPaymentMethod={addPaymentMethod}
+                onDeletePaymentMethod={deletePaymentMethod}
+                onSetDefaultPaymentMethod={setDefaultPaymentMethod}
+                kasmaPoints={kasmaPoints}
+                onAddPoints={addPoints}
+                pointsLogs={pointsLogs}
+                onRedeemReward={redeemReward}
+                onOpenMyOrders={() => {
+                  setIsProfileOpen(false);
+                  setIsOrdersOpen(true);
+                }}
+                orders={orders}
+                showToast={showToast}
+              />
+            </Suspense>
+          )}
 
-          {/* Global Customer Orders & Warranty Certificate Modal */}
-          <MyOrdersView
-            isOpen={isOrdersOpen}
-            onClose={() => setIsOrdersOpen(false)}
-            orders={orders}
-            offlineOrders={offlineOrders}
-            language={language}
-            customerPhone={customerPhone}
-            showToast={showToast}
-          />
+          {/* Global Customer Orders & Warranty Certificate Modal (Lazy-loaded on open) */}
+          {isOrdersOpen && (
+            <Suspense fallback={null}>
+              <MyOrdersView
+                isOpen={isOrdersOpen}
+                onClose={() => setIsOrdersOpen(false)}
+                orders={orders}
+                offlineOrders={offlineOrders}
+                language={language}
+                customerPhone={customerPhone}
+                showToast={showToast}
+              />
+            </Suspense>
+          )}
 
           {/* Mobile & Tablet Progressive Web App (PWA) Install Banner */}
           {!isTMA && <PwaInstallPrompt language={language} />}

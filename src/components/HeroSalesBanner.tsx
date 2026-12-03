@@ -373,6 +373,9 @@ export const HeroSalesBanner: React.FC<HeroSalesBannerProps> = ({
             <LazyImage
               src={slide.image}
               alt={slide.nameEn}
+              targetWidth={900}
+              sizes="(max-width: 768px) 100vw, 55vw"
+              loading="eager"
               className="h-full w-full object-cover object-center transition-transform duration-700 group-hover/image:scale-105"
               containerClassName="h-full w-full"
             />

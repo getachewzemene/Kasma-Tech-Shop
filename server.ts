@@ -9,15 +9,16 @@ import {
   MerchantService,
   FlashDealService
 } from './src/server/db';
-import { CloudSqlProductService } from './src/db/products.ts';
+import { CloudSqlProductService, InsufficientStockError } from './src/db/products.ts';
 import { Product, Order, Merchant, DigitalWarrantyPass, WarrantyClaim, FlashDealNomination } from './src/types';
 import { createDigitalWarrantyPass, generateTamperProofHash } from './src/lib/warrantyService.ts';
 import { requireAuth, requireAdmin, requireMerchant, getOptionalAuthUser, AuthRequest } from './src/middleware/auth.ts';
 import { authRateLimiter, otpRateLimiter, ordersRateLimiter, apiRateLimiter, uploadRateLimiter, heavyApiRateLimiter } from './src/middleware/rateLimit.ts';
+import { validateOrderPayload, validateProductPayload, validateMerchantProfilePayload } from './src/middleware/validate.ts';
 import { generateToken, hashPassword, comparePassword } from './src/lib/jwt.ts';
 import { db as pgDb } from './src/db/index.ts';
 import { users as usersTable } from './src/db/schema.ts';
-import { eq, or } from 'drizzle-orm';
+import { eq, or, sql } from 'drizzle-orm';
 import { getOrCreateUser } from './src/db/users.ts';
 import {
   initializeChapaTransaction,
@@ -34,7 +35,7 @@ import {
   sendSms
 } from './src/lib/smsGateway.ts';
 import { sendDispatchGroupAlertToTelegram, sendOrderAlertToTelegram } from './src/lib/telegram.ts';
-import { uploadMediaBuffer, MediaFolder } from './src/lib/mediaStorage.ts';
+import { uploadMediaBuffer, getMediaStorageProvider, MediaFolder } from './src/lib/mediaStorage.ts';
 import { SUB_CITIES } from './src/constants/locations.ts';
 
 async function startServer() {
@@ -195,13 +196,28 @@ async function startServer() {
      BACKEND REST API ENDPOINTS (Service-Layer Proxies)
      ========================================================================= */
 
-  // 0. Production Health Check & Version Status (v1 Hosting Readiness)
-  app.get('/api/health', (req, res) => {
-    res.json({
-      status: 'ok',
+  // 0. Production Health Check & Version Status (Uptime Monitor & DB Ping)
+  app.get('/api/health', async (_req, res) => {
+    const hasPostgresConfig = Boolean(process.env.DATABASE_URL || process.env.SQL_HOST);
+    let databaseStatus: 'connected' | 'unreachable' | 'disabled' = hasPostgresConfig ? 'connected' : 'disabled';
+
+    if (hasPostgresConfig) {
+      try {
+        await pgDb.execute(sql`SELECT 1`);
+      } catch (err) {
+        databaseStatus = 'unreachable';
+        console.error('[HEALTHCHECK] PostgreSQL ping failed:', err);
+      }
+    }
+
+    const isHealthy = databaseStatus !== 'unreachable';
+    res.status(isHealthy ? 200 : 503).json({
+      status: isHealthy ? 'ok' : 'degraded',
       version: '1.0.0',
       service: 'Kasma Marketplace & Telegram Web App Engine',
       environment: process.env.NODE_ENV || 'development',
+      database: databaseStatus,
+      mediaStorageProvider: getMediaStorageProvider(),
       timestamp: new Date().toISOString(),
       uptimeSeconds: Math.floor(process.uptime()),
       dbMetrics: {
@@ -924,7 +940,7 @@ async function startServer() {
     res.json(ProductService.getProducts());
   });
 
-  app.post('/api/products', requireMerchant, (req: AuthRequest, res) => {
+  app.post('/api/products', requireMerchant, validateProductPayload, (req: AuthRequest, res) => {
     try {
       const productData = req.body as Product;
       if (!productData.id || !productData.nameEn || !productData.variants || productData.variants.length === 0) {
@@ -1513,7 +1529,7 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
   });
 
   // Update Merchant Physical Store Profile & Pickup Location
-  app.put('/api/merchants/:id/profile', requireMerchant, (req: AuthRequest, res) => {
+  app.put('/api/merchants/:id/profile', requireMerchant, validateMerchantProfilePayload, (req: AuthRequest, res) => {
     const result = MerchantService.updateStoreProfile(req.params.id, req.body || {});
     if (!result.success) {
       res.status(404).json({ error: result.error || 'Merchant store not found.' });
@@ -2466,7 +2482,7 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
     }
   });
 
-  app.post('/api/orders', ordersRateLimiter, (req, res) => {
+  app.post('/api/orders', ordersRateLimiter, validateOrderPayload, async (req, res) => {
     try {
       const orderData = req.body as Order;
       if (!orderData.id || !orderData.items || orderData.items.length === 0) {
@@ -2474,8 +2490,8 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
         return;
       }
 
-      // Process Transaction via service
-      const processed = OrderService.processCheckout(orderData);
+      // Process Transaction atomically in PostgreSQL (FOR UPDATE row lock + stock check)
+      const processed = await OrderService.processCheckoutTransactional(orderData);
       res.status(201).json({
         success: true,
         order: processed,
@@ -2483,6 +2499,10 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
         merchants: db.merchants
       });
     } catch (err: any) {
+      if (err instanceof InsufficientStockError || err?.statusCode === 409) {
+        res.status(409).json({ error: err.message || 'Insufficient stock for one or more items.' });
+        return;
+      }
       res.status(500).json({ error: err?.message || 'Transaction settlement failed.' });
     }
   });
@@ -3494,6 +3514,17 @@ Your requirements:
   }
 
   await db.ready;
+
+  // Global unhandled error handler (prevents stack trace leaks in production)
+  app.use((err: any, req: express.Request, res: express.Response, _next: express.NextFunction) => {
+    console.error(`[SERVER ERROR] ${req.method} ${req.originalUrl}:`, err);
+    if (res.headersSent) return;
+    res.status(err?.status || 500).json({
+      error: process.env.NODE_ENV === 'production'
+        ? 'Internal server error'
+        : (err?.message || 'Internal server error'),
+    });
+  });
 
   // Bind to port 3000 on 0.0.0.0 (strictly required by sandbox control planes)
   const httpServer = app.listen(PORT, '0.0.0.0', () => {

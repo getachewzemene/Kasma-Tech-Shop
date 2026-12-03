@@ -10,7 +10,7 @@ import {
   INITIAL_TELEGRAM_ALERTS,
   INITIAL_FLASH_DEALS
 } from '../mockData';
-import { CloudSqlProductService } from '../db/products.ts';
+import { CloudSqlProductService, InsufficientStockError } from '../db/products.ts';
 import { sendOrderAlertToTelegram, sendDispatchGroupAlertToTelegram, sendFulfillmentTelegramUpdate, sendLowStockAlertToTelegram } from '../lib/telegram.ts';
 
 // API Traffic Log entry interface for the Live Traffic Console
@@ -43,18 +43,19 @@ export class Database {
   constructor() {
     this.dbPath = path.join(process.cwd(), 'src', 'server', 'db.json');
     this.usePostgres = Boolean(process.env.DATABASE_URL || process.env.SQL_HOST);
+    const allowDemoSeed = process.env.NODE_ENV !== 'production' || process.env.SEED_DEMO_DATA === 'true';
     if (!this.usePostgres) {
       this.initializeData();
       this.ready = Promise.resolve();
     } else {
-      // Seed defaults in memory first, then hydrate/seed directly from PostgreSQL
-      this.products = [...INITIAL_PRODUCTS];
-      this.merchants = [...INITIAL_MERCHANTS];
-      this.stockLogs = [...INITIAL_STOCK_LOGS];
-      this.auditLogs = [...INITIAL_AUDIT_LOGS];
-      this.alerts = [...INITIAL_TELEGRAM_ALERTS];
-      this.flashDeals = [...INITIAL_FLASH_DEALS];
-      this.orders = [...INITIAL_ORDERS];
+      // In production, start clean and hydrate strictly from PostgreSQL (no demo seeding unless SEED_DEMO_DATA=true)
+      this.products = allowDemoSeed ? [...INITIAL_PRODUCTS] : [];
+      this.merchants = allowDemoSeed ? [...INITIAL_MERCHANTS] : [];
+      this.stockLogs = allowDemoSeed ? [...INITIAL_STOCK_LOGS] : [];
+      this.auditLogs = allowDemoSeed ? [...INITIAL_AUDIT_LOGS] : [];
+      this.alerts = allowDemoSeed ? [...INITIAL_TELEGRAM_ALERTS] : [];
+      this.flashDeals = allowDemoSeed ? [...INITIAL_FLASH_DEALS] : [];
+      this.orders = allowDemoSeed ? [...INITIAL_ORDERS] : [];
       this.ready = this.hydrateFromCloudSql();
     }
   }
@@ -73,13 +74,13 @@ export class Database {
 
       if (sqlProducts.length > 0) {
         this.products = sqlProducts;
-      } else {
+      } else if (this.products.length > 0) {
         await Promise.all(this.products.map((p) => CloudSqlProductService.saveProduct(p)));
       }
 
       if (sqlMerchants.length > 0) {
         this.merchants = sqlMerchants;
-      } else {
+      } else if (this.merchants.length > 0) {
         await Promise.all(this.merchants.map((m) => CloudSqlProductService.saveMerchant(m)));
       }
 
@@ -103,7 +104,7 @@ export class Database {
 
       if (sqlFlashDeals.length > 0) {
         this.flashDeals = sqlFlashDeals;
-      } else {
+      } else if (this.flashDeals.length > 0) {
         await Promise.all(this.flashDeals.map((d) => CloudSqlProductService.saveFlashDeal(d)));
       }
 
@@ -111,7 +112,11 @@ export class Database {
         `[POSTGRES] Hydrated from PostgreSQL: ${this.products.length} products, ${this.merchants.length} merchants, ${this.orders.length} orders, ${this.flashDeals.length} flash deals.`
       );
     } catch (err) {
-      console.warn('[POSTGRES] Hydration warning, falling back to local db.json:', err);
+      if (process.env.NODE_ENV === 'production') {
+        console.error('[POSTGRES] FATAL: Failed to hydrate from PostgreSQL in production:', err);
+        throw err;
+      }
+      console.warn('[POSTGRES] Hydration warning, falling back to local db.json in non-production:', err);
       this.initializeData();
     }
   }
@@ -613,6 +618,111 @@ export class ProductService {
 export class OrderService {
   public static getOrders(): Order[] {
     return db.orders;
+  }
+
+  // Atomic PostgreSQL Transactional Checkout (falls back to atomic pre-checked memory checkout in local dev without DB)
+  public static async processCheckoutTransactional(order: Order): Promise<Order> {
+    if ((db as any).usePostgres) {
+      const txResult = await CloudSqlProductService.executeTransactionalCheckout(order);
+
+      // Sync committed PostgreSQL state into memory cache
+      for (const [productId, updatedVariants] of Object.entries(txResult.updatedVariantsByProduct)) {
+        const prod = db.products.find(p => p.id === productId);
+        if (prod) prod.variants = updatedVariants;
+      }
+      for (const [dealId, claimedStock] of Object.entries(txResult.updatedDealClaimed)) {
+        const deal = db.flashDeals.find(d => d.id === dealId);
+        if (deal) deal.claimedStock = claimedStock;
+      }
+      for (const [merchantId, nextBalance] of Object.entries(txResult.merchantBalances)) {
+        const merch = db.merchants.find(m => m.id === merchantId);
+        if (merch) merch.balance = nextBalance;
+      }
+      for (const { log } of txResult.createdStockLogs) {
+        db.stockLogs.unshift(log);
+      }
+      db.orders.unshift(order);
+
+      OrderService.dispatchCheckoutSideEffects(order);
+      return order;
+    }
+
+    // Non-Postgres dev fallback: validate all items upfront so partial deductions cannot happen
+    for (const item of order.items) {
+      const prod = db.products.find(p => p.id === item.product.id);
+      const variant = prod?.variants.find(v => v.sku === item.sku);
+      if (!prod || !variant || (variant.onHand || 0) < item.quantity) {
+        throw new InsufficientStockError(
+          `Insufficient stock for "${item.product.nameEn}" (${item.sku}): ${variant?.onHand || 0} remaining, ${item.quantity} requested.`
+        );
+      }
+    }
+
+    return OrderService.processCheckout(order);
+  }
+
+  private static dispatchCheckoutSideEffects(order: Order): void {
+    const uniqueMerchIds = Array.from(new Set(order.items.map(item => item.product.merchantId || 'm1')));
+    for (const mId of uniqueMerchIds) {
+      const merchant = db.merchants.find(m => m.id === mId);
+      const merchantItems = order.items.filter(item => (item.product.merchantId || 'm1') === mId);
+      if (merchantItems.length === 0) continue;
+
+      const merchantTotal = merchantItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const netSettlement = Math.round(merchantTotal * 0.97);
+      const retainedFee = merchantTotal - netSettlement;
+
+      if (merchant) {
+        db.logAudit(
+          'Escrow Ledger',
+          'ESCROW_SETTLEMENT_POSTED',
+          `Credited store "${merchant.storeName}" with ${netSettlement.toLocaleString()} ETB (97% of ${merchantTotal.toLocaleString()} ETB). Kasma retained ${retainedFee.toLocaleString()} ETB commission fees.`,
+          'INFO'
+        );
+      }
+
+      const storeName = merchant?.storeName || merchantItems[0]?.product.merchantName || 'Kasma Merchant';
+      const telegramUser = merchant?.telegramUsername || '@merchant';
+      const chatId = merchant?.telegramChatId || '849201948';
+      const itemsListText = merchantItems
+        .map(i => `• ${i.product.nameEn} (${i.variantName || 'Standard'}) x${i.quantity} @ ${i.price.toLocaleString()} ETB = ${(i.quantity * i.price).toLocaleString()} ETB`)
+        .join('\n');
+
+      const merchantAlertMessage =
+        `🛍️ NEW SALE NOTIFICATION FOR STORE: ${storeName.toUpperCase()}\n` +
+        `Order ID: #${order.id} | Channel: ${order.channel || 'WEB'}\n` +
+        `Customer: ${order.customerName} (📞 ${order.customerPhone})\n` +
+        `Shipping Address: 📍 ${order.shippingAddress}\n\n` +
+        `YOUR STORE'S ORDERED PRODUCTS:\n${itemsListText}\n\n` +
+        `Store Subtotal: ${merchantTotal.toLocaleString()} ETB\n` +
+        `Net Settlement (97%): 💰 ${netSettlement.toLocaleString()} ETB\n` +
+        `Payment Method: ${order.paymentMethod}\n` +
+        `Dispatch SLA: Active (24h fulfillment required)`;
+
+      db.logTelegramAlert('ORDER_NEW', merchantAlertMessage, order.id, chatId);
+      db.logAudit(
+        'Telegram Merchant Notifier',
+        'AUTOMATIC_MERCHANT_TELEGRAM_DISPATCHED',
+        `Dispatched automatic Telegram notification to merchant "${storeName}" (${telegramUser}) for ${merchantItems.length} product(s) in Order #${order.id} totaling ${merchantTotal.toLocaleString()} ETB.`,
+        'INFO'
+      );
+      sendOrderAlertToTelegram(order, storeName, chatId)
+        .catch(err => console.warn(`Failed live Telegram send to merchant ${storeName}:`, err));
+    }
+
+    db.logAudit(
+      'Payment Broker',
+      'TRANSACTION_SETTLED',
+      `Processed Order #${order.id} via channel ${order.channel}. Total paid: ${order.total.toLocaleString()} ETB via ${order.paymentMethod}. Broker Ref: ${order.paymentId}`,
+      'INFO'
+    );
+    db.logTelegramAlert(
+      'ORDER_NEW',
+      `🛍️ NEW SALE REGISTERED: Order #${order.id} completed via ${order.channel}. Total: ${order.total.toLocaleString()} ETB. Payer: ${order.customerName} (${order.customerPhone}). Shipping Address: ${order.shippingAddress}. Dispatch SLA: Active.`
+    );
+    const primaryMerchantName = db.merchants.find(m => m.id === (order.items[0]?.product?.merchantId))?.storeName || 'Kasma Electronics Hub';
+    sendDispatchGroupAlertToTelegram(order, primaryMerchantName)
+      .catch(err => console.warn('[DISPATCH TELEGRAM ALERT ERROR]:', err));
   }
 
   // Core Transactional Checkout Method

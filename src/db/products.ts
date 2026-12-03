@@ -1,7 +1,15 @@
 import { db } from './index.ts';
 import { products, merchants, orders, stockLogs, auditLogs, telegramAlerts, flashDeals } from './schema.ts';
-import { eq, desc } from 'drizzle-orm';
+import { eq, desc, and } from 'drizzle-orm';
 import { Product, Merchant, Order, StockMovementLog, AuditLog, TelegramAlert, FlashDealNomination } from '../types.ts';
+
+export class InsufficientStockError extends Error {
+  public readonly statusCode = 409;
+  constructor(message: string) {
+    super(message);
+    this.name = 'InsufficientStockError';
+  }
+}
 
 export class PostgresService {
   // 1. PRODUCTS
@@ -479,6 +487,185 @@ export class PostgresService {
     } catch (error) {
       console.error('Error saving flash deal to PostgreSQL:', error);
     }
+  }
+
+  /**
+   * Atomic PostgreSQL checkout transaction:
+   * Locks product, active flash deal, and merchant rows with FOR UPDATE so concurrent
+   * flash-deal checkouts cannot oversell stock or corrupt balances.
+   */
+  public static async executeTransactionalCheckout(order: Order): Promise<{
+    updatedVariantsByProduct: Record<string, any[]>;
+    updatedDealClaimed: Record<string, number>;
+    merchantBalances: Record<string, number>;
+    createdStockLogs: Array<{ log: StockMovementLog; productId: string }>;
+  }> {
+    return db.transaction(async (tx) => {
+      const updatedVariantsByProduct: Record<string, any[]> = {};
+      const updatedDealClaimed: Record<string, number> = {};
+      const merchantBalances: Record<string, number> = {};
+      const createdStockLogs: Array<{ log: StockMovementLog; productId: string }> = [];
+
+      // 1. Lock each product row and atomically verify & deduct variant stock
+      for (const item of order.items) {
+        const qty = Number(item.quantity) || 0;
+        if (qty <= 0) {
+          throw new InsufficientStockError(`Invalid quantity for SKU ${item.sku}.`);
+        }
+
+        const [prodRow] = await tx
+          .select()
+          .from(products)
+          .where(eq(products.id, item.product.id))
+          .for('update');
+
+        if (!prodRow) {
+          throw new InsufficientStockError(`Product "${item.product.nameEn}" is no longer available.`);
+        }
+
+        const currentVariants = Array.isArray(prodRow.variants) ? [...prodRow.variants] : [];
+        const variantIdx = currentVariants.findIndex((v: any) => v.sku === item.sku);
+        if (variantIdx === -1) {
+          throw new InsufficientStockError(`Variant ${item.sku} for "${prodRow.nameEn}" was not found.`);
+        }
+
+        const previousQty = Number(currentVariants[variantIdx].onHand || 0);
+        if (previousQty < qty) {
+          throw new InsufficientStockError(
+            `Insufficient stock for "${prodRow.nameEn}" (${item.sku}): ${previousQty} remaining, ${qty} requested.`
+          );
+        }
+
+        const newQty = previousQty - qty;
+        currentVariants[variantIdx] = {
+          ...currentVariants[variantIdx],
+          onHand: newQty,
+        };
+        updatedVariantsByProduct[prodRow.id] = currentVariants;
+
+        await tx
+          .update(products)
+          .set({
+            variants: currentVariants,
+            inStock: currentVariants.some((v: any) => (v.onHand || 0) > 0),
+          })
+          .where(eq(products.id, prodRow.id));
+
+        const stockLog: StockMovementLog = {
+          id: `stk-${Date.now()}-${Math.floor(Math.random() * 10000)}`,
+          sku: item.sku,
+          productName: prodRow.nameEn,
+          previousQty,
+          newQty,
+          difference: -qty,
+          reason: `Order Checkout #${order.id}`,
+          actor: 'PostgreSQL Tx Engine',
+          timestamp: new Date().toISOString(),
+        };
+        createdStockLogs.push({ log: stockLog, productId: prodRow.id });
+
+        await tx.insert(stockLogs).values({
+          id: stockLog.id,
+          productId: prodRow.id,
+          sku: stockLog.sku,
+          change: stockLog.difference,
+          previousQty: stockLog.previousQty,
+          newQty: stockLog.newQty,
+          reason: stockLog.reason,
+          actor: stockLog.actor,
+          timestamp: stockLog.timestamp,
+        });
+
+        // 2. If product has an active flash deal, enforce & increment claimedStock atomically
+        const activeDeals = await tx
+          .select()
+          .from(flashDeals)
+          .where(and(eq(flashDeals.productId, prodRow.id), eq(flashDeals.status, 'ACTIVE')))
+          .for('update');
+
+        const nowMs = Date.now();
+        for (const deal of activeDeals) {
+          if (deal.endDate && new Date(deal.endDate).getTime() <= nowMs) continue;
+          const nextClaimed = (deal.claimedStock || 0) + qty;
+          if (nextClaimed > deal.dealStock) {
+            throw new InsufficientStockError(
+              `Flash deal stock exhausted for "${prodRow.nameEn}" (${Math.max(0, deal.dealStock - (deal.claimedStock || 0))} deal units left).`
+            );
+          }
+          await tx
+            .update(flashDeals)
+            .set({ claimedStock: nextClaimed })
+            .where(eq(flashDeals.id, deal.id));
+          updatedDealClaimed[deal.id] = nextClaimed;
+        }
+      }
+
+      // 3. Persist Order inside the same atomic transaction
+      await tx.insert(orders).values({
+        id: order.id,
+        customerId: order.customerId || `cust-${Date.now()}`,
+        customerName: order.customerName,
+        customerPhone: order.customerPhone,
+        customerCity: 'Addis Ababa',
+        subCity: order.subCity || null,
+        landmark: order.landmark || null,
+        shippingAddress: order.shippingAddress,
+        items: order.items || [],
+        subtotal: order.subtotal || order.total,
+        shippingFee: order.shippingFee || 0,
+        totalAmountEtb: order.total,
+        paymentMethod: order.paymentMethod,
+        paymentStatus: order.status === 'PAID' || order.status === 'DELIVERED' ? 'COMPLETED' : 'PENDING',
+        orderStatus: order.status || 'PROCESSING',
+        txRef: order.paymentId || `TX-${order.id}`,
+        channel: order.channel || 'WEB',
+        discountCode: order.discountCode || null,
+        discountAmount: order.discountAmount || 0,
+        paymentReceipt: order.paymentReceipt || null,
+        paymentReference: order.paymentReference || null,
+        bankName: order.bankName || null,
+        merchantTelegramConfirmed: order.merchantTelegramConfirmed ?? null,
+        handoverPin: order.handoverPin || null,
+        deliveryPersonnel: order.deliveryPersonnel || null,
+        fulfillment: (order as any).fulfillment || null,
+        deliveryDelay: (order as any).deliveryDelay || null,
+        courierId: (order as any).courierId || null,
+        courierName: order.courierName || null,
+        courierPhone: order.courierPhone || null,
+        verifiedAt: (order as any).verifiedAt || null,
+      });
+
+      // 4. Lock and credit each merchant balance atomically
+      const uniqueMerchIds = Array.from(new Set(order.items.map((item) => item.product.merchantId || 'm1')));
+      for (const mId of uniqueMerchIds) {
+        const merchantItems = order.items.filter((item) => (item.product.merchantId || 'm1') === mId);
+        if (merchantItems.length === 0) continue;
+        const merchantTotal = merchantItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+        const netSettlement = Math.round(merchantTotal * 0.97);
+
+        const [merchRow] = await tx
+          .select()
+          .from(merchants)
+          .where(eq(merchants.id, mId))
+          .for('update');
+
+        if (merchRow) {
+          const nextBalance = (merchRow.balance || 0) + netSettlement;
+          await tx
+            .update(merchants)
+            .set({ balance: nextBalance })
+            .where(eq(merchants.id, mId));
+          merchantBalances[mId] = nextBalance;
+        }
+      }
+
+      return {
+        updatedVariantsByProduct,
+        updatedDealClaimed,
+        merchantBalances,
+        createdStockLogs,
+      };
+    });
   }
 }
 

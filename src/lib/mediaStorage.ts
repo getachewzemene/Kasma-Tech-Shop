@@ -169,6 +169,29 @@ async function uploadToCloudinary(
   };
 }
 
+export function getMediaStorageProvider(): 'r2' | 's3' | 'cloudinary' | 'local' {
+  const hasS3 = Boolean(
+    process.env.S3_BUCKET?.trim() &&
+    process.env.S3_ACCESS_KEY_ID?.trim() &&
+    process.env.S3_SECRET_ACCESS_KEY?.trim() &&
+    (process.env.S3_ENDPOINT?.trim() || process.env.R2_ACCOUNT_ID?.trim())
+  );
+  if (hasS3) {
+    return process.env.R2_ACCOUNT_ID?.trim() ? 'r2' : 's3';
+  }
+
+  const hasCloudinary = Boolean(
+    process.env.CLOUDINARY_CLOUD_NAME?.trim() &&
+    process.env.CLOUDINARY_API_KEY?.trim() &&
+    process.env.CLOUDINARY_API_SECRET?.trim()
+  );
+  if (hasCloudinary) {
+    return 'cloudinary';
+  }
+
+  return 'local';
+}
+
 export async function uploadMediaBuffer(
   buffer: Buffer,
   options: {
@@ -188,29 +211,23 @@ export async function uploadMediaBuffer(
   const ext = sanitizeExt(contentType, originalFilename);
   const uniqueName = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
   const key = `${folder}/${uniqueName}`;
+  const provider = getMediaStorageProvider();
 
-  const hasS3 = Boolean(
-    process.env.S3_BUCKET?.trim() &&
-    process.env.S3_ACCESS_KEY_ID?.trim() &&
-    process.env.S3_SECRET_ACCESS_KEY?.trim() &&
-    (process.env.S3_ENDPOINT?.trim() || process.env.R2_ACCOUNT_ID?.trim())
-  );
-
-  if (hasS3) {
+  if (provider === 'r2' || provider === 's3') {
     return uploadToS3Compatible(buffer, key, contentType);
   }
 
-  const hasCloudinary = Boolean(
-    process.env.CLOUDINARY_CLOUD_NAME?.trim() &&
-    process.env.CLOUDINARY_API_KEY?.trim() &&
-    process.env.CLOUDINARY_API_SECRET?.trim()
-  );
-
-  if (hasCloudinary) {
+  if (provider === 'cloudinary') {
     return uploadToCloudinary(buffer, key, contentType, folder);
   }
 
-  // Fallback to local disk (/uploads/...) so base64 is never persisted in JSON/DB
+  if (process.env.NODE_ENV === 'production' && process.env.ALLOW_LOCAL_MEDIA_FALLBACK !== 'true') {
+    throw new Error(
+      'Cloud object storage (R2, S3, or Cloudinary) must be configured in production so uploads are not lost on restart.'
+    );
+  }
+
+  // Local disk fallback for development (/uploads/...) so base64 is never persisted in JSON/DB
   const dir = path.join(process.cwd(), 'uploads', folder);
   await fs.promises.mkdir(dir, { recursive: true });
   await fs.promises.writeFile(path.join(dir, uniqueName), buffer);

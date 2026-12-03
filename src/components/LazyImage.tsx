@@ -23,6 +23,55 @@ interface LazyImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   alt: string;
   className?: string;
   containerClassName?: string;
+  /** Target width in px for CDN image resizing (default 520px for product cards). */
+  targetWidth?: number;
+}
+
+/**
+ * Rewrites supported CDN URLs (Unsplash/Imgix & Cloudinary) to serve compressed
+ * WebP/AVIF at responsive card widths instead of full-resolution originals.
+ */
+function buildOptimizedImageUrl(rawUrl: string, width: number): string {
+  if (!rawUrl || rawUrl.startsWith('data:') || rawUrl.startsWith('blob:') || rawUrl.startsWith('/')) {
+    return rawUrl;
+  }
+
+  try {
+    const parsed = new URL(rawUrl);
+
+    if (parsed.hostname.includes('images.unsplash.com')) {
+      parsed.searchParams.set('auto', 'format');
+      parsed.searchParams.set('fit', parsed.searchParams.get('fit') || 'crop');
+      parsed.searchParams.set('w', String(width));
+      parsed.searchParams.set('q', '75');
+      return parsed.toString();
+    }
+
+    if (parsed.hostname.includes('res.cloudinary.com') && parsed.pathname.includes('/image/upload/')) {
+      if (!parsed.pathname.includes('/f_auto') && !parsed.pathname.includes('/w_')) {
+        parsed.pathname = parsed.pathname.replace(
+          '/image/upload/',
+          `/image/upload/f_auto,q_auto,w_${width},c_limit/`
+        );
+      }
+      return parsed.toString();
+    }
+  } catch {
+    return rawUrl;
+  }
+
+  return rawUrl;
+}
+
+function buildResponsiveSrcSet(rawUrl: string, baseWidth: number): string | undefined {
+  if (!rawUrl || rawUrl.startsWith('data:') || rawUrl.startsWith('blob:') || rawUrl.startsWith('/')) {
+    return undefined;
+  }
+  if (!rawUrl.includes('images.unsplash.com') && !rawUrl.includes('res.cloudinary.com')) {
+    return undefined;
+  }
+  const widths = Array.from(new Set([Math.min(360, baseWidth), baseWidth, Math.round(baseWidth * 1.4)]));
+  return widths.map((w) => `${buildOptimizedImageUrl(rawUrl, w)} ${w}w`).join(', ');
 }
 
 export const LazyImage: React.FC<LazyImageProps> = ({
@@ -30,16 +79,24 @@ export const LazyImage: React.FC<LazyImageProps> = ({
   alt,
   className = '',
   containerClassName = '',
+  targetWidth = 520,
+  srcSet,
+  sizes,
   ...props
 }) => {
-  const safeSrc = src?.trim() || FALLBACK_IMAGE;
-  const [imgSrc, setImgSrc] = useState<string>(safeSrc);
+  const rawSafeSrc = src?.trim() || FALLBACK_IMAGE;
+  const optimizedSrc = rawSafeSrc === FALLBACK_IMAGE ? FALLBACK_IMAGE : buildOptimizedImageUrl(rawSafeSrc, targetWidth);
+  const resolvedSrcSet = srcSet ?? (rawSafeSrc === FALLBACK_IMAGE ? undefined : buildResponsiveSrcSet(rawSafeSrc, targetWidth));
+  const resolvedSizes = sizes ?? (resolvedSrcSet ? '(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw' : undefined);
+
+  const [imgSrc, setImgSrc] = useState<string>(optimizedSrc);
   const [hasError, setHasError] = useState<boolean>(false);
-  const [isLoaded, setIsLoaded] = useState<boolean>(() => loadedImagesCache.has(safeSrc) || safeSrc === FALLBACK_IMAGE);
+  const [isLoaded, setIsLoaded] = useState<boolean>(() => loadedImagesCache.has(optimizedSrc) || optimizedSrc === FALLBACK_IMAGE);
   const imgRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
-    const nextSrc = src?.trim() || FALLBACK_IMAGE;
+    const nextRaw = src?.trim() || FALLBACK_IMAGE;
+    const nextSrc = nextRaw === FALLBACK_IMAGE ? FALLBACK_IMAGE : buildOptimizedImageUrl(nextRaw, targetWidth);
     setImgSrc(nextSrc);
     setHasError(false);
 
@@ -55,7 +112,7 @@ export const LazyImage: React.FC<LazyImageProps> = ({
     } else {
       setIsLoaded(false);
     }
-  }, [src]);
+  }, [src, targetWidth]);
 
   const handleLoadComplete = () => {
     loadedImagesCache.add(imgSrc);
@@ -91,6 +148,8 @@ export const LazyImage: React.FC<LazyImageProps> = ({
       <img
         ref={imgRef}
         src={imgSrc}
+        srcSet={hasError ? undefined : resolvedSrcSet}
+        sizes={hasError ? undefined : resolvedSizes}
         alt={alt}
         onLoad={handleLoadComplete}
         onError={handleError}

@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, useState, useEffect } from 'react';
 import { Product, Variant, CartItem, Order, PriceAlert, PromoCode, DeliveryAddress, SavedPaymentMethod, KasmaPointsReward, KasmaPointsLog, FlashDealNomination, QAItem, Review } from '../types';
 import { ShoppingCart, Heart, Search, Eye, Sparkles, Check, ChevronRight, ChevronLeft, MapPin, Phone, ShieldCheck, CreditCard, RefreshCw, SlidersHorizontal, ArrowRight, Truck, Package, Clock, Star, MessageSquare, ThumbsUp, Bell, TrendingDown, GitCompare, Gamepad2, Laptop, Camera, Tv, Watch, Smartphone, Headphones, Cpu, ChevronDown, ChevronUp, Menu, Flame, Percent, User, Lock, Award, Plus, Zap, Scale, Box, Wifi, WifiOff, Database, Battery, QrCode, Copy, ExternalLink, Download, CheckCircle2, Home, Share2, Link2, Send, MessageCircle, RotateCcw, X, Layers, Filter, Tag, Printer, Activity, Info, BarChart2, Trash2, LogIn, UserPlus, Globe, Building2, Upload, HelpCircle } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
-import { CheckoutAuthModal } from './checkout/CheckoutAuthModal';
+const CheckoutAuthModal = React.lazy(() => import('./checkout/CheckoutAuthModal').then(m => ({ default: m.CheckoutAuthModal })));
 import { CatalogCacheMeta } from '../utils/offlineCatalogCache';
 import { generateShareableCartUrl } from '../utils/cartSharing';
 import { generateWhatsAppCustomerWelcomeUrl } from '../utils/whatsappNotifications';
@@ -13,12 +13,12 @@ import { OrderCourierMiniMap } from './OrderCourierMiniMap';
 import { OrderTrackingVisualizer } from './OrderTrackingVisualizer';
 import { LazyImage, ShimmerImage } from './LazyImage';
 import { Shimmer, ShimmerCircle, ProductCardSkeleton } from './Skeletons';
-import MyOrdersView from './MyOrdersView';
-import { FlashDealsView } from './FlashDealsView';
+const MyOrdersView = React.lazy(() => import('./MyOrdersView'));
+const FlashDealsView = React.lazy(() => import('./FlashDealsView').then(m => ({ default: m.FlashDealsView })));
 import { ProductCard } from './ProductCard';
 import { SectionHeader } from './SectionHeader';
 import DeliveryTimeEstimator from './DeliveryTimeEstimator';
-import { ShareProductModal } from './ShareProductModal';
+const ShareProductModal = React.lazy(() => import('./ShareProductModal').then(m => ({ default: m.ShareProductModal })));
 import { GridContainer, CarouselContainer } from './GridContainer';
 import { AutoCarousel } from './AutoCarousel';
 import { HeroSalesBanner, HeroSlideMeta } from './HeroSalesBanner';
@@ -29,13 +29,13 @@ import { ShareCartModal } from './customer/ShareCartModal';
 import { SignalsModal } from './customer/SignalsModal';
 import { ProductCompareModal } from './customer/ProductCompareModal';
 import { OrderStatusModal } from './customer/OrderStatusModal';
-import { QuickBuyModal } from './customer/QuickBuyModal';
+const QuickBuyModal = React.lazy(() => import('./customer/QuickBuyModal').then(m => ({ default: m.QuickBuyModal })));
 import { CategoryNavSection } from './customer/CategoryNavSection';
 import { FlashDealsSection } from './customer/FlashDealsSection';
 import { PromoBannersSection } from './customer/PromoBannersSection';
 import { CatalogSection } from './customer/CatalogSection';
-import { ProductDetailModal } from './customer/ProductDetailModal';
-import { CheckoutGatewayModal } from './customer/CheckoutGatewayModal';
+const ProductDetailModal = React.lazy(() => import('./customer/ProductDetailModal').then(m => ({ default: m.ProductDetailModal })));
+const CheckoutGatewayModal = React.lazy(() => import('./customer/CheckoutGatewayModal').then(m => ({ default: m.CheckoutGatewayModal })));
 import { getProductSpecs, getProductFeatures, SpecDetail } from '../utils/productSpecs';
 import { sendTelegramOrderConfirmation, sendTelegramShippingUpdate, sendStoreOwnerTelegramNotification } from '../utils/telegramBot';
 import { showTelegramMainButton, hideTelegramMainButton, setTelegramMainButtonProgress, isTelegramMiniApp } from '../utils/telegramWebApp';
@@ -2588,9 +2588,11 @@ export default function CustomerWeb({
         <DeliveryTimeEstimator language={language} variant="banner" />
       </section>
 
-      {/* Modular Product Detail Modal */}
-      <ProductDetailModal
-        selectedProduct={selectedProduct}
+      {/* Modular Product Detail Modal (Lazy-loaded on open) */}
+      {selectedProduct && (
+        <Suspense fallback={null}>
+          <ProductDetailModal
+            selectedProduct={selectedProduct}
         setSelectedProduct={setSelectedProduct}
         language={language}
         categories={categories}
@@ -2640,9 +2642,13 @@ export default function CustomerWeb({
         activeReviewPhotoModal={activeReviewPhotoModal}
         setActiveReviewPhotoModal={setActiveReviewPhotoModal}
       />
+        </Suspense>
+      )}
 
-      {/* Modular Quick View / Quick Purchase Modal */}
-      <QuickBuyModal
+      {/* Modular Quick View / Quick Purchase Modal (Lazy-loaded on open) */}
+      {quickBuyProduct && (
+        <Suspense fallback={null}>
+          <QuickBuyModal
         product={quickBuyProduct}
         onClose={() => setQuickBuyProduct(null)}
         language={language}
@@ -2660,6 +2666,8 @@ export default function CustomerWeb({
         onOpenProduct={handleOpenProduct}
         showToast={showToast}
       />
+        </Suspense>
+      )}
 
       {/* Modular Cart Modal */}
       <CartModal
@@ -2727,9 +2735,11 @@ export default function CustomerWeb({
         onOpenProduct={handleOpenProduct}
       />
 
-      {/* Modular Checkout & Ethiopian Payment Gateway Modal */}
-      <CheckoutGatewayModal
-        isOpen={isCheckoutOpen}
+      {/* Modular Checkout & Ethiopian Payment Gateway Modal (Lazy-loaded on open) */}
+      {isCheckoutOpen && (
+        <Suspense fallback={null}>
+          <CheckoutGatewayModal
+            isOpen={isCheckoutOpen}
         language={language}
         paymentStep={paymentStep}
         setPaymentStep={setPaymentStep}
@@ -2791,6 +2801,8 @@ export default function CustomerWeb({
         setIsMyOrdersOpen={setIsMyOrdersOpen}
         showToast={showToast}
       />
+        </Suspense>
+      )}
 
       {/* Modular Order Status Tracking Modal */}
       <OrderStatusModal
@@ -2944,36 +2956,44 @@ export default function CustomerWeb({
         )}
       </AnimatePresence>
 
-      {/* My Orders Modal View */}
-      <MyOrdersView
-        orders={orders}
-        offlineOrders={offlineOrders}
-        language={language}
-        isOpen={isMyOrdersOpen}
-        onClose={() => setIsMyOrdersOpen(false)}
-        onAddToCart={addToCart}
-        onUpdateOrderStatus={handleUpdateTrackedOrderStatus}
-        customerPhone={customerPhone}
-        showToast={showToast}
-      />
+      {/* My Orders Modal View (Lazy-loaded on open) */}
+      {isMyOrdersOpen && (
+        <Suspense fallback={null}>
+          <MyOrdersView
+            orders={orders}
+            offlineOrders={offlineOrders}
+            language={language}
+            isOpen={isMyOrdersOpen}
+            onClose={() => setIsMyOrdersOpen(false)}
+            onAddToCart={addToCart}
+            onUpdateOrderStatus={handleUpdateTrackedOrderStatus}
+            customerPhone={customerPhone}
+            showToast={showToast}
+          />
+        </Suspense>
+      )}
 
-      {/* Dedicated Flash Deals & Offers Hub Modal View */}
-      <FlashDealsView
-        isOpen={isFlashDealsOpen}
-        onClose={() => setIsFlashDealsOpen(false)}
-        products={approvedProducts}
-        language={language}
-        flashTimeLeft={flashTimeLeft}
-        simulatedClaimedQty={simulatedClaimedQty}
-        favorites={favorites}
-        onToggleFavorite={handleToggleFavorite}
-        comparedProductIds={comparedProductIds}
-        onToggleCompare={handleToggleCompare}
-        onOpenProduct={handleOpenProduct}
-        onAddToCart={addToCart}
-        showToast={showToast}
-        flashDeals={flashDeals}
-      />
+      {/* Dedicated Flash Deals & Offers Hub Modal View (Lazy-loaded on open) */}
+      {isFlashDealsOpen && (
+        <Suspense fallback={null}>
+          <FlashDealsView
+            isOpen={isFlashDealsOpen}
+            onClose={() => setIsFlashDealsOpen(false)}
+            products={approvedProducts}
+            language={language}
+            flashTimeLeft={flashTimeLeft}
+            simulatedClaimedQty={simulatedClaimedQty}
+            favorites={favorites}
+            onToggleFavorite={handleToggleFavorite}
+            comparedProductIds={comparedProductIds}
+            onToggleCompare={handleToggleCompare}
+            onOpenProduct={handleOpenProduct}
+            onAddToCart={addToCart}
+            showToast={showToast}
+            flashDeals={flashDeals}
+          />
+        </Suspense>
+      )}
 
       {/* Modular Share Cart Modal */}
       <ShareCartModal
@@ -3032,24 +3052,32 @@ export default function CustomerWeb({
         )}
       </AnimatePresence>
 
-      {/* Checkout Authentication Barrier Modal */}
-      <CheckoutAuthModal
-        isOpen={isAuthModalOpen}
-        onClose={() => setIsAuthModalOpen(false)}
-        onSuccess={() => {
-          setIsAuthModalOpen(false);
-          setIsCheckoutOpen(true);
-        }}
-      />
+      {/* Checkout Authentication Barrier Modal (Lazy-loaded on open) */}
+      {isAuthModalOpen && (
+        <Suspense fallback={null}>
+          <CheckoutAuthModal
+            isOpen={isAuthModalOpen}
+            onClose={() => setIsAuthModalOpen(false)}
+            onSuccess={() => {
+              setIsAuthModalOpen(false);
+              setIsCheckoutOpen(true);
+            }}
+          />
+        </Suspense>
+      )}
 
-      {/* Product Share Modal */}
-      <ShareProductModal
-        product={sharingProduct}
-        isOpen={!!sharingProduct}
-        onClose={() => setSharingProduct(null)}
-        language={language}
-        showToast={showToast}
-      />
+      {/* Product Share Modal (Lazy-loaded on open) */}
+      {sharingProduct && (
+        <Suspense fallback={null}>
+          <ShareProductModal
+            product={sharingProduct}
+            isOpen={!!sharingProduct}
+            onClose={() => setSharingProduct(null)}
+            language={language}
+            showToast={showToast}
+          />
+        </Suspense>
+      )}
 
     </div >
   );
