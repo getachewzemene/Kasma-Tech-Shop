@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Product } from '../types';
 import {
   CheckCircle2,
@@ -8,12 +8,25 @@ import {
   ShieldCheck,
   Truck,
   Zap,
+  Sparkles,
+  TrendingUp,
+  Flame,
 } from 'lucide-react';
 import { LazyImage } from './LazyImage';
 import { getProductSpecs } from '../utils/productSpecs';
 
+export type HeroPromoType = 'new_arrival' | 'best_sold' | 'discount' | 'low_stock' | 'featured';
+
+export interface HeroSlideMeta {
+  promoType?: HeroPromoType;
+  discountPct?: number;
+  flashPrice?: number;
+  remainingQty?: number;
+}
+
 interface HeroSalesBannerProps {
   slide: Product;
+  slideMeta?: HeroSlideMeta;
   activeSlides: Product[];
   currentSlide: number;
   setCurrentSlide: React.Dispatch<React.SetStateAction<number>>;
@@ -118,6 +131,7 @@ const SWIPE_THRESHOLD = 50;
 
 export const HeroSalesBanner: React.FC<HeroSalesBannerProps> = ({
   slide,
+  slideMeta,
   activeSlides,
   currentSlide,
   setCurrentSlide,
@@ -143,11 +157,63 @@ export const HeroSalesBanner: React.FC<HeroSalesBannerProps> = ({
 
   const campaign = getSalesCampaign(slide, language);
   const specChips = getSlideSpecChips(slide, language);
-  const originalPrice = Math.round(slide.price * 1.15);
-  const savingsAmount = originalPrice - slide.price;
-  const discountPct = Math.round((savingsAmount / originalPrice) * 100);
+  const promoType = slideMeta?.promoType || 'featured';
+  const displayPrice = slideMeta?.flashPrice ?? slide.price;
+  const discountPct = slideMeta?.discountPct ?? 15;
+  const originalPrice = slideMeta?.flashPrice
+    ? slide.price
+    : Math.round(displayPrice * (1 + discountPct / 100));
+  const savingsAmount = Math.max(0, originalPrice - displayPrice);
   const productName = language === 'en' ? slide.nameEn : slide.nameAm || slide.nameEn;
   const autoplayOn = total > 1 && !reduceMotion;
+
+  const promoDisplay = (() => {
+    switch (promoType) {
+      case 'new_arrival':
+        return {
+          badgeClass: 'bg-sky-600 text-white',
+          icon: <Sparkles className="h-3 w-3 sm:h-4 sm:w-4" />,
+          label: language === 'en' ? 'New Arrival' : 'አዲስ የገባ',
+          tagline: language === 'en' ? 'Just landed · Latest-generation verified tech' : 'አዲስ የገባ · ዘመናዊ ቴክኖሎጂ',
+          glow: '14,165,233',
+        };
+      case 'best_sold':
+        return {
+          badgeClass: 'bg-emerald-600 text-white',
+          icon: <TrendingUp className="h-3 w-3 sm:h-4 sm:w-4" />,
+          label: language === 'en' ? 'Best Seller' : 'በብዛት የተሸጠ',
+          tagline: language === 'en' ? 'Top customer pick · Proven performance' : 'በደንበኞች የተመረጠ · ከፍተኛ ተወዳጅነት',
+          glow: '16,185,129',
+        };
+      case 'discount':
+        return {
+          badgeClass: 'bg-gradient-to-r from-orange-500 to-red-600 text-white',
+          icon: <Zap className="h-3 w-3 fill-white sm:h-4 sm:w-4" />,
+          label: language === 'en' ? `Hot Deal · -${discountPct}%` : `ልዩ ቅናሽ · -${discountPct}%`,
+          tagline: language === 'en' ? 'Flash savings · Limited-time promotional price' : 'ልዩ ቅናሽ · ለተወሰነ ጊዜ የቀረበ',
+          glow: '249,115,22',
+        };
+      case 'low_stock':
+        return {
+          badgeClass: 'bg-rose-600 text-white',
+          icon: <Flame className="h-3 w-3 fill-white sm:h-4 sm:w-4" />,
+          label:
+            slideMeta?.remainingQty !== undefined
+              ? (language === 'en' ? `Low Stock · Only ${slideMeta.remainingQty} left` : `ጥቂት ቀርቷል · ${slideMeta.remainingQty} ብቻ`)
+              : (language === 'en' ? 'Low Stock Alert' : 'ጥቂት ክምችት'),
+          tagline: language === 'en' ? 'Selling fast · Order before stock runs out' : 'በፍጥነት እየተሸጠ ነው · ሳያልቅ ይግዙ',
+          glow: '244,63,94',
+        };
+      default:
+        return {
+          badgeClass: 'bg-red-600 text-white',
+          icon: <Zap className="h-3 w-3 fill-white sm:h-4 sm:w-4" />,
+          label: language === 'en' ? `Limited offer · -${discountPct}%` : `ልዩ ቅናሽ · -${discountPct}%`,
+          tagline: campaign.tagline,
+          glow: campaign.glow,
+        };
+    }
+  })();
 
   return (
     <section
@@ -196,11 +262,11 @@ export const HeroSalesBanner: React.FC<HeroSalesBannerProps> = ({
         }
       `}</style>
 
-      {/* Per-category ambient glow: color changes with each slide */}
+      {/* Per-category / promo ambient glow: color changes with each slide */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-10 top-1/2 h-[520px] w-[520px] -translate-y-1/2 rounded-full blur-3xl transition-colors duration-700"
-        style={{ background: `radial-gradient(circle, rgba(${campaign.glow},0.35) 0%, transparent 65%)` }}
+        style={{ background: `radial-gradient(circle, rgba(${promoDisplay.glow},0.35) 0%, transparent 65%)` }}
       />
 
       {/* Live region so screen readers hear slide changes */}
@@ -210,9 +276,9 @@ export const HeroSalesBanner: React.FC<HeroSalesBannerProps> = ({
 
       {/* Static Top-Left Corner Badge & Brand: Exactly aligned with text column and progress bar */}
       <div className="absolute top-3 left-3 sm:top-4 sm:left-6 md:top-6 md:left-12 lg:top-7 lg:left-14 z-20 flex flex-wrap items-center gap-2 pointer-events-none">
-        <span className="inline-flex items-center gap-1 rounded-full bg-red-600 px-2.5 py-0.5 text-xs font-bold sm:gap-1.5 sm:px-3 sm:py-1 sm:text-sm shadow-md">
-          <Zap className="h-3 w-3 fill-white sm:h-4 sm:w-4" />
-          {language === 'en' ? `Limited offer · -${discountPct}%` : `ልዩ ቅናሽ · -${discountPct}%`}
+        <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold sm:gap-1.5 sm:px-3 sm:py-1 sm:text-sm shadow-md ${promoDisplay.badgeClass}`}>
+          {promoDisplay.icon}
+          {promoDisplay.label}
         </span>
         <span className="hidden sm:inline text-xs sm:text-sm font-semibold text-slate-200 backdrop-blur-xs px-2.5 py-0.5 rounded-full bg-black/35 border border-white/10 shadow-xs">
           Kasma · {campaign.brandTag}
@@ -230,7 +296,7 @@ export const HeroSalesBanner: React.FC<HeroSalesBannerProps> = ({
               {productName}
             </h2>
             <p className="mt-1 line-clamp-1 hidden text-sm font-medium text-slate-300 sm:block sm:text-base">
-              {campaign.tagline}
+              {promoDisplay.tagline}
             </p>
           </div>
 
@@ -247,7 +313,7 @@ export const HeroSalesBanner: React.FC<HeroSalesBannerProps> = ({
 
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span className="font-mono text-xl font-black tracking-tight sm:text-4xl lg:text-5xl">
-              {slide.price.toLocaleString()}
+              {displayPrice.toLocaleString()}
               <span className="ml-1 text-xs font-semibold text-slate-300 sm:ml-1.5 sm:text-lg">ETB</span>
             </span>
             <span className="text-xs font-medium text-slate-400 line-through sm:text-base">

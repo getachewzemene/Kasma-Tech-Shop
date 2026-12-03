@@ -10,6 +10,8 @@ export interface RateLimitOptions {
   max: number;
   message: string;
   keyGenerator?: (req: Request) => string;
+  /** Cap stored keys to prevent memory exhaustion under distributed IP-flood DDoS. */
+  maxEntries?: number;
 }
 
 function getClientIp(req: Request): string {
@@ -25,7 +27,7 @@ function getClientIp(req: Request): string {
  */
 export function createRateLimiter(options: RateLimitOptions) {
   const store = new Map<string, RateLimitEntry>();
-  const { windowMs, max, message, keyGenerator } = options;
+  const { windowMs, max, message, keyGenerator, maxEntries = 10_000 } = options;
 
   // Periodically prune expired entries to prevent unbounded memory growth
   const cleanupTimer = setInterval(() => {
@@ -46,6 +48,12 @@ export function createRateLimiter(options: RateLimitOptions) {
     let entry = store.get(key);
 
     if (!entry || entry.resetAt <= now) {
+      if (!entry && store.size >= maxEntries) {
+        const oldestKey = store.keys().next().value;
+        if (oldestKey !== undefined) {
+          store.delete(oldestKey);
+        }
+      }
       entry = { count: 0, resetAt: now + windowMs };
       store.set(key, entry);
     }
@@ -91,4 +99,22 @@ export const ordersRateLimiter = createRateLimiter({
   windowMs: 15 * 60 * 1000,
   max: 10,
   message: 'Too many order submissions from this connection. Please wait a few minutes.',
+});
+
+export const apiRateLimiter = createRateLimiter({
+  windowMs: 60 * 1000,
+  max: 300,
+  message: 'Too many API requests from this connection. Please slow down and try again shortly.',
+});
+
+export const uploadRateLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 20,
+  message: 'Too many file uploads from this connection. Please wait before uploading again.',
+});
+
+export const heavyApiRateLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 30,
+  message: 'Too many analytics or AI requests. Please wait a few minutes and try again.',
 });

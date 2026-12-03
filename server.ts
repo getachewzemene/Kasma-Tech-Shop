@@ -12,8 +12,8 @@ import {
 import { CloudSqlProductService } from './src/db/products.ts';
 import { Product, Order, Merchant, DigitalWarrantyPass, WarrantyClaim, FlashDealNomination } from './src/types';
 import { createDigitalWarrantyPass, generateTamperProofHash } from './src/lib/warrantyService.ts';
-import { requireAuth, requireAdmin, requireMerchant, AuthRequest } from './src/middleware/auth.ts';
-import { authRateLimiter, otpRateLimiter, ordersRateLimiter } from './src/middleware/rateLimit.ts';
+import { requireAuth, requireAdmin, requireMerchant, getOptionalAuthUser, AuthRequest } from './src/middleware/auth.ts';
+import { authRateLimiter, otpRateLimiter, ordersRateLimiter, apiRateLimiter, uploadRateLimiter, heavyApiRateLimiter } from './src/middleware/rateLimit.ts';
 import { generateToken, hashPassword, comparePassword } from './src/lib/jwt.ts';
 import { db as pgDb } from './src/db/index.ts';
 import { users as usersTable } from './src/db/schema.ts';
@@ -49,11 +49,11 @@ async function startServer() {
     res.setHeader('X-Content-Type-Options', 'nosniff');
 
     // Content-Security-Policy:
-    // In development: include 'unsafe-eval' so Vite HMR and dev source-maps run cleanly without browser CSP warnings
-    // In production: strict script-src without 'unsafe-eval' to prevent arbitrary string code injection
+    // In development: include 'unsafe-inline' & 'unsafe-eval' for Vite HMR and dev source-maps
+    // In production: strict script-src without 'unsafe-inline' or 'unsafe-eval' to block inline XSS
     const scriptSrc = isDev
       ? "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://telegram.org https://*.telegram.org;"
-      : "script-src 'self' 'unsafe-inline' https://telegram.org https://*.telegram.org;";
+      : "script-src 'self' https://telegram.org https://*.telegram.org;";
 
     res.setHeader(
       'Content-Security-Policy',
@@ -64,17 +64,27 @@ async function startServer() {
         "font-src 'self' https://fonts.gstatic.com data:;",
         "img-src 'self' data: blob: https: https://images.unsplash.com;",
         "connect-src 'self' https: wss: ws:;",
+        "object-src 'none';",
+        "base-uri 'self';",
         "frame-src 'self' https://web.telegram.org https://*.telegram.org https://webk.telegram.org https://webz.telegram.org telegram:;",
         "frame-ancestors 'self' https://web.telegram.org https://*.telegram.org https://webk.telegram.org https://webz.telegram.org telegram:;"
       ].join(' ')
     );
     res.setHeader('X-XSS-Protection', '1; mode=block');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Permissions-Policy', 'camera=(self), geolocation=(self), microphone=()');
+    if (!isDev) {
+      res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    }
     next();
   });
 
-  // Middleware for body-parsing with rawBody preservation for HMAC signature checks
+  // Global DDoS / flood protection across /api routes
+  app.use('/api', apiRateLimiter);
+
+  // Middleware for body-parsing with explicit size cap and rawBody preservation for HMAC signature checks
   app.use(express.json({
+    limit: '1mb',
     verify: (req: any, _res, buf) => {
       req.rawBody = buf;
     }
@@ -89,6 +99,14 @@ async function startServer() {
   // Cloud Object Storage Media Upload Endpoint (R2 / S3 / Cloudinary with local /uploads fallback)
   app.post(
     '/api/media/upload',
+    uploadRateLimiter,
+    (req, res, next) => {
+      const folderParam = String(req.query.folder || 'receipts').toLowerCase();
+      if (folderParam !== 'receipts') {
+        return requireMerchant(req as AuthRequest, res, next);
+      }
+      return next();
+    },
     express.raw({ type: ['image/*', 'application/pdf', 'application/octet-stream'], limit: '10mb' }),
     async (req, res) => {
       try {
@@ -136,6 +154,28 @@ async function startServer() {
       // Filter out state polling to avoid visual noise in logger
       if (req.url === '/state') return;
 
+      const redactSensitiveFields = (val: any): any => {
+        if (!val || typeof val !== 'object') return val;
+        if (Array.isArray(val)) return val.map(redactSensitiveFields);
+        const clone: Record<string, any> = {};
+        for (const [k, v] of Object.entries(val)) {
+          if (/password|token|otp|secret|authorization|pin|code/i.test(k)) {
+            clone[k] = '[REDACTED]';
+          } else {
+            clone[k] = typeof v === 'object' ? redactSensitiveFields(v) : v;
+          }
+        }
+        return clone;
+      };
+
+      const sanitizedBody =
+        req.method !== 'GET' && req.body && typeof req.body === 'object'
+          ? JSON.stringify(redactSensitiveFields(req.body))
+          : undefined;
+      const sanitizedResponse = responseBody
+        ? JSON.stringify(redactSensitiveFields(responseBody)).slice(0, 300)
+        : undefined;
+
       db.logTraffic({
         id: `log-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
         timestamp: new Date().toISOString(),
@@ -143,8 +183,8 @@ async function startServer() {
         url: `/api${req.url}`,
         statusCode: res.statusCode,
         latencyMs,
-        body: req.method !== 'GET' ? JSON.stringify(req.body) : undefined,
-        response: responseBody ? JSON.stringify(responseBody).slice(0, 300) : undefined
+        body: sanitizedBody,
+        response: sanitizedResponse
       });
     });
 
@@ -180,7 +220,7 @@ async function startServer() {
   app.use('/api/auth', authRateLimiter);
 
   // 1. Customer / User Registration
-  app.post('/api/auth/register', async (req, res) => {
+  app.post('/api/auth/register', authRateLimiter, async (req, res) => {
     try {
       const { name, email, phone, password, role = 'customer' } = req.body || {};
 
@@ -256,7 +296,7 @@ async function startServer() {
   });
 
   // 2. Customer / User Login
-  app.post('/api/auth/login', async (req, res) => {
+  app.post('/api/auth/login', authRateLimiter, async (req, res) => {
     try {
       const { identifier, password } = req.body || {};
 
@@ -347,7 +387,7 @@ async function startServer() {
   });
 
   // 2b. Social Authentication (Google & Facebook)
-  app.post('/api/auth/social-login', async (req, res) => {
+  app.post('/api/auth/social-login', authRateLimiter, async (req, res) => {
     try {
       const { provider, name, email, phone, avatarUrl } = req.body || {};
       const cleanProvider = (provider === 'facebook' ? 'facebook' : 'google').toLowerCase();
@@ -418,7 +458,7 @@ async function startServer() {
   });
 
   // 3. Administrator Authentication
-  app.post('/api/auth/admin-login', async (req, res) => {
+  app.post('/api/auth/admin-login', authRateLimiter, async (req, res) => {
     try {
       const { username, password } = req.body || {};
       const expectedUser = process.env.ADMIN_USERNAME || 'kasma-admin';
@@ -460,7 +500,7 @@ async function startServer() {
   });
 
   // 4. Merchant Portal Authentication
-  app.post('/api/auth/merchant-login', async (req, res) => {
+  app.post('/api/auth/merchant-login', authRateLimiter, async (req, res) => {
     try {
       const { identifier, password } = req.body || {};
       if (!identifier || !password) {
@@ -524,7 +564,7 @@ async function startServer() {
   });
 
   // 4b. Merchant Portal Registration
-  app.post('/api/auth/merchant-register', async (req, res) => {
+  app.post('/api/auth/merchant-register', authRateLimiter, async (req, res) => {
     try {
       const { storeName, ownerName, email, phone, password } = req.body || {};
       if (!storeName || !email || !password) {
@@ -635,7 +675,7 @@ async function startServer() {
   });
 
   // 7. Ethiopian SMS Gateway Diagnostics & Live Carrier Test
-  app.post('/api/sms/test', async (req, res) => {
+  app.post('/api/sms/test', authRateLimiter, requireAdmin, async (req: AuthRequest, res) => {
     try {
       const { phone = '+251911223344', message } = req.body || {};
       const norm = normalizeEthiopianPhone(phone);
@@ -667,7 +707,7 @@ async function startServer() {
   });
 
   // 8. Ethiopian SMS Gateway: Verify OTP & Sign In Customer
-  app.post('/api/sms/verify-otp', async (req, res) => {
+  app.post('/api/sms/verify-otp', authRateLimiter, async (req, res) => {
     try {
       const { phone, otp, name } = req.body || {};
       if (!phone || !otp) {
@@ -762,7 +802,7 @@ async function startServer() {
       res.status(500).json({ error: error.message || 'Failed to sync user to Cloud SQL database' });
     }
   });
-  app.post('/api/telegram/validate-init-data', (req, res) => {
+  app.post('/api/telegram/validate-init-data', authRateLimiter, (req, res) => {
     const { initData, user } = req.body || {};
     if (!initData && !user) {
       res.status(400).json({ valid: false, error: 'Missing initData parameter' });
@@ -848,16 +888,33 @@ async function startServer() {
     });
   });
 
-  // 1. Unified State Aggregator (Efficient single-fetch synchronization)
+  // 1. Unified State Aggregator (Redacts sensitive PII/logs for unauthenticated callers)
   app.get('/api/state', (req, res) => {
+    const user = getOptionalAuthUser(req);
+    const isAdmin = user?.role === 'admin';
+    const isMerchant = user?.role === 'merchant';
+
+    const safeMerchants = (isAdmin || isMerchant)
+      ? db.merchants
+      : db.merchants.map((m: any) => ({
+          id: m.id,
+          name: m.name,
+          city: m.city,
+          status: m.status,
+          rating: m.rating,
+          badge: m.badge,
+          logo: m.logo,
+          verified: m.verified,
+        }));
+
     res.json({
       products: db.products,
-      merchants: db.merchants,
-      orders: db.orders,
-      stockLogs: db.stockLogs,
-      auditLogs: db.auditLogs,
-      alerts: db.alerts,
-      apiLogs: db.apiLogs,
+      merchants: safeMerchants,
+      orders: isAdmin ? db.orders : isMerchant ? db.orders.filter((o: any) => o.merchantId === user.merchantId || o.items?.some((it: any) => it.merchantId === user.merchantId)) : [],
+      stockLogs: (isAdmin || isMerchant) ? db.stockLogs : [],
+      auditLogs: isAdmin ? db.auditLogs : [],
+      alerts: (isAdmin || isMerchant) ? db.alerts : [],
+      apiLogs: isAdmin ? db.apiLogs : [],
       flashDeals: db.flashDeals
     });
   });
@@ -924,7 +981,7 @@ async function startServer() {
   });
 
   // AI-powered SEO Quick Fix Endpoint for Catalog Optimization
-  app.post('/api/seo/quick-fix', requireAdmin, async (req: AuthRequest, res) => {
+  app.post('/api/seo/quick-fix', heavyApiRateLimiter, requireAdmin, async (req: AuthRequest, res) => {
     try {
       const { productId, nameEn, nameAm, category, brand, existingDescriptionEn, existingDescriptionAm, autoApply } = req.body || {};
 
@@ -1149,7 +1206,7 @@ Return STRICTLY a JSON object with this exact structure, without any markdown ba
   });
 
   // Machine Learning Stock Prediction & Seasonality Planner Endpoints
-  app.post('/api/predict/reorder-points', requireMerchant, (req: AuthRequest, res) => {
+  app.post('/api/predict/reorder-points', heavyApiRateLimiter, requireMerchant, (req: AuthRequest, res) => {
     try {
       const { merchantId, leadTime = 7, serviceLevel = 95, simulateMissing = true } = req.body;
       if (!merchantId) {
@@ -1362,7 +1419,7 @@ Return STRICTLY a JSON object with this exact structure, without any markdown ba
     }
   });
 
-  app.post('/api/predict/insights', requireMerchant, async (req: AuthRequest, res) => {
+  app.post('/api/predict/insights', heavyApiRateLimiter, requireMerchant, async (req: AuthRequest, res) => {
     try {
       const { prediction, leadTime = 7, serviceLevel = 95 } = req.body;
       if (!prediction) {
@@ -1779,7 +1836,7 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
   });
 
   // Test automatic dispatch group alert for Addis Ababa delivery fleet
-  app.post('/api/courier/test-telegram-dispatch', async (req, res) => {
+  app.post('/api/courier/test-telegram-dispatch', requireMerchant, async (req: AuthRequest, res) => {
     try {
       const mockDispatchOrder: Order = {
         id: `DSP-ADDIS-${Math.floor(1000 + Math.random() * 9000)}`,
@@ -1953,12 +2010,20 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
   });
 
   // 4. Order & Transaction Processing Endpoints
-  app.get('/api/orders', (req, res) => {
-    res.json(OrderService.getOrders());
+  app.get('/api/orders', requireMerchant, (req: AuthRequest, res) => {
+    if (req.user?.role === 'admin') {
+      res.json(OrderService.getOrders());
+      return;
+    }
+    const merchantId = req.user?.merchantId;
+    const filtered = OrderService.getOrders().filter(
+      (o: any) => o.merchantId === merchantId || o.items?.some((it: any) => it.merchantId === merchantId)
+    );
+    res.json(filtered);
   });
 
   // General & Admin Order Status Management (Persists status changes to database & db.json)
-  app.put('/api/orders/:id/status', (req, res) => {
+  app.put('/api/orders/:id/status', requireMerchant, (req: AuthRequest, res) => {
     try {
       const { status, actor, trackingNotes, courierName, courierPhone, reason } = req.body || {};
       const validStatuses: Order['status'][] = ['PENDING_PAYMENT', 'PENDING_VERIFICATION', 'PAID', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'CANCELLED', 'REFUNDED'];
@@ -2147,7 +2212,7 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
   // =========================================================================
 
   // Get active courier manifest & route stops
-  app.get('/api/courier/manifest', (req, res) => {
+  app.get('/api/courier/manifest', requireMerchant, (req: AuthRequest, res) => {
     try {
       res.json({
         success: true,
@@ -2166,7 +2231,7 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
   });
 
   // Courier Driver Status Update (Pickup, Out for Delivery, Delivered)
-  app.put('/api/courier/orders/:id/status', (req, res) => {
+  app.put('/api/courier/orders/:id/status', requireMerchant, (req: AuthRequest, res) => {
     try {
       const { status, courierName, courierPhone, trackingNotes, deliveredAt, handoverPin, deviceInspectionConfirmed } = req.body || {};
       if (!status || !['PROCESSING', 'SHIPPED', 'DELIVERED'].includes(status)) {
@@ -2250,7 +2315,7 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
   });
 
   // Verify 4-Digit Handover PIN and Release Escrow Endpoint
-  app.post('/api/courier/orders/:id/verify-pin', (req, res) => {
+  app.post('/api/courier/orders/:id/verify-pin', requireMerchant, (req: AuthRequest, res) => {
     try {
       const { pin, recipientName, deviceInspectionConfirmed, codCollected, notes, courierName, courierPhone } = req.body || {};
       const order = db.orders.find(o => o.id === req.params.id);
@@ -2313,7 +2378,7 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
   });
 
   // Courier Driver Delay Report
-  app.post('/api/courier/orders/:id/delay', (req, res) => {
+  app.post('/api/courier/orders/:id/delay', requireMerchant, (req: AuthRequest, res) => {
     try {
       const { reason, extraNote, driverName } = req.body || {};
       const order = db.orders.find(o => o.id === req.params.id);
@@ -3048,7 +3113,7 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
   });
 
   // AI-powered Category Sales Forecasting Endpoint
-  app.get('/api/predict/category-sales', async (req, res) => {
+  app.get('/api/predict/category-sales', heavyApiRateLimiter, async (req, res) => {
     try {
       const categoriesList = [
         { id: 'computers', nameEn: 'Computer & Laptop', nameAm: 'ኮምፒውተር እና ላፕቶፕ', baseSales: [42, 51, 56] },
@@ -3200,7 +3265,7 @@ Your requirements:
   });
 
   // AI-powered Price Volatility Forecasting Endpoint for Top Electronics
-  app.get('/api/predict/price-volatility', async (req, res) => {
+  app.get('/api/predict/price-volatility', heavyApiRateLimiter, async (req, res) => {
     try {
       const electronicsList = [
         { id: 'macbook-m3', nameEn: 'MacBook Pro M3 Max', nameAm: 'ማክቡክ ፕሮ M3 Max', category: 'computers', currentPrice: 185000, baseVolatility: 14.8 },
@@ -3346,7 +3411,7 @@ Your requirements:
   });
 
   // 5. Utility Logging Streams
-  app.get('/api/audit-logs', (req, res) => {
+  app.get('/api/audit-logs', requireAdmin, (req: AuthRequest, res) => {
     res.json(db.auditLogs);
   });
 
@@ -3364,11 +3429,11 @@ Your requirements:
     res.json(db.stockLogs.filter(log => merchantSkus.has(log.sku)));
   });
 
-  app.get('/api/telegram-alerts', (req, res) => {
+  app.get('/api/telegram-alerts', requireMerchant, (req: AuthRequest, res) => {
     res.json(db.alerts);
   });
 
-  app.post('/api/telegram-alerts/:id/read', (req, res) => {
+  app.post('/api/telegram-alerts/:id/read', requireMerchant, (req: AuthRequest, res) => {
     const alert = db.alerts.find(a => a.id === req.params.id);
     if (alert) {
       alert.read = true;
@@ -3378,7 +3443,7 @@ Your requirements:
     res.json({ success: true, alerts: db.alerts });
   });
 
-  app.get('/api/api-logs', (req, res) => {
+  app.get('/api/api-logs', requireAdmin, (req: AuthRequest, res) => {
     res.json(db.apiLogs);
   });
 
@@ -3431,9 +3496,13 @@ Your requirements:
   await db.ready;
 
   // Bind to port 3000 on 0.0.0.0 (strictly required by sandbox control planes)
-  app.listen(PORT, '0.0.0.0', () => {
+  const httpServer = app.listen(PORT, '0.0.0.0', () => {
     console.log(`[KASMA API SERVER] Senior Core running on http://0.0.0.0:${PORT}`);
   });
+  // Slowloris / hanging-connection DDoS timeouts
+  httpServer.requestTimeout = 30_000;
+  httpServer.headersTimeout = 10_000;
+  httpServer.keepAliveTimeout = 5_000;
 }
 
 startServer();

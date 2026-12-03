@@ -21,7 +21,7 @@ import DeliveryTimeEstimator from './DeliveryTimeEstimator';
 import { ShareProductModal } from './ShareProductModal';
 import { GridContainer, CarouselContainer } from './GridContainer';
 import { AutoCarousel } from './AutoCarousel';
-import { HeroSalesBanner } from './HeroSalesBanner';
+import { HeroSalesBanner, HeroSlideMeta } from './HeroSalesBanner';
 import { CartModal } from './customer/CartModal';
 import { WishlistModal } from './customer/WishlistModal';
 import { PriceAlertsModal } from './customer/PriceAlertsModal';
@@ -2113,19 +2113,177 @@ export default function CustomerWeb({
     return () => observer.disconnect();
   }, [visibleProductCount, sortedAndFilteredProducts.length, isLoadingMore]);
 
-  // Pick active carousel slides from products based on current selection: 'featured' | 'new_arrivals' | 'top_sold'
-  const activeSlides = React.useMemo(() => {
+  // Aggregate real units sold per product from non-cancelled orders
+  const productSalesCountMap = React.useMemo(() => {
+    const counts: Record<string, number> = {};
+    allOrders.forEach((order) => {
+      if (order.status === 'CANCELLED') return;
+      order.items?.forEach((item) => {
+        if (item.productId) {
+          counts[item.productId] = (counts[item.productId] || 0) + (item.quantity || 1);
+        }
+      });
+    });
+    return counts;
+  }, [allOrders]);
+
+  // Dynamic Trending Tech & Bestsellers sorted by real sales, ratings, stock, and featured status
+  const trendingAndBestsellerProducts = React.useMemo(() => {
+    return [...approvedProducts]
+      .sort((a, b) => {
+        const aStock = a.variants.some((v) => (v.onHand || 0) > 0) ? 2 : -10;
+        const bStock = b.variants.some((v) => (v.onHand || 0) > 0) ? 2 : -10;
+        const aRating = getProductRatingInfo(a);
+        const bRating = getProductRatingInfo(b);
+        const aScore =
+          aStock +
+          (productSalesCountMap[a.id] || 0) * 3 +
+          (aRating.avg || 0) * 2 +
+          Math.min(aRating.count || 0, 200) * 0.05 +
+          (a.featured ? 1.5 : 0);
+        const bScore =
+          bStock +
+          (productSalesCountMap[b.id] || 0) * 3 +
+          (bRating.avg || 0) * 2 +
+          Math.min(bRating.count || 0, 200) * 0.05 +
+          (b.featured ? 1.5 : 0);
+        return bScore - aScore;
+      })
+      .slice(0, 6);
+  }, [approvedProducts, productSalesCountMap]);
+
+  // Curate promotional carousel slides: New Arrivals, Best Sold, Discounts, and Low Stock spotlights
+  const activeSlideEntries = React.useMemo((): Array<{ product: Product; meta: HeroSlideMeta }> => {
+    if (approvedProducts.length === 0) return [];
+
     if (carouselTab === 'new_arrivals') {
-      // Highlights recently added or specific new products (e.g. headphones, cameras, accessories)
-      return approvedProducts.filter(p => p.id === 'p4' || p.id === 'p5' || p.category === 'headphones' || p.category === 'cameras' || p.category === 'accessories').slice(0, 4);
+      return [...approvedProducts]
+        .sort((a, b) => {
+          const aTime = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+          const bTime = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+          return bTime - aTime;
+        })
+        .slice(0, 4)
+        .map((product) => ({ product, meta: { promoType: 'new_arrival' } }));
     }
+
     if (carouselTab === 'top_sold') {
-      // Highlights highest demand or specific high performance items (e.g. mobiles, smartwatches, gaming)
-      return approvedProducts.filter(p => p.id === 'p1' || p.id === 'p3' || p.category === 'mobiles' || p.category === 'smartwatches' || p.category === 'gaming').slice(0, 4);
+      return [...approvedProducts]
+        .sort((a, b) => {
+          const aSales = (productSalesCountMap[a.id] || 0) * 5 + (a.reviewsCount || 0) * 0.1 + (a.rating || 0);
+          const bSales = (productSalesCountMap[b.id] || 0) * 5 + (b.reviewsCount || 0) * 0.1 + (b.rating || 0);
+          return bSales - aSales;
+        })
+        .slice(0, 4)
+        .map((product) => ({ product, meta: { promoType: 'best_sold' } }));
     }
-    // Default: Featured (Capped at 5 flagship slides for clean carousel pagination)
-    return approvedProducts.filter(p => p.featured).slice(0, 5);
-  }, [approvedProducts, carouselTab]);
+
+    const usedIds = new Set<string>();
+    const pickUnused = (candidates: Product[]) =>
+      candidates.find((p) => !usedIds.has(p.id)) || candidates[0];
+
+    const getTotalStock = (p: Product) =>
+      p.variants.reduce((sum, v) => sum + (v.onHand || 0), 0);
+
+    const inStock = approvedProducts.filter((p) => getTotalStock(p) > 0);
+    const pool = inStock.length > 0 ? inStock : approvedProducts;
+
+    const entries: Array<{ product: Product; meta: HeroSlideMeta }> = [];
+
+    // 1. Best New Arrival
+    const newArrivalCandidates = [...pool].sort((a, b) => {
+      const aTime = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+      const bTime = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+      return bTime - aTime;
+    });
+    const bestNew = pickUnused(newArrivalCandidates);
+    if (bestNew) {
+      usedIds.add(bestNew.id);
+      entries.push({ product: bestNew, meta: { promoType: 'new_arrival' } });
+    }
+
+    // 2. Best Sold Item
+    const bestSoldCandidates = [...pool].sort((a, b) => {
+      const aSales = (productSalesCountMap[a.id] || 0) * 5 + (a.reviewsCount || 0) * 0.1 + (a.rating || 0);
+      const bSales = (productSalesCountMap[b.id] || 0) * 5 + (b.reviewsCount || 0) * 0.1 + (b.rating || 0);
+      return bSales - aSales;
+    });
+    const bestSold = pickUnused(bestSoldCandidates);
+    if (bestSold) {
+      usedIds.add(bestSold.id);
+      entries.push({ product: bestSold, meta: { promoType: 'best_sold' } });
+    }
+
+    // 3. Best Discount / Flash Deal Item
+    const now = Date.now();
+    const activeDeals = flashDeals
+      .filter((d) => d.status === 'ACTIVE' && (!d.endDate || new Date(d.endDate).getTime() > now))
+      .sort((a, b) => (b.discountPct || 0) - (a.discountPct || 0));
+
+    let bestDiscountProd: Product | undefined;
+    let bestDiscountPct = 15;
+    let bestFlashPrice: number | undefined;
+
+    for (const deal of activeDeals) {
+      const prod = pool.find((p) => p.id === deal.productId && !usedIds.has(p.id))
+        || pool.find((p) => p.id === deal.productId);
+      if (prod) {
+        bestDiscountProd = prod;
+        const orig = deal.originalPrice || prod.price;
+        bestFlashPrice = deal.flashPrice || Math.round(orig * (1 - (deal.discountPct || 15) / 100));
+        bestDiscountPct = deal.discountPct || Math.round(((orig - bestFlashPrice) / orig) * 100);
+        break;
+      }
+    }
+
+    if (!bestDiscountProd) {
+      bestDiscountProd = pickUnused(pool.filter((p) => p.featured).concat(pool));
+      if (bestDiscountProd) {
+        bestFlashPrice = Math.round(bestDiscountProd.price * 0.85);
+        bestDiscountPct = 15;
+      }
+    }
+
+    if (bestDiscountProd) {
+      usedIds.add(bestDiscountProd.id);
+      entries.push({
+        product: bestDiscountProd,
+        meta: {
+          promoType: 'discount',
+          discountPct: bestDiscountPct,
+          flashPrice: bestFlashPrice,
+        },
+      });
+    }
+
+    // 4. Best Low Stock Item (lowest non-zero stock, prioritizing items at/below threshold)
+    const lowStockCandidates = [...pool].sort((a, b) => {
+      const aQty = getTotalStock(a);
+      const bQty = getTotalStock(b);
+      const aLow = aQty <= (a.lowStockThreshold || 5) ? 0 : 1;
+      const bLow = bQty <= (b.lowStockThreshold || 5) ? 0 : 1;
+      if (aLow !== bLow) return aLow - bLow;
+      return aQty - bQty;
+    });
+    const bestLowStock = pickUnused(lowStockCandidates);
+    if (bestLowStock) {
+      usedIds.add(bestLowStock.id);
+      entries.push({
+        product: bestLowStock,
+        meta: {
+          promoType: 'low_stock',
+          remainingQty: getTotalStock(bestLowStock),
+        },
+      });
+    }
+
+    return entries;
+  }, [approvedProducts, carouselTab, flashDeals, productSalesCountMap]);
+
+  const activeSlides = React.useMemo(
+    () => activeSlideEntries.map((entry) => entry.product),
+    [activeSlideEntries]
+  );
 
   // Reset active slide when carousel tab changes
   useEffect(() => {
@@ -2142,7 +2300,9 @@ export default function CustomerWeb({
   }, [activeSlides.length]);
 
   // Safe slide selection guard to prevent index errors
-  const slide = activeSlides[currentSlide] || activeSlides[0];
+  const activeEntry = activeSlideEntries[currentSlide] || activeSlideEntries[0];
+  const slide = activeEntry?.product;
+  const slideMeta = activeEntry?.meta;
 
   return (
     <div className="w-full max-w-full bg-slate-50 dark:bg-[#0B0F17] min-h-screen pb-3 sm:pb-4 font-sans text-slate-900 dark:text-slate-100 transition-colors duration-200">
@@ -2174,6 +2334,7 @@ export default function CustomerWeb({
         {slide ? (
           <HeroSalesBanner
             slide={slide}
+            slideMeta={slideMeta}
             activeSlides={activeSlides}
             currentSlide={currentSlide}
             setCurrentSlide={setCurrentSlide}
@@ -2280,7 +2441,7 @@ export default function CustomerWeb({
           titleAm="ተወዳጅ እና በብዛት የተሸጡ"
           subtitleEn="Top-rated electronics and high-demand gadgets picked by our specialists."
           subtitleAm="ከፍተኛ ግምገማ እና ተወዳጅነት ያተረፉ ዘመናዊ መሣሪያዎች።"
-          products={approvedProducts.filter(p => ['p2', 'p3', 'p8', 'p5', 'p4', 'p6'].includes(p.id))}
+          products={trendingAndBestsellerProducts}
           badgeColor="indigo"
           badgeTextEn="TRENDING"
           badgeTextAm="ተወዳጅ"

@@ -1039,9 +1039,13 @@ const updateCourierOrderStatus = useCallback(async (
   }));
 
   try {
+    const token = localStorage.getItem('kasma_admin_token') || localStorage.getItem('kasma_merchant_token') || localStorage.getItem('kasma_auth_token');
+    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+    if (token) headers['Authorization'] = `Bearer ${token}`;
+
     await fetch(`/api/courier/orders/${orderId}/status`, {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers,
       body: JSON.stringify({
         status: newStatus,
         courierName: details?.courierName || 'Ermias Berhanu',

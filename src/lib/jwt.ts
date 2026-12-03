@@ -1,7 +1,18 @@
+import crypto from 'crypto';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'kasma-super-secret-jwt-key-2026-secure-ethiopia';
+const JWT_SECRET = (() => {
+  const configured = process.env.JWT_SECRET?.trim();
+  if (configured) return configured;
+
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('FATAL: JWT_SECRET environment variable must be set in production.');
+  }
+
+  console.warn('[JWT] WARNING: JWT_SECRET is not set. Using an ephemeral random secret for this dev process.');
+  return crypto.randomBytes(32).toString('hex');
+})();
 const JWT_EXPIRES_IN = '7d';
 
 export interface AuthUser {

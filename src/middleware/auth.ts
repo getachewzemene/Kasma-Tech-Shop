@@ -6,6 +6,19 @@ export interface AuthRequest extends Request {
   user?: AuthUser;
 }
 
+/**
+ * Non-throwing helper to inspect an optional Bearer JWT on mixed public/private routes (e.g. /api/state).
+ */
+export function getOptionalAuthUser(req: Request): AuthUser | null {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    return null;
+  }
+  const token = authHeader.split('Bearer ')[1]?.trim();
+  if (!token) return null;
+  return verifyToken(token);
+}
+
 // 1. Core Authentication Middleware (Bearer JWT / Firebase)
 export const requireAuth = async (
   req: AuthRequest,
