@@ -292,7 +292,7 @@ export const FlashDealsView: React.FC<FlashDealsViewProps> = ({
                   onClick={() => setActiveTab('upcoming')}
                   className={`px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-lg text-xs font-extrabold transition-all flex items-center gap-1 shrink-0 whitespace-nowrap cursor-pointer ${
                     activeTab === 'upcoming'
-                      ? 'bg-purple-600 text-white shadow-xs font-black'
+                      ? 'bg-blue-600 text-white shadow-xs font-black'
                       : 'bg-gray-100 dark:bg-[#16223A] text-gray-600 dark:text-slate-300 hover:bg-gray-200 dark:hover:bg-[#1E2D4A]'
                   }`}
                 >

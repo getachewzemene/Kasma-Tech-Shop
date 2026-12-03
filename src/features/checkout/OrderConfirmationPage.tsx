@@ -265,7 +265,7 @@ ${itemsList}
         </div>
 
         {/* Assigned Express Courier Personnel Card */}
-        <div id="confirmation-courier-card" className="p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-blue-500/10 border border-emerald-500/30 space-y-3">
+        <div id="confirmation-courier-card" className="p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-blue-500/10 to-blue-500/10 border border-emerald-500/30 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold shadow-xs">

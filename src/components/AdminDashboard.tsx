@@ -1595,7 +1595,7 @@ export default function AdminDashboard({
                                 <button
                                   onClick={() => handleTriggerQuickFix(p)}
                                   disabled={quickFixLoadingId === p.id}
-                                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600 text-white shadow-2xs hover:from-indigo-500 hover:to-violet-500 transition-all cursor-pointer disabled:opacity-50 active:scale-95"
+                                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gradient-to-r from-indigo-600 via-blue-600 to-blue-600 text-white shadow-2xs hover:from-indigo-500 hover:to-blue-500 transition-all cursor-pointer disabled:opacity-50 active:scale-95"
                                   title="Auto-optimize descriptions, Amharic translations & search tags with Gemini AI"
                                 >
                                   {quickFixLoadingId === p.id ? (
@@ -1646,7 +1646,7 @@ export default function AdminDashboard({
                                 <button
                                   onClick={() => handleTriggerQuickFix(p)}
                                   disabled={quickFixLoadingId === p.id}
-                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600 text-white shadow-xs hover:from-indigo-500 hover:to-violet-500 transition-all cursor-pointer disabled:opacity-50 active:scale-95"
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-gradient-to-r from-indigo-600 via-blue-600 to-blue-600 text-white shadow-xs hover:from-indigo-500 hover:to-blue-500 transition-all cursor-pointer disabled:opacity-50 active:scale-95"
                                 >
                                   {quickFixLoadingId === p.id ? (
                                     <>
@@ -2325,7 +2325,7 @@ export default function AdminDashboard({
                                     </body>
                                   `);
                                 }}
-                                className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800 border border-purple-200 hover:bg-purple-200 cursor-pointer flex items-center gap-1"
+                                className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200 hover:bg-blue-200 cursor-pointer flex items-center gap-1"
                                 title="View customer-uploaded transfer receipt"
                               >
                                 <span>🧾 View Receipt</span>
@@ -2659,13 +2659,13 @@ export default function AdminDashboard({
                     <span className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">
                       {language === 'en' ? 'Support SLA Status' : 'የደንበኛ አገልግሎት ሰዓት'}
                     </span>
-                    <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+                    <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
                       <HeartHandshake className="w-4 h-4" />
                     </div>
                   </div>
                   <div>
                     <h4 className="text-2xl font-black text-gray-950 tracking-tight">98.4%</h4>
-                    <p className="text-[11px] text-purple-600 font-bold mt-1">
+                    <p className="text-[11px] text-blue-600 font-bold mt-1">
                       {supportTickets.filter(t => t.status === 'IN_PROGRESS').length} {language === 'en' ? 'Open Tickets' : 'የተከፈቱ ጥያቄዎች'}
                     </p>
                   </div>
@@ -2751,7 +2751,7 @@ export default function AdminDashboard({
                             {/* Customer Profile Info */}
                             <td className="py-3.5 px-4 whitespace-nowrap">
                               <div className="flex items-center gap-3">
-                                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white font-extrabold flex items-center justify-center text-xs shadow-xs">
+                                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-500 to-blue-600 text-white font-extrabold flex items-center justify-center text-xs shadow-xs">
                                   {cust.name.split(' ').map(n => n[0]).join('')}
                                 </div>
                                 <div>
@@ -2775,7 +2775,7 @@ export default function AdminDashboard({
                             {/* Loyalty Tier */}
                             <td className="py-3.5 px-4 whitespace-nowrap">
                               <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black uppercase ${cust.loyaltyTier === 'VIP Platinum'
-                                ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-2xs'
+                                ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-2xs'
                                 : cust.loyaltyTier === 'Gold'
                                   ? 'bg-amber-100 text-amber-900 border border-amber-300'
                                   : cust.loyaltyTier === 'Silver'
@@ -2793,7 +2793,7 @@ export default function AdminDashboard({
                                 ? 'bg-blue-50 text-blue-700 border border-blue-200'
                                 : cust.preferredPayment === 'CHAPA'
                                   ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                  : 'bg-purple-50 text-purple-700 border border-purple-200'
+                                  : 'bg-blue-50 text-blue-700 border border-blue-200'
                                 }`}>
                                 {cust.preferredPayment}
                               </span>
@@ -3148,7 +3148,7 @@ export default function AdminDashboard({
             {/* Modal Header */}
             <div className="flex justify-between items-start border-b border-slate-200 dark:border-slate-800/90 pb-4">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-700 text-white font-black text-lg flex items-center justify-center shadow-md">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-700 text-white font-black text-lg flex items-center justify-center shadow-md">
                   {selectedCrmCustomer.name.split(' ').map(n => n[0]).join('')}
                 </div>
                 <div>
@@ -3427,7 +3427,7 @@ export default function AdminDashboard({
             {/* Header */}
             <div className="flex items-start justify-between border-b border-gray-100 pb-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-purple-600 to-violet-600 text-white flex items-center justify-center shadow-md shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-blue-600 to-blue-600 text-white flex items-center justify-center shadow-md shrink-0">
                   <Zap className="w-5 h-5 fill-amber-300 text-amber-300" />
                 </div>
                 <div>
@@ -3452,7 +3452,7 @@ export default function AdminDashboard({
             </div>
 
             {/* SEO Score Impact Banner */}
-            <div className="p-3.5 bg-gradient-to-r from-indigo-900 via-zinc-900 to-violet-900 text-white rounded-xl flex items-center justify-between shadow-md font-mono text-xs">
+            <div className="p-3.5 bg-gradient-to-r from-indigo-900 via-zinc-900 to-blue-900 text-white rounded-xl flex items-center justify-between shadow-md font-mono text-xs">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
                 <span className="font-bold">Projected Score Improvement:</span>
@@ -3572,7 +3572,7 @@ export default function AdminDashboard({
               <button
                 onClick={handleApplyQuickFix}
                 disabled={isApplyingQuickFix}
-                className="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md hover:from-emerald-500 hover:to-teal-500 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                className="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-600 to-blue-600 text-white shadow-md hover:from-emerald-500 hover:to-blue-500 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {isApplyingQuickFix ? (
                   <>

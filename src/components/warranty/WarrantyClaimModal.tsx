@@ -305,7 +305,7 @@ export const WarrantyClaimModal: React.FC<WarrantyClaimModalProps> = ({
                     }`}
                   >
                     <div className="flex items-center gap-2">
-                      <Building2 className="w-4 h-4 text-purple-600" />
+                      <Building2 className="w-4 h-4 text-blue-600" />
                       <span className="text-xs font-bold">{language === 'en' ? 'Bole Hub Walk-In' : 'ቦሌ ማዕከል መሄድ'}</span>
                     </div>
                     <p className="text-[10px] text-gray-500 mt-1">

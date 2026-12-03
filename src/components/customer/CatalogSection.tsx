@@ -321,12 +321,12 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
             )}
 
             {selectedBrands.map(b => (
-              <span key={`active-b-${b}`} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-900/60 shadow-2xs">
+              <span key={`active-b-${b}`} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-300 border border-blue-200 dark:border-blue-900/60 shadow-2xs">
                 <span>{b}</span>
                 <button
                   type="button"
                   onClick={() => setSelectedBrands(selectedBrands.filter(brand => brand !== b))}
-                  className="hover:text-red-500 cursor-pointer p-0.5 rounded-full hover:bg-purple-100 dark:hover:bg-purple-900/40"
+                  className="hover:text-red-500 cursor-pointer p-0.5 rounded-full hover:bg-blue-100 dark:hover:bg-blue-900/40"
                 >
                   <X className="w-3 h-3" />
                 </button>

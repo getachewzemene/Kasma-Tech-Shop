@@ -304,7 +304,7 @@ export default function OrdersTab({
                         : isShipped
                         ? 'bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300'
                         : isPacked
-                        ? 'bg-purple-100 text-purple-800 dark:bg-purple-950/80 dark:text-purple-300'
+                        ? 'bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300'
                         : isAwaitingVerification
                         ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200 dark:border-rose-800'
                         : 'bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300'
@@ -329,7 +329,7 @@ export default function OrdersTab({
                           const w = window.open('');
                           w?.document.write(`<title>Payment Receipt #${order.id}</title><img src="${order.paymentReceipt}" style="max-width:100%;height:auto;margin:auto;display:block;" />`);
                         }}
-                        className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 dark:bg-purple-950/80 text-purple-800 dark:text-purple-300 border border-purple-200 hover:bg-purple-200 cursor-pointer flex items-center gap-1"
+                        className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 dark:bg-blue-950/80 text-blue-800 dark:text-blue-300 border border-blue-200 hover:bg-blue-200 cursor-pointer flex items-center gap-1"
                         title="View Attached Bank Receipt"
                       >
                         <span>🧾 {language === 'en' ? 'View Bank Receipt' : 'ደረሰኝ ተመልከት'}</span>
@@ -473,7 +473,7 @@ export default function OrdersTab({
                       <button
                         disabled={isSubmitting}
                         onClick={() => handleFulfillmentAction(order.id, 'PROCESSING')}
-                        className="px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs flex items-center gap-1.5 transition-all shadow-xs cursor-pointer disabled:opacity-50"
+                        className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center gap-1.5 transition-all shadow-xs cursor-pointer disabled:opacity-50"
                       >
                         <Package className="w-3.5 h-3.5" />
                         <span>{language === 'en' ? 'Pack Order' : 'እቃውን አሽግ'}</span>

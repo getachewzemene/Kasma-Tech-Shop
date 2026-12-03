@@ -11,17 +11,17 @@ export const KASMA_CONTACTS = {
   taxIdentificationNumber: 'TIN-0098418291',
 
   // Customer Support & Sales
-  supportPhone: import.meta.env.VITE_WHATSAPP_SUPPORT_NUMBER || '+251911223344',
-  displayPhone: '+251 911 223 344',
-  supportEmail: 'support@kasmatech.et',
-  salesEmail: 'sales@kasmatech.et',
+  supportPhone: import.meta.env.VITE_WHATSAPP_SUPPORT_NUMBER || '+251942006699',
+  displayPhone: '+251 942 006 699',
+  supportEmail: 'kasmatechnologies2@gmail.com',
+  salesEmail: 'kasmatechnologies2@gmail.com',
 
   // Messaging Channels (V1 Notification Rails)
   telegramSupportUsername: import.meta.env.VITE_TELEGRAM_SUPPORT_USERNAME || 'KasmaTechSupport',
   telegramBotUsername: import.meta.env.VITE_TELEGRAM_BOT_USERNAME || 'KasmaTechBot',
   telegramMiniAppShortName: 'app',
   telegramChannel: 'kasmatech',
-  whatsappNumber: import.meta.env.VITE_WHATSAPP_SUPPORT_NUMBER || '251911223344',
+  whatsappNumber: import.meta.env.VITE_WHATSAPP_SUPPORT_NUMBER || '251942006699',
 
   // Physical Headquarters & Fulfillment Hub
   headquarters: {
@@ -52,7 +52,7 @@ export const KASMA_BANK_ACCOUNTS = [
     id: 'TELEBIRR',
     nameEn: 'Telebirr SuperApp / Wallet',
     nameAm: 'ቴሌብር (Telebirr)',
-    account: '0911 223 344',
+    account: '0942 006 699',
     holder: 'Kasma Tech Shop Enterprise',
     badge: 'Instant Verification'
   },

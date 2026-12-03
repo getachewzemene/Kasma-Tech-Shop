@@ -132,7 +132,7 @@ export const SideBySideSpecComparisonSection: React.FC<SideBySideSpecComparisonS
             </div>
             <div className="flex justify-between py-1">
               <span className="text-gray-500 flex items-center gap-1.5">
-                <Cpu className="w-3.5 h-3.5 text-purple-600" /> CPU:
+                <Cpu className="w-3.5 h-3.5 text-blue-600" /> CPU:
               </span>
               <span className="font-bold text-gray-900 dark:text-white truncate max-w-[200px]" title={currentSpecs.cpu}>
                 {currentSpecs.cpu || 'Multi-Core Processor'}
@@ -166,13 +166,13 @@ export const SideBySideSpecComparisonSection: React.FC<SideBySideSpecComparisonS
               />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-black uppercase text-purple-600 dark:text-purple-400 block tracking-wider">
+              <span className="text-[10px] font-black uppercase text-blue-600 dark:text-blue-400 block tracking-wider">
                 {language === 'en' ? 'Alternative Rival' : 'ተፎካካሪ ምርት'}
               </span>
               <h4 className="text-xs sm:text-sm font-black text-gray-900 dark:text-white truncate">
                 {language === 'en' ? rivalProduct.nameEn : rivalProduct.nameAm}
               </h4>
-              <span className="text-base font-black text-purple-600 dark:text-purple-400 font-mono">
+              <span className="text-base font-black text-blue-600 dark:text-blue-400 font-mono">
                 {rivalProduct.price.toLocaleString()} ETB
               </span>
             </div>
@@ -187,7 +187,7 @@ export const SideBySideSpecComparisonSection: React.FC<SideBySideSpecComparisonS
             </div>
             <div className="flex justify-between py-1">
               <span className="text-gray-500 flex items-center gap-1.5">
-                <Cpu className="w-3.5 h-3.5 text-purple-600" /> CPU:
+                <Cpu className="w-3.5 h-3.5 text-blue-600" /> CPU:
               </span>
               <span className="font-bold text-gray-900 dark:text-white truncate max-w-[200px]" title={rivalSpecs.cpu}>
                 {rivalSpecs.cpu || 'Multi-Core Processor'}

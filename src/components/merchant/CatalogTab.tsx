@@ -746,7 +746,7 @@ export default function CatalogTab({
                               ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/20 dark:text-emerald-400'
                               : p.category === 'electronics'
                               ? 'bg-blue-50 text-blue-800 dark:bg-blue-950/20 dark:text-blue-400'
-                              : 'bg-purple-50 text-purple-800 dark:bg-purple-950/20 dark:text-purple-400'
+                              : 'bg-blue-50 text-blue-800 dark:bg-blue-950/20 dark:text-blue-400'
                           }`}>
                             {p.category}
                           </span>

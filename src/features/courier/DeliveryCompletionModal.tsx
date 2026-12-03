@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { 
   CheckCircle2, 
   X, 
@@ -429,7 +429,7 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
               {/* Handover / Proof Notes */}
               <div className="space-y-1">
                 <label className="text-[11px] font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-                  <FileText className="w-3.5 h-3.5 text-purple-400" />
+                  <FileText className="w-3.5 h-3.5 text-blue-400" />
                   <span>{language === 'en' ? 'Handover Notes' : 'የማስረከቢያ ማስታወሻ'}</span>
                 </label>
                 <textarea

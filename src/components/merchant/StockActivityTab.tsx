@@ -444,7 +444,7 @@ export default function StockActivityTab({
               {language === 'en' ? 'Across' : 'በ'} {kpiStats.totalInboundCount} {language === 'en' ? 'restock events' : 'የእቃ መሙላት ክስተቶች'}
             </p>
           </div>
-          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-400" />
+          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-blue-400" />
         </div>
 
         {/* KPI 3: Total Outbound Sales / Decrements */}
@@ -474,7 +474,7 @@ export default function StockActivityTab({
             <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-slate-500">
               {language === 'en' ? 'Audit Ledger Health' : 'የኦዲት መዝገብ ሁኔታ'}
             </span>
-            <div className="w-8 h-8 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600 flex items-center justify-center font-bold">
+            <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 flex items-center justify-center font-bold">
               <UserCheck className="w-4 h-4" />
             </div>
           </div>
@@ -483,11 +483,11 @@ export default function StockActivityTab({
               <CheckCircle2 className="w-5 h-5 text-emerald-500" />
               <span>{language === 'en' ? 'Verified 100%' : 'የተረጋገጠ 100%'}</span>
             </h3>
-            <p className="text-[11px] text-purple-600 dark:text-purple-400 font-semibold pt-1">
+            <p className="text-[11px] text-blue-600 dark:text-blue-400 font-semibold pt-1">
               {language === 'en' ? 'Zero unrecorded discrepancy' : 'ምንም የጠፋ ወይም ያልተመዘገበ የለም'}
             </p>
           </div>
-          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-600 to-indigo-500" />
+          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 to-indigo-500" />
         </div>
 
       </div>
@@ -577,7 +577,7 @@ export default function StockActivityTab({
                   onClick={() => setSelectedCategory('MANUAL')}
                   className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
                     selectedCategory === 'MANUAL'
-                      ? 'bg-white dark:bg-[#0B1222] text-purple-600 shadow-xs font-black'
+                      ? 'bg-white dark:bg-[#0B1222] text-blue-600 shadow-xs font-black'
                       : 'text-gray-500 hover:text-gray-900'
                   }`}
                 >
@@ -730,9 +730,9 @@ export default function StockActivityTab({
                 )}
 
                 {selectedReason !== 'ALL' && (
-                  <span className="inline-flex items-center gap-1.5 bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 px-2.5 py-1 rounded-xl text-xs font-bold border border-purple-200 dark:border-purple-900/50">
+                  <span className="inline-flex items-center gap-1.5 bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 px-2.5 py-1 rounded-xl text-xs font-bold border border-blue-200 dark:border-blue-900/50">
                     <span>{language === 'en' ? 'Reason:' : 'ምክንያት:'} {selectedReason}</span>
-                    <button onClick={() => setSelectedReason('ALL')} className="hover:text-purple-900 dark:hover:text-purple-100 cursor-pointer">
+                    <button onClick={() => setSelectedReason('ALL')} className="hover:text-blue-900 dark:hover:text-blue-100 cursor-pointer">
                       <X className="w-3 h-3" />
                     </button>
                   </span>
@@ -863,7 +863,7 @@ export default function StockActivityTab({
                           <span>{language === 'en' ? 'Order Fulfillment' : 'የሽያጭ ቅናሽ'}</span>
                         </span>
                       ) : (
-                        <span className="bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 text-[10px] font-extrabold px-2 py-0.5 rounded-md flex items-center gap-1 w-fit">
+                        <span className="bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 text-[10px] font-extrabold px-2 py-0.5 rounded-md flex items-center gap-1 w-fit">
                           <UserCheck className="w-3 h-3" />
                           <span>{language === 'en' ? 'Manual Audit' : 'በእጅ ተስተካከለ'}</span>
                         </span>

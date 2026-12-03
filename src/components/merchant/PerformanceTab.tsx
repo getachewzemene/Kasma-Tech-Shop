@@ -424,7 +424,7 @@ export default function PerformanceTab({
               {language === 'en' ? 'Across' : 'በ'} {merchantProducts.length} {language === 'en' ? 'active SKUs' : 'ምርቶች'}
             </p>
           </div>
-          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-400" />
+          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-blue-400" />
         </div>
 
         {/* Card 3: Top Performing Product */}
@@ -458,7 +458,7 @@ export default function PerformanceTab({
             <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-slate-500">
               {language === 'en' ? 'Avg Revenue / Product' : 'አማካይ ገቢ በምርት'}
             </span>
-            <div className="w-8 h-8 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600 flex items-center justify-center font-bold">
+            <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 flex items-center justify-center font-bold">
               <TrendingUp className="w-4 h-4" />
             </div>
           </div>
@@ -468,11 +468,11 @@ export default function PerformanceTab({
                 ? Math.round(totalStoreRevenue / merchantProducts.length).toLocaleString() 
                 : 0} <span className="text-xs font-semibold text-gray-400">ETB</span>
             </h3>
-            <p className="text-[11px] text-purple-600 dark:text-purple-400 font-semibold pt-1">
+            <p className="text-[11px] text-blue-600 dark:text-blue-400 font-semibold pt-1">
               {language === 'en' ? 'Catalog Velocity Index: Optimal' : 'የካታሎግ አፈጻጸም፡ ጥሩ'}
             </p>
           </div>
-          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-600 to-indigo-500" />
+          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 to-indigo-500" />
         </div>
 
       </div>
@@ -595,7 +595,7 @@ export default function PerformanceTab({
         <div className="lg:col-span-4 bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl p-6 space-y-4 shadow-xs flex flex-col">
           <div className="border-b border-gray-100 dark:border-slate-800/90 pb-3">
             <h3 className="font-extrabold text-sm text-gray-900 dark:text-white flex items-center gap-2">
-              <Layers className="w-4 h-4 text-purple-600" />
+              <Layers className="w-4 h-4 text-blue-600" />
               {language === 'en' ? 'Revenue Share by Category' : 'የገቢ ድርሻ በምድብ'}
             </h3>
             <p className="text-[11px] text-gray-400 font-medium">

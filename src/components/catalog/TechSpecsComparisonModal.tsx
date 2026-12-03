@@ -180,7 +180,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
       id: 'cpu',
       labelEn: 'Processor (CPU)',
       labelAm: 'ዋና ፕሮሰሰር (CPU)',
-      icon: <Cpu className="w-4 h-4 text-purple-600" />,
+      icon: <Cpu className="w-4 h-4 text-blue-600" />,
       valA: specsA.cpu || '—',
       valB: specsB.cpu || '—',
     },
@@ -244,7 +244,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
       id: 'warranty',
       labelEn: 'Official Warranty',
       labelAm: 'ኦፊሴላዊ ዋስትና',
-      icon: <ShieldCheck className="w-4 h-4 text-teal-600" />,
+      icon: <ShieldCheck className="w-4 h-4 text-blue-600" />,
       valA: productA ? (language === 'en' ? `${productA.warrantyMonths || 12} Months Official Bole Hub Coverage` : `የ${productA.warrantyMonths || 12} ወራት ኦፊሴላዊ የቦሌ ማዕከል ዋስትና`) : '—',
       valB: productB ? (language === 'en' ? `${productB.warrantyMonths || 12} Months Official Bole Hub Coverage` : `የ${productB.warrantyMonths || 12} ወራት ኦፊሴላዊ የቦሌ ማዕከል ዋስትና`) : '—',
     },
@@ -330,7 +330,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
 
         {/* Price Advantage Alert Banner */}
         {priceDiffInfo && !priceDiffInfo.equal && (
-          <div className="bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-blue-500/10 border-b border-emerald-500/20 px-6 py-2.5 flex items-center justify-between text-xs">
+          <div className="bg-gradient-to-r from-emerald-500/10 via-blue-500/10 to-blue-500/10 border-b border-emerald-500/20 px-6 py-2.5 flex items-center justify-between text-xs">
             <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-bold">
               <Sparkles className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>
@@ -430,7 +430,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
             {/* Device B Header Card */}
             <div className="p-4 sm:p-5 rounded-3xl bg-gray-50/80 dark:bg-[#16223A]/60 border border-gray-200 dark:border-zinc-750 relative space-y-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-black uppercase tracking-wider text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/60 px-2.5 py-1 rounded-lg">
+                <span className="text-[10px] font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-lg">
                   {language === 'en' ? 'Device 02' : 'መሳሪያ 2'}
                 </span>
 
@@ -465,7 +465,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
                       <h3 className="text-xs sm:text-sm font-black text-gray-950 dark:text-white line-clamp-2 leading-tight">
                         {language === 'en' ? productB.nameEn : productB.nameAm}
                       </h3>
-                      <div className="text-base sm:text-lg font-black text-purple-600 dark:text-purple-400 font-mono">
+                      <div className="text-base sm:text-lg font-black text-blue-600 dark:text-blue-400 font-mono">
                         {productB.price.toLocaleString()} ETB
                       </div>
                     </div>
@@ -478,7 +478,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
                         const defV = productB.variants[0];
                         if (defV) addToCart(productB, defV.sku, 1);
                       }}
-                      className="flex-1 py-2 sm:py-2.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer"
+                      className="flex-1 py-2 sm:py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer"
                     >
                       <ShoppingCart className="w-3.5 h-3.5" />
                       <span>{language === 'en' ? 'Add to Cart' : 'ቅርጫት'}</span>
@@ -556,14 +556,14 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
 
                   {/* Device B Spec Value */}
                   <div className={`md:col-span-4 p-2.5 rounded-2xl md:border-l border-slate-200 dark:border-slate-800/90 font-medium ${
-                    row.highlightB ? 'bg-purple-50 dark:bg-purple-950/30 text-purple-900 dark:text-purple-300 font-bold' : 'text-gray-800 dark:text-slate-200'
+                    row.highlightB ? 'bg-blue-50 dark:bg-blue-950/30 text-blue-900 dark:text-blue-300 font-bold' : 'text-gray-800 dark:text-slate-200'
                   }`}>
                     <span className="md:hidden block text-[11px] uppercase font-bold text-gray-400 mb-0.5">
                       {productB ? productB.brand : 'Device 02'}:
                     </span>
                     <span className="leading-relaxed block">{row.valB}</span>
                     {row.highlightB && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-purple-600 mt-1">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-blue-600 mt-1">
                         <Check className="w-3 h-3" /> {language === 'en' ? 'Advantage' : 'ብልጫ'}
                       </span>
                     )}

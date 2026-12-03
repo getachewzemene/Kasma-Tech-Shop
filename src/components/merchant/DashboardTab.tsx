@@ -574,7 +574,7 @@ export default function DashboardTab({
       </div>
 
       {/* Digital Warranty Verification & Diagnostics Quick Access */}
-      <div className="bg-gradient-to-r from-emerald-50/70 via-teal-50/40 to-blue-50/40 dark:from-emerald-950/20 dark:via-zinc-900 dark:to-blue-950/20 border border-emerald-200/70 dark:border-emerald-900/40 rounded-2xl p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-emerald-50/70 via-blue-50/40 to-blue-50/40 dark:from-emerald-950/20 dark:via-zinc-900 dark:to-blue-950/20 border border-emerald-200/70 dark:border-emerald-900/40 rounded-2xl p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-start gap-3.5 min-w-0">
           <div className="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
             <ShieldCheck className="w-5 h-5" />

@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { 
   Phone, 
   MapPin, 
@@ -418,7 +418,7 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
               rel="noopener noreferrer"
               className="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
-              <Compass className="w-3.5 h-3.5 text-cyan-400" />
+              <Compass className="w-3.5 h-3.5 text-blue-400" />
               <span>Waze GPS</span>
             </a>
           </div>

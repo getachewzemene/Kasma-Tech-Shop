@@ -18,12 +18,12 @@ export interface LowStockItemInfo {
  * Strips +, spaces, dashes, and ensures international format (defaults to Ethiopia +251 if leading 0)
  */
 export const formatPhoneForWhatsApp = (rawPhone?: string): string => {
-  if (!rawPhone) return '251911223344'; // Default Kasma Sales / Restock hotline
+  if (!rawPhone) return '251942006699'; // Default Kasma Sales / Restock hotline
   let cleaned = rawPhone.replace(/[^\d]/g, '');
   if (cleaned.startsWith('0')) {
     cleaned = '251' + cleaned.substring(1);
   }
-  return cleaned.length > 0 ? cleaned : '251911223344';
+  return cleaned.length > 0 ? cleaned : '251942006699';
 };
 
 /**
@@ -133,7 +133,7 @@ export const dispatchBulkWhatsAppLowStockAlert = (
 export const generateWhatsAppCustomerWelcomeUrl = (
   cart: Array<{ product?: { nameEn: string; nameAm: string; price: number }; variant?: { name: string; sku: string; priceOffset: number }; quantity: number; price?: number }> = [],
   language: 'en' | 'am' = 'en',
-  recipientPhone: string = '251911223344',
+  recipientPhone: string = '251942006699',
   customContext?: string
 ): string => {
   const phone = formatPhoneForWhatsApp(recipientPhone);
@@ -189,7 +189,7 @@ export const generateWhatsAppCustomerWelcomeUrl = (
 export const dispatchWhatsAppCustomerWelcome = (
   cart: Array<{ product?: { nameEn: string; nameAm: string; price: number }; variant?: { name: string; sku: string; priceOffset: number }; quantity: number; price?: number }> = [],
   language: 'en' | 'am' = 'en',
-  recipientPhone: string = '251911223344',
+  recipientPhone: string = '251942006699',
   customContext?: string
 ): void => {
   const url = generateWhatsAppCustomerWelcomeUrl(cart, language, recipientPhone, customContext);

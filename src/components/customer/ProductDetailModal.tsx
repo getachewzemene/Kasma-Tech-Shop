@@ -351,8 +351,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                 <span>{language === 'en' ? 'Open Box' : 'ክፍት ሳጥን'}</span>
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg bg-purple-100/90 dark:bg-purple-950/70 text-purple-800 dark:text-purple-300 border border-purple-300 dark:border-purple-800">
-                                <RotateCcw className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
+                              <span className="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-100/90 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 border border-blue-300 dark:border-blue-800">
+                                <RotateCcw className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
                                 <span>{language === 'en' ? 'Certified Refurbished' : 'የታደሰ'}</span>
                               </span>
                             )}
@@ -554,7 +554,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                             </p>
                           </div>
                           <a
-                            href={`https://wa.me/251911223344?text=${encodeURIComponent(
+                            href={`https://wa.me/251942006699?text=${encodeURIComponent(
                               `Hello Kasma Sales Team, I see "${selectedProduct.nameEn}" (${selectedVariant?.sku || 'Default SKU'}) is running low in stock (${activeStock} left). I would like to reserve/order it immediately!`
                             )}`}
                             target="_blank"
@@ -615,13 +615,13 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                             <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400 leading-tight block truncate">SuperApp Pay</span>
                           </div>
                         </div>
-                        <div className="p-2 sm:p-2.5 rounded-xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200/80 dark:border-purple-900/40 flex items-center gap-2">
+                        <div className="p-2 sm:p-2.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-900/40 flex items-center gap-2">
                           <div className="w-7 h-7 rounded-lg bg-[#7B1FA2] text-white flex items-center justify-center shrink-0 shadow-2xs font-bold text-[10px]">
                             CBE
                           </div>
                           <div className="min-w-0 text-left">
                             <span className="text-[11px] font-black text-gray-900 dark:text-white leading-tight block truncate">CBE Birr</span>
-                            <span className="text-[11px] font-bold text-purple-600 dark:text-purple-400 leading-tight block truncate">Bank Escrow</span>
+                            <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400 leading-tight block truncate">Bank Escrow</span>
                           </div>
                         </div>
                       </div>
@@ -664,7 +664,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                             <span className="hidden sm:inline">Telegram</span>
                           </a>
                           <a
-                            href="https://wa.me/251911223344"
+                            href="https://wa.me/251942006699"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#25D366] border border-[#25D366]/30 text-[10px] font-bold flex items-center gap-1 transition-all"

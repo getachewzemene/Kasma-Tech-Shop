@@ -106,7 +106,7 @@ export const Footer: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-3 sm:gap-3.5 p-1">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-xl lg:rounded-2xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-xl lg:rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-400 flex items-center justify-center shrink-0">
                 <Award className="w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7" />
               </div>
               <div className="text-left leading-tight">
@@ -306,11 +306,11 @@ export const Footer: React.FC = () => {
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#0052FF] shrink-0" />
-                <a href="tel:+251911223344" className="hover:underline">+251 911 223 344</a>
+                <a href="tel:+251942006699" className="hover:underline">+251 942 006 699</a>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#0052FF] shrink-0" />
-                <a href="mailto:support@kasma.shop" className="hover:underline">support@kasma.shop</a>
+                <a href="mailto:kasmatechnologies2@gmail.com" className="hover:underline">kasmatechnologies2@gmail.com</a>
               </div>
               <div className="pt-2">
                 <a
@@ -352,11 +352,11 @@ export const Footer: React.FC = () => {
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#0052FF] shrink-0" />
-                <a href="tel:+251911223344" className="hover:underline hover:text-[#0052FF] transition-colors">+251 911 223 344</a>
+                <a href="tel:+251942006699" className="hover:underline hover:text-[#0052FF] transition-colors">+251 942 006 699</a>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#0052FF] shrink-0" />
-                <a href="mailto:support@kasma.shop" className="hover:underline hover:text-[#0052FF] transition-colors">support@kasma.shop</a>
+                <a href="mailto:kasmatechnologies2@gmail.com" className="hover:underline hover:text-[#0052FF] transition-colors">kasmatechnologies2@gmail.com</a>
               </div>
             </div>
 
@@ -542,45 +542,45 @@ export const Footer: React.FC = () => {
               </div>
 
               {/* CBE Birr */}
-              <div className="flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-white dark:bg-[#10192D]/90 border border-purple-200/80 dark:border-purple-900/40 hover:border-purple-500/50 shadow-2xs hover:shadow-xs transition-all group min-h-[54px] sm:min-h-[58px]">
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#7B1FA2] text-white flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
+              <div className="flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-white dark:bg-[#10192D]/90 border border-gray-200/80 dark:border-slate-800/90 hover:border-[#0052FF]/50 shadow-2xs hover:shadow-xs transition-all group min-h-[54px] sm:min-h-[58px]">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#0052FF] text-white flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
                   <Building2 className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
                 </div>
                 <div className="min-w-0 text-left">
                   <span className="text-xs sm:text-sm font-black text-gray-900 dark:text-white leading-tight block whitespace-nowrap">
                     CBE Birr
                   </span>
-                  <span className="text-[11px] sm:text-xs font-bold text-purple-600 dark:text-purple-400 leading-tight block whitespace-nowrap">
+                  <span className="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 leading-tight block whitespace-nowrap">
                     Bank Escrow
                   </span>
                 </div>
               </div>
 
               {/* Chapa */}
-              <div className="flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-white dark:bg-[#10192D]/90 border border-emerald-200/80 dark:border-emerald-900/40 hover:border-emerald-500/50 shadow-2xs hover:shadow-xs transition-all group min-h-[54px] sm:min-h-[58px]">
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#00A389] text-white flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
+              <div className="flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-white dark:bg-[#10192D]/90 border border-gray-200/80 dark:border-slate-800/90 hover:border-[#0052FF]/50 shadow-2xs hover:shadow-xs transition-all group min-h-[54px] sm:min-h-[58px]">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#0052FF] text-white flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
                   <ShieldCheck className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
                 </div>
                 <div className="min-w-0 text-left">
                   <span className="text-xs sm:text-sm font-black text-gray-900 dark:text-white leading-tight block whitespace-nowrap">
                     Chapa
                   </span>
-                  <span className="text-[11px] sm:text-xs font-bold text-emerald-600 dark:text-emerald-400 leading-tight block whitespace-nowrap">
+                  <span className="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 leading-tight block whitespace-nowrap">
                     Cards & Wallets
                   </span>
                 </div>
               </div>
 
               {/* Awash Bank */}
-              <div className="flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-white dark:bg-[#10192D]/90 border border-amber-200/80 dark:border-amber-900/40 hover:border-amber-500/50 shadow-2xs hover:shadow-xs transition-all group min-h-[54px] sm:min-h-[58px]">
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#D97706] text-white flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
+              <div className="flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-white dark:bg-[#10192D]/90 border border-gray-200/80 dark:border-slate-800/90 hover:border-[#0052FF]/50 shadow-2xs hover:shadow-xs transition-all group min-h-[54px] sm:min-h-[58px]">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#0052FF] text-white flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
                   <Lock className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
                 </div>
                 <div className="min-w-0 text-left">
                   <span className="text-xs sm:text-sm font-black text-gray-900 dark:text-white leading-tight block whitespace-nowrap">
                     Awash Trust
                   </span>
-                  <span className="text-[11px] sm:text-xs font-bold text-amber-600 dark:text-amber-400 leading-tight block whitespace-nowrap">
+                  <span className="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 leading-tight block whitespace-nowrap">
                     Direct Custody
                   </span>
                 </div>
@@ -721,7 +721,7 @@ export const Footer: React.FC = () => {
                     🛡️ <strong>7-Day Risk-Free Return Guarantee:</strong> If a sealed electronics item has hardware defects or does not match specifications, customers are eligible for a 100% money-back refund.
                   </div>
                   <p>
-                    To request a return, contact our support team at <strong>+251 911 223 344</strong> or via WhatsApp. The item must be in original condition with box serials matching invoice data.
+                    To request a return, contact our support team at <strong>+251 942 006 699</strong> or via WhatsApp. The item must be in original condition with box serials matching invoice data.
                   </p>
                 </>
               )}

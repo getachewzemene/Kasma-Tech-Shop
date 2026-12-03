@@ -101,8 +101,8 @@ export const SOCIAL_PLATFORMS_CONFIG: SocialPlatformConfig[] = [
   {
     id: 'whatsapp',
     name: 'WhatsApp Care',
-    handle: '+251 911 223 344',
-    url: 'https://wa.me/251911223344',
+    handle: '+251 942 006 699',
+    url: 'https://wa.me/251942006699',
     followerCount: '24/7',
     badgeLabel: 'Support',
     iconKey: 'whatsapp',

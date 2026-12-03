@@ -539,7 +539,7 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
           {/* Exclusive Telegram Deals Toggle */}
           <div className="bg-gray-50 dark:bg-[#0B1222]/60 border border-gray-200 dark:border-slate-800/90 rounded-2xl p-4 flex items-start justify-between gap-3 hover:border-sky-300 dark:hover:border-sky-800 transition-colors">
             <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0 mt-0.5 border border-purple-200 dark:border-purple-800">
+              <div className="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 mt-0.5 border border-blue-200 dark:border-blue-800">
                 <Sparkles className="w-4 h-4" />
               </div>
               <div className="space-y-1">

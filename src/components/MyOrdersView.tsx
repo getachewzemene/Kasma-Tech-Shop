@@ -1246,7 +1246,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                 {language === 'en' ? 'Official E-Commerce Tax Invoice & Receipt' : 'የገበያ ደረሰኝ እና የግብር ማረጋገጫ'}
               </p>
               <p className="text-[11px] font-mono text-gray-400">
-                Addis Ababa, Ethiopia • Support: +251 911 223 344
+                Addis Ababa, Ethiopia • Support: +251 942 006 699
               </p>
             </div>
 

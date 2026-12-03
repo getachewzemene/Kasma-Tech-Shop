@@ -112,7 +112,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     amber: 'bg-amber-500 text-black',
     green: 'bg-emerald-600 text-white',
     red: 'bg-red-600 text-white',
-    purple: 'bg-purple-600 text-white',
+    purple: 'bg-blue-600 text-white',
   };
 
   const handleCardClick = () => {

@@ -60,9 +60,9 @@ const SUPPORTED_BANKS: BankDefinition[] = [
     isCbe: true,
     isTelebirr: false,
     color: '#7E1D8D', // CBE Purple
-    bgLight: 'bg-purple-50 dark:bg-purple-950/40',
-    borderLight: 'border-purple-200 dark:border-purple-800',
-    textColor: 'text-purple-900 dark:text-purple-200',
+    bgLight: 'bg-blue-50 dark:bg-blue-950/40',
+    borderLight: 'border-blue-200 dark:border-blue-800',
+    textColor: 'text-blue-900 dark:text-blue-200',
     badgeText: '13-Digit CBE A/C',
     hintEn: 'Exact 13-digit CBE account number (e.g. 1000123456789)',
     hintAm: 'ባለ 13 አሃዝ የንግድ ባንክ ሂሳብ ቁጥር (ለምሳሌ፡ 1000123456789)'
@@ -102,9 +102,9 @@ const SUPPORTED_BANKS: BankDefinition[] = [
     isCbe: false,
     isTelebirr: false,
     color: '#0F766E', // Teal
-    bgLight: 'bg-teal-50 dark:bg-teal-950/40',
-    borderLight: 'border-teal-200 dark:border-teal-800',
-    textColor: 'text-teal-900 dark:text-teal-200',
+    bgLight: 'bg-blue-50 dark:bg-blue-950/40',
+    borderLight: 'border-blue-200 dark:border-blue-800',
+    textColor: 'text-blue-900 dark:text-blue-200',
     badgeText: 'Awash Online Rail',
     hintEn: 'Standard domestic account number',
     hintAm: 'መደበኛ የባንክ ሂሳብ ቁጥር'
@@ -763,7 +763,7 @@ export default function PayoutTab({
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-1.5">
                     {isCbeAcc ? (
-                      <span className="text-[10px] font-bold text-purple-700 dark:text-purple-300 bg-purple-100/70 dark:bg-purple-950/50 px-1.5 py-0.2 rounded font-mono">
+                      <span className="text-[10px] font-bold text-blue-700 dark:text-blue-300 bg-blue-100/70 dark:bg-blue-950/50 px-1.5 py-0.2 rounded font-mono">
                         13-DIGIT CBE
                       </span>
                     ) : isTelebirrAcc ? (
@@ -980,7 +980,7 @@ export default function PayoutTab({
                   {language === 'en' ? 'Destination Account Number / Phone *' : 'የባንክ ሂሳብ ቁጥር / ስልክ *'}
                 </label>
                 {isCbe && (
-                  <span className={`text-[10px] font-mono font-bold ${isCbeValid13 ? 'text-emerald-600 dark:text-emerald-400' : 'text-purple-600'}`}>
+                  <span className={`text-[10px] font-mono font-bold ${isCbeValid13 ? 'text-emerald-600 dark:text-emerald-400' : 'text-blue-600'}`}>
                     {cleanDigits.length} / 13 digits
                   </span>
                 )}
@@ -1004,7 +1004,7 @@ export default function PayoutTab({
                 }}
                 className={`w-full border rounded-xl px-3 py-2.5 text-xs focus:outline-none font-mono font-bold text-gray-900 dark:text-white ${
                   isCbe && cleanDigits.length > 0 && !isCbeValid13
-                    ? 'border-purple-300 dark:border-purple-800 bg-purple-50/20'
+                    ? 'border-blue-300 dark:border-blue-800 bg-blue-50/20'
                     : isCbe && isCbeValid13
                     ? 'border-emerald-500 bg-emerald-50/20'
                     : 'border-slate-200 dark:border-slate-700/80 dark:border-slate-700/80 bg-gray-50/50 dark:bg-[#142038]/40 focus:border-[#0052FF]'
@@ -1020,7 +1020,7 @@ export default function PayoutTab({
                       <span>{language === 'en' ? 'Verified 13-digit CBE account format' : 'ትክክለኛ ባለ 13 አሃዝ የንግድ ባንክ ሂሳብ'}</span>
                     </span>
                   ) : (
-                    <span className="text-purple-600 dark:text-purple-400 font-medium">
+                    <span className="text-blue-600 dark:text-blue-400 font-medium">
                       {cleanDigits.length < 13
                         ? (language === 'en' ? `Enter 13 digits (${13 - cleanDigits.length} more needed)` : `ባለ 13 አሃዝ ያስገቡ (${13 - cleanDigits.length} ይቀራል)`)
                         : (language === 'en' ? 'Too many digits for standard CBE format' : 'ከ 13 አሃዝ በላይ ሆኗል')}

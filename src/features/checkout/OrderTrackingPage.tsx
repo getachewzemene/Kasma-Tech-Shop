@@ -304,7 +304,7 @@ export const OrderTrackingPage: React.FC = () => {
                     : activeOrder.status === 'SHIPPED'
                     ? 'bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300'
                     : activeOrder.status === 'PROCESSING'
-                    ? 'bg-purple-100 dark:bg-purple-950/80 text-purple-700 dark:text-purple-300'
+                    ? 'bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300'
                     : activeOrder.status === 'CANCELLED'
                     ? 'bg-rose-100 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900/60'
                     : 'bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300'

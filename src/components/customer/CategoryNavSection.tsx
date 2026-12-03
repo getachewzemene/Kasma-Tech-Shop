@@ -15,14 +15,14 @@ interface CategoryNavSectionProps {
 }
 
 const ALL_CATEGORIES = [
-  { id: 'computers', nameEn: 'Computers', nameAm: 'ላፕቶፕ', icon: Laptop, iconColor: 'text-blue-500', bgGlow: 'group-hover:bg-blue-500/10' },
-  { id: 'mobiles', nameEn: 'Phones', nameAm: 'ሞባይል', icon: Smartphone, iconColor: 'text-purple-500', bgGlow: 'group-hover:bg-purple-500/10' },
-  { id: 'headphones', nameEn: 'Headphones', nameAm: 'ማዳመጫ', icon: Headphones, iconColor: 'text-cyan-500', bgGlow: 'group-hover:bg-cyan-500/10' },
-  { id: 'gaming', nameEn: 'Gaming', nameAm: 'ጌሚንግ', icon: Gamepad2, iconColor: 'text-rose-500', bgGlow: 'group-hover:bg-rose-500/10' },
-  { id: 'smartwatches', nameEn: 'Watches', nameAm: 'ስማርት ሰዓት', icon: Watch, iconColor: 'text-emerald-500', bgGlow: 'group-hover:bg-emerald-500/10' },
-  { id: 'cameras', nameEn: 'Cameras', nameAm: 'ካሜራ', icon: Camera, iconColor: 'text-amber-500', bgGlow: 'group-hover:bg-amber-500/10' },
-  { id: 'television', nameEn: 'TV & Video', nameAm: 'ቴሌቪዥን', icon: Tv, iconColor: 'text-indigo-500', bgGlow: 'group-hover:bg-indigo-500/10' },
-  { id: 'accessories', nameEn: 'Accessories', nameAm: 'መለዋወጫ', icon: Cpu, iconColor: 'text-teal-500', bgGlow: 'group-hover:bg-teal-500/10' }
+  { id: 'computers', nameEn: 'Computers', nameAm: 'ላፕቶፕ', icon: Laptop, iconColor: 'text-[#0052FF] dark:text-blue-400', bgGlow: 'group-hover:bg-[#0052FF]/10 dark:group-hover:bg-blue-500/15' },
+  { id: 'mobiles', nameEn: 'Phones', nameAm: 'ሞባይል', icon: Smartphone, iconColor: 'text-[#0052FF] dark:text-blue-400', bgGlow: 'group-hover:bg-[#0052FF]/10 dark:group-hover:bg-blue-500/15' },
+  { id: 'headphones', nameEn: 'Headphones', nameAm: 'ማዳመጫ', icon: Headphones, iconColor: 'text-[#0052FF] dark:text-blue-400', bgGlow: 'group-hover:bg-[#0052FF]/10 dark:group-hover:bg-blue-500/15' },
+  { id: 'gaming', nameEn: 'Gaming', nameAm: 'ጌሚንግ', icon: Gamepad2, iconColor: 'text-[#0052FF] dark:text-blue-400', bgGlow: 'group-hover:bg-[#0052FF]/10 dark:group-hover:bg-blue-500/15' },
+  { id: 'smartwatches', nameEn: 'Watches', nameAm: 'ስማርት ሰዓት', icon: Watch, iconColor: 'text-[#0052FF] dark:text-blue-400', bgGlow: 'group-hover:bg-[#0052FF]/10 dark:group-hover:bg-blue-500/15' },
+  { id: 'cameras', nameEn: 'Cameras', nameAm: 'ካሜራ', icon: Camera, iconColor: 'text-[#0052FF] dark:text-blue-400', bgGlow: 'group-hover:bg-[#0052FF]/10 dark:group-hover:bg-blue-500/15' },
+  { id: 'television', nameEn: 'TV & Video', nameAm: 'ቴሌቪዥን', icon: Tv, iconColor: 'text-[#0052FF] dark:text-blue-400', bgGlow: 'group-hover:bg-[#0052FF]/10 dark:group-hover:bg-blue-500/15' },
+  { id: 'accessories', nameEn: 'Accessories', nameAm: 'መለዋወጫ', icon: Cpu, iconColor: 'text-[#0052FF] dark:text-blue-400', bgGlow: 'group-hover:bg-[#0052FF]/10 dark:group-hover:bg-blue-500/15' }
 ];
 
 export const CategoryNavSection: React.FC<CategoryNavSectionProps> = ({

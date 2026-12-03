@@ -161,7 +161,7 @@ export const FloatingSupportHub: React.FC = () => {
 
               {/* Direct Phone Call */}
               <a
-                href="tel:+251911223344"
+                href="tel:+251942006699"
                 className="group p-2.5 rounded-xl bg-gray-50 dark:bg-[#16223A]/80 hover:bg-gray-100 dark:hover:bg-[#16223A] border border-gray-200/80 dark:border-slate-700/80/80 flex items-center justify-between transition-all cursor-pointer"
               >
                 <div className="flex items-center gap-2.5">
@@ -191,7 +191,7 @@ export const FloatingSupportHub: React.FC = () => {
                   {quickTopics.map((topic, tIdx) => (
                     <a
                       key={tIdx}
-                      href={`https://wa.me/251911223344?text=${encodeURIComponent(topic.msgEn)}`}
+                      href={`https://wa.me/251942006699?text=${encodeURIComponent(topic.msgEn)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setIsOpen(false)}

@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { WifiOff, Wifi, RefreshCw, Package, Phone, CheckCircle2, Database, AlertCircle } from 'lucide-react';
 
@@ -163,7 +163,7 @@ export const OfflineConnectionNotice: React.FC<OfflineConnectionNoticeProps> = (
                 )}
 
                 <a
-                  href="tel:+251911223344"
+                  href="tel:+251942006699"
                   className="px-2.5 py-1.5 rounded-xl bg-amber-500/30 hover:bg-amber-500/50 border border-amber-300/40 text-[11px] font-bold flex items-center gap-1 text-white transition-all"
                   title="Call Phone Support"
                 >

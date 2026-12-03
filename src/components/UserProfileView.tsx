@@ -1383,7 +1383,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                               : 'text-gray-500 hover:text-gray-900 dark:hover:text-white'
                           }`}
                         >
-                          <Mail className="w-3.5 h-3.5 text-purple-500" />
+                          <Mail className="w-3.5 h-3.5 text-blue-500" />
                           <span>Email Address</span>
                         </button>
                       </div>
@@ -1814,7 +1814,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
                 <div className="p-3.5 bg-gray-50 dark:bg-[#142038]/60 rounded-xl border border-gray-200 dark:border-slate-800/90 space-y-1">
                   <span className="text-[10px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1">
-                    <ShieldCheck className="w-3 h-3 text-purple-500" />
+                    <ShieldCheck className="w-3 h-3 text-blue-500" />
                     <span>{language === 'en' ? 'Payment Methods' : 'የክፍያ መንገዶች'}</span>
                   </span>
                   <p className="text-lg font-black text-gray-900 dark:text-white font-mono">
@@ -2134,7 +2134,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   <div className="flex items-center justify-between">
                     <div>
                       <h4 className="text-xs sm:text-sm font-bold text-gray-900 dark:text-white flex items-center gap-1.5">
-                        <CreditCard className="w-4 h-4 text-purple-500" />
+                        <CreditCard className="w-4 h-4 text-blue-500" />
                         <span>{language === 'en' ? 'Saved Payment Vault' : 'የተቀመጡ የክፍያ መንገዶች'}</span>
                       </h4>
                       <p className="text-[11px] text-gray-500 dark:text-slate-400 font-medium">
@@ -2402,7 +2402,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
             </button>
 
             <h3 className="text-sm sm:text-base font-bold text-gray-950 dark:text-white flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-purple-500" />
+              <ShieldCheck className="w-4 h-4 text-blue-500" />
               <span>Encrypt & Save Payment</span>
             </h3>
 

@@ -252,7 +252,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
                   <p className="font-bold text-xs text-gray-900 dark:text-slate-100 truncate">
                     {warranty.merchantName}
                   </p>
-                  <span className="text-[9.5px] text-purple-600 font-semibold flex items-center gap-1">
+                  <span className="text-[9.5px] text-blue-600 font-semibold flex items-center gap-1">
                     <ShieldCheck className="w-3 h-3" />
                     <span>{language === 'en' ? 'Kasma Escrow Backed' : 'በካስማ ዋስትና የተጠበቀ'}</span>
                   </span>

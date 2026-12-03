@@ -474,7 +474,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
 
                     <a
                       id="cod-whatsapp-deal-btn"
-                      href={`https://wa.me/251911223344?text=${encodeURIComponent(
+                      href={`https://wa.me/251942006699?text=${encodeURIComponent(
                         `Hello! I am ${customerName || 'Abebe Kebede'}. I would like to confirm my Cash on Delivery order for ${cart[0]?.product?.nameEn || 'Tech Product'} (${cartTotal.toLocaleString()} ETB) to ${selectedSubCity}, Landmark: ${customerLandmark || 'Near Medhanialem'}. Phone: ${customerPhone}. Please approve dispatch!`
                       )}`}
                       target="_blank"
@@ -1411,7 +1411,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                   <span className="truncate">{language === 'en' ? 'Telegram Admin' : 'በቴሌግራም ያግኙ'}</span>
                 </a>
                 <a
-                  href={generateWhatsAppCustomerWelcomeUrl(cart, language, '251911223344', 'Order Confirmation Support')}
+                  href={generateWhatsAppCustomerWelcomeUrl(cart, language, '251942006699', 'Order Confirmation Support')}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold py-3 px-3 rounded-2xl text-xs transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider"

@@ -844,14 +844,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
             {/* Support hotline */}
             <div className="pt-2 border-t border-slate-200 dark:border-slate-800/90">
               <a
-                href="tel:+251911223344"
+                href="tel:+251942006699"
                 className="px-3.5 py-2.5 rounded-xl text-xs font-bold text-[#0052FF] dark:text-blue-400 bg-blue-50/50 dark:bg-blue-950/20 hover:bg-blue-100/50 flex items-center justify-between"
               >
                 <div className="flex items-center gap-2">
                   <Phone className="w-4 h-4" />
                   <span>{language === 'en' ? 'Customer Support Hotline' : 'የደንበኞች ድጋፍ ስልክ'}</span>
                 </div>
-                <span className="font-mono font-black">+251 911 223 344</span>
+                <span className="font-mono font-black">+251 942 006 699</span>
               </a>
             </div>
           </div>

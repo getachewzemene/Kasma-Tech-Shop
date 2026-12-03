@@ -29,20 +29,20 @@ export const PromoBannersSection: React.FC<PromoBannersSectionProps> = ({
           const spProd = approvedProducts.find(p => p.id === 'p4');
           if (spProd) onOpenProduct(spProd);
         }}
-        className="lg:col-span-7 bg-gradient-to-br from-[#003B46] via-[#07575B] to-[#001F24] dark:from-[#091A2E] dark:via-[#0E294B] dark:to-[#071222] text-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-8 flex flex-row justify-between items-center overflow-hidden border border-cyan-500/20 dark:border-cyan-500/25 hover:border-cyan-400/40 dark:hover:border-cyan-400/45 transition-all min-h-[190px] sm:min-h-[220px] md:min-h-[250px] relative group cursor-pointer shadow-lg"
+        className="lg:col-span-7 bg-gradient-to-br from-[#0039B3] via-[#0052FF] to-[#081A4B] dark:from-[#091A3A] dark:via-[#0E295E] dark:to-[#07122B] text-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-8 flex flex-row justify-between items-center overflow-hidden border border-blue-400/25 dark:border-blue-500/25 hover:border-blue-300/45 dark:hover:border-blue-400/45 transition-all min-h-[190px] sm:min-h-[220px] md:min-h-[250px] relative group cursor-pointer shadow-lg"
       >
-        <div className="pointer-events-none absolute -left-16 -top-16 h-64 w-64 rounded-full bg-cyan-400/15 blur-3xl" aria-hidden="true" />
-        <div className="pointer-events-none absolute -bottom-20 right-1/3 h-64 w-64 rounded-full bg-blue-500/10 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -left-16 -top-16 h-64 w-64 rounded-full bg-blue-400/20 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -bottom-20 right-1/3 h-64 w-64 rounded-full bg-blue-500/15 blur-3xl" aria-hidden="true" />
 
         <div className="space-y-2.5 sm:space-y-4 z-10 text-left max-w-[58%] xs:max-w-[54%] sm:max-w-xs md:max-w-sm relative [text-shadow:0_1px_10px_rgba(0,0,0,0.7)]">
-          <span className="text-xs font-bold text-amber-300 bg-black/60 border border-white/15 px-2.5 py-1 rounded-lg w-fit block shadow-sm backdrop-blur-xs">
+          <span className="text-xs font-bold text-amber-300 bg-black/50 border border-white/15 px-2.5 py-1 rounded-lg w-fit block shadow-sm backdrop-blur-xs">
             {language === 'en' ? 'Rewards Club' : 'ሽልማት ያግኙ'}
           </span>
           <div className="space-y-1">
             <h2 className="text-base sm:text-2xl md:text-3xl font-black font-sans text-white leading-tight drop-shadow-md">
               {language === 'en' ? 'Super Cheap Price' : 'እጅግ ቅናሽ ዋጋ'}
             </h2>
-            <p className="text-xs sm:text-sm text-cyan-100/90 dark:text-slate-200 font-medium line-clamp-2 sm:line-clamp-none leading-relaxed">
+            <p className="text-xs sm:text-sm text-blue-100/95 dark:text-slate-200 font-medium line-clamp-2 sm:line-clamp-none leading-relaxed">
               {language === 'en' ? 'Earn 20% Back in Rewards points to spend on accessories' : 'አሁን ሲገዙ ተጨማሪ የ20% ነጥብ ያግኙ'}
             </p>
           </div>
@@ -60,7 +60,7 @@ export const PromoBannersSection: React.FC<PromoBannersSectionProps> = ({
           </button>
         </div>
 
-        <div aria-hidden="true" className="pointer-events-none absolute -right-10 top-1/2 h-[350px] w-[350px] -translate-y-1/2 rounded-full blur-3xl bg-cyan-400/20" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-10 top-1/2 h-[350px] w-[350px] -translate-y-1/2 rounded-full blur-3xl bg-blue-400/20" />
 
         <div className="absolute inset-y-0 right-0 z-0 block h-full w-[65%] sm:w-[60%] md:w-[56%] overflow-hidden pointer-events-none">
           <div

@@ -726,7 +726,7 @@ export default function StockTab({
               : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-300'
           }`}
         >
-          <Sparkles className="w-3.5 h-3.5 text-purple-500" />
+          <Sparkles className="w-3.5 h-3.5 text-blue-500" />
           <span>{language === 'en' ? 'AI Stock Planner' : 'የኤአይ እቅድ'}</span>
         </button>
         <button
@@ -1208,7 +1208,7 @@ export default function StockTab({
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-purple-500 animate-pulse" />
+                  <Sparkles className="w-5 h-5 text-blue-500 animate-pulse" />
                   <h4 className="font-extrabold text-sm text-gray-900 dark:text-white tracking-tight uppercase">
                     {language === 'en' ? 'AI Inventory Planner & Predictive ML Engine' : 'የኤአይ ምርት ክምችት እቅድ እና የትንበያ ሞተር'}
                   </h4>
@@ -1344,7 +1344,7 @@ export default function StockTab({
                         }`}
                       >
                         <div className="truncate pr-2">
-                          <p className={`font-mono text-[11px] font-bold ${active ? 'text-purple-300 dark:text-purple-700' : 'text-[#0052FF] dark:text-blue-400'}`}>{p.sku}</p>
+                          <p className={`font-mono text-[11px] font-bold ${active ? 'text-blue-300 dark:text-blue-700' : 'text-[#0052FF] dark:text-blue-400'}`}>{p.sku}</p>
                           <p className={`font-bold text-xs truncate ${active ? 'text-white dark:text-black' : 'text-gray-900 dark:text-white'}`}>{p.variantName}</p>
                           <p className="text-[11px] opacity-60 truncate">{language === 'en' ? p.productNameEn : p.productNameAm}</p>
                         </div>
@@ -1392,7 +1392,7 @@ export default function StockTab({
                         <span className="bg-[#0052FF]/10 text-[#0052FF] dark:bg-blue-950/20 dark:text-blue-400 text-[10px] font-black font-mono px-2 py-0.5 rounded-md uppercase">
                           {activePrediction.brand}
                         </span>
-                        <span className="bg-purple-100 text-purple-800 dark:bg-purple-950/20 dark:text-purple-400 text-[10px] font-black font-mono px-2 py-0.5 rounded-md uppercase">
+                        <span className="bg-blue-100 text-blue-800 dark:bg-blue-950/20 dark:text-blue-400 text-[10px] font-black font-mono px-2 py-0.5 rounded-md uppercase">
                           {activePrediction.category}
                         </span>
                       </div>
@@ -1438,10 +1438,10 @@ export default function StockTab({
 
                     <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-4 shadow-xs">
                       <div className="flex justify-between items-start text-gray-400">
-                        <Gauge className="w-4 h-4 text-purple-500" />
+                        <Gauge className="w-4 h-4 text-blue-500" />
                         <span className="text-[11px] font-mono font-bold uppercase tracking-wider">{language === 'en' ? 'Reorder Point' : 'የማዘዣ ነጥብ (ROP)'}</span>
                       </div>
-                      <p className="font-mono font-black text-lg text-purple-600 dark:text-purple-400 mt-1.5">{activePrediction.recommendedReorderPoint} <span className="text-xs font-bold font-sans text-gray-400">pcs</span></p>
+                      <p className="font-mono font-black text-lg text-blue-600 dark:text-blue-400 mt-1.5">{activePrediction.recommendedReorderPoint} <span className="text-xs font-bold font-sans text-gray-400">pcs</span></p>
                       <p className="text-[10px] text-gray-400 dark:text-slate-500 mt-1 leading-tight">{language === 'en' ? 'Reorder alert trigger limit.' : 'ትዕዛዝ ለማዘዝ ማስጠንቀቂያ ደረጃ።'}</p>
                     </div>
 
@@ -1471,11 +1471,11 @@ export default function StockTab({
                           <span>History</span>
                         </div>
                         <div className="flex items-center gap-1">
-                          <span className="inline-block w-2.5 h-0.5 bg-purple-500 border-t border-purple-500 border-dashed"></span>
+                          <span className="inline-block w-2.5 h-0.5 bg-blue-500 border-t border-blue-500 border-dashed"></span>
                           <span>ML Forecast</span>
                         </div>
                         <div className="flex items-center gap-1">
-                          <span className="inline-block w-2.5 h-2 bg-purple-200 opacity-50 rounded-xs"></span>
+                          <span className="inline-block w-2.5 h-2 bg-blue-200 opacity-50 rounded-xs"></span>
                           <span>Confidence Interval</span>
                         </div>
                       </div>
@@ -1579,22 +1579,22 @@ export default function StockTab({
                   </div>
 
                   {/* Gemini AI Advisors Panel */}
-                  <div className="relative overflow-hidden bg-gradient-to-tr from-purple-500/10 via-indigo-500/5 to-transparent border border-purple-200/50 dark:border-purple-950/40 rounded-2xl p-6 space-y-4 shadow-xs">
+                  <div className="relative overflow-hidden bg-gradient-to-tr from-blue-500/10 via-indigo-500/5 to-transparent border border-blue-200/50 dark:border-blue-950/40 rounded-2xl p-6 space-y-4 shadow-xs">
                     
                     {/* Glowing aesthetic backdrop */}
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full blur-2xl"></div>
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl"></div>
 
-                    <div className="flex justify-between items-center border-b border-purple-100/30 pb-2">
+                    <div className="flex justify-between items-center border-b border-blue-100/30 pb-2">
                       <div className="flex items-center gap-2">
-                        <Sparkles className="w-4 h-4 text-purple-500 animate-bounce" />
-                        <h5 className="font-extrabold text-xs text-purple-800 dark:text-purple-400 uppercase tracking-widest">
+                        <Sparkles className="w-4 h-4 text-blue-500 animate-bounce" />
+                        <h5 className="font-extrabold text-xs text-blue-800 dark:text-blue-400 uppercase tracking-widest">
                           {language === 'en' ? 'AI Supply Chain Consultant Advisory Report' : 'የኤአይ አቅርቦት ሰንሰለት አማካሪ ሪፖርት'}
                         </h5>
                       </div>
                       <button
                         onClick={() => fetchInsightForSku(activePrediction)}
                         disabled={isInsightLoading}
-                        className="text-[11px] font-black uppercase text-purple-600 hover:text-purple-800 dark:text-purple-400 dark:hover:text-purple-300 transition-colors cursor-pointer flex items-center gap-1"
+                        className="text-[11px] font-black uppercase text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 transition-colors cursor-pointer flex items-center gap-1"
                       >
                         <RefreshCw className={`w-3 h-3 ${isInsightLoading ? 'animate-spin' : ''}`} />
                         <span>{language === 'en' ? 'Recalculate AI Report' : 'ሪፖርት እንደገና አሻሽል'}</span>
@@ -1609,12 +1609,12 @@ export default function StockTab({
                           exit={{ opacity: 0 }}
                           className="py-6 space-y-3"
                         >
-                          <div className="h-3.5 bg-purple-100 dark:bg-[#16223A] rounded-md w-full animate-pulse"></div>
-                          <div className="h-3.5 bg-purple-100 dark:bg-[#16223A] rounded-md w-11/12 animate-pulse"></div>
-                          <div className="h-3.5 bg-purple-50 dark:bg-[#16223A]/80 rounded-md w-5/6 animate-pulse"></div>
+                          <div className="h-3.5 bg-blue-100 dark:bg-[#16223A] rounded-md w-full animate-pulse"></div>
+                          <div className="h-3.5 bg-blue-100 dark:bg-[#16223A] rounded-md w-11/12 animate-pulse"></div>
+                          <div className="h-3.5 bg-blue-50 dark:bg-[#16223A]/80 rounded-md w-5/6 animate-pulse"></div>
                           <div className="flex items-center gap-2 pt-2">
-                            <span className="inline-block w-3 h-3 border-2 border-purple-500 border-t-transparent rounded-full animate-spin"></span>
-                            <span className="text-[10px] text-purple-500 font-mono font-bold uppercase tracking-wider animate-pulse">
+                            <span className="inline-block w-3 h-3 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></span>
+                            <span className="text-[10px] text-blue-500 font-mono font-bold uppercase tracking-wider animate-pulse">
                               Consulting Addis Ababa logistics SLA models...
                             </span>
                           </div>
@@ -1696,8 +1696,8 @@ export default function StockTab({
                 </div>
               ) : (
                 <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-16 text-center space-y-4 shadow-xs">
-                  <div className="mx-auto w-12 h-12 rounded-full bg-purple-50 dark:bg-purple-950/20 flex items-center justify-center">
-                    <Sparkles className="w-6 h-6 text-purple-500 animate-pulse" />
+                  <div className="mx-auto w-12 h-12 rounded-full bg-blue-50 dark:bg-blue-950/20 flex items-center justify-center">
+                    <Sparkles className="w-6 h-6 text-blue-500 animate-pulse" />
                   </div>
                   <div className="space-y-1">
                     <h5 className="font-extrabold text-sm text-gray-900 dark:text-white uppercase tracking-wider">
