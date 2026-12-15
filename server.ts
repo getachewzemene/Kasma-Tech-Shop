@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from 'express';
 import path from 'path';
 import { createServer as createViteServer } from 'vite';
@@ -486,8 +487,13 @@ async function startServer() {
   app.post('/api/auth/admin-login', authRateLimiter, async (req, res) => {
     try {
       const { username, password } = req.body || {};
-      const expectedUser = process.env.ADMIN_USERNAME || 'kasma-admin';
-      const expectedPass = process.env.ADMIN_PASSWORD || 'kasma_admin123';
+      const expectedUser = process.env.ADMIN_USERNAME?.trim() || '';
+      const expectedPass = process.env.ADMIN_PASSWORD?.trim() || '';
+
+      if (!expectedUser || !expectedPass) {
+        res.status(503).json({ error: 'Administrator credentials are not configured in environment (.env).' });
+        return;
+      }
 
       if (username !== expectedUser || password !== expectedPass) {
         res.status(401).json({ error: 'Unauthorized: Invalid administrator credentials.' });
@@ -545,8 +551,10 @@ async function startServer() {
         return;
       }
 
-      const isValidPassword = (merchant.password && merchant.password === password) ||
-        (password === 'kasma_merchant123' || password === 'merchant123');
+      const isProd = process.env.NODE_ENV === 'production';
+      const demoMerchantPass = !isProd ? process.env.DEMO_MERCHANT_PASSWORD?.trim() : undefined;
+      const isValidPassword = Boolean(merchant.password && merchant.password === password) ||
+        Boolean(demoMerchantPass && password === demoMerchantPass);
 
       if (!isValidPassword) {
         res.status(401).json({ error: 'Invalid merchant password.' });

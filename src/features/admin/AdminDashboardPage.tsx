@@ -28,8 +28,8 @@ export const AdminDashboardPage: React.FC = () => {
   const [adminActor, setAdminActor] = useState<string>(() => {
     return localStorage.getItem('kasma_admin_actor') || 'Kasma Administrator';
   });
-  const [username, setUsername] = useState(import.meta.env.DEV ? 'kasma-admin' : '');
-  const [password, setPassword] = useState(import.meta.env.DEV ? 'kasma_admin123' : '');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState('');
 
@@ -85,28 +85,15 @@ export const AdminDashboardPage: React.FC = () => {
             </p>
           </div>
 
-          {/* Demo Credentials Quick Fill Banner */}
+          {/* Local Dev Env Notice */}
           {import.meta.env.DEV && (
-            <div className="bg-slate-50 dark:bg-[#16223A]/60 border border-slate-200 dark:border-slate-700/80 rounded-xl p-3 flex items-center justify-between gap-3">
-              <div className="space-y-0.5 min-w-0">
-                <div className="font-semibold text-[#0052FF] dark:text-blue-400 text-xs">
-                  Dev Quick Fill
-                </div>
-                <div className="font-mono text-xs text-slate-600 dark:text-slate-300 truncate">
-                  kasma-admin / kasma_admin123
-                </div>
+            <div className="bg-slate-50 dark:bg-[#16223A]/60 border border-slate-200 dark:border-slate-700/80 rounded-xl p-3">
+              <div className="font-semibold text-[#0052FF] dark:text-blue-400 text-xs">
+                Local Dev Credentials
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setUsername('kasma-admin');
-                  setPassword('kasma_admin123');
-                  setAuthError('');
-                }}
-                className="h-9 px-3.5 bg-white dark:bg-[#10192D] hover:bg-slate-100 dark:hover:bg-[#16223A] text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700/80 font-semibold rounded-xl shrink-0 cursor-pointer text-xs transition-colors"
-              >
-                Auto-Fill
-              </button>
+              <div className="font-mono text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                Use ADMIN_USERNAME & ADMIN_PASSWORD from your .env file
+              </div>
             </div>
           )}
 

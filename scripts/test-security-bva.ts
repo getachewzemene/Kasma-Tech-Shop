@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { spawn, ChildProcess } from 'child_process';
 
 const TEST_PORT = Number(process.env.TEST_SECURITY_PORT || 3101);

@@ -392,8 +392,8 @@ export const MerchantPortalPage: React.FC = () => {
                       <p className="font-bold text-slate-700 dark:text-slate-300">
                         {language === 'en' ? 'Demo Store Credentials:' : 'የሙከራ ሱቅ መለያዎች:'}
                       </p>
-                      <p className="font-mono text-[10px]">Email: <span className="text-[#0052FF]">abebe.gadgets@yahoo.com</span></p>
-                      <p className="font-mono text-[10px]">Pass: <span className="text-[#0052FF]">merchant123</span></p>
+                      <p className="font-mono text-[10px]">Email: <span className="text-[#0052FF]">girma.tech@gmail.com</span></p>
+                      <p className="font-mono text-[10px]">Pass: <span className="text-[#0052FF]">DEMO_MERCHANT_PASSWORD (.env)</span></p>
                     </div>
                   )}
                 </form>
