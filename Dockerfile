@@ -32,8 +32,10 @@ ENV PORT=3000
 COPY package*.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 
-# Copy compiled bundles and assets from builder
+# Copy compiled bundles, assets, and Drizzle schema/config (for pre-deploy db:push) from builder
 COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/src/db/schema.ts ./src/db/schema.ts
+COPY --from=builder /app/src/db/drizzle.config.ts ./src/db/drizzle.config.ts
 
 # Create runtime persistence directory and grant ownership to node user
 RUN mkdir -p /app/src/server && chown -R node:node /app
@@ -47,9 +49,9 @@ USER node
 # Expose internal container port
 EXPOSE 3000
 
-# Container liveness and readiness probe
+# Container liveness and readiness probe (respects dynamic Railway PORT)
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD wget --no-verbose --tries=1 --spider http://localhost:3000/api/health || exit 1
+  CMD sh -c 'wget --no-verbose --tries=1 --spider "http://localhost:${PORT:-3000}/api/health" || exit 1'
 
 # Start production server
 CMD ["node", "dist/server.cjs"]

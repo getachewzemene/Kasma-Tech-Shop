@@ -207,7 +207,7 @@ async function startServer() {
 
   // 0. Production Health Check & Version Status (Uptime Monitor & DB Ping)
   app.get('/api/health', async (_req, res) => {
-    const hasPostgresConfig = Boolean(process.env.DATABASE_URL || process.env.SQL_HOST);
+    const hasPostgresConfig = Boolean(process.env.DATABASE_URL?.trim());
     let databaseStatus: 'connected' | 'unreachable' | 'disabled' = hasPostgresConfig ? 'connected' : 'disabled';
 
     if (hasPostgresConfig) {
@@ -2563,8 +2563,8 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
         if (matchedWarranty) break;
       }
 
-      // If not in historic orders, provide certified registry verification for recognized brands/models
-      if (!matchedWarranty) {
+      // Only allow synthetic demo fallback in non-production for explicit demo serial/IMEI formats; otherwise 404
+      if (!matchedWarranty && process.env.NODE_ENV !== 'production' && /^(SN-|KASMA-|35\d{13}$)/.test(q)) {
         const matchingProduct = db.products.find(p =>
           q.includes(p.brand.toUpperCase()) ||
           p.variants.some(v => q.includes(v.sku.toUpperCase()))
@@ -2598,6 +2598,15 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
           qrVerificationUrl: `https://kasma.et/verify-warranty?serial=${encodeURIComponent(q)}`,
           tamperProofHash: generateTamperProofHash(q)
         };
+      }
+
+      if (!matchedWarranty) {
+        res.status(404).json({
+          success: false,
+          verified: false,
+          error: 'No warranty record found for the provided Serial Number, IMEI, or Certificate ID.'
+        });
+        return;
       }
 
       res.json({

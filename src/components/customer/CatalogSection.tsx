@@ -217,7 +217,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
               : 'bg-white dark:bg-[#10192D] text-gray-700 dark:text-slate-200 border-slate-200 dark:border-slate-800/90 hover:bg-gray-100 dark:hover:bg-[#16223A]'
               }`}
           >
-            <span>{selectedBrands.length > 0 ? `Brand (${selectedBrands.length})` : (language === 'en' ? 'Brand' : 'ብራንድ')}</span>
+            <span>{selectedBrands.length > 0 ? `${language === 'en' ? 'Brand' : 'ብራንድ'} (${selectedBrands.length})` : (language === 'en' ? 'Brand' : 'ብራንድ')}</span>
             <ChevronDown className="w-3 h-3 text-gray-400 shrink-0" />
           </button>
 
@@ -231,7 +231,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
           >
             <span>
               {minPriceInput !== '' || maxPriceInput !== ''
-                ? `Price (${minPriceInput || '0'}-${maxPriceInput || '∞'})`
+                ? `${language === 'en' ? 'Price' : 'ዋጋ'} (${minPriceInput || '0'}-${maxPriceInput || '∞'})`
                 : (language === 'en' ? 'Price' : 'ዋጋ')}
             </span>
             <ChevronDown className="w-3 h-3 text-gray-400 shrink-0" />
@@ -245,7 +245,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
               : 'bg-white dark:bg-[#10192D] text-gray-700 dark:text-slate-200 border-slate-200 dark:border-slate-800/90 hover:bg-gray-100 dark:hover:bg-[#16223A]'
               }`}
           >
-            <span>{selectedRatingFilter > 0 ? `Rating (${selectedRatingFilter}★+)` : (language === 'en' ? 'Rating' : 'ደረጃ')}</span>
+            <span>{selectedRatingFilter > 0 ? `${language === 'en' ? 'Rating' : 'ደረጃ'} (${selectedRatingFilter}★+)` : (language === 'en' ? 'Rating' : 'ደረጃ')}</span>
             <ChevronDown className="w-3 h-3 text-gray-400 shrink-0" />
           </button>
 
@@ -258,7 +258,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
               }`}
           >
             <span>
-              {availabilityFilter === 'IN_STOCK' ? (language === 'en' ? 'In Stock' : 'ያለ') : availabilityFilter === 'ON_SALE' ? (language === 'en' ? 'On Sale' : 'ቅናሽ') : '4★+ Rated'}
+              {availabilityFilter === 'IN_STOCK' ? (language === 'en' ? 'In Stock' : 'ያለ') : availabilityFilter === 'ON_SALE' ? (language === 'en' ? 'On Sale' : 'ቅናሽ') : (language === 'en' ? '4★+ Rated' : '4★+ ደረጃ')}
             </span>
             <ChevronDown className="w-3 h-3 text-gray-400 shrink-0" />
           </button>

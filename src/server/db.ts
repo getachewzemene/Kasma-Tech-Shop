@@ -42,7 +42,7 @@ export class Database {
 
   constructor() {
     this.dbPath = path.join(process.cwd(), 'src', 'server', 'db.json');
-    this.usePostgres = Boolean(process.env.DATABASE_URL || process.env.SQL_HOST);
+    this.usePostgres = Boolean(process.env.DATABASE_URL?.trim());
     const allowDemoSeed = process.env.NODE_ENV !== 'production' || process.env.SEED_DEMO_DATA === 'true';
     if (!this.usePostgres) {
       this.initializeData();

@@ -59,7 +59,7 @@ const getSalesCampaign = (p: Product, lang: Lang): Campaign => {
     ['headphone', 'earbuds', 'sound', 'bose', 'sony'].some((k) => lower.includes(k))
   ) {
     return {
-      brandTag: 'Audio',
+      brandTag: lang === 'en' ? 'Audio' : 'ድምፅ',
       tagline: lang === 'en' ? 'Pure sound, audiophile grade' : 'ምርጥ የድምፅ ጥራት • ኦሪጅናል',
       cta: CTA(lang),
       glow: '139,92,246',
@@ -67,7 +67,7 @@ const getSalesCampaign = (p: Product, lang: Lang): Campaign => {
   }
   if (cat === 'computers' || ['macbook', 'laptop', 'dell'].some((k) => lower.includes(k))) {
     return {
-      brandTag: 'Computers',
+      brandTag: lang === 'en' ? 'Computers' : 'ኮምፒውተሮች',
       tagline: lang === 'en' ? 'Extreme performance for creators' : 'ከፍተኛ ብቃት • ለፈጣሪዎች የተዘጋጀ',
       cta: CTA(lang),
       glow: '6,182,212',
@@ -75,7 +75,7 @@ const getSalesCampaign = (p: Product, lang: Lang): Campaign => {
   }
   if (cat === 'mobiles' || ['galaxy', 'iphone', 'phone'].some((k) => lower.includes(k))) {
     return {
-      brandTag: 'Smartphones',
+      brandTag: lang === 'en' ? 'Smartphones' : 'ስማርት ስልኮች',
       tagline: lang === 'en' ? 'Flagship power with AMOLED and 5G' : 'የላቀ ስማርት ስልክ • AMOLED & 5G',
       cta: CTA(lang),
       glow: '37,99,235',
@@ -83,7 +83,7 @@ const getSalesCampaign = (p: Product, lang: Lang): Campaign => {
   }
   if (cat === 'smartwatches' || lower.includes('watch')) {
     return {
-      brandTag: 'Smartwatches',
+      brandTag: lang === 'en' ? 'Smartwatches' : 'ስማርት ሰዓቶች',
       tagline: lang === 'en' ? 'Precision built for adventure' : 'ትክክለኛ ጀብዱ • ለስፖርት የተሰራ',
       cta: CTA(lang),
       glow: '16,185,129',
@@ -91,7 +91,7 @@ const getSalesCampaign = (p: Product, lang: Lang): Campaign => {
   }
   if (cat === 'cameras' || ['camera', 'cctv'].some((k) => lower.includes(k))) {
     return {
-      brandTag: 'CCTV & Cameras',
+      brandTag: lang === 'en' ? 'CCTV & Cameras' : 'ካሜራዎች',
       tagline: lang === 'en' ? 'Sharp 4K vision, smart AI security' : 'የላቀ 4K ጥራት • አስተማማኝ ደህንነት',
       cta: CTA(lang),
       glow: '245,158,11',
@@ -376,6 +376,8 @@ export const HeroSalesBanner: React.FC<HeroSalesBannerProps> = ({
               targetWidth={900}
               sizes="(max-width: 768px) 100vw, 55vw"
               loading="eager"
+              decoding="sync"
+              fetchPriority="high"
               className="h-full w-full object-cover object-center transition-transform duration-700 group-hover/image:scale-105"
               containerClassName="h-full w-full"
             />

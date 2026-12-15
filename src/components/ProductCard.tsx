@@ -33,38 +33,6 @@ export interface ProductCardProps {
   highlightSearchQuery?: string;
 }
 
-const DEFAULT_REVIEW_COUNTS: Record<string, number> = {
-  p8: 128,
-  p1: 115,
-  p2: 245,
-  p3: 194,
-  p4: 86,
-  p5: 52,
-  p6: 173,
-  p7: 310,
-  p10: 280,
-  p11: 96,
-  p12: 64,
-  p13: 88,
-  p9: 142
-};
-
-const DEFAULT_RATINGS: Record<string, number> = {
-  p8: 4.9,
-  p1: 4.8,
-  p2: 4.8,
-  p3: 4.9,
-  p4: 4.7,
-  p5: 4.6,
-  p6: 4.8,
-  p7: 4.9,
-  p10: 4.9,
-  p11: 5.0,
-  p12: 4.7,
-  p13: 4.8,
-  p9: 4.8
-};
-
 export const ProductCard: React.FC<ProductCardProps> = ({
   product,
   language,
@@ -93,16 +61,19 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const displayPrice = flashPrice !== undefined ? flashPrice : product.price;
   const originalPrice = originalPriceProp !== undefined ? originalPriceProp : product.price;
 
-  // Rating info calculation - strictly authentic and product-specific
+  // Rating info calculation - strictly authentic from real product reviews & ratings
   const reviews = product.reviews || [];
-  const count = (product.reviewsCount !== undefined && product.reviewsCount > 0)
-    ? product.reviewsCount
-    : (reviews.length > 0 ? reviews.length : (DEFAULT_REVIEW_COUNTS[product.id] || 120));
-  const avg = product.rating !== undefined
-    ? Number(product.rating).toFixed(1)
-    : (reviews.length > 0
-      ? (reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length).toFixed(1)
-      : (DEFAULT_RATINGS[product.id] ? DEFAULT_RATINGS[product.id].toFixed(1) : '4.8'));
+  const count = reviews.length > 0
+    ? reviews.length
+    : (product.reviewsCount && product.reviewsCount > 0 ? product.reviewsCount : 0);
+  const avg = reviews.length > 0
+    ? (reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length).toFixed(1)
+    : (product.rating && product.rating > 0 && count > 0 ? Number(product.rating).toFixed(1) : null);
+
+  // Only show "New" badge if product was added within the last 30 days
+  const NEW_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
+  const createdMs = product.createdAt ? new Date(product.createdAt).getTime() : NaN;
+  const isNewlyAdded = Number.isFinite(createdMs) && (Date.now() - createdMs) <= NEW_WINDOW_MS;
 
   const isOutOfStock = product.variants.every(v => v.onHand <= 0) || (remainingQty !== undefined && remainingQty <= 0);
 
@@ -272,7 +243,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 <span className="truncate">{product.brand}</span>
               </div>
 
-              {/* Authentic Product-Specific Rating or New Arrival */}
+              {/* Authentic Product-Specific Rating, Recent New Arrival (<=30d), or No Reviews */}
               {avg !== null ? (
                 <div
                   title={language === 'en' ? `${avg} out of 5 stars (${count} customer reviews)` : `${avg} ከ 5 ኮከቦች (${count} የደንበኛ አስተያየቶች)`}
@@ -286,10 +257,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     </span>
                   )}
                 </div>
-              ) : (
+              ) : isNewlyAdded ? (
                 <div className="flex items-center gap-0.5 sm:gap-1 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/50 dark:border-emerald-800/40 text-emerald-700 dark:text-emerald-300 font-bold text-[10px] sm:text-xs px-1.5 py-0.5 sm:px-2 rounded-full shrink-0 whitespace-nowrap">
                   <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-emerald-500 shrink-0" />
                   <span>{language === 'en' ? 'New' : 'አዲስ'}</span>
+                </div>
+              ) : (
+                <div className="flex items-center gap-0.5 sm:gap-1 bg-slate-100 dark:bg-[#16223A] border border-slate-200/80 dark:border-slate-700/80 text-slate-500 dark:text-slate-400 font-semibold text-[10px] sm:text-xs px-1.5 py-0.5 sm:px-2 rounded-full shrink-0 whitespace-nowrap">
+                  <Star className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-slate-400 dark:text-slate-500 shrink-0" />
+                  <span>{language === 'en' ? 'No reviews' : 'ግምገማ የለም'}</span>
                 </div>
               )}
             </div>

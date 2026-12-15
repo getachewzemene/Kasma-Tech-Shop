@@ -22,13 +22,13 @@ const ShareProductModal = React.lazy(() => import('./ShareProductModal').then(m 
 import { GridContainer, CarouselContainer } from './GridContainer';
 import { AutoCarousel } from './AutoCarousel';
 import { HeroSalesBanner, HeroSlideMeta } from './HeroSalesBanner';
-import { CartModal } from './customer/CartModal';
-import { WishlistModal } from './customer/WishlistModal';
-import { PriceAlertsModal } from './customer/PriceAlertsModal';
-import { ShareCartModal } from './customer/ShareCartModal';
-import { SignalsModal } from './customer/SignalsModal';
-import { ProductCompareModal } from './customer/ProductCompareModal';
-import { OrderStatusModal } from './customer/OrderStatusModal';
+const CartModal = React.lazy(() => import('./customer/CartModal').then(m => ({ default: m.CartModal })));
+const WishlistModal = React.lazy(() => import('./customer/WishlistModal').then(m => ({ default: m.WishlistModal })));
+const PriceAlertsModal = React.lazy(() => import('./customer/PriceAlertsModal').then(m => ({ default: m.PriceAlertsModal })));
+const ShareCartModal = React.lazy(() => import('./customer/ShareCartModal').then(m => ({ default: m.ShareCartModal })));
+const SignalsModal = React.lazy(() => import('./customer/SignalsModal').then(m => ({ default: m.SignalsModal })));
+const ProductCompareModal = React.lazy(() => import('./customer/ProductCompareModal').then(m => ({ default: m.ProductCompareModal })));
+const OrderStatusModal = React.lazy(() => import('./customer/OrderStatusModal').then(m => ({ default: m.OrderStatusModal })));
 const QuickBuyModal = React.lazy(() => import('./customer/QuickBuyModal').then(m => ({ default: m.QuickBuyModal })));
 import { CategoryNavSection } from './customer/CategoryNavSection';
 import { FlashDealsSection } from './customer/FlashDealsSection';
@@ -2669,9 +2669,11 @@ export default function CustomerWeb({
         </Suspense>
       )}
 
-      {/* Modular Cart Modal */}
-      <CartModal
-        isOpen={isCartOpen}
+      {/* Modular Cart Modal (Lazy-loaded on open) */}
+      {isCartOpen && (
+        <Suspense fallback={null}>
+          <CartModal
+            isOpen={isCartOpen}
         onClose={() => setIsCartOpen(false)}
         cart={cart}
         language={language}
@@ -2702,10 +2704,14 @@ export default function CustomerWeb({
         approvedProducts={approvedProducts}
         onAddToCart={addToCart}
       />
+        </Suspense>
+      )}
 
-      {/* Modular Wishlist Modal */}
-      <WishlistModal
-        isOpen={isWishlistOpen}
+      {/* Modular Wishlist Modal (Lazy-loaded on open) */}
+      {isWishlistOpen && (
+        <Suspense fallback={null}>
+          <WishlistModal
+            isOpen={isWishlistOpen}
         onClose={() => setIsWishlistOpen(false)}
         favorites={favorites}
         products={products}
@@ -2722,10 +2728,14 @@ export default function CustomerWeb({
         onOpenCart={() => setIsCartOpen(true)}
         showToast={showToast}
       />
+        </Suspense>
+      )}
 
-      {/* Modular Price Alerts Modal */}
-      <PriceAlertsModal
-        isOpen={isPriceAlertsOpen}
+      {/* Modular Price Alerts Modal (Lazy-loaded on open) */}
+      {isPriceAlertsOpen && (
+        <Suspense fallback={null}>
+          <PriceAlertsModal
+            isOpen={isPriceAlertsOpen}
         onClose={() => setIsPriceAlertsOpen(false)}
         priceAlerts={priceAlerts}
         products={products}
@@ -2734,6 +2744,8 @@ export default function CustomerWeb({
         onTogglePriceAlert={handleTogglePriceAlert}
         onOpenProduct={handleOpenProduct}
       />
+        </Suspense>
+      )}
 
       {/* Modular Checkout & Ethiopian Payment Gateway Modal (Lazy-loaded on open) */}
       {isCheckoutOpen && (
@@ -2804,23 +2816,27 @@ export default function CustomerWeb({
         </Suspense>
       )}
 
-      {/* Modular Order Status Tracking Modal */}
-      <OrderStatusModal
-        isOpen={isOrderStatusOpen}
-        onClose={() => setIsOrderStatusOpen(false)}
-        language={language}
-        trackOrderId={trackOrderId}
-        setTrackOrderId={setTrackOrderId}
-        allOrders={allOrders}
-        offlineOrders={offlineOrders}
-        trackedOrder={trackedOrder}
-        setTrackedOrder={setTrackedOrder}
-        hasSearchedOrder={hasSearchedOrder}
-        setHasSearchedOrder={setHasSearchedOrder}
-        handleUpdateTrackedOrderStatus={handleUpdateTrackedOrderStatus}
-        onForceSync={onForceSync}
-        isSyncing={isSyncing}
-      />
+      {/* Modular Order Status Tracking Modal (Lazy-loaded on open) */}
+      {isOrderStatusOpen && (
+        <Suspense fallback={null}>
+          <OrderStatusModal
+            isOpen={isOrderStatusOpen}
+            onClose={() => setIsOrderStatusOpen(false)}
+            language={language}
+            trackOrderId={trackOrderId}
+            setTrackOrderId={setTrackOrderId}
+            allOrders={allOrders}
+            offlineOrders={offlineOrders}
+            trackedOrder={trackedOrder}
+            setTrackedOrder={setTrackedOrder}
+            hasSearchedOrder={hasSearchedOrder}
+            setHasSearchedOrder={setHasSearchedOrder}
+            handleUpdateTrackedOrderStatus={handleUpdateTrackedOrderStatus}
+            onForceSync={onForceSync}
+            isSyncing={isSyncing}
+          />
+        </Suspense>
+      )}
 
       {/* Floating Product Comparison Bar */}
       {
@@ -2879,19 +2895,23 @@ export default function CustomerWeb({
         )
       }
 
-      {/* Modular Side-by-Side Product Comparison Modal */}
-      <ProductCompareModal
-        isOpen={isCompareModalOpen}
-        onClose={() => setIsCompareModalOpen(false)}
-        comparedProductIds={comparedProductIds}
-        setComparedProductIds={setComparedProductIds}
-        products={products}
-        categories={categories}
-        language={language}
-        getProductRatingInfo={getProductRatingInfo}
-        addToCart={addToCart}
-        handleOpenProduct={handleOpenProduct}
-      />
+      {/* Modular Side-by-Side Product Comparison Modal (Lazy-loaded on open) */}
+      {isCompareModalOpen && (
+        <Suspense fallback={null}>
+          <ProductCompareModal
+            isOpen={isCompareModalOpen}
+            onClose={() => setIsCompareModalOpen(false)}
+            comparedProductIds={comparedProductIds}
+            setComparedProductIds={setComparedProductIds}
+            products={products}
+            categories={categories}
+            language={language}
+            getProductRatingInfo={getProductRatingInfo}
+            addToCart={addToCart}
+            handleOpenProduct={handleOpenProduct}
+          />
+        </Suspense>
+      )}
 
       {/* Floating Toast Notification Feed */}
       <div className="fixed top-5 left-4 right-4 sm:left-auto sm:right-5 z-[9999] flex flex-col gap-2 max-w-sm w-auto pointer-events-none">
@@ -2995,22 +3015,30 @@ export default function CustomerWeb({
         </Suspense>
       )}
 
-      {/* Modular Share Cart Modal */}
-      <ShareCartModal
-        isOpen={isShareCartModalOpen}
-        onClose={() => setIsShareCartModalOpen(false)}
-        cart={cart}
-        language={language}
-        showToast={showToast}
-      />
+      {/* Modular Share Cart Modal (Lazy-loaded on open) */}
+      {isShareCartModalOpen && (
+        <Suspense fallback={null}>
+          <ShareCartModal
+            isOpen={isShareCartModalOpen}
+            onClose={() => setIsShareCartModalOpen(false)}
+            cart={cart}
+            language={language}
+            showToast={showToast}
+          />
+        </Suspense>
+      )}
 
-      {/* Modular Recommendation Intelligence Signals Modal */}
-      <SignalsModal
-        isOpen={isSignalsModalOpen}
-        onClose={() => setIsSignalsModalOpen(false)}
-        language={language}
-        recommendationSignalCounts={recommendationSignalCounts}
-      />
+      {/* Modular Recommendation Intelligence Signals Modal (Lazy-loaded on open) */}
+      {isSignalsModalOpen && (
+        <Suspense fallback={null}>
+          <SignalsModal
+            isOpen={isSignalsModalOpen}
+            onClose={() => setIsSignalsModalOpen(false)}
+            language={language}
+            recommendationSignalCounts={recommendationSignalCounts}
+          />
+        </Suspense>
+      )}
 
       {/* Floating WhatsApp Support Button with Delayed Fade-in & Optimized Clearance */}
       <AnimatePresence>

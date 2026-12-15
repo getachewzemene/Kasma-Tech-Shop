@@ -10,16 +10,8 @@ export default defineConfig({
   out: './drizzle',
   dialect: 'postgresql',
   schemaFilter: ['public'],
-  dbCredentials: connectionString
-    ? {
-        url: connectionString,
-      }
-    : {
-        host: process.env.SQL_HOST || 'localhost',
-        user: process.env.SQL_ADMIN_USER || 'postgres',
-        password: process.env.SQL_ADMIN_PASSWORD || '',
-        database: process.env.SQL_DB_NAME || 'kasma',
-        ssl: false,
-      },
+  dbCredentials: {
+    url: connectionString || '',
+  },
   verbose: true,
 });

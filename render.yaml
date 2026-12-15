@@ -35,7 +35,7 @@ services:
       - key: VITE_TELEGRAM_SUPPORT_USERNAME
         value: KasmaTechSupport
       - key: VITE_WHATSAPP_SUPPORT_NUMBER
-        value: "251911223344"
+        value: "251942006699"
       - key: GEMINI_API_KEY
         sync: false
       - key: APP_URL
