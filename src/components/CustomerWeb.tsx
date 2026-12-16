@@ -1985,16 +1985,7 @@ export default function CustomerWeb({
       handoverPin: activePaymentSession?.verificationPin || '8492'
     };
 
-    // Decrement the physical stock on hand
-    cart.forEach(item => {
-      onUpdateProductStock(
-        item.product.id,
-        item.sku,
-        -item.quantity,
-        `Sales checkout order #${newOrder.id} fulfilment (Auto-decrement)`
-      );
-    });
-
+    // Stock is atomically decremented on the server by POST /api/orders
     onAddOrder(newOrder);
     setLastPlacedOrderId(newOrder.id);
     setLastPlacedOrder(newOrder);

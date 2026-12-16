@@ -107,3 +107,25 @@ export const requireMerchant = async (
 
   await requireAuth(req, res, runMerchantCheck);
 };
+
+// 4. Tenant Ownership Guard: Must be Admin OR the Merchant owning :id
+export const requireMerchantOwner = async (
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  await requireMerchant(req, res, () => {
+    if (req.user?.role === 'admin') {
+      next();
+      return;
+    }
+    const targetMerchantId = req.params.id;
+    if (!req.user?.merchantId || !targetMerchantId || req.user.merchantId !== targetMerchantId) {
+      res.status(403).json({
+        error: 'Forbidden: Cross-tenant access denied. You can only manage your own merchant store.',
+      });
+      return;
+    }
+    next();
+  });
+};

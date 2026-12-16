@@ -919,12 +919,15 @@ const updateProductStock = useCallback(async (productId: string, sku: string, qt
       variants: p.variants.map(v => v.sku === sku ? { ...v, onHand: Math.max(0, v.onHand + qtyChange) } : v)
     };
   }));
+  const merchantOrAdminToken = localStorage.getItem('kasma_merchant_token') || localStorage.getItem('kasma_admin_token');
+  if (!merchantOrAdminToken) return;
+
   try {
     await fetch(`/api/products/${productId}/stock`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
-        ...getMerchantAuthHeaders()
+        'Authorization': `Bearer ${merchantOrAdminToken}`
       },
       body: JSON.stringify({ sku, change: qtyChange, reason })
     });

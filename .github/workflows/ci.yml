@@ -1,0 +1,38 @@
+name: Kasma Tech Shop CI Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-and-build:
+    name: Typecheck, Security, Mobile UI, E2E & Production Build
+    runs-on: ubuntu-latest
+
+    env:
+      NODE_ENV: development
+      JWT_SECRET: ci-ephemeral-test-jwt-secret-key-2026
+      ADMIN_USERNAME: kasma-admin
+      ADMIN_PASSWORD: ci_admin_test_password_2026
+      DEMO_MERCHANT_PASSWORD: ci_merchant_test_password_2026
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run full test suite (lint, responsive, mobile, e2e, security)
+        run: npm run test:all
+
+      - name: Build production bundle (Vite + esbuild)
+        run: npm run build

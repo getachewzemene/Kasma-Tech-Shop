@@ -13,7 +13,7 @@ import {
 import { CloudSqlProductService, InsufficientStockError } from './src/db/products.ts';
 import { Product, Order, Merchant, DigitalWarrantyPass, WarrantyClaim, FlashDealNomination } from './src/types';
 import { createDigitalWarrantyPass, generateTamperProofHash } from './src/lib/warrantyService.ts';
-import { requireAuth, requireAdmin, requireMerchant, getOptionalAuthUser, AuthRequest } from './src/middleware/auth.ts';
+import { requireAuth, requireAdmin, requireMerchant, requireMerchantOwner, getOptionalAuthUser, AuthRequest } from './src/middleware/auth.ts';
 import { authRateLimiter, otpRateLimiter, ordersRateLimiter, apiRateLimiter, uploadRateLimiter, heavyApiRateLimiter } from './src/middleware/rateLimit.ts';
 import {
   sanitizeApiInputs,
@@ -957,7 +957,7 @@ async function startServer() {
     res.json(ProductService.getProducts());
   });
 
-  app.post('/api/products', requireMerchant, validateProductPayload, (req: AuthRequest, res) => {
+  app.post('/api/products', requireMerchant, validateProductPayload, async (req: AuthRequest, res) => {
     try {
       const productData = req.body as Product;
       if (!productData.id || !productData.nameEn || !productData.variants || productData.variants.length === 0) {
@@ -965,6 +965,7 @@ async function startServer() {
         return;
       }
       const newProduct = ProductService.createProduct(productData);
+      await CloudSqlProductService.saveProduct(newProduct);
       res.status(201).json(newProduct);
     } catch (err: any) {
       res.status(500).json({ error: err?.message || 'Server error adding product.' });
@@ -993,6 +994,15 @@ async function startServer() {
 
   app.delete('/api/products/:id', requireMerchant, (req: AuthRequest, res) => {
     try {
+      const existingProd = db.products.find(p => p.id === req.params.id);
+      if (!existingProd) {
+        res.status(404).json({ error: 'Product not found.' });
+        return;
+      }
+      if (req.user?.role !== 'admin' && existingProd.merchantId !== req.user?.merchantId) {
+        res.status(403).json({ error: 'Forbidden: You can only delete your own store products.' });
+        return;
+      }
       const deleted = ProductService.deleteProduct(req.params.id);
       if (!deleted) {
         res.status(404).json({ error: 'Product not found.' });
@@ -1129,6 +1139,11 @@ Return STRICTLY a JSON object with this exact structure, without any markdown ba
   });
 
   app.put('/api/products/:id/stock', requireMerchant, (req: AuthRequest, res) => {
+    const existingProd = db.products.find(p => p.id === req.params.id);
+    if (existingProd && req.user?.role !== 'admin' && existingProd.merchantId !== req.user?.merchantId) {
+      res.status(403).json({ error: 'Forbidden: You can only adjust stock for your own products.' });
+      return;
+    }
     const { sku, change, reason, actor } = req.body;
     if (!sku || change === undefined) {
       res.status(400).json({ error: 'Missing variant SKU or change values.' });
@@ -1149,6 +1164,11 @@ Return STRICTLY a JSON object with this exact structure, without any markdown ba
   });
 
   app.put('/api/products/:id/threshold', requireMerchant, (req: AuthRequest, res) => {
+    const existingProd = db.products.find(p => p.id === req.params.id);
+    if (existingProd && req.user?.role !== 'admin' && existingProd.merchantId !== req.user?.merchantId) {
+      res.status(403).json({ error: 'Forbidden: You can only adjust threshold for your own products.' });
+      return;
+    }
     const { threshold, actor } = req.body;
     if (threshold === undefined) {
       res.status(400).json({ error: 'Missing threshold value.' });
@@ -1546,7 +1566,7 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
   });
 
   // Update Merchant Physical Store Profile & Pickup Location
-  app.put('/api/merchants/:id/profile', requireMerchant, validateMerchantProfilePayload, (req: AuthRequest, res) => {
+  app.put('/api/merchants/:id/profile', requireMerchantOwner, validateMerchantProfilePayload, (req: AuthRequest, res) => {
     const result = MerchantService.updateStoreProfile(req.params.id, req.body || {});
     if (!result.success) {
       res.status(404).json({ error: result.error || 'Merchant store not found.' });
@@ -1555,7 +1575,7 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
     res.json({ success: true, merchant: result.merchant, merchants: db.merchants });
   });
 
-  app.post('/api/merchants/:id/payout', requireMerchant, (req: AuthRequest, res) => {
+  app.post('/api/merchants/:id/payout', requireMerchantOwner, (req: AuthRequest, res) => {
     const { amount, bank, account, accountHolderName, saveProfile } = req.body;
     if (!amount || !bank || !account) {
       res.status(400).json({ error: 'Missing remittance bank payout details.' });
@@ -1576,12 +1596,12 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
   });
 
   // Saved Bank Account Profiles Endpoints
-  app.get('/api/merchants/:id/bank-accounts', requireMerchant, (req: AuthRequest, res) => {
+  app.get('/api/merchants/:id/bank-accounts', requireMerchantOwner, (req: AuthRequest, res) => {
     const accounts = MerchantService.getSavedBankAccounts(req.params.id);
     res.json({ success: true, accounts });
   });
 
-  app.post('/api/merchants/:id/bank-accounts', requireMerchant, (req: AuthRequest, res) => {
+  app.post('/api/merchants/:id/bank-accounts', requireMerchantOwner, (req: AuthRequest, res) => {
     const { bankName, accountNumber, accountHolderName, isDefault } = req.body || {};
     if (!bankName || !accountNumber) {
       res.status(400).json({ error: 'Bank name and account number are required.' });
@@ -1608,7 +1628,7 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
     });
   });
 
-  app.put('/api/merchants/:id/bank-accounts/:accountId/default', requireMerchant, (req: AuthRequest, res) => {
+  app.put('/api/merchants/:id/bank-accounts/:accountId/default', requireMerchantOwner, (req: AuthRequest, res) => {
     const result = MerchantService.setDefaultBankAccount(req.params.id, req.params.accountId);
     if (!result.success) {
       res.status(404).json({ error: result.error || 'Failed to set default account.' });
@@ -1621,7 +1641,7 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
     });
   });
 
-  app.delete('/api/merchants/:id/bank-accounts/:accountId', requireMerchant, (req: AuthRequest, res) => {
+  app.delete('/api/merchants/:id/bank-accounts/:accountId', requireMerchantOwner, (req: AuthRequest, res) => {
     const result = MerchantService.deleteSavedBankAccount(req.params.id, req.params.accountId);
     if (!result.success) {
       res.status(404).json({ error: result.error || 'Failed to delete bank account.' });
@@ -1644,7 +1664,7 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
     res.json({ success: true, merchants: db.merchants });
   });
 
-  app.put('/api/merchants/:id/kyc', requireMerchant, (req: AuthRequest, res) => {
+  app.put('/api/merchants/:id/kyc', requireMerchantOwner, (req: AuthRequest, res) => {
     const { docUrl } = req.body;
     if (!docUrl) {
       res.status(400).json({ error: 'Missing verified document attachments.' });
@@ -1691,12 +1711,12 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
     res.json({ success: true, flashDeals: deals });
   });
 
-  app.get('/api/merchants/:id/flash-deals', requireMerchant, (req: AuthRequest, res) => {
+  app.get('/api/merchants/:id/flash-deals', requireMerchantOwner, (req: AuthRequest, res) => {
     const deals = FlashDealService.getMerchantFlashDeals(req.params.id);
     res.json({ success: true, flashDeals: deals });
   });
 
-  app.post('/api/merchants/:id/flash-deals', requireMerchant, validateFlashDealPayload, (req: AuthRequest, res) => {
+  app.post('/api/merchants/:id/flash-deals', requireMerchantOwner, validateFlashDealPayload, (req: AuthRequest, res) => {
     const { productId, discountPct, dealStock, durationHours, bannerTag, campaignTitle, notes } = req.body || {};
     if (!productId || discountPct === undefined || dealStock === undefined) {
       res.status(400).json({ error: 'Product ID, discount percentage (e.g. 15%), and deal stock quantity are required.' });
@@ -1726,7 +1746,7 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
     });
   });
 
-  app.put('/api/merchants/:id/flash-deals/:dealId/cancel', requireMerchant, (req: AuthRequest, res) => {
+  app.put('/api/merchants/:id/flash-deals/:dealId/cancel', requireMerchantOwner, (req: AuthRequest, res) => {
     const result = FlashDealService.cancelFlashDeal(req.params.id, req.params.dealId);
     if (!result.success) {
       res.status(404).json({ error: result.error || 'Failed to cancel flash deal.' });
@@ -1745,7 +1765,7 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
   });
 
   // Merchant Telegram Settings & Integration
-  app.put('/api/merchants/:id/telegram', requireMerchant, (req: AuthRequest, res) => {
+  app.put('/api/merchants/:id/telegram', requireMerchantOwner, (req: AuthRequest, res) => {
     const {
       telegramUsername,
       telegramChatId,
@@ -1777,7 +1797,7 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
   });
 
   // Test automatic order notification for merchant
-  app.post('/api/merchants/:id/test-telegram', requireMerchant, async (req: AuthRequest, res) => {
+  app.post('/api/merchants/:id/test-telegram', requireMerchantOwner, async (req: AuthRequest, res) => {
     const merchant = db.merchants.find(m => m.id === req.params.id);
     if (!merchant) {
       res.status(404).json({ error: 'Merchant not found.' });
@@ -1938,7 +1958,7 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
   });
 
   // Test automatic low-stock Telegram alert for merchant
-  app.post('/api/merchants/:id/test-low-stock-telegram', requireMerchant, async (req: AuthRequest, res) => {
+  app.post('/api/merchants/:id/test-low-stock-telegram', requireMerchantOwner, async (req: AuthRequest, res) => {
     const merchant = db.merchants.find(m => m.id === req.params.id);
     if (!merchant) {
       res.status(404).json({ error: 'Merchant not found.' });
@@ -3105,6 +3125,16 @@ With local logistics corridors from the Addis Ababa Bole terminal experiencing s
       if (refCode) {
         const order = db.orders.find(o => o.paymentId === refCode || o.id === refCode);
         if (order && (status === 'success' || event === 'charge.complete')) {
+          if (order.status === 'PAID' || (order as any).webhookVerified === true) {
+            res.status(200).json({
+              status: 'success',
+              received: true,
+              duplicate: true,
+              signatureVerified: isSignatureValid
+            });
+            return;
+          }
+
           order.status = 'PAID';
           (order as any).paymentConfirmedAt = new Date().toISOString();
           (order as any).webhookVerified = true;

@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import crypto from 'crypto';
 import { spawn, ChildProcess } from 'child_process';
 
 const TEST_PORT = Number(process.env.TEST_SECURITY_PORT || 3101);
@@ -324,6 +325,245 @@ async function run() {
       `statuses=[${raceStatuses.join(', ')}]`
     );
     await api(`/api/products/${raceProdId}`, { method: 'DELETE', token: merchToken });
+
+    // =========================================================================
+    // 4b. CROSS-TENANT AUTHORIZATION (IDOR) & RBAC PRIVILEGE ESCALATION TESTS
+    // =========================================================================
+    const custReg = await api('/api/auth/register', {
+      method: 'POST',
+      body: {
+        name: 'RBAC Customer',
+        email: `rbac.cust.${suffix}@kasma.test`,
+        phone: `+251943${String(suffix).slice(-6)}`,
+        password: 'CustRbac!2026',
+      },
+    });
+    const custToken = custReg.data?.token || '';
+
+    const custToProd = await api('/api/products', { method: 'POST', token: custToken, body: {} });
+    const custToApprove = await api('/api/products/p1/approve', { method: 'PUT', token: custToken });
+    const custToOrders = await api('/api/orders', { token: custToken });
+    const custToLogs = await api('/api/api-logs', { token: custToken });
+    const custToMerchProfile = await api(`/api/merchants/${merchantId}/profile`, {
+      method: 'PUT',
+      token: custToken,
+      body: { city: 'HackCity' },
+    });
+    record(
+      'RBAC',
+      'Customer Role Blocked from Merchant/Admin Routes (403)',
+      custToProd.status === 403 &&
+        custToApprove.status === 403 &&
+        custToOrders.status === 403 &&
+        custToLogs.status === 403 &&
+        custToMerchProfile.status === 403,
+      `prod=${custToProd.status}, approve=${custToApprove.status}, orders=${custToOrders.status}, logs=${custToLogs.status}, profile=${custToMerchProfile.status}`
+    );
+
+    // Merchant B creates a store & product; Merchant A must get 403 on all Merchant B resources
+    const merchBReg = await api('/api/auth/merchant-register', {
+      method: 'POST',
+      body: {
+        storeName: `SecTest Store B ${suffix}`,
+        ownerName: 'Merchant B',
+        email: `sec.merchB.${suffix}@kasma.test`,
+        phone: `+251944${String(suffix).slice(-6)}`,
+        password: 'MerchB!2026',
+      },
+    });
+    const merchBToken = merchBReg.data?.token || '';
+    const merchantBId = merchBReg.data?.merchant?.id || '';
+    const prodBId = `idor-prodB-${suffix}`;
+    const skuB = `IDOR-SKU-${suffix}`;
+    await api('/api/products', {
+      method: 'POST',
+      token: merchBToken,
+      body: {
+        id: prodBId,
+        nameEn: 'Merchant B Exclusive',
+        nameAm: 'ምርት',
+        descriptionEn: 'Tenant B product',
+        descriptionAm: 'ምርት',
+        price: 2500,
+        category: 'accessories',
+        brand: 'TenantB',
+        image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e',
+        merchantId: merchantBId,
+        merchantName: `SecTest Store B ${suffix}`,
+        lowStockThreshold: 2,
+        variants: [{ sku: skuB, name: 'Default', onHand: 5, price: 2500 }],
+      },
+    });
+
+    const aStockB = await api(`/api/products/${prodBId}/stock`, {
+      method: 'PUT',
+      token: merchToken,
+      body: { sku: skuB, change: -5 },
+    });
+    const aDeleteB = await api(`/api/products/${prodBId}`, { method: 'DELETE', token: merchToken });
+    const aProfileB = await api(`/api/merchants/${merchantBId}/profile`, {
+      method: 'PUT',
+      token: merchToken,
+      body: { city: 'Hijacked' },
+    });
+    const aPayoutB = await api(`/api/merchants/${merchantBId}/payout`, {
+      method: 'POST',
+      token: merchToken,
+      body: { amount: 100, bank: 'CBE', account: '1000999' },
+    });
+    const aKycB = await api(`/api/merchants/${merchantBId}/kyc`, {
+      method: 'PUT',
+      token: merchToken,
+      body: { docUrl: 'https://example.com/fake.pdf' },
+    });
+    const aDealB = await api(`/api/merchants/${merchantBId}/flash-deals`, {
+      method: 'POST',
+      token: merchToken,
+      body: { productId: prodBId, discountPct: 50, dealStock: 1 },
+    });
+    const aAdminApprove = await api(`/api/products/${prodBId}/approve`, {
+      method: 'PUT',
+      token: merchToken,
+    });
+
+    record(
+      'Cross-Tenant IDOR',
+      'Merchant A Blocked from Merchant B & Admin Resources (403)',
+      aStockB.status === 403 &&
+        aDeleteB.status === 403 &&
+        aProfileB.status === 403 &&
+        aPayoutB.status === 403 &&
+        aKycB.status === 403 &&
+        aDealB.status === 403 &&
+        aAdminApprove.status === 403,
+      `stock=${aStockB.status}, del=${aDeleteB.status}, profile=${aProfileB.status}, payout=${aPayoutB.status}, kyc=${aKycB.status}, deal=${aDealB.status}, adminApprove=${aAdminApprove.status}`
+    );
+
+    // Cleanup Merchant B's product with Merchant B's own token
+    await api(`/api/products/${prodBId}`, { method: 'DELETE', token: merchBToken });
+
+    // =========================================================================
+    // 4b. PAYMENT WEBHOOK SIGNATURE & IDEMPOTENCY TESTS
+    // =========================================================================
+    const whProdId = `wh-prod-${suffix}`;
+    const whSku = `WH-SKU-${suffix}`;
+    const whOrderId = `ORD-WH-${suffix}`;
+    const whTxRef = `TX-WH-${suffix}`;
+
+    const whProdRes = await api('/api/products', {
+      method: 'POST',
+      token: merchToken,
+      body: {
+        id: whProdId,
+        nameEn: 'Webhook Idempotency Item',
+        nameAm: 'ዕቃ',
+        descriptionEn: 'Webhook idempotency test item',
+        descriptionAm: 'ሙከራ',
+        category: 'accessories',
+        brand: 'KasmaTest',
+        image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30',
+        price: 2000,
+        merchantId,
+        merchantName: `SecTest Store ${suffix}`,
+        lowStockThreshold: 1,
+        status: 'APPROVED',
+        variants: [{ sku: whSku, name: 'Black', onHand: 5, price: 2000 }],
+      },
+    });
+    await api(`/api/products/${whProdId}/approve`, { method: 'PUT', token: adminToken });
+    await new Promise(r => setTimeout(r, 600));
+
+    const whOrderRes = await api('/api/orders', {
+      method: 'POST',
+      body: {
+        id: whOrderId,
+        customerName: 'Webhook Tester',
+        customerPhone: '0942006699',
+        shippingAddress: 'Bole, Addis Ababa',
+        paymentMethod: 'CHAPA',
+        paymentId: whTxRef,
+        status: 'PENDING_PAYMENT',
+        total: 2000,
+        items: [{ product: { id: whProdId, nameEn: 'Webhook Idempotency Item', merchantId }, sku: whSku, quantity: 1, price: 2000 }],
+      },
+    });
+
+    const stateAfterOrder = await api('/api/state', { token: merchToken });
+    const stockBefore =
+      stateAfterOrder.data?.products
+        ?.find((p: any) => p.id === whProdId)
+        ?.variants?.find((v: any) => v.sku === whSku)?.onHand ?? -1;
+    const balBefore =
+      stateAfterOrder.data?.merchants?.find((m: any) => m.id === merchantId)?.balance ?? 0;
+
+    const webhookPayload = {
+      event: 'charge.complete',
+      status: 'success',
+      tx_ref: whTxRef,
+      reference: `CHAPA-${suffix}`,
+      amount: 2000,
+    };
+    const rawWebhookBody = JSON.stringify(webhookPayload);
+    const webhookSecret = process.env.CHAPA_WEBHOOK_SECRET || 'kasma_chapa_webhook_secret_2026';
+    const validHmac = crypto.createHmac('sha256', webhookSecret).update(rawWebhookBody).digest('hex');
+
+    // 1) Invalid HMAC signature must be rejected (401)
+    const whInvalidSig = await api('/api/payment/webhook', {
+      method: 'POST',
+      rawJsonString: rawWebhookBody,
+      headers: { 'x-chapa-signature': '0000000000000000000000000000000000000000000000000000000000000000' },
+    });
+
+    // 2) Valid HMAC signature marks order PAID
+    const whValidSig = await api('/api/payment/webhook', {
+      method: 'POST',
+      rawJsonString: rawWebhookBody,
+      headers: { 'x-chapa-signature': validHmac },
+    });
+
+    const trackAfterFirst = await api(`/api/orders/track?orderId=${encodeURIComponent(whOrderId)}`);
+    const stateAfterFirst = await api('/api/state', { token: merchToken });
+    const stockAfterFirst =
+      stateAfterFirst.data?.products
+        ?.find((p: any) => p.id === whProdId)
+        ?.variants?.find((v: any) => v.sku === whSku)?.onHand ?? -1;
+    const balAfterFirst =
+      stateAfterFirst.data?.merchants?.find((m: any) => m.id === merchantId)?.balance ?? 0;
+
+    // 3) Duplicate webhook delivery must be idempotent (no double-credit or double-deduct)
+    const whDuplicate = await api('/api/payment/webhook', {
+      method: 'POST',
+      rawJsonString: rawWebhookBody,
+      headers: { 'x-chapa-signature': validHmac },
+    });
+
+    const stateAfterSecond = await api('/api/state', { token: merchToken });
+    const stockAfterSecond =
+      stateAfterSecond.data?.products
+        ?.find((p: any) => p.id === whProdId)
+        ?.variants?.find((v: any) => v.sku === whSku)?.onHand ?? -1;
+    const balAfterSecond =
+      stateAfterSecond.data?.merchants?.find((m: any) => m.id === merchantId)?.balance ?? 0;
+
+    record(
+      'Payment Webhook',
+      'Invalid HMAC Rejected (401), Valid HMAC Marks PAID & Duplicate Is Idempotent',
+      whProdRes.status === 201 &&
+        whOrderRes.status === 201 &&
+        whInvalidSig.status === 401 &&
+        whValidSig.status === 200 &&
+        whValidSig.data?.signatureVerified === true &&
+        whValidSig.data?.duplicate !== true &&
+        trackAfterFirst.data?.order?.status === 'PAID' &&
+        whDuplicate.status === 200 &&
+        whDuplicate.data?.duplicate === true &&
+        stockAfterFirst === stockBefore &&
+        stockAfterSecond === stockAfterFirst &&
+        balAfterSecond === balAfterFirst,
+      `prod=${whProdRes.status}, order=${whOrderRes.status}${whOrderRes.data?.error ? `(${whOrderRes.data.error})` : ''}, invalid=${whInvalidSig.status}, valid=${whValidSig.status}(paid=${trackAfterFirst.data?.order?.status}), dup=${whDuplicate.status}(duplicate=${whDuplicate.data?.duplicate}), stock=${stockBefore}->${stockAfterFirst}->${stockAfterSecond}, bal=${balBefore}->${balAfterFirst}->${balAfterSecond}`
+    );
+
+    await api(`/api/products/${whProdId}`, { method: 'DELETE', token: merchToken });
 
     // =========================================================================
     // 5. DDOS & RATE-LIMIT FLOOD TESTS
