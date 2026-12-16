@@ -246,6 +246,17 @@ async function startServer() {
   app.use('/api/auth', authRateLimiter);
 
   // 1. Customer / User Registration
+  const hasPostgresAuth = Boolean(process.env.DATABASE_URL?.trim());
+  const memAuthUsers: Array<{
+    id: number;
+    uid: string;
+    email: string;
+    name: string | null;
+    phone: string | null;
+    role: string;
+    passwordHash: string;
+  }> = [];
+
   app.post('/api/auth/register', authRateLimiter, validateAuthRegisterPayload, async (req, res) => {
     try {
       const { name, email, phone, password, role = 'customer' } = req.body || {};
@@ -264,28 +275,51 @@ async function startServer() {
       const cleanEmail = email ? email.trim().toLowerCase() : null;
       const cleanPhone = phone ? phone.trim().replace(/\s+/g, '') : null;
 
-      const existingUsers = await pgDb.select().from(usersTable).where(
-        cleanEmail ? eq(usersTable.email, cleanEmail) : eq(usersTable.phone, cleanPhone!)
-      );
+      let userRecord: any;
+      if (hasPostgresAuth) {
+        const existingUsers = await pgDb.select().from(usersTable).where(
+          cleanEmail ? eq(usersTable.email, cleanEmail) : eq(usersTable.phone, cleanPhone!)
+        );
 
-      if (existingUsers && existingUsers.length > 0) {
-        res.status(400).json({ error: 'An account with this email or phone number already exists.' });
-        return;
+        if (existingUsers && existingUsers.length > 0) {
+          res.status(400).json({ error: 'An account with this email or phone number already exists.' });
+          return;
+        }
+
+        const passwordHash = await hashPassword(password);
+        const uid = `usr-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`;
+
+        const inserted = await pgDb.insert(usersTable).values({
+          uid,
+          email: cleanEmail || `${cleanPhone?.replace(/\D/g, '')}@kasma.et`,
+          name: name ? name.trim() : 'Kasma Shopper',
+          phone: cleanPhone || null,
+          role: role as any,
+          passwordHash,
+        }).returning();
+
+        userRecord = inserted[0];
+      } else {
+        const duplicate = memAuthUsers.find(
+          u => (cleanEmail && u.email === cleanEmail) || (cleanPhone && u.phone === cleanPhone)
+        );
+        if (duplicate) {
+          res.status(400).json({ error: 'An account with this email or phone number already exists.' });
+          return;
+        }
+        const passwordHash = await hashPassword(password);
+        const uid = `usr-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`;
+        userRecord = {
+          id: memAuthUsers.length + 1,
+          uid,
+          email: cleanEmail || `${cleanPhone?.replace(/\D/g, '')}@kasma.et`,
+          name: name ? name.trim() : 'Kasma Shopper',
+          phone: cleanPhone || null,
+          role: String(role),
+          passwordHash,
+        };
+        memAuthUsers.push(userRecord);
       }
-
-      const passwordHash = await hashPassword(password);
-      const uid = `usr-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`;
-
-      const inserted = await pgDb.insert(usersTable).values({
-        uid,
-        email: cleanEmail || `${cleanPhone?.replace(/\D/g, '')}@kasma.et`,
-        name: name ? name.trim() : 'Kasma Shopper',
-        phone: cleanPhone || null,
-        role: role as any,
-        passwordHash,
-      }).returning();
-
-      const userRecord = inserted[0];
 
       const token = generateToken({
         id: String(userRecord.id),
@@ -333,12 +367,16 @@ async function startServer() {
 
       const clean = identifier.trim();
 
-      const foundUsers = await pgDb.select().from(usersTable).where(
-        or(
-          eq(usersTable.email, clean.toLowerCase()),
-          eq(usersTable.phone, clean.replace(/\s+/g, ''))
-        )
-      );
+      const foundUsers = hasPostgresAuth
+        ? await pgDb.select().from(usersTable).where(
+            or(
+              eq(usersTable.email, clean.toLowerCase()),
+              eq(usersTable.phone, clean.replace(/\s+/g, ''))
+            )
+          )
+        : memAuthUsers.filter(
+            u => u.email === clean.toLowerCase() || u.phone === clean.replace(/\s+/g, '')
+          );
 
       const user = foundUsers[0];
 
