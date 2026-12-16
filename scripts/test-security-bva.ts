@@ -62,11 +62,20 @@ async function waitForServerReady(timeoutMs = 25_000): Promise<void> {
 
 async function run() {
   let child: ChildProcess | null = null;
+  const adminPass = process.env.ADMIN_PASSWORD || crypto.randomBytes(16).toString('hex');
+  const webhookSecret = process.env.CHAPA_WEBHOOK_SECRET || crypto.randomBytes(24).toString('hex');
+  const testUserPass = `Sec!${crypto.randomBytes(6).toString('hex')}`;
 
   if (!EXTERNAL_BASE_URL) {
     console.log(`🚀 Booting isolated security/BVA test server on ${BASE_URL}...`);
     child = spawn(process.platform === 'win32' ? 'npx.cmd' : 'npx', ['tsx', 'server.ts'], {
-      env: { ...process.env, PORT: String(TEST_PORT), NODE_ENV: 'development' },
+      env: {
+        ...process.env,
+        PORT: String(TEST_PORT),
+        NODE_ENV: 'development',
+        ADMIN_PASSWORD: adminPass,
+        CHAPA_WEBHOOK_SECRET: webhookSecret,
+      },
       stdio: 'pipe',
       shell: process.platform === 'win32',
     });
@@ -81,7 +90,7 @@ async function run() {
       method: 'POST',
       body: {
         username: process.env.ADMIN_USERNAME || 'kasma-admin',
-        password: process.env.ADMIN_PASSWORD || 'kasma_admin123',
+        password: adminPass,
       },
     });
     const adminToken = adminLogin.data?.token || '';
@@ -93,7 +102,7 @@ async function run() {
         ownerName: 'Sec Tester',
         email: `sec.merch.${suffix}@kasma.test`,
         phone: `+251942${String(suffix).slice(-6)}`,
-        password: 'MerchSec!2026',
+        password: testUserPass,
       },
     });
     const merchToken = merchReg.data?.token || '';
@@ -335,7 +344,7 @@ async function run() {
         name: 'RBAC Customer',
         email: `rbac.cust.${suffix}@kasma.test`,
         phone: `+251943${String(suffix).slice(-6)}`,
-        password: 'CustRbac!2026',
+        password: testUserPass,
       },
     });
     const custToken = custReg.data?.token || '';
@@ -368,7 +377,7 @@ async function run() {
         ownerName: 'Merchant B',
         email: `sec.merchB.${suffix}@kasma.test`,
         phone: `+251944${String(suffix).slice(-6)}`,
-        password: 'MerchB!2026',
+        password: testUserPass,
       },
     });
     const merchBToken = merchBReg.data?.token || '';
@@ -504,7 +513,6 @@ async function run() {
       amount: 2000,
     };
     const rawWebhookBody = JSON.stringify(webhookPayload);
-    const webhookSecret = process.env.CHAPA_WEBHOOK_SECRET || 'kasma_chapa_webhook_secret_2026';
     const validHmac = crypto.createHmac('sha256', webhookSecret).update(rawWebhookBody).digest('hex');
 
     // 1) Invalid HMAC signature must be rejected (401)

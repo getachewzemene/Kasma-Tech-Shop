@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import crypto from 'crypto';
 import { spawn, ChildProcess } from 'child_process';
 
 const TEST_PORT = Number(process.env.TEST_PERSIST_PORT || 3111);
@@ -44,15 +45,19 @@ async function api(path: string, options: { method?: string; token?: string; bod
   return { status: res.status, data };
 }
 
+const EPHEMERAL_JWT = process.env.JWT_SECRET || crypto.randomBytes(24).toString('hex');
+const EPHEMERAL_ADMIN_PASS = process.env.ADMIN_PASSWORD || crypto.randomBytes(16).toString('hex');
+const EPHEMERAL_MERCH_PASS = `Pst!${crypto.randomBytes(6).toString('hex')}`;
+
 function spawnProdServer(): ChildProcess {
   return spawn('node', ['dist/server.cjs'], {
     env: {
       ...process.env,
       NODE_ENV: 'production',
       PORT: String(TEST_PORT),
-      JWT_SECRET: process.env.JWT_SECRET || 'persist-test-jwt-secret-key-2026',
+      JWT_SECRET: EPHEMERAL_JWT,
       ADMIN_USERNAME: process.env.ADMIN_USERNAME || 'kasma-admin',
-      ADMIN_PASSWORD: process.env.ADMIN_PASSWORD || 'kasma_admin123',
+      ADMIN_PASSWORD: EPHEMERAL_ADMIN_PASS,
     },
     stdio: 'pipe',
   });
@@ -69,7 +74,7 @@ async function run() {
   const sku = `PERSIST-SKU-${suffix}`;
   const orderId = `ORD-PERSIST-${suffix}`;
   const adminUser = process.env.ADMIN_USERNAME || 'kasma-admin';
-  const adminPass = process.env.ADMIN_PASSWORD || 'kasma_admin123';
+  const adminPass = EPHEMERAL_ADMIN_PASS;
 
   let server1: ChildProcess | null = null;
   let server2: ChildProcess | null = null;
@@ -99,7 +104,7 @@ async function run() {
         ownerName: 'Persist Tester',
         email: `persist.${suffix}@kasma.test`,
         phone: `+251945${String(suffix).slice(-6)}`,
-        password: 'Persist!2026',
+        password: EPHEMERAL_MERCH_PASS,
       },
     });
     merchToken = merchReg.data?.token;

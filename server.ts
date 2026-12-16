@@ -3537,6 +3537,7 @@ Your requirements:
     const vite = await createViteServer({
       server: {
         middlewareMode: true,
+        hmr: process.env.DISABLE_HMR === 'true' ? false : undefined,
         watch: {
           ignored: ['**/src/server/**', '**/src/server/db.json', '**/db.json', '**/.git/**']
         }

@@ -116,7 +116,7 @@ async function run() {
   if (!process.env.BASE_URL) {
     console.log(`🚀 Booting app server on ${BASE_URL}...`);
     serverChild = spawn(process.platform === 'win32' ? 'npx.cmd' : 'npx', ['tsx', 'server.ts'], {
-      env: { ...process.env, PORT: String(TEST_PORT), NODE_ENV: 'development' },
+      env: { ...process.env, PORT: String(TEST_PORT), NODE_ENV: 'development', DISABLE_HMR: 'true' },
       stdio: 'pipe',
       shell: process.platform === 'win32',
     });

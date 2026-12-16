@@ -167,6 +167,7 @@ async function run() {
           ...process.env,
           PORT: String(TEST_PORT),
           NODE_ENV: 'development',
+          DISABLE_HMR: 'true',
         },
         stdio: 'pipe',
         shell: process.platform === 'win32',
@@ -210,6 +211,7 @@ async function run() {
         const text = (params.args || [])
           .map((a: any) => a.value ?? a.description ?? '')
           .join(' ');
+        if (text.includes('[vite] failed to connect to websocket')) return;
         consoleErrors.push(text);
       }
     });
@@ -218,10 +220,12 @@ async function run() {
         params.exceptionDetails?.exception?.description ||
         params.exceptionDetails?.text ||
         'Uncaught exception';
+      if (desc.includes('@vite/client')) return;
       uncaughtExceptions.push(desc);
     });
     cdp.on('Log.entryAdded', (params) => {
       if (params.entry?.level === 'error') {
+        if ((params.entry.url || '').includes('@vite/client') || (params.entry.text || '').includes('24678')) return;
         consoleErrors.push(`${params.entry.source}: ${params.entry.text} (${params.entry.url || 'no-url'})`);
       }
     });

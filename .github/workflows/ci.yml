@@ -13,20 +13,25 @@ jobs:
 
     env:
       NODE_ENV: development
-      JWT_SECRET: ci-ephemeral-test-jwt-secret-key-2026
-      ADMIN_USERNAME: kasma-admin
-      ADMIN_PASSWORD: ci_admin_test_password_2026
-      DEMO_MERCHANT_PASSWORD: ci_merchant_test_password_2026
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
+
+      - name: Generate ephemeral CI test credentials
+        run: |
+          echo "JWT_SECRET=$(openssl rand -hex 24)" >> $GITHUB_ENV
+          echo "CHAPA_WEBHOOK_SECRET=$(openssl rand -hex 24)" >> $GITHUB_ENV
+          echo "ADMIN_USERNAME=kasma-admin" >> $GITHUB_ENV
+          echo "ADMIN_PASSWORD=$(openssl rand -hex 16)" >> $GITHUB_ENV
+          echo "DEMO_MERCHANT_PASSWORD=$(openssl rand -hex 16)" >> $GITHUB_ENV
 
       - name: Install dependencies
         run: npm ci
