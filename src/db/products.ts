@@ -1,5 +1,16 @@
 import { db } from './index.ts';
-import { products, merchants, orders, stockLogs, auditLogs, telegramAlerts, flashDeals } from './schema.ts';
+import {
+  products,
+  productVariants,
+  merchants,
+  orders,
+  orderItems,
+  warranties,
+  stockLogs,
+  auditLogs,
+  telegramAlerts,
+  flashDeals,
+} from './schema.ts';
 import { eq, desc, and } from 'drizzle-orm';
 import { Product, Merchant, Order, StockMovementLog, AuditLog, TelegramAlert, FlashDealNomination } from '../types.ts';
 
@@ -100,6 +111,38 @@ export class PostgresService {
             warrantyMonths: p.warrantyMonths || 12,
           },
         });
+
+      // Dual-sync normalized product_variants rows
+      if (Array.isArray(p.variants)) {
+        for (const v of p.variants) {
+          if (!v?.sku) continue;
+          const variantId = `${p.id}::${v.sku}`;
+          await db
+            .insert(productVariants)
+            .values({
+              id: variantId,
+              productId: p.id,
+              sku: v.sku,
+              name: v.name || 'Standard',
+              color: (v as any).color || null,
+              storage: (v as any).storage || null,
+              priceEtb: Number((v as any).price ?? p.price),
+              onHand: Number(v.onHand ?? 0),
+              reserved: 0,
+            })
+            .onConflictDoUpdate({
+              target: productVariants.id,
+              set: {
+                name: v.name || 'Standard',
+                color: (v as any).color || null,
+                storage: (v as any).storage || null,
+                priceEtb: Number((v as any).price ?? p.price),
+                onHand: Number(v.onHand ?? 0),
+                updatedAt: new Date(),
+              },
+            });
+        }
+      }
     } catch (error) {
       console.error('Error saving product to PostgreSQL:', error);
     }
@@ -227,6 +270,53 @@ export class PostgresService {
     }
   }
 
+  private static async syncNormalizedOrderRows(executor: any, o: Order): Promise<void> {
+    if (Array.isArray(o.items)) {
+      for (let i = 0; i < o.items.length; i++) {
+        const item = o.items[i];
+        if (!item?.product?.id || !item?.sku) continue;
+        const itemId = `${o.id}::${item.sku}::${i}`;
+        const qty = Number(item.quantity || 1);
+        const unitPrice = Number(item.price || 0);
+        await executor
+          .insert(orderItems)
+          .values({
+            id: itemId,
+            orderId: o.id,
+            productId: item.product.id,
+            merchantId: item.product.merchantId || 'MERCH-001',
+            sku: item.sku,
+            productName: item.product.nameEn || 'Item',
+            quantity: qty,
+            unitPriceEtb: unitPrice,
+            lineTotalEtb: unitPrice * qty,
+          })
+          .onConflictDoNothing();
+      }
+    }
+
+    if (Array.isArray((o as any).warranties)) {
+      for (const w of (o as any).warranties) {
+        if (!w?.serialNumber) continue;
+        await executor
+          .insert(warranties)
+          .values({
+            id: w.id || w.serialNumber,
+            serialNumber: w.serialNumber,
+            orderId: o.id,
+            productId: w.productId || o.items?.[0]?.product?.id || 'unknown',
+            sku: w.sku || o.items?.[0]?.sku || 'SKU',
+            customerName: o.customerName || 'Customer',
+            customerPhone: o.customerPhone || '',
+            warrantyMonths: Number(w.warrantyMonths || 12),
+            status: w.status || 'ACTIVE',
+            expiresAt: w.expiresAt ? new Date(w.expiresAt) : null,
+          })
+          .onConflictDoNothing();
+      }
+    }
+  }
+
   public static async saveOrder(o: Order): Promise<void> {
     try {
       await db
@@ -283,6 +373,8 @@ export class PostgresService {
             verifiedAt: (o as any).verifiedAt || null,
           },
         });
+
+      await PostgresService.syncNormalizedOrderRows(db, o);
     } catch (error) {
       console.error('Error saving order to PostgreSQL:', error);
     }
@@ -634,6 +726,8 @@ export class PostgresService {
         courierPhone: order.courierPhone || null,
         verifiedAt: (order as any).verifiedAt || null,
       });
+
+      await PostgresService.syncNormalizedOrderRows(tx, order);
 
       // 4. Lock and credit each merchant balance atomically
       const uniqueMerchIds = Array.from(new Set(order.items.map((item) => item.product.merchantId || 'm1')));
