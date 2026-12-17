@@ -41,6 +41,11 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-startup-image" href="/icon-512.png" />
 
+  <!-- Performance Preloads & Preconnects (Eliminate 3G/4G /api/state & CDN waterfall) -->
+  <link rel="preload" href="/api/state" as="fetch" crossorigin="anonymous" />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <link rel="dns-prefetch" href="https://images.unsplash.com" />
+
   <!-- Open Graph / Social & AI Assistant Previews -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Kasma Original Tech Store Ethiopia" />
