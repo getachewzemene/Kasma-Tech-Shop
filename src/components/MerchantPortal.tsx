@@ -199,6 +199,30 @@ export default function MerchantPortal({
     );
   }, [orders, currentMerchant.id]);
 
+  // Frequent / Fast-Moving SKUs over the last 7 days (>= 3 units sold)
+  const fastMovingAlerts = useMemo(() => {
+    const cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    const tally = new Map<string, { sku: string; productName: string; unitsSold: number }>();
+    merchantOrders.forEach(order => {
+      const ts = new Date(order.createdAt).getTime();
+      if (!isNaN(ts) && ts < cutoff) return;
+      order.items.forEach(item => {
+        if (item.product?.merchantId !== currentMerchant.id) return;
+        const prev = tally.get(item.sku) || {
+          sku: item.sku,
+          productName: item.product.nameEn,
+          unitsSold: 0,
+        };
+        prev.unitsSold += item.quantity || 1;
+        tally.set(item.sku, prev);
+      });
+    });
+    return Array.from(tally.values())
+      .filter(x => x.unitsSold >= 3)
+      .sort((a, b) => b.unitsSold - a.unitsSold)
+      .slice(0, 5);
+  }, [merchantOrders, currentMerchant.id]);
+
   const merchantStockLogs = useMemo(() => {
     return stockLogs.filter(l =>
       merchantProducts.some(p => p.variants.some(v => v.sku === l.sku))
@@ -1073,9 +1097,9 @@ export default function MerchantPortal({
                 className="p-2 border border-gray-200 dark:border-slate-800/90 rounded-xl hover:bg-gray-50 dark:hover:bg-[#10192D] text-gray-600 dark:text-zinc-350 cursor-pointer relative"
               >
                 <Bell className="w-4.5 h-4.5" />
-                {activeAlertsCount > 0 && (
+                {(activeAlertsCount + fastMovingAlerts.length) > 0 && (
                   <span className="absolute -top-1.5 -right-1.5 bg-red-500 text-white font-black text-[11px] w-4.5 h-4.5 rounded-full flex items-center justify-center border-2 border-white dark:border-zinc-950">
-                    {activeAlertsCount}
+                    {activeAlertsCount + fastMovingAlerts.length}
                   </span>
                 )}
               </button>
@@ -1186,7 +1210,32 @@ export default function MerchantPortal({
                           </div>
                         ))}
 
-                        {activeAlertsCount === 0 && (
+                        {fastMovingAlerts.map(item => (
+                          <div key={`fast-${item.sku}`} className="p-3.5 space-y-1 bg-blue-50/40 dark:bg-blue-950/20">
+                            <div className="flex justify-between items-center">
+                              <span className="font-mono text-[11px] font-bold text-[#0052FF] dark:text-blue-400 bg-blue-100/70 dark:bg-blue-950/50 px-1.5 py-0.5 rounded">
+                                {item.sku}
+                              </span>
+                              <span className="text-[10px] font-black text-emerald-600 dark:text-emerald-400">
+                                🔥 {item.unitsSold} {language === 'en' ? 'sold / 7d' : 'በ7 ቀን ተሽጧል'}
+                              </span>
+                            </div>
+                            <p className="text-xs font-bold text-gray-800 dark:text-slate-200 truncate">{item.productName}</p>
+                            <div className="flex justify-end pt-0.5">
+                              <button
+                                onClick={() => {
+                                  setIsNotificationOpen(false);
+                                  setActiveTab('PERFORMANCE');
+                                }}
+                                className="text-[11px] font-black text-[#0052FF] cursor-pointer"
+                              >
+                                {language === 'en' ? 'View Sales Analytics' : 'የሽያጭ ትንታኔ ይመልከቱ'}
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+
+                        {activeAlertsCount === 0 && fastMovingAlerts.length === 0 && (
                           <div className="p-8 text-center text-gray-400 space-y-1.5">
                             <div className="w-8 h-8 bg-emerald-50 dark:bg-emerald-950/20 rounded-full flex items-center justify-center text-emerald-600 mx-auto font-bold">✓</div>
                             <p className="font-bold text-gray-800 dark:text-slate-200">

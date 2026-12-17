@@ -62,7 +62,7 @@ export default function PerformanceTab({
   language,
   onNavigateToTab
 }: PerformanceTabProps) {
-  const [timeframe, setTimeframe] = useState<7 | 14 | 30>(30);
+  const [timeframe, setTimeframe] = useState<1 | 7 | 14 | 30>(30);
   const [selectedProductId, setSelectedProductId] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
@@ -90,9 +90,12 @@ export default function PerformanceTab({
     });
 
     const now = new Date();
-    const cutoffDate = new Date(now.getTime() - timeframe * 24 * 60 * 60 * 1000);
+    const cutoffDate =
+      timeframe === 1
+        ? new Date(now.getFullYear(), now.getMonth(), now.getDate())
+        : new Date(now.getTime() - timeframe * 24 * 60 * 60 * 1000);
 
-    // Aggregate real orders placed in timeframe
+    // Aggregate real orders placed in timeframe (online + Walk-In POS)
     orders.forEach(order => {
       const orderDate = new Date(order.createdAt);
       if (isNaN(orderDate.getTime()) || orderDate >= cutoffDate) {
@@ -108,21 +111,6 @@ export default function PerformanceTab({
               totalRevenue: existing.totalRevenue + itemRev
             });
           }
-        });
-      }
-    });
-
-    // Provide realistic deterministic baseline numbers for products so charts reflect authentic sales curves
-    merchantProducts.forEach((p, idx) => {
-      const current = map.get(p.id) || { unitsSold: 0, totalRevenue: 0 };
-      if (current.unitsSold === 0) {
-        // Pseudo-random baseline derived from price and product index
-        const hash = (p.id.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0) + idx * 17) % 35 + 8;
-        const estimatedUnits = Math.round((hash * (timeframe / 30)) + (p.featured ? 15 : 0));
-        const estimatedRev = estimatedUnits * p.price;
-        map.set(p.id, {
-          unitsSold: estimatedUnits,
-          totalRevenue: estimatedRev
         });
       }
     });
@@ -255,23 +243,6 @@ export default function PerformanceTab({
         }
       });
 
-      // Smooth realistic curve baseline generator
-      if (dayVolume === 0) {
-        targetProducts.forEach(p => {
-          const perf = productPerformanceMap.get(p.id) || { unitsSold: 10, totalRevenue: 1000 };
-          const baseDailyUnits = Math.max(1, Math.round(perf.unitsSold / days));
-          
-          // Deterministic cyclic variation
-          const dayIndex = (i + p.price) % 7;
-          const factor = dayIndex === 5 || dayIndex === 6 ? 1.4 : dayIndex === 2 ? 0.7 : 1.1;
-          const simUnits = Math.max(0, Math.round(baseDailyUnits * factor));
-          const simRev = simUnits * p.price;
-
-          dayVolume += simUnits;
-          dayRevenue += simRev;
-        });
-      }
-
       result.push({
         date: dateStr,
         revenue: dayRevenue,
@@ -337,6 +308,16 @@ export default function PerformanceTab({
           <div className="flex flex-wrap items-center gap-2.5">
             {/* Timeframe Switcher Buttons */}
             <div className="bg-gray-100 dark:bg-[#16223A] p-1 rounded-2xl flex items-center text-xs font-bold">
+              <button
+                onClick={() => setTimeframe(1)}
+                className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
+                  timeframe === 1
+                    ? 'bg-white dark:bg-[#0B1222] text-gray-900 dark:text-white shadow-xs font-black'
+                    : 'text-gray-500 dark:text-slate-400 hover:text-gray-900'
+                }`}
+              >
+                {language === 'en' ? 'Today' : 'ዛሬ'}
+              </button>
               <button
                 onClick={() => setTimeframe(7)}
                 className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
