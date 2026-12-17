@@ -43,7 +43,8 @@ import {
   MapPin,
   ShieldCheck,
   Flame,
-  Zap
+  Zap,
+  Receipt
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
@@ -65,6 +66,7 @@ import StockActivityTab from './merchant/StockActivityTab';
 import StoreProfileTab from './merchant/StoreProfileTab';
 import WarrantyDeskTab from './merchant/WarrantyDeskTab';
 import FlashDealsTab from './merchant/FlashDealsTab';
+import PosTab from './merchant/PosTab';
 import { SyncStatusButton } from './common/SyncStatusButton';
 
 interface MerchantPortalProps {
@@ -161,7 +163,7 @@ export default function MerchantPortal({
   }, [merchants, selectedMerchantId]);
 
   // Main navigation tab & Collapsible Sidebar State
-  const [activeTab, setActiveTab] = useState<'DASHBOARD' | 'ORDERS' | 'CATALOG' | 'FLASH_DEALS' | 'STOCK' | 'STOCK_ACTIVITY' | 'FORECAST' | 'PERFORMANCE' | 'PAYOUT' | 'KYC' | 'STORE_PROFILE' | 'WARRANTY'>('DASHBOARD');
+  const [activeTab, setActiveTab] = useState<'DASHBOARD' | 'ORDERS' | 'POS' | 'CATALOG' | 'FLASH_DEALS' | 'STOCK' | 'STOCK_ACTIVITY' | 'FORECAST' | 'PERFORMANCE' | 'PAYOUT' | 'KYC' | 'STORE_PROFILE' | 'WARRANTY'>('DASHBOARD');
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
   // Low stock background alarm system
@@ -614,6 +616,22 @@ export default function MerchantPortal({
           </button>
 
           <button
+            onClick={() => setActiveTab('POS')}
+            title={language === 'en' ? 'Walk-In Counter POS' : 'የሱቅ ቀጥታ ሽያጭ (POS)'}
+            className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-3' : 'justify-between px-3.5 py-3'} rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              activeTab === 'POS'
+                ? 'bg-black text-white dark:bg-white dark:text-zinc-900 shadow-xs'
+                : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-300 hover:bg-gray-50 dark:hover:bg-[#10192D]'
+            }`}
+          >
+            <span className="flex items-center gap-2.5">
+              <Receipt className="w-4.5 h-4.5 shrink-0 text-emerald-500" />
+              {!isSidebarCollapsed && <span>{language === 'en' ? 'Walk-In POS' : 'የሱቅ ሽያጭ (POS)'}</span>}
+            </span>
+            {!isSidebarCollapsed && <ChevronRight className="w-3.5 h-3.5 opacity-40" />}
+          </button>
+
+          <button
             onClick={() => setActiveTab('CATALOG')}
             title={language === 'en' ? 'Product Catalog' : 'የምርት ካታሎግ'}
             className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-3' : 'justify-between px-3.5 py-3'} rounded-xl text-xs font-bold transition-all cursor-pointer ${
@@ -894,6 +912,18 @@ export default function MerchantPortal({
           >
             <Package className="w-3.5 h-3.5 text-[#0052FF]" />
             <span>{language === 'en' ? 'Orders' : 'ትዕዛዞች'}</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('POS')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
+              activeTab === 'POS'
+                ? 'bg-black text-white dark:bg-white dark:text-zinc-900 shadow-xs'
+                : 'text-gray-600 dark:text-slate-400 bg-gray-100 dark:bg-[#10192D]'
+            }`}
+          >
+            <Receipt className="w-3.5 h-3.5 text-emerald-500" />
+            <span>{language === 'en' ? 'Walk-In POS' : 'ቀጥታ ሽያጭ'}</span>
           </button>
 
           <button
@@ -1204,6 +1234,19 @@ export default function MerchantPortal({
                   currentMerchant={currentMerchant}
                   language={language}
                   onOrderUpdated={onOrderUpdated}
+                  showToast={showToast}
+                />
+              )}
+
+              {activeTab === 'POS' && (
+                <PosTab
+                  products={products}
+                  currentMerchant={currentMerchant}
+                  orders={orders}
+                  language={language}
+                  onOrderCreated={async (ord) => {
+                    await onOrderUpdated?.(ord);
+                  }}
                   showToast={showToast}
                 />
               )}

@@ -160,7 +160,7 @@ export interface Order {
   coordinates?: { lat: number; lng: number };
   gateNotes?: string;
   createdAt: string;
-  channel: 'WEB' | 'TELEGRAM_MINI_APP' | 'MOBILE';
+  channel: 'WEB' | 'TELEGRAM_MINI_APP' | 'MOBILE' | 'POS';
   telegramUserId?: number;
   telegramUsername?: string;
   discountCode?: string;
