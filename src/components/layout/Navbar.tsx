@@ -833,7 +833,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
               >
                 <div className="flex items-center gap-2">
                   <Smartphone className="w-4 h-4 text-white" />
-                  <span>{language === 'en' ? 'Install AddisBay App (PWA)' : 'አዲስቤይ መተግበሪያን ጫን (PWA)'}</span>
+                  <span>{language === 'en' ? 'Install AddisBay App (PWA)' : 'አዲስባይ መተግበሪያን ጫን (PWA)'}</span>
                 </div>
                 <span className="text-[10px] bg-white/20 px-2 py-0.5 rounded-full font-black">
                   {language === 'en' ? '⚡ 0ms LOAD' : '⚡ ፈጣን'}

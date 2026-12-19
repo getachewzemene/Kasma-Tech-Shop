@@ -43,7 +43,7 @@ export const Footer: React.FC = () => {
     showToast(
       language === 'en' 
         ? 'Thank you for subscribing to AddisBay flash deals & drops!' 
-        : 'የአዲስቤይ ልዩ ቅናሾች መረጃዎችን ለማግኘት ስለተመዘገቡ እናመሰግናለን!',
+        : 'የአዲስባይ ልዩ ቅናሾች መረጃዎችን ለማግኘት ስለተመዘገቡ እናመሰግናለን!',
       'success'
     );
     setTimeout(() => {
@@ -176,7 +176,7 @@ export const Footer: React.FC = () => {
             <p className="text-gray-600 dark:text-slate-300 font-medium text-xs sm:text-sm leading-relaxed">
               {language === 'en' 
                 ? "AddisBay — Easy, Trusted Shopping. Ethiopia's modern marketplace connecting verified merchants with shoppers under escrow buyer protection."
-                : 'አዲስቤይ — ቀላል እና አስተማማኝ ግብይት። የተረጋገጡ ነጋዴዎችን በታማኝነት ከገዢዎች ጋር የሚያገናኝ ዘመናዊ የገበያ ቦታ።'}
+                : 'አዲስባይ — ቀላል እና አስተማማኝ ግብይት። የተረጋገጡ ነጋዴዎችን በታማኝነት ከገዢዎች ጋር የሚያገናኝ ዘመናዊ የገበያ ቦታ።'}
             </p>
             <div className="flex items-center gap-2 text-xs text-gray-700 dark:text-slate-200 bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-700/80 rounded-xl px-3.5 py-2 w-fit font-bold shadow-2xs">
               <Globe className="w-4 h-4 text-[#0052FF]" />
@@ -265,14 +265,14 @@ export const Footer: React.FC = () => {
               onClick={() => setOpenFooterAccordion(openFooterAccordion === 'business' ? null : 'business')}
               className="w-full flex items-center justify-between p-3.5 text-left font-bold text-xs sm:text-sm text-gray-900 dark:text-white cursor-pointer"
             >
-              <span>{language === 'en' ? 'AddisBay Business' : 'አዲስቤይ ለንግድ አጋሮች'}</span>
+              <span>{language === 'en' ? 'AddisBay Business' : 'አዲስባይ ለንግድ አጋሮች'}</span>
               <ChevronDown className={`w-4 h-4 text-[#0052FF] transition-transform duration-200 ${openFooterAccordion === 'business' ? 'rotate-180' : ''}`} />
             </button>
             {openFooterAccordion === 'business' && (
               <ul className="px-3.5 pb-3.5 space-y-2.5 text-xs sm:text-sm font-semibold text-gray-600 dark:text-slate-400 border-t border-gray-100 dark:border-slate-800/90/60 pt-2.5">
                 <li>
                   <Link to="/merchant" className="hover:text-[#0052FF] transition-colors block w-full">
-                    {language === 'en' ? 'Sell on AddisBay' : 'ምርትዎን በአዲስቤይ ላይ ይሽጡ'}
+                    {language === 'en' ? 'Sell on AddisBay' : 'ምርትዎን በአዲስባይ ላይ ይሽጡ'}
                   </Link>
                 </li>
                 <li>
@@ -340,7 +340,7 @@ export const Footer: React.FC = () => {
               <p className="text-gray-600 dark:text-slate-400 leading-relaxed font-medium text-xs sm:text-sm">
                 {language === 'en' 
                   ? "AddisBay — Easy, Trusted Shopping. Ethiopia's modern marketplace connecting verified merchants with shoppers under escrow buyer protection."
-                  : 'አዲስቤይ — ቀላል እና አስተማማኝ ግብይት። የተረጋገጡ ነጋዴዎችን በታማኝነት ከገዢዎች ጋር የሚያገናኝ ዘመናዊ የገበያ ቦታ።'}
+                  : 'አዲስባይ — ቀላል እና አስተማማኝ ግብይት። የተረጋገጡ ነጋዴዎችን በታማኝነት ከገዢዎች ጋር የሚያገናኝ ዘመናዊ የገበያ ቦታ።'}
               </p>
             </div>
 
@@ -476,7 +476,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-3 text-gray-600 dark:text-slate-300 font-semibold text-xs sm:text-sm">
               <li>
                 <Link to="/merchant" className="hover:text-[#0052FF] transition-colors block">
-                  {language === 'en' ? 'Sell on AddisBay' : 'ምርትዎን በአዲስቤይ ላይ ይሽጡ'}
+                  {language === 'en' ? 'Sell on AddisBay' : 'ምርትዎን በአዲስባይ ላይ ይሽጡ'}
                 </Link>
               </li>
               <li>
@@ -660,7 +660,7 @@ export const Footer: React.FC = () => {
           <div className="text-xs sm:text-[13px] text-gray-500 dark:text-slate-400 tracking-wide text-center md:text-right whitespace-nowrap">
             {language === 'en'
               ? `© ${new Date().getFullYear()} ADDISBAY — EASY, TRUSTED SHOPPING. ALL RIGHTS RESERVED.`
-              : `© ${new Date().getFullYear()} አዲስቤይ — ቀላል እና አስተማማኝ ግብይት። መብቱ በህግ የተጠበቀ ነው።`}
+              : `© ${new Date().getFullYear()} አዲስባይ — ቀላል እና አስተማማኝ ግብይት። መብቱ በህግ የተጠበቀ ነው።`}
           </div>
 
         </div>

@@ -685,7 +685,7 @@ export default function CustomerWeb({
       questionEn: newQuestionText.trim(),
       questionAm: newQuestionText.trim(),
       answerEn: 'Thank you for your question! The AddisBay verified merchant has received it and will answer shortly within 1 hour.',
-      answerAm: 'ስለ ጥያቄዎ እናመሰግናለን! የተረጋገጠው የአዲስቤይ ነጋዴ ጥያቄዎን ተቀብሏል፤ በ1 ሰዓት ውስጥ ምላሽ ይሰጥዎታል።',
+      answerAm: 'ስለ ጥያቄዎ እናመሰግናለን! የተረጋገጠው የአዲስባይ ነጋዴ ጥያቄዎን ተቀብሏል፤ በ1 ሰዓት ውስጥ ምላሽ ይሰጥዎታል።',
       askedBy: asker,
       answeredBy: 'AddisBay Verified Merchant Support',
       createdAt: new Date().toISOString(),
