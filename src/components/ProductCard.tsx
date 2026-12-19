@@ -167,7 +167,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         className={`bg-[#FFFFFF] dark:bg-[#10192D] border ${isFlashCard
           ? 'border-orange-100 dark:border-orange-900/40 hover:border-[#F97316]/50 shadow-xs hover:shadow-xl hover:-translate-y-1 rounded-2xl'
           : 'border-gray-200/80 dark:border-slate-800/90 hover:border-[#155EEF] dark:hover:border-blue-400/80 shadow-xs hover:shadow-xl hover:-translate-y-1 rounded-2xl'
-          } overflow-hidden transition-all duration-300 cursor-pointer group flex flex-col justify-between relative min-w-0 ${containerLayoutClass} ${className}`}
+          } overflow-hidden transition-all duration-300 cursor-pointer group flex flex-col justify-between relative isolate z-0 min-w-0 ${containerLayoutClass} ${className}`}
       >
         {/* Uniform 16:10 edge-to-edge image bay on neutral slate-50 / dark navy surface */}
         <div
@@ -211,7 +211,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
           {/* Action Buttons: Ergonomic 44px+ Hit Target Wishlist Heart */}
           {onToggleFavorite && (
-            <div className="absolute top-0 right-0 z-30 pointer-events-auto">
+            <div className="absolute top-0 right-0 z-20 pointer-events-auto">
               <button
                 type="button"
                 title={language === 'en' ? (isFavorite ? 'Remove from Wishlist' : 'Save to Wishlist') : (isFavorite ? 'ከተወዳጆች አስወግድ' : 'ወደ ተወዳጆች አስቀምጥ')}

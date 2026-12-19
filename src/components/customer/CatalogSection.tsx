@@ -127,7 +127,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
       </div>
 
       {/* Sticky Product Control Bar */}
-      <div className="sticky top-[56px] sm:top-[68px] lg:top-[74px] z-30 bg-white/95 dark:bg-[#0B0F17]/95 backdrop-blur-md p-2.5 xs:p-3 sm:p-5 lg:p-6 rounded-2xl lg:rounded-3xl border border-slate-200/80 dark:border-slate-800/80 shadow-xs transition-all space-y-2 sm:space-y-3.5">
+      <div className="sticky top-[56px] z-30 bg-white dark:bg-[#0B0F17] p-2.5 xs:p-3 sm:p-4 lg:p-5 rounded-b-2xl rounded-t-2xl sm:rounded-t-none border border-slate-200/80 dark:border-slate-800/90 shadow-sm transition-all space-y-2 sm:space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
           {/* Left: Breadcrumb (hidden on mobile), Category Title & Product Count */}
           <div className="space-y-0.5 sm:space-y-1 min-w-0">
