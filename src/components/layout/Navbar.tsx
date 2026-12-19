@@ -254,10 +254,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
           {/* 1. Brand Logo & Category Explorer Dropdown */}
           <div className="flex items-center gap-2 sm:gap-2.5 md:gap-3 shrink-0">
             <Link to="/" className="flex items-center gap-2 sm:gap-2.5 cursor-pointer select-none group shrink-0">
-              <div className={`bg-white rounded-xl sm:rounded-2xl overflow-hidden flex items-center justify-center shadow-xs border border-slate-200/90 dark:border-slate-800/90 transition-all duration-300 group-hover:scale-105 p-0.5 sm:p-1 shrink-0 ${
-                isScrolled ? 'w-7 h-7 sm:w-8 sm:h-8 lg:w-9 lg:h-9' : 'w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 lg:w-11 lg:h-11'
+              <div className={`flex items-center justify-center transition-all duration-300 group-hover:scale-105 shrink-0 ${
+                isScrolled ? 'h-7 sm:h-8 lg:h-9' : 'h-9 sm:h-10 md:h-11 lg:h-12'
               }`}>
-                <img src="/favicon.png" alt="AddisBay Logo" className="w-full h-full object-contain" />
+                <img src="/addisbay-logo-light.png?v=3" alt="AddisBay Logo" className="h-full w-auto object-contain dark:hidden" />
+                <img src="/addisbay-logo-dark.png?v=3" alt="AddisBay Logo" className="h-full w-auto object-contain hidden dark:block" />
               </div>
               <div className="flex flex-col">
                 <div className="flex items-center gap-1">
