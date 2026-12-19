@@ -42,8 +42,8 @@ export const Footer: React.FC = () => {
     setNewsletterSubscribed(true);
     showToast(
       language === 'en' 
-        ? 'Thank you for subscribing to Kasma flash deals & drops!' 
-        : 'የካስማ ልዩ ቅናሾች መረጃዎችን ለማግኘት ስለተመዘገቡ እናመሰግናለን!',
+        ? 'Thank you for subscribing to AddisBay flash deals & drops!' 
+        : 'የአዲስቤይ ልዩ ቅናሾች መረጃዎችን ለማግኘት ስለተመዘገቡ እናመሰግናለን!',
       'success'
     );
     setTimeout(() => {
@@ -170,13 +170,13 @@ export const Footer: React.FC = () => {
           
           {/* Brand Card & Language Badge */}
           <div className="bg-gray-50 dark:bg-[#10192D]/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-800/90 space-y-3">
-            <span className="text-base font-bold text-[#0052FF] block">
-              KASMA <span className="text-gray-950 dark:text-white font-light">SHOP</span>
+            <span className="text-base font-black text-[#0B1D33] dark:text-white block">
+              ADDIS<span className="text-[#F5A623] font-black">BAY</span>
             </span>
             <p className="text-gray-600 dark:text-slate-300 font-medium text-xs sm:text-sm leading-relaxed">
               {language === 'en' 
-                ? "Ethiopia's trusted marketplace connecting verified local artisans and merchants under escrow buyer protection."
-                : 'ካስማ የሀገር ውስጥ አምራቾች እና ነጋዴዎችን በታማኝነት ከገዢዎች ጋር የሚያገናኝ የገበያ ቦታ ነው።'}
+                ? "AddisBay — Easy, Trusted Shopping. Ethiopia's modern marketplace connecting verified merchants with shoppers under escrow buyer protection."
+                : 'አዲስቤይ — ቀላል እና አስተማማኝ ግብይት። የተረጋገጡ ነጋዴዎችን በታማኝነት ከገዢዎች ጋር የሚያገናኝ ዘመናዊ የገበያ ቦታ።'}
             </p>
             <div className="flex items-center gap-2 text-xs text-gray-700 dark:text-slate-200 bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-700/80 rounded-xl px-3.5 py-2 w-fit font-bold shadow-2xs">
               <Globe className="w-4 h-4 text-[#0052FF]" />
@@ -265,14 +265,14 @@ export const Footer: React.FC = () => {
               onClick={() => setOpenFooterAccordion(openFooterAccordion === 'business' ? null : 'business')}
               className="w-full flex items-center justify-between p-3.5 text-left font-bold text-xs sm:text-sm text-gray-900 dark:text-white cursor-pointer"
             >
-              <span>{language === 'en' ? 'Kasma Business' : 'ካስማ ለንግድ አጋሮች'}</span>
+              <span>{language === 'en' ? 'AddisBay Business' : 'አዲስቤይ ለንግድ አጋሮች'}</span>
               <ChevronDown className={`w-4 h-4 text-[#0052FF] transition-transform duration-200 ${openFooterAccordion === 'business' ? 'rotate-180' : ''}`} />
             </button>
             {openFooterAccordion === 'business' && (
               <ul className="px-3.5 pb-3.5 space-y-2.5 text-xs sm:text-sm font-semibold text-gray-600 dark:text-slate-400 border-t border-gray-100 dark:border-slate-800/90/60 pt-2.5">
                 <li>
                   <Link to="/merchant" className="hover:text-[#0052FF] transition-colors block w-full">
-                    {language === 'en' ? 'Sell on Kasma' : 'ምርትዎን በካስማ ላይ ይሽጡ'}
+                    {language === 'en' ? 'Sell on AddisBay' : 'ምርትዎን በአዲስቤይ ላይ ይሽጡ'}
                   </Link>
                 </li>
                 <li>
@@ -331,16 +331,16 @@ export const Footer: React.FC = () => {
         {/* 4. DESKTOP VIEW (>= md): Balanced 4-Column Grid (No cramped 5-column layout) */}
         <div className="hidden md:grid w-full grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 text-xs sm:text-sm lg:text-[14px] leading-relaxed items-start pb-10 border-b border-slate-200 dark:border-slate-800/90">
           
-          {/* Column 1: Kasma Shop Identity, Location & Language */}
+          {/* Column 1: AddisBay Identity, Location & Language */}
           <div className="space-y-4 text-left">
             <div className="space-y-2">
-              <span className="text-base sm:text-lg font-bold text-[#0052FF] block">
-                KASMA <span className="text-gray-950 dark:text-white font-light">SHOP</span>
+              <span className="text-base sm:text-lg font-black text-[#0B1D33] dark:text-white block">
+                ADDIS<span className="text-[#F5A623] font-black">BAY</span>
               </span>
               <p className="text-gray-600 dark:text-slate-400 leading-relaxed font-medium text-xs sm:text-sm">
                 {language === 'en' 
-                  ? "Ethiopia's trusted marketplace connecting verified local artisans and merchants under escrow buyer protection."
-                  : 'ካስማ የሀገር ውስጥ አምራቾች እና ነጋዴዎችን በታማኝነት ከገዢዎች ጋር የሚያገናኝ የገበያ ቦታ ነው።'}
+                  ? "AddisBay — Easy, Trusted Shopping. Ethiopia's modern marketplace connecting verified merchants with shoppers under escrow buyer protection."
+                  : 'አዲስቤይ — ቀላል እና አስተማማኝ ግብይት። የተረጋገጡ ነጋዴዎችን በታማኝነት ከገዢዎች ጋር የሚያገናኝ ዘመናዊ የገበያ ቦታ።'}
               </p>
             </div>
 
@@ -476,7 +476,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-3 text-gray-600 dark:text-slate-300 font-semibold text-xs sm:text-sm">
               <li>
                 <Link to="/merchant" className="hover:text-[#0052FF] transition-colors block">
-                  {language === 'en' ? 'Sell on Kasma' : 'ምርትዎን በካስማ ላይ ይሽጡ'}
+                  {language === 'en' ? 'Sell on AddisBay' : 'ምርትዎን በአዲስቤይ ላይ ይሽጡ'}
                 </Link>
               </li>
               <li>
@@ -658,7 +658,9 @@ export const Footer: React.FC = () => {
 
           {/* Copyright */}
           <div className="text-xs sm:text-[13px] text-gray-500 dark:text-slate-400 tracking-wide text-center md:text-right whitespace-nowrap">
-            © {new Date().getFullYear()} KASMA ETHIOPIAN LOCALIZED COMMERCE. ALL RIGHTS RESERVED.
+            {language === 'en'
+              ? `© ${new Date().getFullYear()} ADDISBAY — EASY, TRUSTED SHOPPING. ALL RIGHTS RESERVED.`
+              : `© ${new Date().getFullYear()} አዲስቤይ — ቀላል እና አስተማማኝ ግብይት። መብቱ በህግ የተጠበቀ ነው።`}
           </div>
 
         </div>
@@ -691,7 +693,7 @@ export const Footer: React.FC = () => {
               {activePolicyModal === 'privacy' && (
                 <>
                   <p>
-                    Kasma Shop places paramount emphasis on securing personal identification and transaction records for all Ethiopian users.
+                    AddisBay places paramount emphasis on securing personal identification and transaction records for all Ethiopian users.
                   </p>
                   <p>
                     <strong>Data Encryption:</strong> All phone numbers, delivery addresses, and payment tokens are encrypted using AES-256 protocols.
@@ -705,7 +707,7 @@ export const Footer: React.FC = () => {
               {activePolicyModal === 'terms' && (
                 <>
                   <p>
-                    By placing an order or registering a vendor store on Kasma Shop, you agree to our localized escrow commerce terms:
+                    By placing an order or registering a vendor store on AddisBay, you agree to our localized escrow commerce terms:
                   </p>
                   <ul className="list-disc pl-5 space-y-1 text-xs">
                     <li>All electronics products must be factory sealed and genuine.</li>

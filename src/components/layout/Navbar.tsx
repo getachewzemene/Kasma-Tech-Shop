@@ -257,20 +257,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
               <div className={`bg-white rounded-xl sm:rounded-2xl overflow-hidden flex items-center justify-center shadow-xs border border-slate-200/90 dark:border-slate-800/90 transition-all duration-300 group-hover:scale-105 p-0.5 sm:p-1 shrink-0 ${
                 isScrolled ? 'w-7 h-7 sm:w-8 sm:h-8 lg:w-9 lg:h-9' : 'w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 lg:w-11 lg:h-11'
               }`}>
-                <img src="/favicon.png" alt="Kasma Logo" className="w-full h-full object-contain" />
+                <img src="/favicon.png" alt="AddisBay Logo" className="w-full h-full object-contain" />
               </div>
               <div className="flex flex-col">
                 <div className="flex items-center gap-1">
-                  <span className={`font-black tracking-wider sm:tracking-widest text-slate-900 dark:text-white leading-none font-sans uppercase transition-all duration-300 ${
+                  <span className={`font-black tracking-wider sm:tracking-widest text-[#0B1D33] dark:text-white leading-none font-sans uppercase transition-all duration-300 ${
                     isScrolled ? 'text-xs sm:text-sm lg:text-base' : 'text-sm sm:text-base md:text-base lg:text-xl'
                   }`}>
-                    KASMA <span className="text-amber-500 font-bold">SHOP</span>
+                    ADDIS<span className="text-[#F5A623] font-black">BAY</span>
                   </span>
                 </div>
                 <span className={`hidden sm:block text-[11px] sm:text-[11px] lg:text-[10px] text-slate-500 dark:text-slate-400 tracking-wider font-extrabold uppercase leading-none transition-all duration-300 ${
                   isScrolled ? 'h-0 opacity-0 overflow-hidden m-0' : 'opacity-100 mt-1'
                 }`}>
-                  {language === 'en' ? 'PREMIUM MARKETPLACE' : 'ፕሪሚየም የገበያ ቦታ'}
+                  {language === 'en' ? 'EASY, TRUSTED SHOPPING' : 'ቀላል እና አስተማማኝ ግብይት'}
                 </span>
               </div>
             </Link>
@@ -833,7 +833,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
               >
                 <div className="flex items-center gap-2">
                   <Smartphone className="w-4 h-4 text-white" />
-                  <span>{language === 'en' ? 'Install Kasma App (PWA)' : 'ካስማ መተግበሪያን ጫን (PWA)'}</span>
+                  <span>{language === 'en' ? 'Install AddisBay App (PWA)' : 'አዲስቤይ መተግበሪያን ጫን (PWA)'}</span>
                 </div>
                 <span className="text-[10px] bg-white/20 px-2 py-0.5 rounded-full font-black">
                   {language === 'en' ? '⚡ 0ms LOAD' : '⚡ ፈጣን'}

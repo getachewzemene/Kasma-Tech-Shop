@@ -35,7 +35,7 @@ export function generateCustomerReceiptPDF(order: Order, options?: { language?: 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(20);
   doc.setTextColor(...darkColor);
-  doc.text('KASMA TECH SHOP', margin, y);
+  doc.text('ADDISBAY', margin, y);
 
   doc.setFontSize(8);
   doc.setFont('helvetica', 'normal');
@@ -45,7 +45,7 @@ export function generateCustomerReceiptPDF(order: Order, options?: { language?: 
   y += 4;
   doc.text('TIN: 0098471201 | VAT Reg: 84920194 | Bole Sub-City, Addis Ababa, Ethiopia', margin, y);
   y += 4;
-  doc.text('Web: kasma.et | Tel: +251 91 123 4567 | Telegram: @KasmaSupport', margin, y);
+  doc.text('Web: addisbay.et | Tel: +251 94 200 6699 | Telegram: @AddisBay', margin, y);
 
   // Right-aligned Invoice Badge
   doc.setFillColor(...lightBg);
@@ -128,7 +128,7 @@ export function generateCustomerReceiptPDF(order: Order, options?: { language?: 
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(...grayColor);
   doc.text(`Tx Reference: ${order.paymentId || order.id}`, rightCardX + 4, y + 22);
-  doc.text(`Channel: ${order.channel || 'WEB_APP'} (Kasma Secure Escrow)`, rightCardX + 4, y + 27);
+  doc.text(`Channel: ${order.channel || 'WEB_APP'} (AddisBay Secure Escrow)`, rightCardX + 4, y + 27);
   if ((order as any).codVerificationPin) {
     doc.text(`COD Verification PIN: ${(order as any).codVerificationPin}`, rightCardX + 4, y + 32);
   }
@@ -237,12 +237,12 @@ export function generateCustomerReceiptPDF(order: Order, options?: { language?: 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8);
   doc.setTextColor(...primaryColor);
-  doc.text('1-YEAR KASMA OFFICIAL WARRANTY & SATISFACTION POLICY', margin + 4, y + 6);
+  doc.text('1-YEAR ADDISBAY OFFICIAL WARRANTY & SATISFACTION POLICY', margin + 4, y + 6);
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(7.5);
   doc.setTextColor(...grayColor);
-  doc.text('1. All electronics listed on Kasma Tech Shop carry a 12-month distributor warranty for manufacturing defects.', margin + 4, y + 11);
+  doc.text('1. All electronics listed on AddisBay carry a 12-month distributor warranty for manufacturing defects.', margin + 4, y + 11);
   doc.text('2. 7-day hassle-free replacement guarantee: return item in original box for immediate exchange or escrow refund.', margin + 4, y + 15);
   doc.text('3. Official service center locations: Bole Edna Mall, Kazanchis Commercial Center, and Piassa Branch.', margin + 4, y + 19);
   doc.text('4. Keep this document or show your Order Reference ID to claim warranty repairs and dispatch assistance.', margin + 4, y + 23);
@@ -253,7 +253,7 @@ export function generateCustomerReceiptPDF(order: Order, options?: { language?: 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(6.5);
   doc.setTextColor(...primaryColor);
-  doc.text('KASMA ENTERPRISE ET', pageWidth - margin - 26, y + 10, { align: 'center' });
+  doc.text('ADDISBAY MARKETPLACE', pageWidth - margin - 26, y + 10, { align: 'center' });
   doc.text('OFFICIALLY VERIFIED', pageWidth - margin - 26, y + 15, { align: 'center' });
   doc.setFontSize(5.5);
   doc.setTextColor(...grayColor);
@@ -264,10 +264,10 @@ export function generateCustomerReceiptPDF(order: Order, options?: { language?: 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(7);
   doc.setTextColor(160, 170, 180);
-  doc.text('Thank you for shopping with Kasma Tech Shop - Connecting Ethiopia to Genuine Technology.', pageWidth / 2, pageHeight - 8, { align: 'center' });
+  doc.text('Thank you for shopping with AddisBay — Easy, Trusted Shopping.', pageWidth / 2, pageHeight - 8, { align: 'center' });
 
   // Download PDF file
-  const fileName = `Kasma-Receipt-${order.id}.pdf`;
+  const fileName = `AddisBay-Receipt-${order.id}.pdf`;
   doc.save(fileName);
 }
 
@@ -322,7 +322,7 @@ export function generateCourierWaybillPDF(order: Order, options?: { merchantStor
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(18);
   doc.setTextColor(...darkColor);
-  doc.text('KASMA EXPRESS LOGISTICS', margin, y);
+  doc.text('ADDISBAY EXPRESS LOGISTICS', margin, y);
 
   doc.setFontSize(8);
   doc.setFont('helvetica', 'normal');
@@ -400,7 +400,7 @@ export function generateCourierWaybillPDF(order: Order, options?: { merchantStor
   doc.setTextColor(...darkColor);
   doc.text('DISPATCH ORIGIN (MERCHANT)', margin + 4, y + 6);
 
-  const merchantName = options?.merchantStoreName || order.items[0]?.product.merchantName || 'Kasma Certified Merchant';
+  const merchantName = options?.merchantStoreName || order.items[0]?.product.merchantName || 'AddisBay Certified Merchant';
   doc.setFontSize(9);
   doc.setTextColor(...primaryColor);
   doc.text(merchantName, margin + 4, y + 13);
@@ -537,9 +537,9 @@ export function generateCourierWaybillPDF(order: Order, options?: { merchantStor
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(7);
   doc.setTextColor(160, 170, 180);
-  doc.text('Kasma Logistics - Bole Dispatch Hub, Addis Ababa | Hotline: +251 91 123 4567', pageWidth / 2, pageHeight - 8, { align: 'center' });
+  doc.text('AddisBay Logistics - Bole Dispatch Hub, Addis Ababa | Hotline: +251 94 200 6699', pageWidth / 2, pageHeight - 8, { align: 'center' });
 
   // Download PDF file
-  const fileName = `Kasma-Waybill-${order.id}.pdf`;
+  const fileName = `AddisBay-Waybill-${order.id}.pdf`;
   doc.save(fileName);
 }

@@ -1,4 +1,4 @@
-# Kasma Tech Shop - Production Robots Exclusion File
+# AddisBay - Production Robots Exclusion File
 # Optimized for Google, Bing, and Generative Engine Optimization (GEO) AI Crawlers
 
 User-agent: *
@@ -31,4 +31,4 @@ User-agent: Applebot-Extended
 Allow: /
 
 # Canonical Sitemap Reference
-Sitemap: https://kasmashop.et/sitemap.xml
+Sitemap: https://addisbay.et/sitemap.xml

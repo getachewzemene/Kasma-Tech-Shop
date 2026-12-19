@@ -443,8 +443,8 @@ export default function CustomerWeb({
     if (navigator.share) {
       try {
         await navigator.share({
-          title: 'My Kasma Shopping Cart',
-          text: `Check out my Kasma shopping cart (${cart.length} items)!`,
+          title: 'My AddisBay Shopping Cart',
+          text: `Check out my AddisBay shopping cart (${cart.length} items)!`,
           url: shareUrl
         });
       } catch {
@@ -522,7 +522,7 @@ export default function CustomerWeb({
   };
 
   const handleUseDemoScreenshot = () => {
-    const demoSvg = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="%230F172A"/><rect x="20" y="20" width="360" height="260" rx="16" fill="%231E293B" stroke="%2338BDF8" stroke-width="2"/><text x="40" y="60" fill="%2338BDF8" font-family="sans-serif" font-weight="bold" font-size="16">CBE BIRR / TELEBIRR TRANSFER</text><text x="40" y="95" fill="%2394A3B8" font-family="sans-serif" font-size="12">Payer: Abebe Kebede (0911223344)</text><text x="40" y="125" fill="%2394A3B8" font-family="sans-serif" font-size="12">Recipient: Kasma Tech Shop Enterprise</text><text x="40" y="155" fill="%2334D399" font-family="sans-serif" font-weight="bold" font-size="15">Amount: ${cartTotal.toLocaleString()} ETB</text><text x="40" y="185" fill="%23E2E8F0" font-family="monospace" font-size="13">Ref: TX-CBE-${Date.now().toString().slice(-6)}</text><text x="40" y="215" fill="%23A855F7" font-family="sans-serif" font-size="11">Status: SUCCESSFUL / VERIFIED</text><circle cx="340" cy="60" r="16" fill="%2310B981"/><path d="M333 60l5 5 10-10" stroke="white" stroke-width="3" fill="none"/></svg>`;
+    const demoSvg = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="%230F172A"/><rect x="20" y="20" width="360" height="260" rx="16" fill="%231E293B" stroke="%2338BDF8" stroke-width="2"/><text x="40" y="60" fill="%2338BDF8" font-family="sans-serif" font-weight="bold" font-size="16">CBE BIRR / TELEBIRR TRANSFER</text><text x="40" y="95" fill="%2394A3B8" font-family="sans-serif" font-size="12">Payer: Abebe Kebede (0911223344)</text><text x="40" y="125" fill="%2394A3B8" font-family="sans-serif" font-size="12">Recipient: AddisBay Marketplace</text><text x="40" y="155" fill="%2334D399" font-family="sans-serif" font-weight="bold" font-size="15">Amount: ${cartTotal.toLocaleString()} ETB</text><text x="40" y="185" fill="%23E2E8F0" font-family="monospace" font-size="13">Ref: TX-CBE-${Date.now().toString().slice(-6)}</text><text x="40" y="215" fill="%23A855F7" font-family="sans-serif" font-size="11">Status: SUCCESSFUL / VERIFIED</text><circle cx="340" cy="60" r="16" fill="%2310B981"/><path d="M333 60l5 5 10-10" stroke="white" stroke-width="3" fill="none"/></svg>`;
     setPaymentScreenshot(demoSvg);
     setPaymentScreenshotName('cbe_receipt_abebe.png');
     if (!bankReference) {
@@ -684,10 +684,10 @@ export default function CustomerWeb({
       id: `qa-${Date.now()}`,
       questionEn: newQuestionText.trim(),
       questionAm: newQuestionText.trim(),
-      answerEn: 'Thank you for your question! The Kasma verified merchant has received it and will answer shortly within 1 hour.',
-      answerAm: 'ስለ ጥያቄዎ እናመሰግናለን! የተረጋገጠው የካስማ ነጋዴ ጥያቄዎን ተቀብሏል፤ በ1 ሰዓት ውስጥ ምላሽ ይሰጥዎታል።',
+      answerEn: 'Thank you for your question! The AddisBay verified merchant has received it and will answer shortly within 1 hour.',
+      answerAm: 'ስለ ጥያቄዎ እናመሰግናለን! የተረጋገጠው የአዲስቤይ ነጋዴ ጥያቄዎን ተቀብሏል፤ በ1 ሰዓት ውስጥ ምላሽ ይሰጥዎታል።',
       askedBy: asker,
-      answeredBy: 'Kasma Verified Merchant Support',
+      answeredBy: 'AddisBay Verified Merchant Support',
       createdAt: new Date().toISOString(),
       verifiedAnswer: true
     };
