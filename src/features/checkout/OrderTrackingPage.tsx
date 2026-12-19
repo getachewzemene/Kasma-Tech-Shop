@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
+import { DeliveryTimeEstimator } from '../../components/DeliveryTimeEstimator';
 import { Order } from '../../types';
 import { 
   Truck, 
@@ -947,6 +948,10 @@ export const OrderTrackingPage: React.FC = () => {
           </div>
         </div>
       )}
+      {/* Delivery Time & Fee Estimator (Moved from Home Page) */}
+      <div className="mt-8">
+        <DeliveryTimeEstimator language={language} variant="banner" />
+      </div>
     </div>
   );
 };

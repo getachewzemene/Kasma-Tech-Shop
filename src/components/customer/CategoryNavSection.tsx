@@ -56,10 +56,10 @@ export const CategoryNavSection: React.FC<CategoryNavSectionProps> = ({
   };
 
   return (
-    <div className="max-w-[1440px] mx-auto w-full px-2.5 xs:px-3 sm:px-6 lg:px-8 mt-12 lg:mt-16">
+    <div className="max-w-[1440px] mx-auto w-full px-2.5 xs:px-3 sm:px-6 lg:px-8 mt-6 lg:mt-8">
       <div className="w-full">
         {/* Category Header with Title, Dynamic Count & Reset */}
-        <div className="flex items-center justify-between mb-4 sm:mb-6">
+        <div className="flex items-center justify-between mb-3 sm:mb-4">
           <div className="flex items-center gap-2">
             <div className="p-1 sm:p-1.5 rounded-lg bg-[#0052FF]/10 text-[#0052FF] dark:bg-blue-500/15 dark:text-blue-400">
               <Layers className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -153,11 +153,11 @@ export const CategoryNavSection: React.FC<CategoryNavSectionProps> = ({
           })}
         </div>
 
-        {/* GRID VIEW */}
+        {/* GRID VIEW (Single balanced row on desktop lg+ — zero orphan cards) */}
         <div
           className={`w-full ${isCategoriesExpanded
-            ? 'grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-3 md:grid-cols-6 gap-2 sm:gap-3 lg:gap-3.5'
-            : 'hidden md:grid md:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3 lg:gap-3.5'
+            ? 'grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-4 lg:flex lg:flex-nowrap gap-2 sm:gap-2.5 lg:gap-3'
+            : 'hidden md:grid md:grid-cols-4 lg:flex lg:flex-nowrap gap-2 sm:gap-2.5 lg:gap-3'
             }`}
         >
           {activeCategories.map((dept) => {
@@ -172,22 +172,22 @@ export const CategoryNavSection: React.FC<CategoryNavSectionProps> = ({
                   setSelectedCategory(isSelected ? 'all' : dept.id);
                   scrollToCatalog();
                 }}
-                className={`relative w-full flex flex-col items-center justify-center p-2.5 sm:p-3.5 md:p-4 rounded-xl sm:rounded-2xl border transition-all duration-300 group cursor-pointer focus:outline-none min-h-[72px] sm:min-h-[86px] md:min-h-[100px] text-center ${isSelected
-                  ? 'bg-[#0052FF] text-white border-[#0052FF] shadow-lg shadow-blue-500/25 ring-2 ring-[#0052FF]/30 -translate-y-1'
-                  : 'bg-white dark:bg-[#10192D] border-gray-200/90 dark:border-slate-800/90 text-gray-800 dark:text-slate-200 hover:border-[#0052FF]/70 dark:hover:border-blue-400/80 hover:shadow-lg hover:shadow-blue-500/10 hover:-translate-y-1'
+                className={`relative w-full lg:flex-1 lg:min-w-0 flex flex-col items-center justify-center p-2.5 sm:p-3 lg:py-3 lg:px-2 rounded-xl sm:rounded-2xl border transition-all duration-300 group cursor-pointer focus:outline-none min-h-[72px] sm:min-h-[82px] lg:min-h-[84px] text-center ${isSelected
+                  ? 'bg-[#0052FF] text-white border-[#0052FF] shadow-lg shadow-blue-500/25 ring-2 ring-[#0052FF]/30 -translate-y-0.5'
+                  : 'bg-white dark:bg-[#10192D] border-gray-200/90 dark:border-slate-800/90 text-gray-800 dark:text-slate-200 hover:border-[#0052FF]/70 dark:hover:border-blue-400/80 hover:shadow-lg hover:shadow-blue-500/10 hover:-translate-y-0.5'
                   }`}
               >
                 <div
-                  className={`w-7 h-7 sm:w-9 sm:h-9 md:w-11 md:h-11 rounded-xl flex items-center justify-center mb-1.5 transition-all duration-300 ${isSelected
+                  className={`w-7 h-7 sm:w-8 sm:h-8 lg:w-9 lg:h-9 rounded-xl flex items-center justify-center mb-1.5 transition-all duration-300 ${isSelected
                     ? 'bg-white/20 text-white shadow-inner'
                     : `bg-gray-100 dark:bg-[#16223A] ${dept.iconColor} ${dept.bgGlow} group-hover:scale-110 shadow-xs`
                     }`}
                 >
-                  <DeptIcon className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 shrink-0" />
+                  <DeptIcon className="w-4 h-4 sm:w-4.5 sm:h-4.5 lg:w-5 lg:h-5 shrink-0" />
                 </div>
 
                 <span
-                  className={`text-sm sm:text-[15px] md:text-base font-extrabold leading-tight tracking-tight whitespace-nowrap truncate max-w-full px-0.5 ${isSelected
+                  className={`text-xs sm:text-sm font-extrabold leading-tight tracking-tight whitespace-nowrap truncate max-w-full px-0.5 ${isSelected
                     ? 'text-white'
                     : 'text-gray-900 dark:text-slate-100 group-hover:text-[#0052FF] dark:group-hover:text-blue-400'
                     }`}
@@ -196,7 +196,7 @@ export const CategoryNavSection: React.FC<CategoryNavSectionProps> = ({
                 </span>
 
                 <span
-                  className={`text-xs sm:text-sm font-medium leading-none mt-1 ${isSelected
+                  className={`text-[11px] sm:text-xs font-medium leading-none mt-1 ${isSelected
                     ? 'text-blue-100'
                     : 'text-gray-500 dark:text-slate-400'
                     }`}

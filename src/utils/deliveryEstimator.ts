@@ -34,8 +34,8 @@ export const DELIVERY_LOCATION_OPTIONS: DeliveryLocationOption[] = [
     badgeEn: 'Express Hub Pickup / Direct Bike',
     badgeAm: 'በሞተር ብስክሌት ፈጣን ማድረሻ',
     feeEtb: 100,
-    carrierEn: 'Kasma Express Motorbike Fleet',
-    carrierAm: 'የካስማ ፈጣን የሞተር አቅርቦት'
+    carrierEn: 'AddisBay Express Motorbike Fleet',
+    carrierAm: 'የአዲስባይ ፈጣን የሞተር አቅርቦት'
   },
   {
     id: 'bole',
@@ -49,8 +49,8 @@ export const DELIVERY_LOCATION_OPTIONS: DeliveryLocationOption[] = [
     badgeEn: 'Express Bike Dispatch',
     badgeAm: 'የከተማ ውስጥ ፈጣን ማድረሻ',
     feeEtb: 150,
-    carrierEn: 'Kasma Express Motorbike Fleet',
-    carrierAm: 'የካስማ ፈጣን የሞተር አቅርቦት'
+    carrierEn: 'AddisBay Express Motorbike Fleet',
+    carrierAm: 'የአዲስባይ ፈጣን የሞተር አቅርቦት'
   },
   {
     id: 'kazanchis',
@@ -64,8 +64,8 @@ export const DELIVERY_LOCATION_OPTIONS: DeliveryLocationOption[] = [
     badgeEn: 'Express Bike Dispatch',
     badgeAm: 'የከተማ ውስጥ ፈጣን ማድረሻ',
     feeEtb: 150,
-    carrierEn: 'Kasma Express Motorbike Fleet',
-    carrierAm: 'የካስማ ፈጣን የሞተር አቅርቦት'
+    carrierEn: 'AddisBay Express Motorbike Fleet',
+    carrierAm: 'የአዲስባይ ፈጣን የሞተር አቅርቦት'
   },
   {
     id: 'yeka',
@@ -79,8 +79,8 @@ export const DELIVERY_LOCATION_OPTIONS: DeliveryLocationOption[] = [
     badgeEn: 'Express Bike Dispatch',
     badgeAm: 'የከተማ ውስጥ ፈጣን ማድረሻ',
     feeEtb: 160,
-    carrierEn: 'Kasma Express Motorbike Fleet',
-    carrierAm: 'የካስማ ፈጣን የሞተር አቅርቦት'
+    carrierEn: 'AddisBay Express Motorbike Fleet',
+    carrierAm: 'የአዲስባይ ፈጣን የሞተር አቅርቦት'
   },
   {
     id: 'arada',
@@ -94,8 +94,8 @@ export const DELIVERY_LOCATION_OPTIONS: DeliveryLocationOption[] = [
     badgeEn: 'Express Bike Dispatch',
     badgeAm: 'የከተማ ውስጥ ፈጣን ማድረሻ',
     feeEtb: 180,
-    carrierEn: 'Kasma Express Motorbike Fleet',
-    carrierAm: 'የካስማ ፈጣን የሞተር አቅርቦት'
+    carrierEn: 'AddisBay Express Motorbike Fleet',
+    carrierAm: 'የአዲስባይ ፈጣን የሞተር አቅርቦት'
   },
   {
     id: 'nifas_silk',
@@ -109,8 +109,8 @@ export const DELIVERY_LOCATION_OPTIONS: DeliveryLocationOption[] = [
     badgeEn: 'Same-Day City Route',
     badgeAm: 'በዕለቱ የሚደርስ',
     feeEtb: 250,
-    carrierEn: 'Kasma Logistics Express Van',
-    carrierAm: 'የካስማ ሎጅስቲክስ ቫን'
+    carrierEn: 'AddisBay Logistics Express Van',
+    carrierAm: 'የአዲስባይ ሎጅስቲክስ ቫን'
   },
   {
     id: 'akaki',
@@ -124,8 +124,8 @@ export const DELIVERY_LOCATION_OPTIONS: DeliveryLocationOption[] = [
     badgeEn: 'Same-Day City Route',
     badgeAm: 'በዕለቱ የሚደርስ',
     feeEtb: 300,
-    carrierEn: 'Kasma Logistics Express Van',
-    carrierAm: 'የካስማ ሎጅስቲክስ ቫን'
+    carrierEn: 'AddisBay Logistics Express Van',
+    carrierAm: 'የአዲስባይ ሎጅስቲክስ ቫን'
   },
   {
     id: 'kolfe',
@@ -139,8 +139,8 @@ export const DELIVERY_LOCATION_OPTIONS: DeliveryLocationOption[] = [
     badgeEn: 'Same-Day City Route',
     badgeAm: 'በዕለቱ የሚደርስ',
     feeEtb: 260,
-    carrierEn: 'Kasma Logistics Express Van',
-    carrierAm: 'የካስማ ሎጅስቲክስ ቫን'
+    carrierEn: 'AddisBay Logistics Express Van',
+    carrierAm: 'የአዲስባይ ሎጅስቲክስ ቫን'
   },
   {
     id: 'adama',
@@ -169,8 +169,8 @@ export const DELIVERY_LOCATION_OPTIONS: DeliveryLocationOption[] = [
     badgeEn: 'Nationwide Express (1-2 Days)',
     badgeAm: 'አገር አቀፍ ማድረሻ (1-2 ቀናት)',
     feeEtb: 550,
-    carrierEn: 'Ethiopian Post / Kasma Regional Cargo',
-    carrierAm: 'የኢትዮጵያ ፖስታ / ካስማ ካርጎ'
+    carrierEn: 'Ethiopian Post / AddisBay Regional Cargo',
+    carrierAm: 'የኢትዮጵያ ፖስታ / አዲስባይ ካርጎ'
   },
   {
     id: 'bahir_dar',
@@ -237,8 +237,8 @@ export function getDeliveryEstimateForDistance(distKm: number): {
       badgeEn: 'Express Bike Dispatch',
       badgeAm: 'የከተማ ውስጥ ፈጣን ማድረሻ',
       feeEtb: Math.min(100 + Math.round(distKm * 15), 200),
-      carrierEn: 'Kasma Express Motorbike Fleet',
-      carrierAm: 'የካስማ ፈጣን የሞተር አቅርቦት'
+      carrierEn: 'AddisBay Express Motorbike Fleet',
+      carrierAm: 'የአዲስባይ ፈጣን የሞተር አቅርቦት'
     };
   } else if (distKm <= 25) {
     return {
@@ -248,8 +248,8 @@ export function getDeliveryEstimateForDistance(distKm: number): {
       badgeEn: 'Same-Day City Route',
       badgeAm: 'በዕለቱ የሚደርስ',
       feeEtb: Math.min(220 + Math.round((distKm - 8.5) * 10), 350),
-      carrierEn: 'Kasma Logistics Express Van',
-      carrierAm: 'የካስማ ሎጅስቲክስ ቫን'
+      carrierEn: 'AddisBay Logistics Express Van',
+      carrierAm: 'የአዲስባይ ሎጅስቲክስ ቫን'
     };
   } else {
     return {

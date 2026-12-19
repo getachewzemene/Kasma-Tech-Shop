@@ -2574,11 +2574,6 @@ export default function CustomerWeb({
         </section>
       )}
 
-      {/* Dedicated Storefront Delivery Time & Fee Estimator Section */}
-      <section className="max-w-[1440px] mx-auto w-full px-3 sm:px-6 lg:px-8 pb-10 lg:pb-14">
-        <DeliveryTimeEstimator language={language} variant="banner" />
-      </section>
-
       {/* Modular Product Detail Modal (Lazy-loaded on open) */}
       {selectedProduct && (
         <Suspense fallback={null}>
