@@ -64,7 +64,7 @@ export const Footer: React.FC = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-4 lg:gap-6 bg-gray-50 dark:bg-[#10192D]/80 border border-gray-200/80 dark:border-slate-800/90 rounded-2xl lg:rounded-3xl p-4 sm:p-5 lg:p-6 shadow-2xs">
             
             <div className="flex items-center gap-3 sm:gap-3.5 p-1">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-xl lg:rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-400 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-xl lg:rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-[#F5A623] flex items-center justify-center shrink-0">
                 <Truck className="w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7" />
               </div>
               <div className="text-left leading-tight">
@@ -106,7 +106,7 @@ export const Footer: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-3 sm:gap-3.5 p-1">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-xl lg:rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-400 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-xl lg:rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-[#F5A623] flex items-center justify-center shrink-0">
                 <Award className="w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7" />
               </div>
               <div className="text-left leading-tight">
@@ -179,7 +179,7 @@ export const Footer: React.FC = () => {
                 : 'አዲስባይ — ቀላል እና አስተማማኝ ግብይት። የተረጋገጡ ነጋዴዎችን በታማኝነት ከገዢዎች ጋር የሚያገናኝ ዘመናዊ የገበያ ቦታ።'}
             </p>
             <div className="flex items-center gap-2 text-xs text-gray-700 dark:text-slate-200 bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-700/80 rounded-xl px-3.5 py-2 w-fit font-bold shadow-2xs">
-              <Globe className="w-4 h-4 text-[#0052FF]" />
+              <Globe className="w-4 h-4 text-[#0052FF] dark:text-[#F5A623]" />
               <span>{language === 'en' ? 'English (US)' : 'አማርኛ (ኢትዮጵያ)'}</span>
               <span className="text-gray-300 dark:text-zinc-700">|</span>
               <span className="font-mono text-xs text-gray-500">ETB (ብር)</span>
@@ -194,27 +194,27 @@ export const Footer: React.FC = () => {
               className="w-full flex items-center justify-between p-3.5 text-left font-bold text-xs sm:text-sm text-gray-900 dark:text-white cursor-pointer"
             >
               <span>{language === 'en' ? 'Shop & Discover' : 'ምድቦች እና ግዢ'}</span>
-              <ChevronDown className={`w-4 h-4 text-[#0052FF] transition-transform duration-200 ${openFooterAccordion === 'shop' ? 'rotate-180' : ''}`} />
+              <ChevronDown className={`w-4 h-4 text-[#0052FF] dark:text-[#F5A623] transition-transform duration-200 ${openFooterAccordion === 'shop' ? 'rotate-180' : ''}`} />
             </button>
             {openFooterAccordion === 'shop' && (
               <ul className="px-3.5 pb-3.5 space-y-2.5 text-xs sm:text-sm font-semibold text-gray-600 dark:text-slate-400 border-t border-gray-100 dark:border-slate-800/90/60 pt-2.5">
                 <li>
-                  <Link to="/" onClick={scrollToTop} className="hover:text-[#0052FF] transition-colors block w-full">
+                  <Link to="/" onClick={scrollToTop} className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors block w-full">
                     {language === 'en' ? 'Storefront / All Products' : 'ዋናው ሱቅ / ሁሉም ምርቶች'}
                   </Link>
                 </li>
                 <li>
-                  <button onClick={() => { navigate('/'); setTimeout(() => { const el = document.getElementById('featured-deals-section'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 100); }} className="hover:text-[#0052FF] transition-colors cursor-pointer text-left block w-full">
+                  <button onClick={() => { navigate('/'); setTimeout(() => { const el = document.getElementById('featured-deals-section'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 100); }} className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors cursor-pointer text-left block w-full">
                     {language === 'en' ? 'Special Flash Sales' : 'ሳምንታዊ ልዩ ቅናሾች'}
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => { setSelectedCategory('all'); navigate('/'); setTimeout(() => { const el = document.getElementById('products-grid-section'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 100); }} className="hover:text-[#0052FF] transition-colors cursor-pointer text-left block w-full">
+                  <button onClick={() => { setSelectedCategory('all'); navigate('/'); setTimeout(() => { const el = document.getElementById('products-grid-section'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 100); }} className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors cursor-pointer text-left block w-full">
                     {language === 'en' ? 'Browse Electronics' : 'የኤሌክትሮኒክስ ምርቶች'}
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => { setSelectedCategory('gaming'); navigate('/'); setTimeout(() => { const el = document.getElementById('products-grid-section'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 100); }} className="hover:text-[#0052FF] transition-colors cursor-pointer text-left block w-full">
+                  <button onClick={() => { setSelectedCategory('gaming'); navigate('/'); setTimeout(() => { const el = document.getElementById('products-grid-section'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 100); }} className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors cursor-pointer text-left block w-full">
                     {language === 'en' ? 'Gaming & Consoles' : 'የቪዲዮ ጌም ኮንሶሎች'}
                   </button>
                 </li>
@@ -230,27 +230,27 @@ export const Footer: React.FC = () => {
               className="w-full flex items-center justify-between p-3.5 text-left font-bold text-xs sm:text-sm text-gray-900 dark:text-white cursor-pointer"
             >
               <span>{language === 'en' ? 'Policies & Support' : 'ፖሊሲዎች እና ህጎች'}</span>
-              <ChevronDown className={`w-4 h-4 text-[#0052FF] transition-transform duration-200 ${openFooterAccordion === 'policies' ? 'rotate-180' : ''}`} />
+              <ChevronDown className={`w-4 h-4 text-[#0052FF] dark:text-[#F5A623] transition-transform duration-200 ${openFooterAccordion === 'policies' ? 'rotate-180' : ''}`} />
             </button>
             {openFooterAccordion === 'policies' && (
               <ul className="px-3.5 pb-3.5 space-y-2.5 text-xs sm:text-sm font-semibold text-gray-600 dark:text-slate-400 border-t border-gray-100 dark:border-slate-800/90/60 pt-2.5">
                 <li>
-                  <button onClick={() => setActivePolicyModal('privacy')} className="hover:text-[#0052FF] transition-colors cursor-pointer text-left block w-full">
+                  <button onClick={() => setActivePolicyModal('privacy')} className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors cursor-pointer text-left block w-full">
                     {language === 'en' ? 'Privacy Policy' : 'የግላዊነት ፖሊሲ'}
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => setActivePolicyModal('terms')} className="hover:text-[#0052FF] transition-colors cursor-pointer text-left block w-full">
+                  <button onClick={() => setActivePolicyModal('terms')} className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors cursor-pointer text-left block w-full">
                     {language === 'en' ? 'Terms of Service' : 'የአገልግሎት ውሎች'}
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => setActivePolicyModal('refunds')} className="hover:text-[#0052FF] transition-colors cursor-pointer text-left block w-full">
+                  <button onClick={() => setActivePolicyModal('refunds')} className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors cursor-pointer text-left block w-full">
                     {language === 'en' ? 'Returns & Refunds' : 'የምርት መልስ እና ተመላሽ'}
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => setActivePolicyModal('faq')} className="hover:text-[#0052FF] transition-colors cursor-pointer text-left block w-full">
+                  <button onClick={() => setActivePolicyModal('faq')} className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors cursor-pointer text-left block w-full">
                     {language === 'en' ? 'Help Center & FAQ' : 'የእርዳታ ማዕከል እና ጥያቄዎች'}
                   </button>
                 </li>
@@ -266,27 +266,27 @@ export const Footer: React.FC = () => {
               className="w-full flex items-center justify-between p-3.5 text-left font-bold text-xs sm:text-sm text-gray-900 dark:text-white cursor-pointer"
             >
               <span>{language === 'en' ? 'AddisBay Business' : 'አዲስባይ ለንግድ አጋሮች'}</span>
-              <ChevronDown className={`w-4 h-4 text-[#0052FF] transition-transform duration-200 ${openFooterAccordion === 'business' ? 'rotate-180' : ''}`} />
+              <ChevronDown className={`w-4 h-4 text-[#0052FF] dark:text-[#F5A623] transition-transform duration-200 ${openFooterAccordion === 'business' ? 'rotate-180' : ''}`} />
             </button>
             {openFooterAccordion === 'business' && (
               <ul className="px-3.5 pb-3.5 space-y-2.5 text-xs sm:text-sm font-semibold text-gray-600 dark:text-slate-400 border-t border-gray-100 dark:border-slate-800/90/60 pt-2.5">
                 <li>
-                  <Link to="/merchant" className="hover:text-[#0052FF] transition-colors block w-full">
+                  <Link to="/merchant" className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors block w-full">
                     {language === 'en' ? 'Sell on AddisBay' : 'ምርትዎን በአዲስባይ ላይ ይሽጡ'}
                   </Link>
                 </li>
                 <li>
-                  <Link to="/merchant" className="hover:text-[#0052FF] transition-colors block w-full">
+                  <Link to="/merchant" className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors block w-full">
                     {language === 'en' ? 'Merchant Portal' : 'የነጋዴዎች መግቢያ'}
                   </Link>
                 </li>
                 <li>
-                  <Link to="/admin" className="hover:text-[#0052FF] transition-colors block w-full">
+                  <Link to="/admin" className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors block w-full">
                     {language === 'en' ? 'Admin Governance' : 'የአስተዳዳሪ ክፍል'}
                   </Link>
                 </li>
                 <li>
-                  <Link to="/courier" className="hover:text-[#0052FF] text-amber-600 dark:text-amber-400 font-extrabold transition-colors block w-full">
+                  <Link to="/courier" className="hover:text-[#0052FF] dark:text-[#F5A623] text-amber-600 dark:text-amber-400 font-extrabold transition-colors block w-full">
                     {language === 'en' ? 'Addis Courier Portal (🛵)' : 'የአዲስ አበባ አሽከርካሪዎች (🛵)'}
                   </Link>
                 </li>
@@ -301,15 +301,15 @@ export const Footer: React.FC = () => {
             </h4>
             <div className="space-y-2.5 text-gray-600 dark:text-slate-300 font-semibold">
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#0052FF] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#0052FF] dark:text-[#F5A623] shrink-0 mt-0.5" />
                 <span>Bole Sub-City, Addis Ababa, Ethiopia</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#0052FF] shrink-0" />
+                <Phone className="w-4 h-4 text-[#0052FF] dark:text-[#F5A623] shrink-0" />
                 <a href="tel:+251942006699" className="hover:underline">+251 942 006 699</a>
               </div>
               <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#0052FF] shrink-0" />
+                <Mail className="w-4 h-4 text-[#0052FF] dark:text-[#F5A623] shrink-0" />
                 <a href="mailto:kasmatechnologies2@gmail.com" className="hover:underline">kasmatechnologies2@gmail.com</a>
               </div>
               <div className="pt-2">
@@ -347,22 +347,22 @@ export const Footer: React.FC = () => {
             {/* Direct Contact Points */}
             <div className="space-y-2 text-xs sm:text-sm text-gray-600 dark:text-slate-300 font-semibold pt-1">
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#0052FF] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#0052FF] dark:text-[#F5A623] shrink-0 mt-0.5" />
                 <span>Bole Sub-City, Addis Ababa, Ethiopia</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#0052FF] shrink-0" />
-                <a href="tel:+251942006699" className="hover:underline hover:text-[#0052FF] transition-colors">+251 942 006 699</a>
+                <Phone className="w-4 h-4 text-[#0052FF] dark:text-[#F5A623] shrink-0" />
+                <a href="tel:+251942006699" className="hover:underline hover:text-[#0052FF] dark:text-[#F5A623] transition-colors">+251 942 006 699</a>
               </div>
               <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#0052FF] shrink-0" />
-                <a href="mailto:kasmatechnologies2@gmail.com" className="hover:underline hover:text-[#0052FF] transition-colors">kasmatechnologies2@gmail.com</a>
+                <Mail className="w-4 h-4 text-[#0052FF] dark:text-[#F5A623] shrink-0" />
+                <a href="mailto:kasmatechnologies2@gmail.com" className="hover:underline hover:text-[#0052FF] dark:text-[#F5A623] transition-colors">kasmatechnologies2@gmail.com</a>
               </div>
             </div>
 
             {/* Language and Region Badge */}
             <div className="flex items-center gap-2.5 text-xs sm:text-sm text-gray-700 dark:text-slate-300 bg-gray-50 dark:bg-[#10192D] border border-gray-200 dark:border-slate-800/90 rounded-xl px-3.5 py-2 w-fit font-bold shadow-2xs">
-              <Globe className="w-4 h-4 text-[#0052FF]" />
+              <Globe className="w-4 h-4 text-[#0052FF] dark:text-[#F5A623]" />
               <span>{language === 'en' ? 'English (US)' : 'አማርኛ (ኢትዮጵያ)'}</span>
               <span className="text-gray-300 dark:text-zinc-700">|</span>
               <span className="font-mono text-xs text-gray-500 dark:text-slate-400">ETB (ብር)</span>
@@ -376,7 +376,7 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-3 text-gray-600 dark:text-slate-300 font-semibold text-xs sm:text-sm">
               <li>
-                <Link to="/" onClick={scrollToTop} className="hover:text-[#0052FF] transition-colors cursor-pointer text-left block">
+                <Link to="/" onClick={scrollToTop} className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors cursor-pointer text-left block">
                   {language === 'en' ? 'Storefront / All Products' : 'ዋናው ሱቅ / ሁሉም ምርቶች'}
                 </Link>
               </li>
@@ -389,7 +389,7 @@ export const Footer: React.FC = () => {
                       if (el) el.scrollIntoView({ behavior: 'smooth' });
                     }, 100);
                   }} 
-                  className="hover:text-[#0052FF] transition-colors cursor-pointer text-left block"
+                  className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors cursor-pointer text-left block"
                 >
                   {language === 'en' ? 'Special Flash Sales' : 'ሳምንታዊ ልዩ ቅናሾች'}
                 </button>
@@ -404,7 +404,7 @@ export const Footer: React.FC = () => {
                       if (el) el.scrollIntoView({ behavior: 'smooth' });
                     }, 100);
                   }} 
-                  className="hover:text-[#0052FF] transition-colors cursor-pointer text-left block"
+                  className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors cursor-pointer text-left block"
                 >
                   {language === 'en' ? 'Browse Electronics' : 'የኤሌክትሮኒክስ ምርቶች'}
                 </button>
@@ -419,7 +419,7 @@ export const Footer: React.FC = () => {
                       if (el) el.scrollIntoView({ behavior: 'smooth' });
                     }, 100);
                   }} 
-                  className="hover:text-[#0052FF] transition-colors cursor-pointer text-left block"
+                  className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors cursor-pointer text-left block"
                 >
                   {language === 'en' ? 'Gaming & Consoles' : 'የቪዲዮ ጌም ኮንሶሎች'}
                 </button>
@@ -436,7 +436,7 @@ export const Footer: React.FC = () => {
               <li>
                 <button 
                   onClick={() => setActivePolicyModal('faq')} 
-                  className="hover:text-[#0052FF] transition-colors cursor-pointer text-left block"
+                  className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors cursor-pointer text-left block"
                 >
                   <span>{language === 'en' ? 'Help Center & FAQ' : 'የእርዳታ ማዕከል እና ጥያቄዎች'}</span>
                 </button>
@@ -444,7 +444,7 @@ export const Footer: React.FC = () => {
               <li>
                 <button 
                   onClick={() => setActivePolicyModal('refunds')} 
-                  className="hover:text-[#0052FF] transition-colors cursor-pointer text-left block"
+                  className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors cursor-pointer text-left block"
                 >
                   <span>{language === 'en' ? '7-Day Returns & Refunds' : 'የምርት መልስ እና ተመላሽ'}</span>
                 </button>
@@ -452,7 +452,7 @@ export const Footer: React.FC = () => {
               <li>
                 <button 
                   onClick={() => setActivePolicyModal('terms')} 
-                  className="hover:text-[#0052FF] transition-colors cursor-pointer text-left block"
+                  className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors cursor-pointer text-left block"
                 >
                   <span>{language === 'en' ? 'Terms of Service' : 'የአገልግሎት ውሎች'}</span>
                 </button>
@@ -460,7 +460,7 @@ export const Footer: React.FC = () => {
               <li>
                 <button 
                   onClick={() => setActivePolicyModal('privacy')} 
-                  className="hover:text-[#0052FF] transition-colors cursor-pointer text-left block"
+                  className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors cursor-pointer text-left block"
                 >
                   <span>{language === 'en' ? 'Privacy & Data Policy' : 'የግላዊነት ፖሊሲ'}</span>
                 </button>
@@ -475,22 +475,22 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-3 text-gray-600 dark:text-slate-300 font-semibold text-xs sm:text-sm">
               <li>
-                <Link to="/merchant" className="hover:text-[#0052FF] transition-colors block">
+                <Link to="/merchant" className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors block">
                   {language === 'en' ? 'Sell on AddisBay' : 'ምርትዎን በአዲስባይ ላይ ይሽጡ'}
                 </Link>
               </li>
               <li>
-                <Link to="/merchant" className="hover:text-[#0052FF] transition-colors block">
+                <Link to="/merchant" className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors block">
                   {language === 'en' ? 'Merchant Portal' : 'የነጋዴዎች መግቢያ'}
                 </Link>
               </li>
               <li>
-                <Link to="/courier" className="hover:text-[#0052FF] text-amber-600 dark:text-amber-400 font-bold transition-colors block">
+                <Link to="/courier" className="hover:text-[#0052FF] dark:text-[#F5A623] text-amber-600 dark:text-amber-400 font-bold transition-colors block">
                   {language === 'en' ? 'Addis Courier Portal (🛵)' : 'የአዲስ አበባ አሽከርካሪዎች (🛵)'}
                 </Link>
               </li>
               <li>
-                <Link to="/admin" className="hover:text-[#0052FF] transition-colors block">
+                <Link to="/admin" className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors block">
                   {language === 'en' ? 'Admin Governance' : 'የአስተዳዳሪ ክፍል'}
                 </Link>
               </li>
@@ -592,7 +592,7 @@ export const Footer: React.FC = () => {
           <div className="bg-gray-50/70 dark:bg-[#10192D]/50 border border-gray-200/80 dark:border-slate-800/90 rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between shadow-2xs">
             <div className="flex items-center justify-between pb-3 border-b border-gray-200/70 dark:border-slate-800/90">
               <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-gray-900 dark:text-white">
-                <Share2 className="w-4 h-4 text-[#0052FF] shrink-0" />
+                <Share2 className="w-4 h-4 text-[#0052FF] dark:text-[#F5A623] shrink-0" />
                 <span>{language === 'en' ? 'Official Channels' : 'ይከተሉን / ማህበራዊ ሚዲያ'}</span>
               </div>
               <span className="text-[10px] sm:text-xs font-mono font-bold text-blue-700 dark:text-blue-400 bg-blue-100/70 dark:bg-blue-950/60 px-2.5 py-0.5 rounded-full border border-blue-300/40 dark:border-blue-800/40 shrink-0">
@@ -623,7 +623,7 @@ export const Footer: React.FC = () => {
                     >
                       {renderSocialIcon(platform.iconKey, "w-3.5 h-3.5 text-white")}
                     </div>
-                    <span className="font-bold text-xs sm:text-sm text-gray-900 dark:text-white whitespace-nowrap group-hover:text-[#0052FF] dark:group-hover:text-blue-400 transition-colors">
+                    <span className="font-bold text-xs sm:text-sm text-gray-900 dark:text-white whitespace-nowrap group-hover:text-[#0052FF] dark:text-[#F5A623] dark:group-hover:text-blue-400 transition-colors">
                       {cleanName}
                     </span>
                   </a>
@@ -639,19 +639,19 @@ export const Footer: React.FC = () => {
           
           {/* Quick Legal Links */}
           <div className="flex items-center gap-3 sm:gap-4 flex-wrap justify-center">
-            <button onClick={() => setActivePolicyModal('privacy')} className="hover:text-[#0052FF] transition-colors cursor-pointer whitespace-nowrap">
+            <button onClick={() => setActivePolicyModal('privacy')} className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors cursor-pointer whitespace-nowrap">
               {language === 'en' ? 'Privacy Policy' : 'የግላዊነት ፖሊሲ'}
             </button>
             <span>•</span>
-            <button onClick={() => setActivePolicyModal('terms')} className="hover:text-[#0052FF] transition-colors cursor-pointer whitespace-nowrap">
+            <button onClick={() => setActivePolicyModal('terms')} className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors cursor-pointer whitespace-nowrap">
               {language === 'en' ? 'Terms of Service' : 'የአገልግሎት ውሎች'}
             </button>
             <span>•</span>
-            <button onClick={() => setActivePolicyModal('refunds')} className="hover:text-[#0052FF] transition-colors cursor-pointer whitespace-nowrap">
+            <button onClick={() => setActivePolicyModal('refunds')} className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors cursor-pointer whitespace-nowrap">
               {language === 'en' ? 'Returns & Refunds' : 'የተመላሽ ፖሊሲ'}
             </button>
             <span>•</span>
-            <button onClick={() => setActivePolicyModal('faq')} className="hover:text-[#0052FF] transition-colors cursor-pointer whitespace-nowrap">
+            <button onClick={() => setActivePolicyModal('faq')} className="hover:text-[#0052FF] dark:text-[#F5A623] transition-colors cursor-pointer whitespace-nowrap">
               {language === 'en' ? 'Help Center & FAQ' : 'ጥያቄዎች'}
             </button>
           </div>

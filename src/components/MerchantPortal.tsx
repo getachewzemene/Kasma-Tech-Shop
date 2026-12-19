@@ -561,7 +561,7 @@ export default function MerchantPortal({
             {!isSidebarCollapsed && (
               <div>
                 <h1 className="font-black text-sm tracking-wider uppercase text-gray-950 dark:text-white">
-                  KASMA<span className="text-[#0052FF]">Hub</span>
+                  KASMA<span className="text-[#0052FF] dark:text-[#F5A623]">Hub</span>
                 </h1>
                 <span className="text-[11px] font-black text-[#C5A059] uppercase tracking-widest block">
                   {language === 'en' ? 'Merchant Portal' : 'የነጋዴዎች ማዕከል'}
@@ -581,7 +581,7 @@ export default function MerchantPortal({
               className="p-1.5 rounded-xl hover:bg-gray-100 dark:hover:bg-[#16223A] text-gray-400 hover:text-gray-700 dark:hover:text-slate-200 transition-colors cursor-pointer"
               title={isSidebarCollapsed ? (language === 'en' ? 'Expand Sidebar' : 'ምናሌ አብራ') : (language === 'en' ? 'Shrink Sidebar' : 'ምናሌ አጥብብ')}
             >
-              {isSidebarCollapsed ? <PanelLeftOpen className="w-4.5 h-4.5 text-[#0052FF]" /> : <PanelLeftClose className="w-4.5 h-4.5" />}
+              {isSidebarCollapsed ? <PanelLeftOpen className="w-4.5 h-4.5 text-[#0052FF] dark:text-[#F5A623]" /> : <PanelLeftClose className="w-4.5 h-4.5" />}
             </button>
           </div>
         </div>
@@ -633,7 +633,7 @@ export default function MerchantPortal({
             }`}
           >
             <span className="flex items-center gap-2.5">
-              <Package className="w-4.5 h-4.5 shrink-0 text-[#0052FF]" />
+              <Package className="w-4.5 h-4.5 shrink-0 text-[#0052FF] dark:text-[#F5A623]" />
               {!isSidebarCollapsed && <span>{language === 'en' ? 'Orders & Fulfillment' : 'ትዕዛዞች & ማድረስ'}</span>}
             </span>
             {!isSidebarCollapsed && <ChevronRight className="w-3.5 h-3.5 opacity-40" />}
@@ -701,7 +701,7 @@ export default function MerchantPortal({
             }`}
           >
             <span className="flex items-center gap-2.5">
-              <MapPin className="w-4.5 h-4.5 shrink-0 text-[#0052FF]" />
+              <MapPin className="w-4.5 h-4.5 shrink-0 text-[#0052FF] dark:text-[#F5A623]" />
               {!isSidebarCollapsed && <span>{language === 'en' ? 'Store & Pickup Location' : 'የመደብር አድራሻ'}</span>}
             </span>
             {!isSidebarCollapsed && (
@@ -887,7 +887,7 @@ export default function MerchantPortal({
             </span>
             <div className="min-w-0">
               <h1 className="font-black text-xs tracking-wider uppercase text-gray-950 dark:text-white leading-tight">
-                KASMA<span className="text-[#0052FF]">Hub</span>
+                KASMA<span className="text-[#0052FF] dark:text-[#F5A623]">Hub</span>
               </h1>
               <p className="text-[10px] font-bold text-gray-500 truncate">{currentMerchant.storeName}</p>
             </div>
@@ -934,7 +934,7 @@ export default function MerchantPortal({
                 : 'text-gray-600 dark:text-slate-400 bg-gray-100 dark:bg-[#10192D]'
             }`}
           >
-            <Package className="w-3.5 h-3.5 text-[#0052FF]" />
+            <Package className="w-3.5 h-3.5 text-[#0052FF] dark:text-[#F5A623]" />
             <span>{language === 'en' ? 'Orders' : 'ትዕዛዞች'}</span>
           </button>
 
@@ -982,7 +982,7 @@ export default function MerchantPortal({
                 : 'text-gray-600 dark:text-slate-400 bg-gray-100 dark:bg-[#10192D]'
             }`}
           >
-            <MapPin className="w-3.5 h-3.5 text-[#0052FF]" />
+            <MapPin className="w-3.5 h-3.5 text-[#0052FF] dark:text-[#F5A623]" />
             <span>{language === 'en' ? 'Store & Pickup' : 'መደብር አድራሻ'}</span>
           </button>
 
@@ -1066,7 +1066,7 @@ export default function MerchantPortal({
               className="hidden lg:flex p-2 rounded-xl text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#10192D] transition-all cursor-pointer"
               title={isSidebarCollapsed ? (language === 'en' ? 'Expand Sidebar' : 'ምናሌ አብራ') : (language === 'en' ? 'Shrink Sidebar' : 'ምናሌ አጥብብ')}
             >
-              {isSidebarCollapsed ? <PanelLeftOpen className="w-4.5 h-4.5 text-[#0052FF]" /> : <PanelLeftClose className="w-4.5 h-4.5" />}
+              {isSidebarCollapsed ? <PanelLeftOpen className="w-4.5 h-4.5 text-[#0052FF] dark:text-[#F5A623]" /> : <PanelLeftClose className="w-4.5 h-4.5" />}
             </button>
             <span className="hidden sm:inline">{currentMerchant.storeName}</span>
             <ChevronRight className="w-3 h-3 text-gray-300 hidden sm:inline" />
@@ -1201,7 +1201,7 @@ export default function MerchantPortal({
                                     setIsNotificationOpen(false);
                                     setActiveTab('STOCK');
                                   }}
-                                  className="text-[11px] font-black text-[#0052FF]"
+                                  className="text-[11px] font-black text-[#0052FF] dark:text-[#F5A623]"
                                 >
                                   {language === 'en' ? 'Replenish' : 'ክምችት ሙላ'}
                                 </button>
@@ -1213,7 +1213,7 @@ export default function MerchantPortal({
                         {fastMovingAlerts.map(item => (
                           <div key={`fast-${item.sku}`} className="p-3.5 space-y-1 bg-blue-50/40 dark:bg-blue-950/20">
                             <div className="flex justify-between items-center">
-                              <span className="font-mono text-[11px] font-bold text-[#0052FF] dark:text-blue-400 bg-blue-100/70 dark:bg-blue-950/50 px-1.5 py-0.5 rounded">
+                              <span className="font-mono text-[11px] font-bold text-[#0052FF] dark:text-[#F5A623] bg-blue-100/70 dark:bg-blue-950/50 px-1.5 py-0.5 rounded">
                                 {item.sku}
                               </span>
                               <span className="text-[10px] font-black text-emerald-600 dark:text-emerald-400">
@@ -1227,7 +1227,7 @@ export default function MerchantPortal({
                                   setIsNotificationOpen(false);
                                   setActiveTab('PERFORMANCE');
                                 }}
-                                className="text-[11px] font-black text-[#0052FF] cursor-pointer"
+                                className="text-[11px] font-black text-[#0052FF] dark:text-[#F5A623] cursor-pointer"
                               >
                                 {language === 'en' ? 'View Sales Analytics' : 'የሽያጭ ትንታኔ ይመልከቱ'}
                               </button>

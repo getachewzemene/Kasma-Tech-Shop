@@ -257,8 +257,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
               <div className={`flex items-center justify-center transition-all duration-300 group-hover:scale-105 shrink-0 ${
                 isScrolled ? 'h-7 sm:h-8 lg:h-9' : 'h-9 sm:h-10 md:h-11 lg:h-12'
               }`}>
-                <img src="/addisbay-logo-light.png?v=3" alt="AddisBay Logo" className="h-full w-auto object-contain dark:hidden" />
-                <img src="/addisbay-logo-dark.png?v=3" alt="AddisBay Logo" className="h-full w-auto object-contain hidden dark:block" />
+                <img src="/addisbay-logo-light.png?v=4" alt="AddisBay Logo" className="h-full w-auto object-contain dark:hidden" />
+                <img src="/addisbay-logo-dark.png?v=4" alt="AddisBay Logo" className="h-full w-auto object-contain hidden dark:block" />
               </div>
               <div className="flex flex-col">
                 <div className="flex items-center gap-1">
@@ -285,11 +285,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                   isScrolled ? 'h-8.5 lg:h-9 text-xs' : 'h-9 lg:h-10 text-xs lg:text-[13px]'
                 } ${isDeptDropdownOpen
                     ? 'bg-[#0052FF] text-white border-[#0052FF] shadow-xs'
-                    : 'bg-slate-100 dark:bg-[#16223A]/90 hover:bg-slate-200/80 dark:hover:bg-[#1E2D4A] text-slate-800 dark:text-slate-200 border-slate-200/80 dark:border-slate-700/80/80'
+                    : 'bg-slate-100 dark:bg-[#111C31] hover:bg-slate-200/80 dark:hover:bg-[#1B2B47] text-slate-800 dark:text-slate-100 border-slate-200/80 dark:border-slate-700/80'
                   }`}
                 title={language === 'en' ? 'Browse all categories' : 'ሁሉንም ምድቦች ይመልከቱ'}
               >
-                <Layers className={`w-3.5 h-3.5 lg:w-4 lg:h-4 ${isDeptDropdownOpen ? 'text-white' : 'text-[#0052FF] dark:text-blue-400'}`} />
+                <Layers className={`w-3.5 h-3.5 lg:w-4 lg:h-4 ${isDeptDropdownOpen ? 'text-white' : 'text-[#0052FF] dark:text-[#F5A623]'}`} />
                 <span>{language === 'en' ? 'Categories' : 'ምድቦች'}</span>
                 <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${isDeptDropdownOpen ? 'rotate-180' : ''}`} />
               </button>
@@ -304,7 +304,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                   <div className="absolute top-full left-0 mt-2 w-80 bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl shadow-2xl py-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
                     <div className="px-4 py-2.5 flex items-center justify-between border-b border-slate-100 dark:border-slate-800/90 mb-1.5">
                       <span className="text-xs font-bold text-slate-600 dark:text-slate-400 flex items-center gap-2">
-                        <Layers className="w-4 h-4 text-[#0052FF]" />
+                        <Layers className="w-4 h-4 text-[#0052FF] dark:text-[#F5A623]" />
                         <span>{language === 'en' ? 'Electronics Catalog' : 'የኤሌክትሮኒክስ ዝርዝር'}</span>
                       </span>
                       <button
@@ -403,10 +403,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
             )}
             <Link
               to="/tracking"
-              className="h-9 lg:h-10 px-3 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#16223A] transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap text-xs lg:text-[13px] font-bold"
+              className="h-9 lg:h-10 px-3 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#16223A] transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap text-xs lg:text-[13px] font-bold"
               title={language === 'en' ? 'Track order delivery' : 'ትዕዛዝ ተከታተል'}
             >
-              <Truck className="w-4 h-4 text-[#0052FF]" />
+              <Truck className="w-4 h-4 text-slate-700 dark:text-slate-200" />
               <span>{language === 'en' ? 'Track Order' : 'ትዕዛዝ ተከታተል'}</span>
             </Link>
           </nav>
@@ -427,9 +427,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
               className="relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-slate-100 rounded-xl hover:bg-slate-100 dark:hover:bg-[#16223A] transition-colors cursor-pointer shrink-0"
               title={language === 'en' ? 'Shopping Cart' : 'የገበያ ጋሪ'}
             >
-              <ShoppingBag className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-[#0052FF]" />
+              <ShoppingBag className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-slate-700 dark:text-slate-200" />
               {cartCount > 0 && (
-                <span className="absolute top-0.5 right-0.5 bg-[#0052FF] text-white text-[10px] font-black w-4.5 h-4.5 rounded-full flex items-center justify-center border-2 border-white dark:border-[#10192D] shadow-xs">
+                <span className="absolute top-0.5 right-0.5 bg-[#0052FF] dark:bg-[#F5A623] text-white dark:text-[#0B1D33] text-[10px] font-black w-4.5 h-4.5 rounded-full flex items-center justify-center border-2 border-white dark:border-[#10192D] shadow-xs">
                   {cartCount}
                 </span>
               )}
@@ -457,7 +457,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
               className="relative hidden sm:flex w-9 h-9 sm:w-10 sm:h-10 items-center justify-center text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-slate-100 rounded-xl hover:bg-slate-100 dark:hover:bg-[#16223A] transition-colors cursor-pointer shrink-0"
               title={language === 'en' ? 'Notifications & Price Alerts' : 'የዋጋ ማንቂያዎች'}
             >
-              <Bell className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-amber-500" />
+              <Bell className={`w-4.5 h-4.5 sm:w-5 sm:h-5 ${priceAlerts.length > 0 ? 'text-amber-500 dark:text-[#F5A623]' : 'text-slate-600 dark:text-slate-200'}`} />
               {priceAlerts.length > 0 && (
                 <span className="absolute top-0.5 right-0.5 bg-amber-500 text-white text-[10px] font-black w-4.5 h-4.5 rounded-full flex items-center justify-center border-2 border-white dark:border-[#10192D] shadow-xs">
                   {priceAlerts.length}
@@ -471,7 +471,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
               onClick={onOpenProfile}
               className={`relative w-9 h-9 sm:w-10 sm:h-10 lg:w-auto lg:px-3.5 rounded-xl text-xs sm:text-[13px] font-bold flex items-center justify-center gap-1.5 sm:gap-2 transition-all cursor-pointer border border-transparent shrink-0 ${isCustomerLoggedIn
                   ? 'text-amber-600 dark:text-amber-400 hover:bg-slate-100 dark:hover:bg-[#16223A] lg:bg-amber-50 lg:dark:bg-amber-950/40 lg:text-amber-800 lg:dark:text-amber-300 lg:border-amber-300/80 lg:dark:border-amber-800/80 lg:hover:bg-amber-100'
-                  : 'text-[#0052FF] dark:text-blue-400 hover:bg-slate-100 dark:hover:bg-[#16223A] lg:bg-[#0052FF] lg:hover:bg-blue-600 lg:text-white lg:shadow-xs lg:hover:shadow-blue-600/20'
+                  : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#16223A] lg:bg-[#0052FF] lg:hover:bg-blue-600 lg:text-white lg:dark:bg-[#F5A623] lg:dark:hover:bg-[#FFB800] lg:dark:text-[#0B1D33] lg:font-black lg:shadow-xs'
                 }`}
               title={isCustomerLoggedIn ? (customerName || 'My Account') : (language === 'en' ? 'Sign In / Account' : 'ይግቡ / መለያ')}
             >
@@ -485,17 +485,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
             </button>
 
             {/* 5. Language Switch (Hidden on mobile/tablet < lg, visible on lg+ desktop) */}
-            <div className="hidden lg:flex bg-slate-100 dark:bg-[#16223A] p-0.5 sm:p-1 rounded-xl border border-slate-200 dark:border-slate-700/80 shrink-0">
+            <div className="hidden lg:flex bg-slate-100 dark:bg-[#111C31] p-0.5 sm:p-1 rounded-xl border border-slate-200 dark:border-slate-700/80 shrink-0">
               <button
                 onClick={() => setLanguage('en')}
-                className={`px-2 sm:px-2.5 py-1 rounded-lg text-xs font-black transition-all cursor-pointer ${language === 'en' ? 'bg-white dark:bg-[#1E2D4A] text-slate-950 dark:text-slate-100 shadow-xs' : 'text-slate-400 hover:text-slate-950 dark:hover:text-slate-100'
+                className={`px-2 sm:px-2.5 py-1 rounded-lg text-xs font-black transition-all cursor-pointer ${language === 'en' ? 'bg-white dark:bg-[#1E2F4E] text-[#0B1D33] dark:text-white shadow-xs' : 'text-slate-500 dark:text-slate-400 hover:text-[#0B1D33] dark:hover:text-white'
                   }`}
               >
                 EN
               </button>
               <button
                 onClick={() => setLanguage('am')}
-                className={`px-2 sm:px-2.5 py-1 rounded-lg text-xs font-black transition-all cursor-pointer ${language === 'am' ? 'bg-white dark:bg-[#1E2D4A] text-slate-950 dark:text-slate-100 shadow-xs' : 'text-slate-400 hover:text-slate-950 dark:hover:text-slate-100'
+                className={`px-2 sm:px-2.5 py-1 rounded-lg text-xs font-black transition-all cursor-pointer ${language === 'am' ? 'bg-white dark:bg-[#1E2F4E] text-[#0B1D33] dark:text-white shadow-xs' : 'text-slate-500 dark:text-slate-400 hover:text-[#0B1D33] dark:hover:text-white'
                   }`}
               >
                 አማ
@@ -647,7 +647,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                 className="w-full px-3.5 py-2.5 text-xs font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#16223A]/60 flex items-center justify-between transition-colors cursor-pointer"
               >
                 <div className="flex items-center gap-2.5">
-                  <Layers className="w-4 h-4 text-[#0052FF]" />
+                  <Layers className="w-4 h-4 text-[#0052FF] dark:text-[#F5A623]" />
                   <span>{language === 'en' ? 'Shop by Category' : 'በምድብ ይፈልጉ'}</span>
                 </div>
                 <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform ${isMobileCatsExpanded ? 'rotate-180' : ''}`} />
@@ -695,7 +695,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
               className="px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-[#16223A] flex items-center justify-between border border-blue-200/80 dark:border-blue-900/60 bg-blue-50/40 dark:bg-blue-950/20 shadow-2xs"
             >
               <div className="flex items-center gap-2.5">
-                <Truck className="w-4 h-4 text-[#0052FF]" />
+                <Truck className="w-4 h-4 text-[#0052FF] dark:text-[#F5A623]" />
                 <span>{language === 'en' ? 'Track Order / Status' : 'ትዕዛዝ ተከታተል'}</span>
               </div>
               <span className="text-[10px] font-bold text-[#0052FF] bg-blue-100/70 dark:bg-blue-900/60 px-2 py-0.5 rounded-full font-mono">
@@ -710,7 +710,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                 onClick={() => { setIsMobileMenuOpen(false); onOpenMyOrders?.(); }}
                 className="px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#16223A] flex items-center gap-2.5 border border-slate-200/80 dark:border-slate-800/90 text-left cursor-pointer"
               >
-                <Package className="w-4 h-4 text-emerald-600" />
+                <Package className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 <span>{language === 'en' ? 'My Orders & Warranties' : 'ትዕዛዞች እና ዋስትና'}</span>
               </button>
             )}

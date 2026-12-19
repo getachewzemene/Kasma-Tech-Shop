@@ -134,7 +134,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             {/* Header */}
             <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800/90">
               <div className="flex items-center gap-2">
-                <LayoutGrid className="w-5 h-5 text-[#0052FF]" />
+                <LayoutGrid className="w-5 h-5 text-[#0052FF] dark:text-[#F5A623]" />
                 <h3 className="text-base font-black text-gray-950 dark:text-white">
                   {language === 'en' ? 'Shop by Category' : 'በምድብ ይፈልጉ'}
                 </h3>

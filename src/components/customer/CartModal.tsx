@@ -244,7 +244,7 @@ export const CartModal: React.FC<CartModalProps> = ({
                     <div className="bg-gradient-to-r from-amber-500/10 via-blue-500/10 to-indigo-500/10 dark:from-amber-500/20 dark:via-blue-500/20 dark:to-indigo-500/20 p-3 rounded-2xl border border-blue-200/60 dark:border-blue-800/50 shadow-2xs space-y-2">
                       <div className="flex justify-between items-center text-xs">
                         <span className="font-extrabold text-gray-900 dark:text-slate-100 flex items-center gap-1.5 text-[11px] sm:text-xs">
-                          <Truck className="w-4 h-4 text-[#0052FF] shrink-0" />
+                          <Truck className="w-4 h-4 text-[#0052FF] dark:text-blue-400 shrink-0" />
                           {amountLeft > 0 ? (
                             language === 'en' ? (
                               <span>Add <span className="font-mono text-[#0052FF] dark:text-blue-400 font-black">{amountLeft.toLocaleString()} ETB</span> for FREE Express Shipping</span>

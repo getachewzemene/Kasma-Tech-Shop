@@ -295,7 +295,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
             )}
 
             {searchQuery.trim() !== '' && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-900/60 shadow-2xs">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-300 border border-blue-200 dark:border-blue-900/60 shadow-2xs">
                 <span>"{searchQuery}"</span>
                 <button
                   type="button"
@@ -394,7 +394,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
 
               <div className="flex items-center justify-between px-5 sm:px-6 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800/90 shrink-0">
                 <div className="flex items-center gap-2.5">
-                  <SlidersHorizontal className="w-4.5 h-4.5 text-[#0052FF]" />
+                  <SlidersHorizontal className="w-4 h-4 text-[#0052FF] dark:text-[#F5A623]" />
                   <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white font-sans">
                     {language === 'en' ? 'Filters' : 'ማጣሪያ'}
                   </h3>

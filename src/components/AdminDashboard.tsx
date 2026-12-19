@@ -873,7 +873,7 @@ export default function AdminDashboard({
         >
           {toast.type === 'success' && <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0" />}
           {toast.type === 'error' && <AlertTriangle className="w-4 h-4 text-rose-500 shrink-0" />}
-          {toast.type === 'info' && <RefreshCw className="w-4 h-4 text-[#0052FF] shrink-0 animate-spin" />}
+          {toast.type === 'info' && <RefreshCw className="w-4 h-4 text-[#0052FF] dark:text-[#F5A623] shrink-0 animate-spin" />}
           <p className="font-semibold leading-relaxed">{toast.message}</p>
         </div>
       )}
@@ -1136,7 +1136,7 @@ export default function AdminDashboard({
               <Menu className="w-5 h-5" />
             </button>
             <div className="flex items-center gap-2 min-w-0">
-              <ShieldCheck className="w-5 h-5 text-[#0052FF] dark:text-blue-400 shrink-0" />
+              <ShieldCheck className="w-5 h-5 text-[#0052FF] dark:text-[#F5A623] shrink-0" />
               <h2 className="font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-slate-100 truncate">
                 Admin Console
               </h2>
@@ -1180,7 +1180,7 @@ export default function AdminDashboard({
               className="h-9 inline-flex items-center gap-1.5 px-3 border border-slate-200 dark:border-slate-700/80 hover:bg-slate-50 dark:hover:bg-[#16223A] bg-white dark:bg-[#10192D] text-slate-800 dark:text-slate-100 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
               title="Export Global GMV and Audit PDF Summary"
             >
-              <FileSpreadsheet className="w-4 h-4 text-[#0052FF] dark:text-blue-400 shrink-0" />
+              <FileSpreadsheet className="w-4 h-4 text-[#0052FF] dark:text-[#F5A623] shrink-0" />
               <span className="hidden sm:inline">Export PDF</span>
             </button>
 
@@ -1798,7 +1798,7 @@ export default function AdminDashboard({
 
                           <button
                             onClick={() => setSelectedQrProduct(p)}
-                            className="bg-indigo-50 hover:bg-indigo-100 text-[#0052FF] border border-blue-150 font-bold text-[10px] uppercase tracking-wide px-3 py-2 rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer mt-auto"
+                            className="bg-indigo-50 hover:bg-indigo-100 text-[#0052FF] dark:text-[#F5A623] border border-blue-150 font-bold text-[10px] uppercase tracking-wide px-3 py-2 rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer mt-auto"
                           >
                             <QrCode className="w-3.5 h-3.5" /> Generate QR
                           </button>
@@ -2926,7 +2926,7 @@ export default function AdminDashboard({
           <div className="bg-white rounded-3xl max-w-2xl w-full p-6 space-y-6 shadow-2xl relative text-left">
             <div className="flex justify-between items-center border-b border-gray-100 pb-3">
               <div className="flex items-center gap-2">
-                <QrCode className="w-5 h-5 text-[#0052FF]" />
+                <QrCode className="w-5 h-5 text-[#0052FF] dark:text-[#F5A623]" />
                 <h4 className="font-extrabold text-sm uppercase tracking-wider text-gray-900">
                   Product Variant QR Labels
                 </h4>
@@ -2970,7 +2970,7 @@ export default function AdminDashboard({
                         />
                       </div>
                       <div className="min-w-0 flex-1 space-y-0.5">
-                        <p className="text-[10px] font-mono font-black text-[#0052FF]">{v.sku}</p>
+                        <p className="text-[10px] font-mono font-black text-[#0052FF] dark:text-[#F5A623]">{v.sku}</p>
                         <h6 className="font-extrabold text-xs text-gray-900 leading-tight truncate">{v.name}</h6>
                         <p className="text-[10px] text-gray-400 font-bold">
                           Stock: {v.onHand} units
