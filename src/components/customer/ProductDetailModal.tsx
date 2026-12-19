@@ -133,7 +133,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
     <>
       {selectedProduct && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-0 sm:p-4 backdrop-blur-sm transition-all">
-          <div className="bg-white dark:bg-[#10192D] rounded-none sm:rounded-3xl max-w-4xl w-full h-full sm:h-auto sm:max-h-[90vh] overflow-y-auto shadow-2xl relative border-0 sm:border border-slate-200 dark:border-slate-800/90 text-gray-900 dark:text-slate-100 transition-colors">
+          <div className="bg-white dark:bg-[#10192D] rounded-none sm:rounded-3xl max-w-5xl w-full h-full sm:h-auto sm:max-h-[90vh] overflow-y-auto shadow-2xl relative border-0 sm:border border-slate-200 dark:border-slate-800/90 text-gray-900 dark:text-slate-100 transition-colors">
 
             {/* Mobile Sticky Header Bar */}
             <div className="sticky top-0 z-50 bg-white/95 dark:bg-[#10192D]/95 backdrop-blur-md px-3.5 py-2.5 border-b border-slate-200 dark:border-slate-800/90 flex items-center justify-between sm:hidden gap-2">
@@ -277,21 +277,111 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                         ))}
                       </div>
 
-                      <div className="hidden md:block space-y-2 pt-1">
-                        <div className="bg-white dark:bg-[#10192D] border border-gray-200/80 dark:border-slate-800/90 rounded-2xl p-3.5 space-y-2 shadow-2xs w-full min-w-0">
+                      <div className="hidden md:block space-y-2.5 pt-1">
+                        <div className="bg-white dark:bg-[#10192D] border border-gray-200/80 dark:border-slate-800/90 rounded-2xl p-3 space-y-2 shadow-2xs w-full min-w-0">
                           <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
                             <ShieldCheck className="w-4 h-4 shrink-0 text-emerald-500" />
                             <span>{language === 'en' ? 'Verified Quality Guarantee' : 'የተረጋገጠ የጥራት ዋስትና'}</span>
                           </div>
                           <div className="grid grid-cols-2 gap-2 text-xs w-full min-w-0">
-                            <div className="p-2 rounded-xl bg-gray-50 dark:bg-[#16223A]/90 border border-slate-200 dark:border-slate-800/90 dark:border-slate-700/80/80 flex items-center gap-1.5 text-gray-700 dark:text-slate-200 min-w-0">
+                            <div className="p-2 rounded-xl bg-gray-50 dark:bg-[#16223A]/90 border border-slate-200 dark:border-slate-700/80 flex items-center gap-1.5 text-gray-700 dark:text-slate-200 min-w-0">
                               <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                               <span className="font-semibold text-xs truncate">{language === 'en' ? '100% Authentic' : '100% እውነተኛ'}</span>
                             </div>
-                            <div className="p-2 rounded-xl bg-gray-50 dark:bg-[#16223A]/90 border border-slate-200 dark:border-slate-800/90 dark:border-slate-700/80/80 flex items-center gap-1.5 text-gray-700 dark:text-slate-200 min-w-0">
-                              <Truck className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+                            <div className="p-2 rounded-xl bg-gray-50 dark:bg-[#16223A]/90 border border-slate-200 dark:border-slate-700/80 flex items-center gap-1.5 text-gray-700 dark:text-slate-200 min-w-0">
+                              <Truck className="w-3.5 h-3.5 text-[#0052FF] dark:text-[#F5A623] shrink-0" />
                               <span className="font-semibold text-xs truncate">{language === 'en' ? 'Fast Shipping' : 'ፈጣን ማጓጓዣ'}</span>
                             </div>
+                          </div>
+                        </div>
+
+                        {/* Key Specifications (Moved into Left Column to Eliminate Empty Void) */}
+                        {(() => {
+                          const specs = getProductSpecs(selectedProduct);
+                          if (!specs || specs.length === 0) return null;
+                          return (
+                            <div className="space-y-1.5">
+                              <span className="text-xs text-gray-500 dark:text-slate-400 font-bold flex items-center gap-1.5">
+                                <Box className="w-3.5 h-3.5 text-[#0052FF] dark:text-[#F5A623] shrink-0" />
+                                {language === 'en' ? 'Key Specifications' : 'ዋና ዋና መግለጫዎች'}
+                              </span>
+                              <div className="grid grid-cols-2 gap-1.5">
+                                {specs.map((spec, sIdx) => {
+                                  const isWeight = spec.labelEn.toLowerCase().includes('weight');
+                                  const isBattery = spec.labelEn.toLowerCase().includes('battery');
+                                  const isConn = spec.labelEn.toLowerCase().includes('connection') || spec.labelEn.toLowerCase().includes('wireless');
+                                  return (
+                                    <div
+                                      key={sIdx}
+                                      className="p-2 rounded-xl border bg-white dark:bg-[#10192D] border-gray-200/80 dark:border-slate-800/90 flex flex-col justify-between shadow-2xs"
+                                    >
+                                      <div className="flex items-center gap-1 text-[11px] font-semibold text-gray-500 dark:text-slate-400">
+                                        {isWeight ? (
+                                          <Scale className="w-3 h-3 text-amber-500 shrink-0" />
+                                        ) : isBattery ? (
+                                          <Battery className="w-3 h-3 text-emerald-500 shrink-0" />
+                                        ) : isConn ? (
+                                          <Wifi className="w-3 h-3 text-blue-400 shrink-0" />
+                                        ) : (
+                                          <Box className="w-3 h-3 text-[#0052FF] dark:text-[#F5A623] shrink-0" />
+                                        )}
+                                        <span className="truncate">{language === 'en' ? spec.labelEn : spec.labelAm}</span>
+                                      </div>
+                                      <div className="font-semibold text-gray-900 dark:text-slate-100 text-xs leading-snug mt-0.5">
+                                        {language === 'en' ? spec.valueEn : spec.valueAm}
+                                      </div>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          );
+                        })()}
+
+                        {/* Verified Seller Trust Card (Moved into Left Column) */}
+                        <div className="p-3 rounded-2xl bg-gray-50/90 dark:bg-[#142038]/80 border border-gray-200/80 dark:border-slate-800/90 space-y-2.5">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0">
+                              <Award className="w-4 h-4" />
+                            </div>
+                            <div className="min-w-0 text-left flex-1">
+                              <div className="flex items-center gap-1.5 flex-wrap">
+                                <span className="font-black text-xs text-gray-950 dark:text-white truncate">
+                                  {selectedProduct.merchantName || 'AddisBay Verified Store'}
+                                </span>
+                                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-300/60 dark:border-amber-800/60 shrink-0">
+                                  {language === 'en' ? (selectedProduct.sellerBadgeEn || 'AddisBay Verified') : (selectedProduct.sellerBadgeAm || 'የተረጋገጠ ነጋዴ')}
+                                </span>
+                              </div>
+                              <div className="flex items-center gap-1.5 text-[10px] text-gray-500 dark:text-slate-400 mt-0.5">
+                                <span className="flex items-center gap-0.5 text-amber-500 font-bold">
+                                  <Star className="w-3 h-3 fill-amber-500 text-amber-500" />
+                                  <span>{selectedProduct.sellerRating || 4.9}</span>
+                                </span>
+                                <span>•</span>
+                                <span>{selectedProduct.sellerOrderCount || 1420}+ {language === 'en' ? 'Orders' : 'ትዕዛዞች'}</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            <a
+                              href="https://t.me/AddisBay"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex-1 py-1.5 rounded-xl bg-[#229ED9]/10 hover:bg-[#229ED9]/20 text-[#229ED9] border border-[#229ED9]/30 text-[11px] font-bold flex items-center justify-center gap-1 transition-all"
+                            >
+                              <Send className="w-3 h-3" />
+                              <span>Telegram</span>
+                            </a>
+                            <a
+                              href="https://wa.me/251942006699"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex-1 py-1.5 rounded-xl bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#25D366] border border-[#25D366]/30 text-[11px] font-bold flex items-center justify-center gap-1 transition-all"
+                            >
+                              <MessageCircle className="w-3 h-3" />
+                              <span>WhatsApp</span>
+                            </a>
                           </div>
                         </div>
                       </div>
@@ -445,9 +535,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                         const specs = getProductSpecs(selectedProduct);
                         if (!specs || specs.length === 0) return null;
                         return (
-                          <div className="space-y-2">
+                          <div className="space-y-2 md:hidden">
                             <span className="text-xs text-gray-500 dark:text-slate-400 font-bold flex items-center gap-1.5">
-                              <Box className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+                              <Box className="w-3.5 h-3.5 text-[#0052FF] dark:text-[#F5A623] shrink-0" />
                               {language === 'en' ? 'Key Specifications' : 'ዋና ዋና መግለጫዎች'}
                             </span>
                             <div className="grid grid-cols-2 gap-2">
@@ -626,8 +716,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                         </div>
                       </div>
 
-                      {/* Verified Seller Trust Card */}
-                      <div className="p-3 sm:p-3.5 rounded-2xl bg-gray-50/90 dark:bg-[#142038]/80 border border-gray-200/80 dark:border-zinc-750/70 flex items-center justify-between gap-3 flex-wrap">
+                      {/* Verified Seller Trust Card (Mobile only — shown in Left Column on desktop) */}
+                      <div className="md:hidden p-3 rounded-2xl bg-gray-50/90 dark:bg-[#142038]/80 border border-gray-200/80 dark:border-slate-800/90 flex items-center justify-between gap-3 flex-wrap">
                         <div className="flex items-center gap-2.5 min-w-0">
                           <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0">
                             <Award className="w-5 h-5" />
@@ -635,10 +725,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           <div className="min-w-0 text-left">
                             <div className="flex items-center gap-1.5 flex-wrap">
                               <span className="font-black text-xs text-gray-950 dark:text-white truncate">
-                                {selectedProduct.merchantName || 'Abyssinia Electronics'}
+                                {selectedProduct.merchantName || 'AddisBay Verified Store'}
                               </span>
                               <span className="text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-300/60 dark:border-amber-800/60 shrink-0">
-                                {language === 'en' ? (selectedProduct.sellerBadgeEn || 'Kasma Gold Merchant') : (selectedProduct.sellerBadgeAm || 'ወርቅ የተረጋገጠ ነጋዴ')}
+                                {language === 'en' ? (selectedProduct.sellerBadgeEn || 'AddisBay Verified') : (selectedProduct.sellerBadgeAm || 'የተረጋገጠ ነጋዴ')}
                               </span>
                             </div>
                             <div className="flex items-center gap-2 text-[10px] text-gray-500 dark:text-slate-400 mt-0.5">
@@ -654,7 +744,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
                         <div className="flex items-center gap-1.5 shrink-0">
                           <a
-                            href="https://t.me/KasmaShopSupport"
+                            href="https://t.me/AddisBay"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl bg-[#229ED9]/10 hover:bg-[#229ED9]/20 text-[#229ED9] border border-[#229ED9]/30 text-[10px] font-bold flex items-center gap-1 transition-all"
@@ -1322,128 +1412,6 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     </div>
                   </div>
 
-                  {/* Community Questions & Answers (Q&A) Section */}
-                  <div id="qa-section" className="col-span-full p-4 sm:p-6 md:p-8 bg-white dark:bg-[#10192D] border-t border-slate-200 dark:border-slate-800/90 transition-all">
-                    <div className="flex items-center justify-between gap-4 mb-6 flex-wrap">
-                      <h4 className="text-sm sm:text-base font-bold text-gray-950 dark:text-white flex items-center gap-2">
-                        <HelpCircle className="w-4.5 h-4.5 text-[#0052FF]" />
-                        <span>{language === 'en' ? 'Questions & Answers' : 'ጥያቄዎች እና መልሶች'}</span>
-                      </h4>
-                      <span className="text-[11px] font-bold text-gray-500 dark:text-slate-400 bg-gray-100 dark:bg-[#16223A] px-2.5 py-1 rounded-full border border-gray-200 dark:border-slate-700/80">
-                        {((selectedProduct.qaItems || []).length + (localQaMap[selectedProduct.id] || []).length)} {language === 'en' ? 'Answered Questions' : 'የተመለሱ ጥያቄዎች'}
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                      <div className="col-span-full lg:col-span-7 space-y-4">
-                        {(() => {
-                          const allQas = [...(localQaMap[selectedProduct.id] || []), ...(selectedProduct.qaItems || [])];
-                          if (allQas.length === 0) {
-                            return (
-                              <div className="bg-gray-50 dark:bg-[#142038] rounded-2xl p-6 border border-slate-200 dark:border-slate-800/90 text-center text-gray-500 dark:text-slate-400 space-y-2">
-                                <HelpCircle className="w-8 h-8 text-gray-300 dark:text-zinc-700 mx-auto" />
-                                <p className="font-bold text-xs">{language === 'en' ? 'Have a question about this item?' : 'ስለዚህ እቃ ጥያቄ አለዎት?'}</p>
-                                <p className="text-[11px] text-gray-400">{language === 'en' ? 'Ask other customers and the verified seller below.' : 'ከዚህ በታች ሌሎች ገዢዎችን እና የተረጋገጠውን ሻጭ ይጠይቁ።'}</p>
-                              </div>
-                            );
-                          }
-                          return (
-                            <div className="space-y-3.5 max-h-[460px] overflow-y-auto pr-1">
-                              {allQas.map((qa) => (
-                                <div key={qa.id} className="p-4 rounded-2xl bg-gray-50/80 dark:bg-[#142038]/80 border border-gray-200/80 dark:border-slate-800/90 space-y-2.5 text-left">
-                                  <div className="flex items-start gap-2">
-                                    <span className="w-5 h-5 rounded-md bg-[#0052FF] text-white flex items-center justify-center font-black text-[10px] shrink-0 mt-0.5">
-                                      Q
-                                    </span>
-                                    <div className="min-w-0 flex-1">
-                                      <p className="text-xs sm:text-sm font-bold text-gray-900 dark:text-white leading-snug">
-                                        {language === 'en' ? qa.questionEn : qa.questionAm}
-                                      </p>
-                                      <p className="text-[10px] text-gray-400 dark:text-slate-500 font-mono mt-0.5">
-                                        {language === 'en' ? `Asked by ${qa.askedBy}` : `የተጠየቀው በ${qa.askedBy}`} • {new Date(qa.createdAt).toLocaleDateString()}
-                                      </p>
-                                    </div>
-                                  </div>
-
-                                  <div className="flex items-start gap-2 pl-3 border-l-2 border-emerald-500 ml-2.5">
-                                    <span className="w-5 h-5 rounded-md bg-emerald-600 text-white flex items-center justify-center font-black text-[10px] shrink-0 mt-0.5">
-                                      A
-                                    </span>
-                                    <div className="min-w-0 flex-1">
-                                      <p className="text-xs text-gray-700 dark:text-slate-300 leading-relaxed">
-                                        {language === 'en' ? qa.answerEn : qa.answerAm}
-                                      </p>
-                                      <div className="flex items-center gap-2 mt-1">
-                                        <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
-                                          <Check className="w-3 h-3 text-emerald-500" />
-                                          {qa.answeredBy}
-                                        </span>
-                                        {qa.verifiedAnswer && (
-                                          <span className="text-[11px] bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 px-1.5 py-0.2 rounded font-bold">
-                                            {language === 'en' ? 'Verified Merchant' : 'የተረጋገጠ ነጋዴ'}
-                                          </span>
-                                        )}
-                                      </div>
-                                    </div>
-                                  </div>
-                                </div>
-                              ))}
-                            </div>
-                          );
-                        })()}
-                      </div>
-
-                      <div className="col-span-full lg:col-span-5 bg-gray-50/90 dark:bg-[#142038]/90 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800/90 h-fit space-y-3.5 text-left">
-                        <div>
-                          <h5 className="font-bold text-gray-950 dark:text-white text-xs sm:text-sm">
-                            {language === 'en' ? 'Ask a Question' : 'ጥያቄ ይጠይቁ'}
-                          </h5>
-                          <p className="text-[11px] text-gray-400 dark:text-slate-500 mt-1">
-                            {language === 'en'
-                              ? 'Get fast answers from the verified merchant and our technical team.'
-                              : 'ከተረጋገጠው ነጋዴ እና ከቴክኒክ ቡድናችን ፈጣን መልስ ያግኙ።'}
-                          </p>
-                        </div>
-
-                        <form onSubmit={(e) => handleQuestionSubmit(e, selectedProduct.id)} className="space-y-3">
-                          <div className="space-y-1">
-                            <label className="text-xs font-bold text-gray-600 dark:text-slate-300 block">
-                              {language === 'en' ? 'Your Name' : 'የእርስዎ ስም'}
-                            </label>
-                            <input
-                              type="text"
-                              placeholder={language === 'en' ? 'e.g. Henok T.' : 'ለምሳሌ ሄኖክ ተ.'}
-                              value={newQuestionAskedBy}
-                              onChange={(e) => setNewQuestionAskedBy(e.target.value)}
-                              className="w-full border border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D] rounded-xl px-3.5 py-2 text-xs text-gray-950 dark:text-white focus:outline-none focus:border-kasma-blue"
-                            />
-                          </div>
-
-                          <div className="space-y-1">
-                            <label className="text-xs font-bold text-gray-600 dark:text-slate-300 block">
-                              {language === 'en' ? 'Question' : 'ጥያቄዎ'}
-                            </label>
-                            <textarea
-                              required
-                              rows={3}
-                              placeholder={language === 'en' ? 'Is this device compatible with Telebirr eSIM or standard nano-SIM?' : 'ይህ ስልክ ከቴሌብር ኢሲም ወይም ከተለመደው ሲም ካርድ ጋር ይሰራል?'}
-                              value={newQuestionText}
-                              onChange={(e) => setNewQuestionText(e.target.value)}
-                              className="w-full border border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D] rounded-xl px-3.5 py-2 text-xs text-gray-950 dark:text-white focus:outline-none focus:border-kasma-blue leading-relaxed"
-                            />
-                          </div>
-
-                          <button
-                            type="submit"
-                            className="w-full py-2.5 rounded-xl text-xs font-black uppercase tracking-wider bg-gray-900 dark:bg-white text-white dark:text-gray-900 hover:bg-[#0052FF] dark:hover:bg-[#0052FF] dark:hover:text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
-                          >
-                            <Send className="w-3.5 h-3.5" />
-                            <span>{language === 'en' ? 'Submit Question' : 'ጥያቄውን ላክ'}</span>
-                          </button>
-                        </form>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               );
             })()}
