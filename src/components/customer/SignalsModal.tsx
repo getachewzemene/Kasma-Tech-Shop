@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, X } from 'lucide-react';
 
@@ -33,7 +33,7 @@ export const SignalsModal: React.FC<SignalsModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: 0.2 }}
-            className="bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-800/90 rounded-3xl max-w-lg w-full p-4 sm:p-6 shadow-2xl relative overflow-hidden"
+            className="bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-800/90 rounded-3xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-4 sm:p-6 shadow-2xl relative"
           >
             {/* Top Bar */}
             <div className="flex items-center justify-between pb-4 border-b border-gray-100 dark:border-slate-800/90">

@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { Share2, Copy, Check, X, Send, Facebook, MessageCircle, ExternalLink } from 'lucide-react';
 import { Product } from '../types';
 
@@ -25,8 +25,8 @@ export const ShareProductModal: React.FC<ShareProductModalProps> = ({
   const sharePrice = product.price.toLocaleString();
   const shareUrl = typeof window !== 'undefined' 
     ? `${window.location.origin}/#product-${product.id}` 
-    : `https://kasmatech.et/#product-${product.id}`;
-  const shareText = `Check out "${shareTitle}" for ${sharePrice} ETB at Kasma Tech Shop! 🛒✨`;
+    : `https://addisbay.et/#product-${product.id}`;
+  const shareText = `Check out "${shareTitle}" for ${sharePrice} ETB on AddisBay!`;
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(shareUrl).then(() => {
@@ -86,7 +86,7 @@ export const ShareProductModal: React.FC<ShareProductModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white dark:bg-[#10192D] rounded-2xl border border-slate-200 dark:border-slate-800/90 shadow-2xl max-w-sm w-full p-5 space-y-4 relative overflow-hidden text-left animate-in zoom-in-95 duration-150"
+        className="bg-white dark:bg-[#10192D] rounded-2xl border border-slate-200 dark:border-slate-800/90 shadow-2xl max-w-sm w-full max-h-[90dvh] overflow-y-auto p-4 sm:p-5 space-y-4 relative text-left animate-in zoom-in-95 duration-150"
       >
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-slate-800/90">

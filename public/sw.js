@@ -1,13 +1,13 @@
 // ==============================================================================
-// Kasma Tech Shop - High-Performance PWA Service Worker (Mobile & Tablet)
+// AddisBay - High-Performance PWA Service Worker (Mobile & Tablet)
 // Cache Strategies:
 //   1. Static Assets & Fonts -> Cache-First with Background Update (0ms Load)
 //   2. API Catalog & Products -> Network-First with Offline Cache Fallback
 //   3. Navigation (HTML Pages) -> Network-First with App Shell Fallback
 // ==============================================================================
 
-const CACHE_NAME = 'kasma-pwa-v1.2';
-const API_CACHE_NAME = 'kasma-api-v1.2';
+const CACHE_NAME = 'addisbay-pwa-v2.0';
+const API_CACHE_NAME = 'addisbay-api-v2.0';
 
 const PRECACHE_ASSETS = [
   '/',

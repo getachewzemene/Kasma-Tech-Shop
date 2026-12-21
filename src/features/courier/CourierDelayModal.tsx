@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { 
   AlertTriangle, 
   X, 
@@ -72,7 +72,7 @@ export const CourierDelayModal: React.FC<CourierDelayModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
       <div 
-        className="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-md overflow-hidden shadow-2xl text-white animate-in zoom-in-95 duration-200"
+        className="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-md max-h-[90dvh] overflow-y-auto shadow-2xl text-white animate-in zoom-in-95 duration-200"
         role="dialog"
         aria-modal="true"
       >
