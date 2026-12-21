@@ -298,7 +298,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           <div className="relative">
             <User className="w-5 h-5 mb-0.5 stroke-[2.2px]" />
             {isCustomerLoggedIn && (
-              <span className="absolute -top-0.5 -right-1 w-2.5 h-2.5 bg-emerald-500 rounded-full border border-white dark:border-[#10192D] animate-pulse" />
+              <span className="absolute -top-0.5 -right-1 w-2.5 h-2.5 bg-[#F5A623] rounded-full border border-white dark:border-[#10192D]" />
             )}
           </div>
           <span className="text-[10px] tracking-tight leading-none">{language === 'en' ? 'Account' : 'መለያ'}</span>

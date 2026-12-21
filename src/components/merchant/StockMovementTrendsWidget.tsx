@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { Product, Merchant, StockMovementLog, Order } from '../../types';
 import {
   TrendingUp,
@@ -179,13 +179,13 @@ export default function StockMovementTrendsWidget({
       {/* Header Bar */}
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-gray-100 dark:border-slate-800/90 pb-5">
         <div className="flex items-center gap-3">
-          <span className="p-2.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-2xl">
+          <span className="p-2.5 bg-[#0052FF] dark:bg-[#F5A623]/10 text-[#0052FF] dark:text-[#F5A623] rounded-2xl">
             <Activity className="w-5 h-5" />
           </span>
           <div>
             <h3 className="font-black text-lg text-gray-900 dark:text-white tracking-tight flex items-center gap-2">
               <span>{language === 'en' ? 'Stock Movement Trends (30-Day Volume)' : 'የ30 ቀን የእቃ ዝውውር እና ክምችት ገበታ'}</span>
-              <span className="bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-900 uppercase">
+              <span className="bg-slate-100 dark:bg-[#16223A] text-[#0052FF] dark:text-[#F5A623] text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-700/80 uppercase">
                 {language === 'en' ? 'Recharts Analytics' : 'ቀጥታ ገበታ'}
               </span>
             </h3>
@@ -233,7 +233,7 @@ export default function StockMovementTrendsWidget({
               onClick={() => setViewMetric('INFLOW')}
               className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
                 viewMetric === 'INFLOW'
-                  ? 'bg-white dark:bg-[#1E2D4A] text-emerald-600 dark:text-emerald-400 shadow-xs'
+                  ? 'bg-white dark:bg-[#1E2D4A] text-[#0052FF] dark:text-[#F5A623] shadow-xs'
                   : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-300'
               }`}
             >
@@ -266,7 +266,7 @@ export default function StockMovementTrendsWidget({
             onClick={handleExportCSV}
             className="px-3 py-1.5 bg-gray-900 hover:bg-black dark:bg-[#16223A] dark:hover:bg-[#1E2D4A] text-white text-xs font-bold rounded-xl transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5 text-emerald-400" />
+            <Download className="w-3.5 h-3.5 text-blue-400" />
             <span>CSV</span>
           </button>
         </div>
@@ -275,14 +275,14 @@ export default function StockMovementTrendsWidget({
       {/* 30-Day Metric Overview Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         
-        <div className="bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/50 p-4 rounded-2xl space-y-1">
-          <span className="text-[10px] font-extrabold uppercase tracking-widest text-emerald-700 dark:text-emerald-400 block">
+        <div className="bg-blue-50/70 dark:bg-[#16223A] border border-blue-100 dark:border-blue-900/50 p-4 rounded-2xl space-y-1">
+          <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#0052FF] dark:text-[#F5A623] block">
             {language === 'en' ? '30-Day Restock Inflow' : 'የ30 ቀን ገቢ እቃዎች'}
           </span>
-          <p className="text-xl font-black font-mono text-emerald-700 dark:text-emerald-300">
-            +{totalInflow30d} <span className="text-xs text-emerald-600/70 font-sans font-normal">units</span>
+          <p className="text-xl font-black font-mono text-slate-700 dark:text-slate-200">
+            +{totalInflow30d} <span className="text-xs text-blue-600/70 font-sans font-normal">units</span>
           </p>
-          <p className="text-[9.5px] text-emerald-800/70 dark:text-emerald-400/80 font-medium">
+          <p className="text-[11px] text-blue-800/70 dark:text-blue-400/80 font-medium">
             {language === 'en' ? `Peak Inflow: ${peakInflowDay?.inflow} units on ${peakInflowDay?.formattedDate}` : `ከፍተኛ ገቢ፡ ${peakInflowDay?.inflow} እቃዎች`}
           </p>
         </div>
@@ -294,7 +294,7 @@ export default function StockMovementTrendsWidget({
           <p className="text-xl font-black font-mono text-rose-700 dark:text-rose-300">
             -{totalOutflow30d} <span className="text-xs text-rose-600/70 font-sans font-normal">units</span>
           </p>
-          <p className="text-[9.5px] text-rose-800/70 dark:text-rose-400/80 font-medium">
+          <p className="text-[11px] text-rose-800/70 dark:text-rose-400/80 font-medium">
             {language === 'en' ? `Peak Sales: ${peakOutflowDay?.outflow} units on ${peakOutflowDay?.formattedDate}` : `ከፍተኛ ወጪ፡ ${peakOutflowDay?.outflow} እቃዎች`}
           </p>
         </div>
@@ -303,10 +303,10 @@ export default function StockMovementTrendsWidget({
           <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#0052FF] dark:text-blue-400 block">
             {language === 'en' ? 'Net Stock Balance Change' : 'የክምችት የተጣራ ለውጥ'}
           </span>
-          <p className={`text-xl font-black font-mono ${netVolumeDelta >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+          <p className={`text-xl font-black font-mono ${netVolumeDelta >= 0 ? 'text-[#0052FF] dark:text-[#F5A623]' : 'text-rose-600 dark:text-rose-400'}`}>
             {netVolumeDelta >= 0 ? `+${netVolumeDelta}` : netVolumeDelta} <span className="text-xs text-gray-400 font-sans font-normal">units</span>
           </p>
-          <div className="flex items-center gap-1 text-[9.5px] font-bold text-blue-600 dark:text-blue-400">
+          <div className="flex items-center gap-1 text-[11px] font-bold text-blue-600 dark:text-blue-400">
             <span>{language === 'en' ? 'Inflow minus Outflow' : 'ገቢ ሲቀነስ ወጪ'}</span>
           </div>
         </div>
@@ -318,7 +318,7 @@ export default function StockMovementTrendsWidget({
           <p className="text-xl font-black font-mono text-gray-900 dark:text-white">
             {avgDailyOutflow} <span className="text-xs text-gray-400 font-sans font-normal">units / day</span>
           </p>
-          <p className="text-[9.5px] text-gray-500 dark:text-slate-400 font-medium">
+          <p className="text-[11px] text-gray-500 dark:text-slate-400 font-medium">
             {language === 'en' ? `30-Day Turnaround Velocity` : `የ30 ቀን የዝውውር ፍጥነት`}
           </p>
         </div>
@@ -329,8 +329,8 @@ export default function StockMovementTrendsWidget({
       <div className="bg-gray-50/50 dark:bg-[#0B1222]/40 p-5 rounded-2xl border border-slate-200 dark:border-slate-800/90 space-y-3">
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-4 text-xs font-bold">
-            <span className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" />
+            <span className="flex items-center gap-1.5 text-[#0052FF] dark:text-[#F5A623]">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#0052FF] dark:bg-[#F5A623] inline-block" />
               {language === 'en' ? 'Restock Inflow' : 'ገቢ'}
             </span>
             <span className="flex items-center gap-1.5 text-rose-600 dark:text-rose-400">

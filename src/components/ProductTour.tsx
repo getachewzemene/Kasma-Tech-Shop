@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+﻿import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   QrCode, 
@@ -70,8 +70,8 @@ export default function ProductTour({
       descriptionEn: 'Visiting our physical showroom? Scan any product shelf QR tag or serial barcode to immediately view live Addis Ababa stock, specifications, and place digital orders.',
       descriptionAm: 'በአካል መደብራችን ሲገኙ የምርቱን QR ኮድ ወይም ባርኮድ በማንበብ አሁናዊ የእቃ ብዛት፣ ዝርዝር መረጃዎችን ማየት እና ማዘዝ ይችላሉ።',
       icon: QrCode,
-      iconBg: 'bg-emerald-100 dark:bg-emerald-950/80',
-      iconColor: 'text-emerald-600 dark:text-emerald-400',
+      iconBg: 'bg-blue-100 dark:bg-blue-950/80',
+      iconColor: 'text-blue-600 dark:text-blue-400',
       actionTextEn: 'Try QR Scanner Now',
       actionTextAm: 'QR ማንበቢያውን አሁን ይሞክሩ',
       onAction: () => {

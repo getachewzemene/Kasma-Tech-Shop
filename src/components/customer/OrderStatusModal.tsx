@@ -353,8 +353,8 @@ export const OrderStatusModal: React.FC<OrderStatusModalProps> = ({
                             {language === 'en' ? 'Live Courier Dispatch Status' : 'የቀጥታ መልዕክተኞች ሁኔታ'}
                           </span>
                         </h4>
-                        <span className="text-[11px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2.5 py-0.5 rounded-full font-extrabold uppercase tracking-widest flex items-center gap-1">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                        <span className="text-[11px] bg-[#0052FF] dark:bg-[#F5A623]/10 text-[#0052FF] dark:text-[#F5A623] px-2.5 py-0.5 rounded-full font-extrabold uppercase tracking-widest flex items-center gap-1">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#0052FF] dark:bg-[#F5A623]" />
                           <span>{language === 'en' ? 'Live Dispatch' : 'ገቢር'}</span>
                         </span>
                       </div>

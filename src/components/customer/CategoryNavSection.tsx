@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import {
   Gamepad2, Laptop, Camera, Tv, Watch, Smartphone, Headphones, Cpu,
   Layers, RotateCcw, ChevronDown, ChevronUp

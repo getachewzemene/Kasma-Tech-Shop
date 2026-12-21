@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Truck, MapPin, Navigation, ShieldCheck, RefreshCw, Zap } from 'lucide-react';
 import {
   DELIVERY_LOCATION_OPTIONS,
@@ -100,7 +100,7 @@ export const DeliveryTimeEstimator: React.FC<DeliveryTimeEstimatorProps> = ({
   const isBanner = variant === 'banner';
 
   const tierPillClass = isExpress
-    ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
+    ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800'
     : isSameDay
       ? 'bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-300 border-blue-200 dark:border-blue-800'
       : 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800';
@@ -118,8 +118,8 @@ export const DeliveryTimeEstimator: React.FC<DeliveryTimeEstimatorProps> = ({
               <h4 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white tracking-tight">
                 {language === 'en' ? 'Delivery Time & Fee Estimator' : 'የማድረሻ ጊዜ እና ዋጋ ገማች'}
               </h4>
-              <span className="inline-flex items-center gap-1 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[11px] font-semibold px-2 py-0.5 rounded-full">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              <span className="inline-flex items-center gap-1 bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-[11px] font-semibold px-2 py-0.5 rounded-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
                 <span>{language === 'en' ? 'Live' : 'ቀጥታ'}</span>
               </span>
             </div>
@@ -253,7 +253,7 @@ export const DeliveryTimeEstimator: React.FC<DeliveryTimeEstimatorProps> = ({
                 {language === 'en' ? 'Courier Fleet' : 'የማድረሻ አገልግሎት'}
               </span>
               <p className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
                 <span className="truncate">{language === 'en' ? selectedOption.carrierEn : selectedOption.carrierAm}</span>
               </p>
             </div>

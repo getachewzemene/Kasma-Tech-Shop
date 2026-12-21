@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { Product, Variant, Merchant } from '../../types';
 import { uploadMediaFile } from '../../utils/mediaUpload';
 import { INITIAL_CATEGORIES } from '../../mockData';
@@ -573,7 +573,7 @@ export default function CatalogTab({
           <div className="flex items-center gap-2.5">
             <button
               onClick={() => setIsCsvModalOpen(true)}
-              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2 bg-[#0052FF] hover:bg-blue-600 text-white font-extrabold text-xs rounded-xl transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
             >
               <FileSpreadsheet className="w-4 h-4" />
               <span>{language === 'en' ? 'Import CSV' : 'በCSV አስገባ'}</span>
@@ -743,7 +743,7 @@ export default function CatalogTab({
                             p.category === 'traditional'
                               ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/20 dark:text-amber-400'
                               : p.category === 'staples'
-                              ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/20 dark:text-emerald-400'
+                              ? 'bg-blue-50 text-blue-800 dark:bg-blue-950/20 dark:text-blue-400'
                               : p.category === 'electronics'
                               ? 'bg-blue-50 text-blue-800 dark:bg-blue-950/20 dark:text-blue-400'
                               : 'bg-blue-50 text-blue-800 dark:bg-blue-950/20 dark:text-blue-400'
@@ -761,8 +761,8 @@ export default function CatalogTab({
                               </span>
                             </div>
                           ) : (
-                            <div className="inline-flex items-center gap-1.5 bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/40 text-emerald-700 dark:text-emerald-400 px-2.5 py-1 rounded-xl text-xs font-bold font-mono">
-                              <PackageCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                            <div className="inline-flex items-center gap-1.5 bg-blue-50/70 dark:bg-[#16223A] border border-blue-100 dark:border-blue-900/40 text-[#0052FF] dark:text-[#F5A623] px-2.5 py-1 rounded-xl text-xs font-bold font-mono">
+                              <PackageCheck className="w-3.5 h-3.5 text-[#0052FF] dark:text-[#F5A623] shrink-0" />
                               <span>{totalOnHand} units</span>
                             </div>
                           )}
@@ -868,7 +868,7 @@ export default function CatalogTab({
                         disabled={bulkIsSubmitting}
                         className="px-3 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-white font-extrabold text-[10px] rounded-lg transition-all flex items-center gap-1 cursor-pointer"
                       >
-                        <Eye className="w-3 h-3 text-emerald-400" />
+                        <Eye className="w-3 h-3 text-blue-400" />
                         <span>{language === 'en' ? 'Publish' : 'አሳታም'}</span>
                       </button>
                       <button
@@ -959,9 +959,9 @@ export default function CatalogTab({
         <form onSubmit={handleCreateProductSubmit} className="space-y-6">
           
           {/* CSV Batch Import Promo Banner */}
-          <div className="bg-gradient-to-r from-emerald-500/10 via-blue-500/10 to-indigo-500/10 border border-emerald-500/20 dark:border-emerald-500/30 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="bg-gradient-to-r from-blue-500/10 via-blue-500/10 to-indigo-500/10 border border-blue-500/20 dark:border-blue-500/30 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <span className="p-2.5 bg-emerald-600 text-white rounded-xl shadow-xs">
+              <span className="p-2.5 bg-blue-600 text-white rounded-xl shadow-xs">
                 <FileSpreadsheet className="w-5 h-5" />
               </span>
               <div>
@@ -979,7 +979,7 @@ export default function CatalogTab({
             <button
               type="button"
               onClick={() => setIsCsvModalOpen(true)}
-              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl transition-all shadow-xs flex items-center gap-1.5 shrink-0 cursor-pointer"
+              className="px-4 py-2 bg-[#0052FF] hover:bg-blue-600 text-white font-extrabold text-xs rounded-xl transition-all shadow-xs flex items-center gap-1.5 shrink-0 cursor-pointer"
             >
               <FileUp className="w-4 h-4" />
               <span>{language === 'en' ? 'Batch Import via CSV' : 'በCSV ፋይል አስገባ'}</span>
@@ -1127,7 +1127,7 @@ export default function CatalogTab({
           {/* Condition & Official Warranty Pass Section */}
           <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-6 space-y-4 shadow-xs">
             <div className="flex items-center gap-2 border-b border-gray-100 dark:border-slate-800/90 pb-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-500" />
+              <ShieldCheck className="w-4 h-4 text-[#0052FF] dark:text-[#F5A623]" />
               <h4 className="font-bold text-xs text-gray-900 dark:text-white uppercase tracking-wider">
                 3. {language === 'en' ? 'Item Condition & Digital Warranty Coverage' : 'የምርት ሁኔታ እና ይፋዊ ዋስትና'}
               </h4>
@@ -1404,7 +1404,7 @@ export default function CatalogTab({
           <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-6 space-y-4 shadow-xs">
             <div className="flex justify-between items-center border-b border-gray-100 dark:border-slate-800/90 pb-2">
               <div className="flex items-center gap-2">
-                <Package className="w-4 h-4 text-emerald-500" />
+                <Package className="w-4 h-4 text-[#0052FF] dark:text-[#F5A623]" />
                 <h4 className="font-bold text-xs text-gray-900 dark:text-white uppercase tracking-wider">
                   4. {language === 'en' ? 'SKU Variant Configuration' : 'SKU እና መጠን ማዋቀሪያ'}
                 </h4>
@@ -1970,12 +1970,12 @@ export default function CatalogTab({
                         onClick={() => setBulkStatusTarget('APPROVED')}
                         className={`p-3.5 rounded-xl border text-center transition-all cursor-pointer ${
                           bulkStatusTarget === 'APPROVED'
-                            ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-800 dark:text-emerald-300 font-bold shadow-xs'
+                            ? 'bg-blue-50/70 dark:bg-[#16223A] border-blue-500 text-[#0B1D33] dark:text-slate-100 font-bold shadow-xs'
                             : 'bg-white dark:bg-[#16223A] border-gray-200 dark:border-slate-700/80 text-gray-700 dark:text-slate-300'
                         }`}
                       >
                         <div className="flex items-center justify-center gap-1.5 text-xs font-black">
-                          <Eye className="w-4 h-4 text-emerald-600" />
+                          <Eye className="w-4 h-4 text-blue-600" />
                           <span>{language === 'en' ? 'Active / Live' : 'በቀጥታ ስርጭት (የሚታይ)'}</span>
                         </div>
                         <p className="text-[10px] text-gray-500 dark:text-slate-400 mt-1">{language === 'en' ? 'Visible to customers' : 'ለደንበኞች በሱቁ ላይ የሚታይ'}</p>
@@ -2024,7 +2024,7 @@ export default function CatalogTab({
                         {language === 'en' ? 'Percentage Adjustment:' : 'የዋጋ ቅናሽ/ጭማሪ መቶኛ:'}
                       </label>
                       <span className={`text-sm font-black font-mono px-3 py-1 rounded-xl ${
-                        bulkPricePct < 0 ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300'
+                        bulkPricePct < 0 ? 'bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300' : 'bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300'
                       }`}>
                         {bulkPricePct > 0 ? `+${bulkPricePct}%` : `${bulkPricePct}%`}
                       </span>
@@ -2202,7 +2202,7 @@ export default function CatalogTab({
                               <td className="p-3 text-center font-mono font-extrabold text-[#0052FF] dark:text-blue-400">
                                 {bulkActionType === 'STATUS' ? (
                                   <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                                    bulkStatusTarget === 'APPROVED' ? 'bg-emerald-100 text-emerald-800' : bulkStatusTarget === 'PENDING_APPROVAL' ? 'bg-amber-100 text-amber-800' : 'bg-red-100 text-red-800'
+                                    bulkStatusTarget === 'APPROVED' ? 'bg-blue-100 text-blue-800' : bulkStatusTarget === 'PENDING_APPROVAL' ? 'bg-amber-100 text-amber-800' : 'bg-red-100 text-red-800'
                                   }`}>
                                     {bulkStatusTarget}
                                   </span>
@@ -2212,7 +2212,7 @@ export default function CatalogTab({
                                   <div className="flex items-center justify-center gap-1">
                                     <span>{nextPrice.toLocaleString()} ETB</span>
                                     {nextPrice !== p.price && (
-                                      <span className={`text-[11px] px-1 rounded font-bold ${nextPrice < p.price ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'}`}>
+                                      <span className={`text-[11px] px-1 rounded font-bold ${nextPrice < p.price ? 'bg-blue-100 text-blue-800' : 'bg-blue-100 text-blue-800'}`}>
                                         ({nextPrice < p.price ? '-' : '+'}{Math.abs(Math.round(((nextPrice - p.price) / p.price) * 100))}%)
                                       </span>
                                     )}

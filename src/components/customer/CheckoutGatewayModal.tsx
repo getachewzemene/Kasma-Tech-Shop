@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import {
   Package, MapPin, Info, Truck, ShieldCheck, Building2, Send, MessageCircle,
   RefreshCw, CreditCard, QrCode, Smartphone, CheckCircle2, Copy, Phone,
@@ -224,9 +224,9 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                   <div className="flex items-center justify-between text-[11px] font-bold text-gray-400 dark:text-slate-400 uppercase tracking-widest">
                     <span>{language === 'en' ? 'Ethiopian Mobile Phone *' : 'የስልክ ቁጥር *'}</span>
                     {customerPhone.startsWith('+2519') || customerPhone.startsWith('09') ? (
-                      <span className="text-[8.5px] font-extrabold text-emerald-600 dark:text-emerald-400">Ethio telecom (Telebirr)</span>
+                      <span className="text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400">Ethio telecom (Telebirr)</span>
                     ) : customerPhone.startsWith('+2517') || customerPhone.startsWith('07') ? (
-                      <span className="text-[8.5px] font-extrabold text-blue-600 dark:text-blue-400">Safaricom (M-PESA)</span>
+                      <span className="text-[11px] font-extrabold text-blue-600 dark:text-blue-400">Safaricom (M-PESA)</span>
                     ) : null}
                   </div>
                   <input
@@ -290,7 +290,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                     <MapPin className="w-3 h-3 text-emerald-600" />
                     <span>{language === 'en' ? 'Prominent Landmark / Area Description *' : 'የሚታወቅ መለያ ቦታ / አካባቢ *'}</span>
                   </label>
-                  <span className="text-[8.5px] text-gray-400">Required for Ethiopian courier</span>
+                  <span className="text-[11px] text-gray-400">Required for Ethiopian courier</span>
                 </div>
                 <input
                   type="text"
@@ -302,7 +302,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                   onChange={(e) => setCustomerLandmark(e.target.value)}
                   className="w-full border border-gray-200 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#0B1222] rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#0052FF] text-gray-900 dark:text-white transition-all font-semibold"
                 />
-                <p className="text-[8.5px] text-gray-400 leading-tight">
+                <p className="text-[11px] text-gray-400 leading-tight">
                   {language === 'en'
                     ? 'Our delivery dispatchers navigate using prominent landmarks, banks, commercial malls, or churches.'
                     : 'አድራሾቻችን የሚታወቁ ሕንጻዎችን፣ ባንኮችን ወይም ታዋቂ ቦታዎችን ተጠቅመው በቀላሉ ያደርሳሉ።'}
@@ -365,7 +365,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                     <span className="text-white font-black">b</span>
                   </div>
                   <span className="font-extrabold text-[11px] text-gray-900 dark:text-white truncate">telebirr</span>
-                  <span className="text-[8.5px] text-gray-400 dark:text-slate-400 font-medium">*127# Push</span>
+                  <span className="text-[11px] text-gray-400 dark:text-slate-400 font-medium">*127# Push</span>
                 </button>
 
                 <button
@@ -381,7 +381,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                     <Building2 className="w-4 h-4 text-amber-300" />
                   </div>
                   <span className="font-extrabold text-[11px] text-gray-900 dark:text-white truncate">Bank Transfer</span>
-                  <span className="text-[8.5px] text-indigo-700 dark:text-indigo-300 font-medium">CBE / BoA / Slip</span>
+                  <span className="text-[11px] text-indigo-700 dark:text-indigo-300 font-medium">CBE / BoA / Slip</span>
                 </button>
 
                 <button
@@ -397,7 +397,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                     <Truck className="w-4 h-4 text-white" />
                   </div>
                   <span className="font-extrabold text-[11px] text-gray-900 dark:text-white truncate">Cash / CoD</span>
-                  <span className="text-[8.5px] text-gray-400 dark:text-slate-400 font-medium">Telegram Deal</span>
+                  <span className="text-[11px] text-gray-400 dark:text-slate-400 font-medium">Telegram Deal</span>
                 </button>
 
                 <button
@@ -413,7 +413,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                     CBE
                   </div>
                   <span className="font-extrabold text-[11px] text-gray-900 dark:text-white truncate">CBE Birr</span>
-                  <span className="text-[8.5px] text-purple-700 dark:text-purple-300 font-medium">*847# Chapa</span>
+                  <span className="text-[11px] text-purple-700 dark:text-purple-300 font-medium">*847# Chapa</span>
                 </button>
 
                 <button
@@ -429,7 +429,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                     <span className="text-[#00FF9D] tracking-tighter font-extrabold">Ch</span>
                   </div>
                   <span className="font-extrabold text-[11px] text-gray-900 dark:text-white truncate">Chapa (ጫፓ)</span>
-                  <span className="text-[8.5px] text-gray-400 dark:text-slate-400 font-medium">Cards & Banks</span>
+                  <span className="text-[11px] text-gray-400 dark:text-slate-400 font-medium">Cards & Banks</span>
                 </button>
               </div>
 
@@ -589,7 +589,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                   >
                     <Building2 className="w-3.5 h-3.5 text-indigo-600" />
                     <span>{language === 'en' ? 'Bank & Receipt' : 'ባንክ እና ደረሰኝ'}</span>
-                    <span className="bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 text-[8.5px] px-1 py-0.2 rounded-full font-bold">Upload</span>
+                    <span className="bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 text-[11px] px-1 py-0.2 rounded-full font-bold">Upload</span>
                   </button>
                 </div>
 

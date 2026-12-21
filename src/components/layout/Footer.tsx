@@ -78,7 +78,7 @@ export const Footer: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-3 sm:gap-3.5 p-1">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-xl lg:rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-xl lg:rounded-2xl bg-blue-50 dark:bg-[#16223A] text-[#0052FF] dark:text-[#F5A623] flex items-center justify-center shrink-0">
                 <Lock className="w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7" />
               </div>
               <div className="text-left leading-tight">
@@ -517,10 +517,10 @@ export const Footer: React.FC = () => {
           <div className="bg-gray-50/70 dark:bg-[#10192D]/50 border border-gray-200/80 dark:border-slate-800/90 rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between shadow-2xs">
             <div className="flex items-center justify-between pb-3 border-b border-gray-200/70 dark:border-slate-800/90">
               <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-gray-900 dark:text-white">
-                <ShieldCheck className="w-4.5 h-4.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <ShieldCheck className="w-4.5 h-4.5 text-[#0052FF] dark:text-[#F5A623] shrink-0" />
                 <span>{language === 'en' ? 'Secured Escrow Payments' : 'የተረጋገጡ የክፍያ ዋስትና መንገዶች'}</span>
               </div>
-              <span className="text-[10px] sm:text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-100/70 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-emerald-300/40 dark:border-emerald-800/40 shrink-0">
+              <span className="text-[10px] sm:text-xs font-bold text-[#0B1D33] dark:text-[#F5A623] bg-slate-100 dark:bg-[#16223A] px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-700/80 shrink-0">
                 100% Escrow
               </span>
             </div>
@@ -747,7 +747,7 @@ export const Footer: React.FC = () => {
 
               {activePolicyModal === 'escrow' && (
                 <div className="space-y-3">
-                  <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-xl text-emerald-800 dark:text-emerald-300">
+                  <div className="p-3 bg-blue-50 dark:bg-[#16223A] border border-blue-200 dark:border-slate-700 rounded-xl text-[#0B1D33] dark:text-slate-100">
                     <strong>100% Escrow Protection:</strong> Funds remain securely vaulted until you receive and verify the device at your doorstep.
                   </div>
                 </div>

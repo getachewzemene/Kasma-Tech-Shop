@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { Order, Merchant, DigitalWarrantyPass, WarrantyClaim } from '../../types';
 import { 
   ShieldCheck, 
@@ -246,8 +246,8 @@ export default function WarrantyDeskTab({
                 {language === 'en' ? 'Addis Ababa Bole Hub QR Pass Camera Viewfinder' : 'የዋስትና ሰነድ QR ኮድ መቃኛ'}
               </h3>
             </div>
-            <span className="flex items-center gap-1.5 text-[10px] bg-emerald-500/20 text-emerald-400 font-bold px-2 py-0.5 rounded-full">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+            <span className="flex items-center gap-1.5 text-[10px] bg-[#0052FF] dark:bg-[#F5A623]/20 text-blue-400 font-bold px-2 py-0.5 rounded-full">
+              <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-ping" />
               <span>{language === 'en' ? 'Optical Sensor Active' : 'ስካነር ዝግጁ ነው'}</span>
             </span>
           </div>
@@ -314,7 +314,7 @@ export default function WarrantyDeskTab({
 
         {/* Quick Test Serials from Orders */}
         <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px]">
-          <span className="text-gray-400 font-bold uppercase tracking-wider text-[9.5px]">
+          <span className="text-gray-400 font-bold uppercase tracking-wider text-[11px]">
             {language === 'en' ? 'Store Recent Units:' : 'የቅርብ ጊዜ እቃዎች:'}
           </span>
           {sampleSerials.map((s, idx) => (
@@ -346,7 +346,7 @@ export default function WarrantyDeskTab({
                   <div className="flex items-center gap-2">
                     <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
                       activeWarranty.status === 'ACTIVE'
-                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300'
+                        ? 'bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300'
                         : activeWarranty.status === 'CLAIM_PENDING'
                         ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300'
                         : activeWarranty.status === 'REPLACED'
@@ -390,7 +390,7 @@ export default function WarrantyDeskTab({
                   <div className="w-full h-2 bg-gray-200 dark:bg-[#16223A] rounded-full overflow-hidden">
                     <div 
                       className={`h-full rounded-full transition-all duration-500 ${
-                        coverage.percentageRemaining > 30 ? 'bg-emerald-500' : 'bg-amber-500'
+                        coverage.percentageRemaining > 30 ? 'bg-[#0052FF] dark:bg-[#F5A623]' : 'bg-amber-500'
                       }`}
                       style={{ width: `${coverage.percentageRemaining}%` }}
                     />
@@ -459,7 +459,7 @@ export default function WarrantyDeskTab({
                     <span className="font-mono text-gray-500 truncate block">{activeWarranty.tamperProofHash}</span>
                   </div>
                 </div>
-                <span className="text-emerald-600 dark:text-emerald-400 font-bold shrink-0">✓ Valid</span>
+                <span className="text-[#0052FF] dark:text-[#F5A623] font-bold shrink-0">✓ Valid</span>
               </div>
             </div>
 
@@ -487,7 +487,7 @@ export default function WarrantyDeskTab({
                       <span className="font-mono font-bold text-[#0052FF]">#{claim.id}</span>
                       <span className={`px-2 py-0.5 rounded-full text-[11px] font-black uppercase ${
                         claim.status === 'APPROVED_REPAIR'
-                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300'
+                          ? 'bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300'
                           : claim.status === 'APPROVED_REPLACEMENT'
                           ? 'bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300'
                           : claim.status === 'REJECTED'
@@ -548,7 +548,7 @@ export default function WarrantyDeskTab({
                     onClick={() => setServiceAction('APPROVED_REPAIR')}
                     className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                       serviceAction === 'APPROVED_REPAIR'
-                        ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-800 dark:text-emerald-300'
+                        ? 'bg-blue-50/70 dark:bg-[#16223A] border-blue-500 text-[#0B1D33] dark:text-slate-100'
                         : 'border-gray-200 dark:border-slate-800/90 hover:bg-gray-50 text-gray-600 dark:text-slate-400'
                     }`}
                   >

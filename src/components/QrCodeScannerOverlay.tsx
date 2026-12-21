@@ -572,7 +572,7 @@ export const QrCodeScannerOverlay: React.FC<QrCodeScannerOverlayProps> = ({
                           <span className="text-[10px] font-mono text-slate-400 block truncate">
                             SKU: {primarySku}
                           </span>
-                          <span className="text-[11px] font-bold text-emerald-400 mt-0.5 block">
+                          <span className="text-[11px] font-bold text-blue-400 mt-0.5 block">
                             ETB {product.price.toLocaleString()}
                           </span>
                         </div>
@@ -658,19 +658,19 @@ export const QrCodeScannerOverlay: React.FC<QrCodeScannerOverlayProps> = ({
                   exit={{ opacity: 0, y: 10 }}
                   className={`p-4 rounded-2xl border shadow-xl space-y-3 ${
                     scannedResult.product
-                      ? 'bg-emerald-950/40 border-emerald-500/60 text-emerald-100'
+                      ? 'bg-blue-950/40 border-blue-500/60 text-blue-100'
                       : 'bg-blue-950/40 border-blue-500/60 text-blue-100'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-2.5">
                       <div className={`p-2 rounded-xl shrink-0 ${
-                        scannedResult.product ? 'bg-emerald-500 text-slate-950' : 'bg-blue-500 text-white'
+                        scannedResult.product ? 'bg-blue-500 text-slate-950' : 'bg-blue-500 text-white'
                       }`}>
                         <CheckCircle2 className="w-5 h-5" />
                       </div>
                       <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 block">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-blue-400 block">
                           {scannedResult.product ? (isEn ? 'MATCHED STORE PRODUCT' : 'የተገኘ ምርት') : (isEn ? 'SCANNED PAYLOAD' : 'የተነበበ ኮድ')}
                         </span>
                         <h4 className="font-extrabold text-sm text-white">
@@ -692,14 +692,14 @@ export const QrCodeScannerOverlay: React.FC<QrCodeScannerOverlayProps> = ({
 
                   {/* Product Metadata Breakdown if matched */}
                   {scannedResult.product && (
-                    <div className="flex items-center justify-between p-3 rounded-xl bg-slate-950/60 border border-emerald-500/30 text-xs">
+                    <div className="flex items-center justify-between p-3 rounded-xl bg-slate-950/60 border border-blue-500/30 text-xs">
                       <div>
                         <span className="text-slate-400 text-[10px] block">Brand & Category</span>
                         <strong className="text-slate-200">{scannedResult.product.brand}</strong>
                       </div>
                       <div className="text-right">
                         <span className="text-slate-400 text-[10px] block">Listed Price</span>
-                        <strong className="text-emerald-400 font-bold">ETB {scannedResult.product.price.toLocaleString()}</strong>
+                        <strong className="text-blue-400 font-bold">ETB {scannedResult.product.price.toLocaleString()}</strong>
                       </div>
                     </div>
                   )}
@@ -715,7 +715,7 @@ export const QrCodeScannerOverlay: React.FC<QrCodeScannerOverlayProps> = ({
                               onClose();
                             }
                           }}
-                          className="flex-1 py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition-all flex items-center justify-center gap-1.5 shadow-md shadow-emerald-500/20 cursor-pointer"
+                          className="flex-1 py-2 px-3 rounded-xl bg-blue-500 hover:bg-blue-400 text-slate-950 font-black text-xs transition-all flex items-center justify-center gap-1.5 shadow-md shadow-blue-500/20 cursor-pointer"
                         >
                           <ShoppingBag className="w-4 h-4" />
                           <span>{isEn ? 'Open Product Details' : 'የምርት ዝርዝር ክፈት'}</span>

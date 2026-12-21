@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+﻿import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
 import {
@@ -379,7 +379,7 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
                       onClick={(e) => removeRecentItem(e, term)}
                       className="p-0.5 text-slate-400 hover:text-red-500 rounded-full hover:bg-slate-200 dark:hover:bg-[#1E2D4A] cursor-pointer ml-0.5"
                     >
-                      <X className="w-2.5 h-2.5" />
+                      <X className="w-3.5 h-3.5" />
                     </button>
                   </span>
                 ))}
@@ -391,7 +391,7 @@ export const SearchAutocomplete: React.FC<SearchAutocompleteProps> = ({
           <div className="p-3 sm:p-4 space-y-2.5">
             <div className="flex items-center justify-between px-1 text-xs font-black uppercase tracking-wider text-slate-400 dark:text-slate-400">
               <span className="flex items-center gap-1.5">
-                <TrendingUp className="w-3.5 h-3.5 text-emerald-500" />
+                <TrendingUp className="w-3.5 h-3.5 text-blue-500" />
                 <span>{language === 'en' ? 'Category Suggestions' : 'የምድብ ጥቆማዎች'}</span>
               </span>
             </div>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Share2, Copy, Check, X, Send, Facebook, MessageCircle, ExternalLink } from 'lucide-react';
 import { Product } from '../types';
 
@@ -143,7 +143,7 @@ export const ShareProductModal: React.FC<ShareProductModalProps> = ({
               onClick={handleCopyLink}
               className={`px-3 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 ${
                 copied
-                  ? 'bg-emerald-600 text-white'
+                  ? 'bg-blue-600 text-white'
                   : 'bg-[#0052FF] hover:bg-blue-600 text-white shadow-xs'
               }`}
             >
@@ -185,9 +185,9 @@ export const ShareProductModal: React.FC<ShareProductModalProps> = ({
             <button
               type="button"
               onClick={handleShareWhatsapp}
-              className="flex items-center gap-2.5 p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-900/40 hover:bg-emerald-600 hover:text-white text-emerald-600 dark:text-emerald-400 font-bold text-xs transition-all cursor-pointer group"
+              className="flex items-center gap-2.5 p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200/60 dark:border-blue-900/40 hover:bg-blue-600 hover:text-white text-blue-600 dark:text-blue-400 font-bold text-xs transition-all cursor-pointer group"
             >
-              <div className="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 group-hover:bg-white group-hover:text-emerald-600 transition-colors">
+              <div className="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0 group-hover:bg-white group-hover:text-blue-600 transition-colors">
                 <MessageCircle className="w-3.5 h-3.5" />
               </div>
               <span>WhatsApp</span>

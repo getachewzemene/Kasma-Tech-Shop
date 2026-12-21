@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { Product } from '../../types';
 import { useShop } from '../../context/ShopContext';
 import { 
@@ -148,7 +148,7 @@ export const SideBySideSpecComparisonSection: React.FC<SideBySideSpecComparisonS
             </div>
             <div className="flex justify-between py-1">
               <span className="text-gray-500 flex items-center gap-1.5">
-                <Battery className="w-3.5 h-3.5 text-emerald-600" /> Battery:
+                <Battery className="w-3.5 h-3.5 text-blue-600" /> Battery:
               </span>
               <span className="font-bold text-gray-900 dark:text-white">{currentSpecs.battery || 'All-Day Battery'}</span>
             </div>
@@ -203,7 +203,7 @@ export const SideBySideSpecComparisonSection: React.FC<SideBySideSpecComparisonS
             </div>
             <div className="flex justify-between py-1">
               <span className="text-gray-500 flex items-center gap-1.5">
-                <Battery className="w-3.5 h-3.5 text-emerald-600" /> Battery:
+                <Battery className="w-3.5 h-3.5 text-blue-600" /> Battery:
               </span>
               <span className="font-bold text-gray-900 dark:text-white">{rivalSpecs.battery || 'All-Day Battery'}</span>
             </div>

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { Product, Merchant, Order } from '../../types';
 import {
   TrendingUp,
@@ -308,7 +308,7 @@ export default function MerchantInsightsWidget({
     <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-3xl p-6 space-y-6 shadow-sm relative overflow-hidden transition-all">
       
       {/* Decorative top ambient bar */}
-      <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0052FF] via-emerald-500 to-[#C5A059]" />
+      <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0052FF] via-blue-500 to-[#C5A059]" />
 
       {/* Header Bar */}
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-gray-100 dark:border-slate-800/90/80 pb-5 pt-1">
@@ -416,7 +416,7 @@ export default function MerchantInsightsWidget({
             <p className="text-2xl font-black font-mono text-gray-900 dark:text-white tracking-tight">
               {monthTotals.totalUnits.toLocaleString()} <span className="text-xs font-sans text-gray-500 dark:text-slate-400 font-medium">units</span>
             </p>
-            <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded flex items-center gap-0.5">
+            <span className="text-[10px] font-bold text-[#0052FF] dark:text-[#F5A623] bg-[#0052FF] dark:bg-[#F5A623]/10 px-1.5 py-0.5 rounded flex items-center gap-0.5">
               <ArrowUpRight className="w-3 h-3" />
               +18.4%
             </span>
@@ -433,15 +433,15 @@ export default function MerchantInsightsWidget({
             <span className="text-[10px] font-extrabold uppercase tracking-widest">
               {language === 'en' ? 'Monthly Gross Revenue' : 'የወሩ ጠቅላላ ገቢ'}
             </span>
-            <span className="p-1.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-lg">
+            <span className="p-1.5 bg-[#0052FF] dark:bg-[#F5A623]/10 text-[#0052FF] dark:text-[#F5A623] rounded-lg">
               <DollarSign className="w-4 h-4" />
             </span>
           </div>
           <div className="flex items-baseline justify-between">
-            <p className="text-2xl font-black font-mono text-emerald-600 dark:text-emerald-400 tracking-tight">
+            <p className="text-2xl font-black font-mono text-[#0052FF] dark:text-[#F5A623] tracking-tight">
               {monthTotals.totalRevenue.toLocaleString()} <span className="text-xs font-sans text-gray-500 dark:text-slate-400 font-medium">ETB</span>
             </p>
-            <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded flex items-center gap-0.5">
+            <span className="text-[10px] font-bold text-[#0052FF] dark:text-[#F5A623] bg-[#0052FF] dark:bg-[#F5A623]/10 px-1.5 py-0.5 rounded flex items-center gap-0.5">
               <ArrowUpRight className="w-3 h-3" />
               +22.1%
             </span>
@@ -782,7 +782,7 @@ export default function MerchantInsightsWidget({
                               {skuItem.unitsSoldMonth} <span className="text-[10px] font-sans text-gray-400 font-normal">units</span>
                             </span>
                           ) : (
-                            <span className="font-mono font-black text-emerald-600 dark:text-emerald-400 text-sm">
+                            <span className="font-mono font-black text-[#0052FF] dark:text-[#F5A623] text-sm">
                               {skuItem.revenueMonth.toLocaleString()} <span className="text-[10px] font-sans text-gray-400 font-normal">ETB</span>
                             </span>
                           )}
@@ -808,9 +808,9 @@ export default function MerchantInsightsWidget({
                           <span className={`inline-flex items-center gap-1 font-mono font-bold text-xs px-2 py-0.5 rounded-full ${
                             skuItem.isLowStock
                               ? 'bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20'
-                              : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
+                              : 'bg-[#0052FF] dark:bg-[#F5A623]/10 text-[#0052FF] dark:text-[#F5A623] border border-blue-500/20'
                           }`}>
-                            {skuItem.isLowStock ? <AlertTriangle className="w-3 h-3 text-red-500" /> : <CheckCircle2 className="w-3 h-3 text-emerald-500" />}
+                            {skuItem.isLowStock ? <AlertTriangle className="w-3 h-3 text-red-500" /> : <CheckCircle2 className="w-3 h-3 text-[#0052FF] dark:text-[#F5A623]" />}
                             {skuItem.onHand} in stock
                           </span>
                         </td>

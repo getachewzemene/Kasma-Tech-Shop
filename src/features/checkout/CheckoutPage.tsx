@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { LazyImage } from '../../components/LazyImage';
 import { useNavigate, Link } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
@@ -627,7 +627,7 @@ export const CheckoutPage: React.FC = () => {
                       <span className="font-black text-xs text-[#0052FF] dark:text-blue-400">
                         {language === 'en' ? '⚡ 1-Tap Fast Sign In as Abebe' : '⚡ በ1-ጠቅታ እንደ አበበ (ገዢ) ይግቡ'}
                       </span>
-                      <span className="text-[11px] px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-extrabold uppercase">
+                      <span className="text-[11px] px-1.5 py-0.5 rounded-full bg-[#0052FF] dark:bg-[#F5A623]/20 text-[#0052FF] dark:text-[#F5A623] font-extrabold uppercase">
                         Buyer
                       </span>
                     </div>
@@ -800,7 +800,7 @@ export const CheckoutPage: React.FC = () => {
                         type="button"
                         onClick={handleAuthVerifyOtp}
                         disabled={isSubmitting}
-                        className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                        className="w-full py-3 rounded-xl bg-[#0052FF] hover:bg-blue-600 text-white font-black text-xs uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                       >
                         <CheckCircle2 className="w-4 h-4" />
                         <span>{language === 'en' ? 'Verify & Continue to Checkout' : 'አረጋግጥ እና ወደ ክፍያ ቀጥል'}</span>
@@ -946,7 +946,7 @@ export const CheckoutPage: React.FC = () => {
 
               <div className="pt-2 border-t border-slate-200 dark:border-slate-800/90 text-[10px] text-gray-400 flex items-center justify-center gap-3">
                 <span className="flex items-center gap-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#0052FF] dark:text-[#F5A623]" />
                   <span>{language === 'en' ? '256-Bit SSL Encrypted' : 'ደህንነቱ የተጠበቀ'}</span>
                 </span>
                 <span>•</span>
@@ -962,16 +962,16 @@ export const CheckoutPage: React.FC = () => {
           <div className="lg:col-span-7 space-y-6">
 
             {/* Authenticated Customer Banner */}
-            <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-center justify-between text-xs shadow-xs">
+            <div className="p-4 rounded-2xl bg-blue-50/70 dark:bg-[#16223A] border border-slate-200 dark:border-slate-700/80 flex items-center justify-between text-xs shadow-xs">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0">
+                <div className="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shrink-0">
                   ✓
                 </div>
                 <div>
-                  <p className="font-extrabold text-emerald-950 dark:text-emerald-100">
+                  <p className="font-extrabold text-blue-950 dark:text-blue-100">
                     {language === 'en' ? 'Signed In As' : 'የገቡበት መለያ'}: {name || customerName} ({phone || customerPhone})
                   </p>
-                  <p className="text-[10.5px] text-emerald-700 dark:text-emerald-300 font-medium">
+                  <p className="text-[10.5px] text-slate-700 dark:text-slate-200 font-medium">
                     {language === 'en' ? 'Verified Account • Digital Warranty Active' : 'የተረጋገጠ መለያ • ዲጂታል ዋስትና ነቅቷል'}
                   </p>
                 </div>
@@ -1141,7 +1141,7 @@ export const CheckoutPage: React.FC = () => {
                   type="button"
                   onClick={() => setPaymentMethod('BANK_TRANSFER')}
                   className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-3 ${paymentMethod === 'BANK_TRANSFER'
-                    ? 'border-emerald-600 bg-emerald-50/60 dark:bg-emerald-950/40 ring-2 ring-emerald-600/30'
+                    ? 'border-blue-600 bg-blue-50/70 dark:bg-[#16223A] ring-2 ring-blue-600/30'
                     : 'border-gray-200 dark:border-slate-800/90 hover:border-gray-300'
                     }`}
                 >
@@ -1151,7 +1151,7 @@ export const CheckoutPage: React.FC = () => {
                         <span>🏦</span>
                         <span>{language === 'en' ? 'Bank Transfer / Telebirr' : 'የባንክ ዝውውር / ቴሌብር'}</span>
                       </span>
-                      <span className="text-[10px] font-bold bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-300 px-2 py-0.5 rounded-full">
+                      <span className="text-[10px] font-bold bg-blue-100 dark:bg-blue-900 text-[#0B1D33] dark:text-slate-100 px-2 py-0.5 rounded-full">
                         {language === 'en' ? 'Receipt Upload' : 'ደረሰኝ ማያያዣ'}
                       </span>
                     </div>
@@ -1166,12 +1166,12 @@ export const CheckoutPage: React.FC = () => {
 
               {/* Bank Transfer Receipt Upload Panel */}
               {paymentMethod === 'BANK_TRANSFER' && (
-                <div className="p-4 sm:p-5 rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-900/60 text-xs space-y-4">
+                <div className="p-4 sm:p-5 rounded-2xl bg-blue-50/70 dark:bg-[#16223A] border border-slate-200 dark:border-slate-700/80 text-xs space-y-4">
                   <div>
-                    <h4 className="font-black text-xs uppercase tracking-wider text-emerald-900 dark:text-emerald-200">
+                    <h4 className="font-black text-xs uppercase tracking-wider text-[#0B1D33] dark:text-slate-100">
                       {language === 'en' ? 'Official Payment Accounts' : 'ኦፊሴላዊ የክፍያ አካውንቶች'}
                     </h4>
-                    <p className="text-[11px] text-emerald-700/80 dark:text-emerald-300/80 mt-0.5">
+                    <p className="text-[11px] text-blue-700/80 dark:text-blue-300/80 mt-0.5">
                       {language === 'en'
                         ? 'Transfer the exact order total to any of the accounts below, then attach your transaction receipt.'
                         : 'የትዕዛዝዎን ጠቅላላ ሂሳብ ከታች ባሉት አካውንቶች ዝውውር አድርገው ደረሰኝ ያያይዙ።'}
@@ -1185,14 +1185,14 @@ export const CheckoutPage: React.FC = () => {
                         key={acc.id}
                         onClick={() => setSelectedBank(acc.id as any)}
                         className={`p-3 rounded-xl border text-left cursor-pointer transition-all ${selectedBank === acc.id
-                          ? 'border-emerald-600 bg-white dark:bg-[#10192D] shadow-xs ring-1 ring-emerald-500'
-                          : 'border-emerald-200 dark:border-emerald-900/40 bg-white/60 dark:bg-[#10192D]/40 hover:bg-white dark:hover:bg-[#10192D]'
+                          ? 'border-blue-600 bg-white dark:bg-[#10192D] shadow-xs ring-1 ring-blue-500'
+                          : 'border-slate-200 dark:border-slate-700/80 bg-white/60 dark:bg-[#10192D]/40 hover:bg-white dark:hover:bg-[#10192D]'
                           }`}
                       >
                         <span className="font-bold text-[11px] text-gray-900 dark:text-slate-100 block">
                           {language === 'en' ? acc.nameEn : acc.nameAm}
                         </span>
-                        <div className="flex items-center justify-between mt-1.5 font-mono text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                        <div className="flex items-center justify-between mt-1.5 font-mono text-xs font-bold text-slate-700 dark:text-slate-200">
                           <span>{acc.account}</span>
                           <button
                             type="button"
@@ -1200,11 +1200,11 @@ export const CheckoutPage: React.FC = () => {
                               e.stopPropagation();
                               handleCopyAccount(acc.account, acc.nameEn);
                             }}
-                            className="p-1 rounded hover:bg-emerald-100 dark:hover:bg-emerald-900 text-gray-500 hover:text-emerald-700 cursor-pointer"
+                            className="p-1 rounded hover:bg-blue-100 dark:hover:bg-blue-900 text-gray-500 hover:text-blue-700 cursor-pointer"
                             title="Copy account number"
                           >
                             {copiedBankAcc === acc.account ? (
-                              <Check className="w-3.5 h-3.5 text-emerald-600" />
+                              <Check className="w-3.5 h-3.5 text-blue-600" />
                             ) : (
                               <Copy className="w-3.5 h-3.5" />
                             )}
@@ -1216,7 +1216,7 @@ export const CheckoutPage: React.FC = () => {
                   </div>
 
                   {/* Reference Number & Receipt Upload */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-emerald-200/60 dark:border-emerald-900/40">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200 dark:border-slate-700/80">
                     <div>
                       <label className="block text-[11px] font-bold text-gray-700 dark:text-slate-300 uppercase mb-1">
                         {language === 'en' ? 'Bank FT / Telebirr Txn ID:' : 'የዝውውር ማረጋገጫ ቁጥር (FT ቁጥር)፡'}
@@ -1226,7 +1226,7 @@ export const CheckoutPage: React.FC = () => {
                         placeholder="e.g. FT2409817492 or TB849201"
                         value={paymentReference}
                         onChange={(e) => setPaymentReference(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl border border-gray-300 dark:border-slate-700/80 bg-white dark:bg-[#10192D] text-xs font-mono font-bold text-gray-900 dark:text-white uppercase focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full px-3 py-2 rounded-xl border border-gray-300 dark:border-slate-700/80 bg-white dark:bg-[#10192D] text-xs font-mono font-bold text-gray-900 dark:text-white uppercase focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
 
@@ -1238,14 +1238,14 @@ export const CheckoutPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={handleUseDemoReceipt}
-                          className="text-[10px] font-bold text-emerald-600 hover:underline cursor-pointer"
+                          className="text-[10px] font-bold text-blue-600 hover:underline cursor-pointer"
                         >
                           {language === 'en' ? 'Use Demo Receipt' : 'የናሙና ደረሰኝ ተጠቀም'}
                         </button>
                       </div>
 
-                      <label className="flex items-center justify-center gap-2 px-3 py-2 border-2 border-dashed border-emerald-300 dark:border-emerald-800 rounded-xl cursor-pointer hover:bg-emerald-100/50 dark:hover:bg-emerald-950/40 transition-colors bg-white dark:bg-[#10192D]">
-                        <Upload className="w-4 h-4 text-emerald-600" />
+                      <label className="flex items-center justify-center gap-2 px-3 py-2 border-2 border-dashed border-slate-200 dark:border-slate-700/80 rounded-xl cursor-pointer hover:bg-blue-100/50 dark:hover:bg-blue-950/40 transition-colors bg-white dark:bg-[#10192D]">
+                        <Upload className="w-4 h-4 text-blue-600" />
                         <span className="text-xs font-bold text-gray-700 dark:text-slate-300 truncate">
                           {receiptFileName || (language === 'en' ? 'Choose Screenshot Image' : 'ደረሰኝ ፎቶ ይምረጡ')}
                         </span>
@@ -1261,12 +1261,12 @@ export const CheckoutPage: React.FC = () => {
 
                   {/* Receipt Preview Thumbnail */}
                   {receiptFile && (
-                    <div className="p-2.5 rounded-xl bg-white dark:bg-[#10192D] border border-emerald-200 dark:border-emerald-800 flex items-center justify-between text-xs">
+                    <div className="p-2.5 rounded-xl bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-700/80 flex items-center justify-between text-xs">
                       <div className="flex items-center gap-2.5">
                         <img src={receiptFile} alt="Receipt preview" className="w-10 h-10 object-cover rounded-lg border border-gray-200" />
                         <div>
                           <span className="font-bold text-gray-900 dark:text-slate-100 block text-xs">{receiptFileName}</span>
-                          <span className="text-[10px] text-emerald-600 font-bold">✓ {language === 'en' ? 'Receipt attached & ready' : 'ደረሰኝ ተያይዟል'}</span>
+                          <span className="text-[10px] text-blue-600 font-bold">✓ {language === 'en' ? 'Receipt attached & ready' : 'ደረሰኝ ተያይዟል'}</span>
                         </div>
                       </div>
                       <button
@@ -1303,12 +1303,12 @@ export const CheckoutPage: React.FC = () => {
 
                   {/* Inline OTP Verification Widget */}
                   {isPhoneVerified ? (
-                    <div className="p-2.5 rounded-xl bg-emerald-100/70 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-bold flex items-center justify-between text-xs">
+                    <div className="p-2.5 rounded-xl bg-slate-100 dark:bg-[#16223A] border border-slate-200 dark:border-slate-700/80 text-[#0B1D33] dark:text-slate-100 font-bold flex items-center justify-between text-xs">
                       <div className="flex items-center gap-1.5">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                        <CheckCircle2 className="w-4 h-4 text-[#0052FF] dark:text-[#F5A623]" />
                         <span>{language === 'en' ? `Phone Verified: ${phone}` : `ስልክ ተረጋግጧል: ${phone}`}</span>
                       </div>
-                      <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-200 dark:bg-emerald-900 text-emerald-900 dark:text-emerald-100">
+                      <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-blue-200 dark:bg-blue-900 text-blue-900 dark:text-blue-100">
                         AUTHENTICATED
                       </span>
                     </div>
@@ -1357,7 +1357,7 @@ export const CheckoutPage: React.FC = () => {
                               type="button"
                               onClick={handleVerifyCodOtp}
                               disabled={isVerifyingCodOtp}
-                              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs cursor-pointer shadow-xs disabled:opacity-50"
+                              className="px-4 py-2 bg-[#0052FF] hover:bg-blue-600 text-white rounded-xl font-bold text-xs cursor-pointer shadow-xs disabled:opacity-50"
                             >
                               {isVerifyingCodOtp ? '...' : (language === 'en' ? 'Verify PIN' : 'አረጋግጥ')}
                             </button>
@@ -1407,7 +1407,7 @@ export const CheckoutPage: React.FC = () => {
                 <span className="font-bold text-gray-900 dark:text-slate-100">+{shippingFee} ETB</span>
               </div>
               {discountAmount > 0 && (
-                <div className="flex justify-between text-emerald-600 font-bold">
+                <div className="flex justify-between text-blue-600 font-bold">
                   <span>{language === 'en' ? 'Promo Discount' : 'ቅናሽ'}</span>
                   <span>-{discountAmount.toLocaleString()} ETB</span>
                 </div>
@@ -1438,7 +1438,7 @@ export const CheckoutPage: React.FC = () => {
             </button>
 
             <div className="flex items-center justify-center gap-2 text-[11px] text-gray-400 dark:text-slate-500">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
+              <ShieldCheck className="w-4 h-4 text-blue-600" />
               <span>Kasma Escrow Protected • 100% Guaranteed</span>
             </div>
           </div>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Merchant, Payout, SavedBankAccount } from '../../types';
 import { 
   Wallet, 
@@ -593,7 +593,7 @@ export default function PayoutTab({
 
                       {/* Quick-pill bank suggestions */}
                       <div className="flex flex-wrap gap-1.5 pt-0.5">
-                        <span className="text-[9.5px] font-bold text-gray-400 self-center">
+                        <span className="text-[11px] font-bold text-gray-400 self-center">
                           {language === 'en' ? 'Quick suggestions:' : 'አማራጮች:'}
                         </span>
                         {CUSTOM_BANK_SUGGESTIONS.slice(0, 6).map((suggested) => (
@@ -601,7 +601,7 @@ export default function PayoutTab({
                             key={suggested}
                             type="button"
                             onClick={() => setNewCustomBankName(suggested)}
-                            className="px-2 py-0.5 text-[9.5px] font-bold rounded-md bg-white dark:bg-[#16223A] border border-gray-200 dark:border-slate-700/80 hover:border-[#0052FF] text-gray-700 dark:text-slate-200 transition-all cursor-pointer"
+                            className="px-2 py-0.5 text-[11px] font-bold rounded-md bg-white dark:bg-[#16223A] border border-gray-200 dark:border-slate-700/80 hover:border-[#0052FF] text-gray-700 dark:text-slate-200 transition-all cursor-pointer"
                           >
                             {suggested}
                           </button>
@@ -614,7 +614,7 @@ export default function PayoutTab({
                     <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-500 mb-1 flex justify-between">
                       <span>{language === 'en' ? 'Account Number / Phone' : 'የሂሳብ ቁጥር / ስልክ'}</span>
                       {newBankName.includes('CBE') && (
-                        <span className={`text-[11px] font-mono font-bold ${newAccountNumber.replace(/\D/g, '').length === 13 ? 'text-emerald-600' : 'text-amber-600'}`}>
+                        <span className={`text-[11px] font-mono font-bold ${newAccountNumber.replace(/\D/g, '').length === 13 ? 'text-blue-600' : 'text-amber-600'}`}>
                           {newAccountNumber.replace(/\D/g, '').length} / 13 digits
                         </span>
                       )}
@@ -833,7 +833,7 @@ export default function PayoutTab({
           <div className="bg-gradient-to-br from-gray-50 to-blue-50/30 dark:from-zinc-850/60 dark:to-blue-950/20 border border-gray-200 dark:border-slate-800/90 p-4 rounded-2xl space-y-1">
             <span className="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest flex items-center justify-between">
               <span>{language === 'en' ? 'Settled Ledger Balance' : 'ለመውጣት የተዘጋጀ ቀሪ ሂሳብ'}</span>
-              <span className="text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
+              <span className="text-[#0052FF] dark:text-[#F5A623] font-bold flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>Escrow Cleared</span>
               </span>
@@ -980,7 +980,7 @@ export default function PayoutTab({
                   {language === 'en' ? 'Destination Account Number / Phone *' : 'የባንክ ሂሳብ ቁጥር / ስልክ *'}
                 </label>
                 {isCbe && (
-                  <span className={`text-[10px] font-mono font-bold ${isCbeValid13 ? 'text-emerald-600 dark:text-emerald-400' : 'text-blue-600'}`}>
+                  <span className={`text-[10px] font-mono font-bold ${isCbeValid13 ? 'text-[#0052FF] dark:text-[#F5A623]' : 'text-blue-600'}`}>
                     {cleanDigits.length} / 13 digits
                   </span>
                 )}
@@ -1006,7 +1006,7 @@ export default function PayoutTab({
                   isCbe && cleanDigits.length > 0 && !isCbeValid13
                     ? 'border-blue-300 dark:border-blue-800 bg-blue-50/20'
                     : isCbe && isCbeValid13
-                    ? 'border-emerald-500 bg-emerald-50/20'
+                    ? 'border-blue-500 bg-blue-50/20'
                     : 'border-slate-200 dark:border-slate-700/80 dark:border-slate-700/80 bg-gray-50/50 dark:bg-[#142038]/40 focus:border-[#0052FF]'
                 }`}
               />
@@ -1015,7 +1015,7 @@ export default function PayoutTab({
               {isCbe && (
                 <div className="text-[10px] flex items-center gap-1.5 pt-0.5">
                   {isCbeValid13 ? (
-                    <span className="text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
+                    <span className="text-[#0052FF] dark:text-[#F5A623] font-bold flex items-center gap-1">
                       <Check className="w-3 h-3" />
                       <span>{language === 'en' ? 'Verified 13-digit CBE account format' : 'ትክክለኛ ባለ 13 አሃዝ የንግድ ባንክ ሂሳብ'}</span>
                     </span>
@@ -1032,7 +1032,7 @@ export default function PayoutTab({
               {isTelebirr && (
                 <div className="text-[10px] flex items-center gap-1.5 pt-0.5">
                   {isTelebirrValid ? (
-                    <span className="text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
+                    <span className="text-[#0052FF] dark:text-[#F5A623] font-bold flex items-center gap-1">
                       <Check className="w-3 h-3" />
                       <span>{language === 'en' ? 'Valid Ethiopian Telebirr number' : 'ትክክለኛ የኢትዮጵያ ቴሌብር ስልክ ቁጥር'}</span>
                     </span>
@@ -1103,7 +1103,7 @@ export default function PayoutTab({
           </form>
 
           <div className="flex items-center gap-2 text-[10px] text-gray-400 bg-gray-50/50 dark:bg-[#142038]/40 p-3 rounded-xl border border-slate-200 dark:border-slate-800/90/60 font-medium">
-            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+            <ShieldCheck className="w-4 h-4 text-blue-600 shrink-0" />
             <p>
               {language === 'en'
                 ? 'All merchant remittances adhere to National Bank of Ethiopia regulatory compliance guidelines.'
@@ -1119,7 +1119,7 @@ export default function PayoutTab({
               <History className="w-4 h-4 text-[#0052FF]" />
               <span>{language === 'en' ? 'Disbursement Ledger History' : 'የክፍያ ታሪክ ምዝግብ'}</span>
             </h4>
-            <span className="text-[10px] font-mono text-emerald-600 font-bold bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full">
+            <span className="text-[10px] font-mono text-blue-600 font-bold bg-blue-50/70 dark:bg-[#16223A] px-2 py-0.5 rounded-full">
               Audit Clear
             </span>
           </div>
@@ -1133,14 +1133,14 @@ export default function PayoutTab({
               return (
                 <div key={payout.id} className="relative pl-6 border-l-2 border-gray-100 dark:border-slate-800/90/80 last:border-0 pb-4 space-y-1">
                   {/* Timeline dot */}
-                  <span className={`absolute -left-[6px] top-1.5 w-2.5 h-2.5 rounded-full ${isComp ? 'bg-emerald-500' : isPend ? 'bg-amber-500 animate-pulse' : 'bg-red-500'}`} />
+                  <span className={`absolute -left-[6px] top-1.5 w-2.5 h-2.5 rounded-full ${isComp ? 'bg-[#0052FF] dark:bg-[#F5A623]' : isPend ? 'bg-amber-500 animate-pulse' : 'bg-red-500'}`} />
                   
                   <div className="flex justify-between items-start">
                     <div>
                       <p className="font-mono text-xs font-black text-gray-900 dark:text-white">
                         {payout.amount.toLocaleString()} <span className="text-[10px] text-gray-500 font-sans font-normal">ETB</span>
                       </p>
-                      <p className="text-[9.5px] text-gray-400 font-bold flex items-center gap-1">
+                      <p className="text-[11px] text-gray-400 font-bold flex items-center gap-1">
                         <Building className="w-3.5 h-3.5 shrink-0" />
                         <span>{payout.bankName} • A/C: {payout.accountNumber.substring(0, 4)}••••{payout.accountNumber.slice(-3)}</span>
                       </p>
@@ -1148,7 +1148,7 @@ export default function PayoutTab({
 
                     <span className={`text-[11px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md ${
                       isComp 
-                        ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-400' 
+                        ? 'bg-blue-50 text-blue-800 dark:bg-blue-950/40 dark:text-blue-400' 
                         : isPend
                           ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-400 animate-pulse'
                           : 'bg-red-50 text-red-800 dark:bg-red-950/40 dark:text-red-400'

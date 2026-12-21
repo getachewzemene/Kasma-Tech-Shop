@@ -1,4 +1,4 @@
-import React, { Suspense, useState, useEffect } from 'react';
+﻿import React, { Suspense, useState, useEffect } from 'react';
 import { Product, Variant, CartItem, Order, PriceAlert, PromoCode, DeliveryAddress, SavedPaymentMethod, KasmaPointsReward, KasmaPointsLog, FlashDealNomination, QAItem, Review } from '../types';
 import { ShoppingCart, Heart, Search, Eye, Sparkles, Check, ChevronRight, ChevronLeft, MapPin, Phone, ShieldCheck, CreditCard, RefreshCw, SlidersHorizontal, ArrowRight, Truck, Package, Clock, Star, MessageSquare, ThumbsUp, Bell, TrendingDown, GitCompare, Gamepad2, Laptop, Camera, Tv, Watch, Smartphone, Headphones, Cpu, ChevronDown, ChevronUp, Menu, Flame, Percent, User, Lock, Award, Plus, Zap, Scale, Box, Wifi, WifiOff, Database, Battery, QrCode, Copy, ExternalLink, Download, CheckCircle2, Home, Share2, Link2, Send, MessageCircle, RotateCcw, X, Layers, Filter, Tag, Printer, Activity, Info, BarChart2, Trash2, LogIn, UserPlus, Globe, Building2, Upload, HelpCircle } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
@@ -2938,7 +2938,7 @@ export default function CustomerWeb({
             className="fixed bottom-[76px] sm:bottom-6 left-3.5 sm:left-6 z-30 max-w-[260px] sm:max-w-[280px] w-full bg-white/95 dark:bg-[#10192D]/95 backdrop-blur-md text-zinc-900 dark:text-white rounded-xl border border-gray-200/90 dark:border-slate-800/90 shadow-lg p-2.5 sm:p-3 space-y-1 text-left"
           >
             <div className="flex items-center justify-between gap-1.5">
-              <div className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-extrabold text-[11px] leading-none">
+              <div className="flex items-center gap-1 text-blue-600 dark:text-blue-400 font-extrabold text-[11px] leading-none">
                 <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                 <span>{language === 'en' ? 'Someone just purchased' : 'አንድ ደንበኛ ገዝቷል'}</span>
               </div>
@@ -3056,7 +3056,7 @@ export default function CustomerWeb({
               <div className="absolute right-full mr-2.5 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 bg-gray-950/90 dark:bg-[#16223A]/90 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-lg whitespace-nowrap shadow-xl border border-white/10 flex items-center gap-1.5">
                 <span>{language === 'en' ? 'WhatsApp Support' : 'የዋትስአፕ ድጋፍ'}</span>
                 {cart && cart.length > 0 && (
-                  <span className="bg-emerald-500/30 text-emerald-300 text-[8.5px] px-1 py-0.5 rounded-md font-mono">
+                  <span className="bg-blue-500/30 text-blue-300 text-[11px] px-1 py-0.5 rounded-md font-mono">
                     {cart.length} {language === 'en' ? 'item(s)' : 'እቃዎች'}
                   </span>
                 )}

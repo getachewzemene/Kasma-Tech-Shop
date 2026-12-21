@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { Order, Merchant } from '../../types';
 import { 
   Package, 
@@ -246,7 +246,7 @@ export default function OrdersTab({
             onClick={() => setStatusFilter('DELIVERED')}
             className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
               statusFilter === 'DELIVERED'
-                ? 'bg-emerald-600 text-white shadow-xs'
+                ? 'bg-blue-600 text-white shadow-xs'
                 : 'text-gray-500 hover:text-gray-800 dark:hover:text-slate-300'
             }`}
           >
@@ -300,7 +300,7 @@ export default function OrdersTab({
                     </span>
                     <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
                       isDelivered 
-                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300'
+                        ? 'bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300'
                         : isShipped
                         ? 'bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300'
                         : isPacked
@@ -499,7 +499,7 @@ export default function OrdersTab({
                       <button
                         disabled={isSubmitting}
                         onClick={() => handleFulfillmentAction(order.id, 'DELIVERED')}
-                        className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 transition-all shadow-xs cursor-pointer disabled:opacity-50"
+                        className="px-3.5 py-1.5 rounded-xl bg-[#0052FF] hover:bg-blue-600 text-white font-bold text-xs flex items-center gap-1.5 transition-all shadow-xs cursor-pointer disabled:opacity-50"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>{language === 'en' ? 'Confirm Delivery' : 'ማድረሱን አረጋግጥ'}</span>
@@ -758,7 +758,7 @@ export default function OrdersTab({
 
                 {/* Dispatch SLA Notification Info */}
                 <div className="p-3 rounded-xl bg-gray-50 dark:bg-[#16223A]/50 border border-gray-200 dark:border-slate-700/80 text-[11px] text-gray-600 dark:text-slate-300 flex items-start gap-2">
-                  <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" />
+                  <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-blue-600" />
                   <span>
                     {language === 'en'
                       ? 'Dispatch bot will broadcast to active Addis couriers. The accepting rider will navigate to your shop via Google Maps, inspect the package, and proceed to delivery.'

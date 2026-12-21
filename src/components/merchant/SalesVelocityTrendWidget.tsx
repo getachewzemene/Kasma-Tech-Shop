@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { Product, Merchant, Order, StockMovementLog } from '../../types';
 import {
   TrendingUp,
@@ -257,14 +257,14 @@ export default function SalesVelocityTrendWidget({
               <span className="font-bold text-[#FFD23F] font-mono">{data.unitsSold} units</span>
             </div>
             {data.replenishmentUnits > 0 && (
-              <div className="flex justify-between items-center text-emerald-400">
-                <span className="text-emerald-400/80">{language === 'en' ? 'Replenished:' : 'ተጨማሪ ክምችት፡'}</span>
+              <div className="flex justify-between items-center text-blue-400">
+                <span className="text-blue-400/80">{language === 'en' ? 'Replenished:' : 'ተጨማሪ ክምችት፡'}</span>
                 <span className="font-bold font-mono">+{data.replenishmentUnits} units</span>
               </div>
             )}
           </div>
 
-          <div className="pt-1.5 border-t border-zinc-800/80 text-[9.5px] text-zinc-300 leading-snug">
+          <div className="pt-1.5 border-t border-zinc-800/80 text-[11px] text-zinc-300 leading-snug">
             {data.velocityIndex >= 45 
               ? (language === 'en' ? '⚡ High demand velocity — Monitor stock levels closely.' : '⚡ ከፍተኛ የፍላጎት ፍጥነት — የእቃ መጠንን በጥብቅ ይከታተሉ።')
               : (language === 'en' ? '✓ Normal stock flow speed.' : '✓ መደበኛ የእቃ ዝውውር ፍጥነት።')}
@@ -401,7 +401,7 @@ export default function SalesVelocityTrendWidget({
             <p className="text-2xl font-black font-mono text-gray-950 dark:text-white tracking-tight">
               {summaryMetrics.avgDailyUnits} <span className="text-xs font-sans text-gray-500 font-medium">units/day</span>
             </p>
-            <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded flex items-center gap-0.5">
+            <span className="text-[10px] font-bold text-[#0052FF] dark:text-[#F5A623] bg-[#0052FF] dark:bg-[#F5A623]/10 px-1.5 py-0.5 rounded flex items-center gap-0.5">
               <ArrowUpRight className="w-3 h-3" />
               +14.5%
             </span>
@@ -446,7 +446,7 @@ export default function SalesVelocityTrendWidget({
             <span className="text-[10px] font-extrabold uppercase tracking-wider">
               {language === 'en' ? 'Turnover Velocity Health' : 'የዝውውር ፍጥነት ጤና'}
             </span>
-            <span className="p-1.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-lg">
+            <span className="p-1.5 bg-[#0052FF] dark:bg-[#F5A623]/10 text-[#0052FF] dark:text-[#F5A623] rounded-lg">
               <Activity className="w-4 h-4" />
             </span>
           </div>
@@ -459,7 +459,7 @@ export default function SalesVelocityTrendWidget({
                 ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400' 
                 : summaryMetrics.velocityStatus === 'LOW'
                 ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400'
-                : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                : 'bg-[#0052FF] dark:bg-[#F5A623]/10 text-[#0052FF] dark:text-[#F5A623]'
             }`}>
               {summaryMetrics.velocityStatus === 'HIGH' ? 'High Velocity' : summaryMetrics.velocityStatus === 'LOW' ? 'Slow Moving' : 'Optimal Velocity'}
             </span>
@@ -489,7 +489,7 @@ export default function SalesVelocityTrendWidget({
               <span>{language === 'en' ? 'Units Outflow' : 'የተሸጡ እቃዎች'}</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#0052FF] dark:bg-[#F5A623]" />
               <span>{language === 'en' ? 'Velocity Index %' : 'የፍጥነት መለኪያ %'}</span>
             </div>
           </div>
@@ -588,7 +588,7 @@ export default function SalesVelocityTrendWidget({
                   ? 'bg-red-50/50 dark:bg-red-950/20 border-red-150 dark:border-red-900/40 text-red-900 dark:text-red-200'
                   : insight.type === 'WARNING'
                   ? 'bg-amber-50/50 dark:bg-amber-950/20 border-amber-150 dark:border-amber-900/40 text-amber-900 dark:text-amber-200'
-                  : 'bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-150 dark:border-emerald-900/40 text-emerald-900 dark:text-emerald-200'
+                  : 'bg-blue-50/70 dark:bg-[#16223A] border-blue-150 dark:border-blue-900/40 text-[#0B1D33] dark:text-slate-100'
               }`}
             >
               <div className="p-1 rounded-lg shrink-0 mt-0.5">
@@ -597,7 +597,7 @@ export default function SalesVelocityTrendWidget({
                 ) : insight.type === 'WARNING' ? (
                   <Activity className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                 ) : (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <CheckCircle2 className="w-4 h-4 text-[#0052FF] dark:text-[#F5A623]" />
                 )}
               </div>
               <div className="space-y-1 flex-1 min-w-0">

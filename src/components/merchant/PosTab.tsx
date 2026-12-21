@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+﻿import React, { useMemo, useState } from 'react';
 import {
   CheckCircle2,
   CreditCard,
@@ -228,7 +228,7 @@ export default function PosTab({
               : 'በሱቅ ውስጥ የሚደረጉ ሽያጮችን ይመዝግቡ፣ ክምችት በራስ-ሰር ይቀንሱ እና ደረሰኝ ያትሙ።'}
           </p>
         </div>
-        <div className="flex items-center gap-2 text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-900/50 px-3 py-1.5 rounded-xl shrink-0">
+        <div className="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-200 bg-blue-50/70 dark:bg-[#16223A] border border-slate-200 dark:border-slate-700/80 px-3 py-1.5 rounded-xl shrink-0">
           <Package className="w-4 h-4" />
           <span>
             {merchantProducts.length} {language === 'en' ? 'Store Products' : 'የሱቅ ምርቶች'}
@@ -238,15 +238,15 @@ export default function PosTab({
 
       {/* Receipt Confirmation Banner */}
       {lastCompletedOrder && (
-        <div className="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/60 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-blue-50/70 dark:bg-[#16223A] border border-slate-200 dark:border-slate-700/80 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-start gap-3">
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-5 h-5 text-[#0052FF] dark:text-[#F5A623] shrink-0 mt-0.5" />
             <div>
-              <p className="text-sm font-black text-emerald-900 dark:text-emerald-200">
+              <p className="text-sm font-black text-[#0B1D33] dark:text-slate-100">
                 {language === 'en' ? 'Sale Recorded & Stock Updated' : 'ሽያጩ ተመዝግቧል ክምችቱም ተቀንሷል'} —{' '}
                 <span className="font-mono">{lastCompletedOrder.id}</span>
               </p>
-              <p className="text-xs text-emerald-700 dark:text-emerald-300">
+              <p className="text-xs text-slate-700 dark:text-slate-200">
                 {lastCompletedOrder.customerName} • {lastCompletedOrder.total.toLocaleString()} ETB ({lastCompletedOrder.paymentMethod})
               </p>
             </div>
@@ -254,7 +254,7 @@ export default function PosTab({
           <button
             type="button"
             onClick={() => generateCustomerReceiptPDF(lastCompletedOrder, { language })}
-            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black flex items-center gap-2 cursor-pointer shrink-0 shadow-xs"
+            className="px-4 py-2 bg-[#0052FF] hover:bg-blue-600 text-white rounded-xl text-xs font-black flex items-center gap-2 cursor-pointer shrink-0 shadow-xs"
           >
             <Printer className="w-4 h-4" />
             <span>{language === 'en' ? 'Print / PDF Receipt' : 'ደረሰኝ አትም (PDF)'}</span>

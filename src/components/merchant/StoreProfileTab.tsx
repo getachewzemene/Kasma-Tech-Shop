@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Merchant } from '../../types';
 import { 
   Store, 
@@ -137,7 +137,7 @@ export default function StoreProfileTab({
                 <Store className="w-3 h-3" />
                 <span>{language === 'en' ? 'Verified Addis Retailer' : 'የተረጋገጠ የአዲስ አበባ ሱቅ'}</span>
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-black uppercase tracking-wider border border-emerald-400/30">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#0052FF] dark:bg-[#F5A623]/20 text-blue-300 text-[10px] font-black uppercase tracking-wider border border-blue-400/30">
                 {allowCustomerPickup ? (language === 'en' ? 'Pickup Active' : 'መውሰድ ይቻላል') : (language === 'en' ? 'Delivery Only' : 'ማድረስ ብቻ')}
               </span>
             </div>
@@ -443,7 +443,7 @@ export default function StoreProfileTab({
               <div className="space-y-1 text-[11px] pt-1">
                 <div className="flex items-center justify-between text-[10px]">
                   <span className="text-slate-500 font-bold">{language === 'en' ? 'In-Store Pickup:' : 'በአካል መውሰድ:'}</span>
-                  <span className={`font-bold ${allowCustomerPickup ? 'text-emerald-600' : 'text-slate-400'}`}>
+                  <span className={`font-bold ${allowCustomerPickup ? 'text-blue-600' : 'text-slate-400'}`}>
                     {allowCustomerPickup ? '✓ Available (0 ETB fee)' : '✗ Not Available'}
                   </span>
                 </div>

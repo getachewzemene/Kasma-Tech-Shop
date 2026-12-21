@@ -397,7 +397,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                 onClick={onOpenMyOrders}
                 className="h-9 lg:h-10 px-3 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#16223A] transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap text-xs lg:text-[13px] font-bold"
               >
-                <Package className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <Package className="w-4 h-4 text-slate-700 dark:text-slate-200" />
                 <span>{language === 'en' ? 'My Orders' : 'የእኔ ትዕዛዞች'}</span>
               </button>
             )}
@@ -480,7 +480,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                 {isCustomerLoggedIn ? (customerName || (language === 'en' ? 'Account' : 'መለያ')) : (language === 'en' ? 'Sign In' : 'ይግቡ')}
               </span>
               {isCustomerLoggedIn && (
-                <span className="absolute top-1.5 right-1.5 lg:static w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                <span className="absolute top-1.5 right-1.5 lg:static w-2 h-2 rounded-full bg-[#F5A623] shrink-0" />
               )}
             </button>
 
@@ -710,7 +710,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                 onClick={() => { setIsMobileMenuOpen(false); onOpenMyOrders?.(); }}
                 className="px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#16223A] flex items-center gap-2.5 border border-slate-200/80 dark:border-slate-800/90 text-left cursor-pointer"
               >
-                <Package className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <Package className="w-4 h-4 text-slate-700 dark:text-slate-200" />
                 <span>{language === 'en' ? 'My Orders & Warranties' : 'ትዕዛዞች እና ዋስትና'}</span>
               </button>
             )}
@@ -731,7 +731,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                 <Link
                   to="/courier"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center gap-2 p-2.5 rounded-xl bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-transparent hover:from-amber-500/20 dark:from-amber-500/15 dark:to-transparent border border-amber-300/60 dark:border-amber-600/40 text-slate-800 dark:text-slate-100 transition-all group active:scale-95 shadow-2xs"
+                  className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-100 dark:bg-[#16223A] hover:bg-slate-200 dark:hover:bg-[#1E2F4E] border border-slate-200 dark:border-slate-700/80 text-slate-800 dark:text-slate-100 transition-all group active:scale-95"
                 >
                   <div className="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 text-base shadow-xs group-hover:scale-110 transition-transform">
                     🛵
@@ -750,7 +750,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                 <Link
                   to="/merchant"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center gap-2 p-2.5 rounded-xl bg-gradient-to-br from-blue-500/10 via-blue-500/5 to-transparent hover:from-blue-500/20 dark:from-blue-500/15 dark:to-transparent border border-blue-300/60 dark:border-blue-700/40 text-slate-800 dark:text-slate-100 transition-all group active:scale-95 shadow-2xs"
+                  className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-100 dark:bg-[#16223A] hover:bg-slate-200 dark:hover:bg-[#1E2F4E] border border-slate-200 dark:border-slate-700/80 text-slate-800 dark:text-slate-100 transition-all group active:scale-95"
                 >
                   <div className="w-8 h-8 rounded-lg bg-[#0052FF]/15 text-[#0052FF] dark:text-blue-400 flex items-center justify-center shrink-0 text-base shadow-xs group-hover:scale-110 transition-transform">
                     🏪

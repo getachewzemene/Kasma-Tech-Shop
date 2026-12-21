@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+﻿import React, { useEffect, useRef, useState } from 'react';
 import { Product } from '../types';
 import {
   CheckCircle2,
@@ -179,7 +179,7 @@ export const HeroSalesBanner: React.FC<HeroSalesBannerProps> = ({
         };
       case 'best_sold':
         return {
-          badgeClass: 'bg-emerald-600 text-white',
+          badgeClass: 'bg-blue-600 text-white',
           icon: <TrendingUp className="h-3 w-3 sm:h-4 sm:w-4" />,
           label: language === 'en' ? 'Best Seller' : 'በብዛት የተሸጠ',
           tagline: language === 'en' ? 'Top customer pick · Proven performance' : 'በደንበኞች የተመረጠ · ከፍተኛ ተወዳጅነት',
@@ -319,7 +319,7 @@ export const HeroSalesBanner: React.FC<HeroSalesBannerProps> = ({
             <span className="text-xs font-medium text-slate-400 line-through sm:text-base">
               {originalPrice.toLocaleString()} ETB
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-xs font-bold text-emerald-300 sm:px-2.5 sm:text-sm">
+            <span className="inline-flex items-center gap-1 rounded-full border border-blue-500/40 bg-blue-500/15 px-2 py-0.5 text-xs font-bold text-blue-300 sm:px-2.5 sm:text-sm">
               <CheckCircle2 className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
               {language === 'en'
                 ? `Save ${savingsAmount.toLocaleString()} ETB`

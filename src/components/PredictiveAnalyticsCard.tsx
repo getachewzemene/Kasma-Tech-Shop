@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { 
   Sparkles, 
   TrendingUp, 
@@ -347,10 +347,10 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
                           </span>
                           <span className={`inline-flex items-center gap-0.5 text-[11px] font-bold px-1.5 py-0.5 rounded border ${
                             isPositive 
-                              ? 'bg-emerald-50 text-emerald-700 border-emerald-100' 
+                              ? 'bg-blue-50 text-blue-700 border-blue-100' 
                               : 'bg-rose-50 text-rose-700 border-rose-100'
                           }`}>
-                            {isPositive ? <TrendingUp className="w-2.5 h-2.5" /> : <TrendingDown className="w-2.5 h-2.5" />}
+                            {isPositive ? <TrendingUp className="w-3.5 h-3.5" /> : <TrendingDown className="w-3.5 h-3.5" />}
                             {isPositive ? '+' : ''}{forecast.growthRate}%
                           </span>
                         </div>
@@ -473,7 +473,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-400">
                     {language === 'en' ? 'Global Marketplace Demand Insight' : 'አጠቃላይ የገበያ ሁኔታ ትንበያ'}
                   </span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
                   <span className="text-[11px] text-zinc-550 font-mono uppercase tracking-widest font-black">Agent Online</span>
                 </div>
                 <p className="text-xs text-zinc-300 leading-relaxed font-sans">
@@ -531,10 +531,10 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
                             isHighVol 
                               ? 'bg-rose-50 text-rose-700 border-rose-100' 
                               : isLowVol
-                              ? 'bg-emerald-50 text-emerald-700 border-emerald-100'
+                              ? 'bg-blue-50 text-blue-700 border-blue-100'
                               : 'bg-amber-50 text-amber-700 border-amber-100'
                           }`}>
-                            <TrendingUp className="w-2.5 h-2.5" />
+                            <TrendingUp className="w-3.5 h-3.5" />
                             {product.volatilityScore}%
                           </span>
                           <span className="text-[11px] text-gray-400 block mt-0.5 font-mono">

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Share2, Copy, Check, Send, MessageCircle } from 'lucide-react';
 import { CartItem } from '../../types';
@@ -121,7 +121,7 @@ export const ShareCartModal: React.FC<ShareCartModalProps> = ({
                 >
                   {copiedSharedLink ? (
                     <>
-                      <Check className="w-4 h-4 text-emerald-300" />
+                      <Check className="w-4 h-4 text-blue-300" />
                       <span>{language === 'en' ? 'Copied!' : 'ተቀድቷል!'}</span>
                     </>
                   ) : (
@@ -150,7 +150,7 @@ export const ShareCartModal: React.FC<ShareCartModalProps> = ({
                 href={`https://api.whatsapp.com/send?text=${encodeURIComponent((language === 'en' ? 'Check out my Kasma shopping cart: ' : 'የካስማ የገበያ ጋሪዬን ይመልከቱ፡ ') + generateShareableCartUrl(cart))}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col items-center justify-center p-3 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 border border-emerald-200/60 dark:border-emerald-900/40 transition-all text-emerald-600 dark:text-emerald-400 cursor-pointer group"
+                className="flex flex-col items-center justify-center p-3 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 hover:bg-blue-100 dark:hover:bg-blue-900/40 border border-blue-200/60 dark:border-blue-900/40 transition-all text-blue-600 dark:text-blue-400 cursor-pointer group"
               >
                 <MessageCircle className="w-5 h-5 mb-1 group-hover:scale-110 transition-transform" />
                 <span className="text-[10px] font-extrabold">{language === 'en' ? 'WhatsApp' : 'ዋትስአፕ'}</span>

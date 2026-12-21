@@ -76,8 +76,8 @@ export const CourierRouteMap: React.FC<CourierRouteMapProps> = ({
       {/* Top Map HUD Bar */}
       <div className="absolute top-0 inset-x-0 z-20 bg-gradient-to-b from-slate-950/95 via-slate-950/80 to-transparent p-3 sm:p-4 flex items-center justify-between pointer-events-none">
         <div className="flex items-center gap-2 pointer-events-auto">
-          <div className="flex items-center gap-1.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-black tracking-wide">
-            <Radio className="w-3.5 h-3.5 animate-pulse text-emerald-400" />
+          <div className="flex items-center gap-1.5 bg-blue-500/20 text-blue-400 border border-blue-500/30 px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-black tracking-wide">
+            <Radio className="w-3.5 h-3.5 animate-pulse text-blue-400" />
             <span>{language === 'en' ? 'LIVE ADDIS ROUTE' : 'የቀጥታ ስርጭት መስመር'}</span>
           </div>
           <div className="hidden sm:flex items-center gap-1 bg-slate-900/90 text-slate-300 border border-slate-800 px-2.5 py-1 rounded-full text-xs font-mono">
@@ -376,7 +376,7 @@ export const CourierRouteMap: React.FC<CourierRouteMapProps> = ({
           <div className="flex items-center gap-2.5 min-w-0">
             <div className={`w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center font-black text-xs shrink-0 shadow-md ${
               activeStop.status === 'DELIVERED'
-                ? 'bg-emerald-600 text-white'
+                ? 'bg-blue-600 text-white'
                 : activeStop.status === 'IN_TRANSIT'
                 ? 'bg-amber-500 text-black'
                 : 'bg-blue-600 text-white'
@@ -404,7 +404,7 @@ export const CourierRouteMap: React.FC<CourierRouteMapProps> = ({
           <div className="flex items-center gap-1.5 shrink-0">
             <a
               href={generateCustomerCallUrl(activeStop.order.customerPhone)}
-              className="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-black text-xs flex items-center gap-1.5 shadow-md shadow-emerald-950 transition-all cursor-pointer"
+              className="px-2.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-black text-xs flex items-center gap-1.5 shadow-md shadow-blue-950 transition-all cursor-pointer"
               title="1-Tap Call Customer"
             >
               <Phone className="w-3.5 h-3.5" />
@@ -436,7 +436,7 @@ export const CourierRouteMap: React.FC<CourierRouteMapProps> = ({
             <span className="text-slate-300">{language === 'en' ? 'In Transit' : 'በጉዞ ላይ'}</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" />
+            <span className="w-2.5 h-2.5 rounded-full bg-blue-500 inline-block" />
             <span className="text-slate-300">{language === 'en' ? 'Delivered' : 'የደረሰ'}</span>
           </div>
         </div>

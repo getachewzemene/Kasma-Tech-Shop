@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useMemo } from 'react';
+﻿import React, { useEffect, useRef, useState, useMemo } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { 
@@ -408,7 +408,7 @@ export const AddisLocationPicker: React.FC<AddisLocationPickerProps> = ({
         {/* Top Floating Map Banner */}
         <div className="absolute top-2.5 left-2.5 right-2.5 z-400 pointer-events-none flex items-center justify-between">
           <div className="bg-white/95 dark:bg-[#10192D]/95 backdrop-blur-md px-3 py-1.5 rounded-xl border border-gray-200 dark:border-slate-800/90 shadow-sm flex items-center gap-2 pointer-events-auto">
-            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span className="w-2 h-2 rounded-full bg-blue-500"></span>
             <span className="text-[11px] font-bold text-gray-900 dark:text-slate-100">
               {activeSubCity.nameEn} ({activeSubCity.nameAm})
             </span>
@@ -454,7 +454,7 @@ export const AddisLocationPicker: React.FC<AddisLocationPickerProps> = ({
             onClick={handleCopyCoords}
             className="px-2 py-1 rounded-lg border border-gray-200 dark:border-slate-700/80 bg-gray-50 dark:bg-[#16223A] text-[10px] font-bold text-gray-700 dark:text-slate-200 hover:border-gray-300 flex items-center gap-1 cursor-pointer transition-all"
           >
-            {copiedCoords ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
+            {copiedCoords ? <Check className="w-3 h-3 text-blue-600" /> : <Copy className="w-3 h-3" />}
             <span>{copiedCoords ? (language === 'en' ? 'Copied' : 'ተቀድቷል') : (language === 'en' ? 'Copy GPS' : 'ኮፒ')}</span>
           </button>
         </div>

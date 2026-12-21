@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import {
   Truck, SlidersHorizontal, ChevronDown, X, Trash2, Search, RotateCcw, RefreshCw
 } from 'lucide-react';
@@ -253,7 +253,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
             type="button"
             onClick={() => { setFilterSectionFocus('availability'); setIsAdvancedFilterOpen(true); }}
             className={`h-7.5 xs:h-8 sm:h-9 px-2.5 xs:px-3 rounded-full text-[11px] sm:text-xs font-semibold transition-all whitespace-nowrap cursor-pointer border flex items-center gap-1 shrink-0 active:scale-95 ${availabilityFilter !== 'ALL'
-              ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900/60 font-bold shadow-2xs'
+              ? 'bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-[#F5A623] border-blue-200 dark:border-blue-900/60 font-bold shadow-2xs'
               : 'bg-white dark:bg-[#10192D] text-gray-700 dark:text-slate-200 border-slate-200 dark:border-slate-800/90 hover:bg-gray-100 dark:hover:bg-[#16223A]'
               }`}
           >
@@ -308,12 +308,12 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
             )}
 
             {(minPriceInput !== '' || maxPriceInput !== '') && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900/60 shadow-2xs font-mono">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-slate-100 dark:bg-[#16223A] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 shadow-2xs">
                 <span>ETB {minPriceInput || '0'} - {maxPriceInput || '∞'}</span>
                 <button
                   type="button"
                   onClick={() => { setMinPriceInput(''); setMaxPriceInput(''); }}
-                  className="hover:text-red-500 cursor-pointer p-0.5 rounded-full hover:bg-emerald-100 dark:hover:bg-emerald-900/40"
+                  className="hover:text-red-500 cursor-pointer p-0.5 rounded-full hover:bg-slate-200 dark:hover:bg-slate-700"
                 >
                   <X className="w-3 h-3" />
                 </button>
@@ -556,7 +556,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                         <label
                           key={`sheet-avail-${aOpt.id}`}
                           className={`flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer ${isSelected
-                            ? 'bg-emerald-50/70 dark:bg-emerald-950/50 border-emerald-500 text-gray-900 dark:text-white font-black shadow-xs'
+                            ? 'bg-blue-50/70 dark:bg-blue-950/40 border-[#0052FF] dark:border-[#F5A623] text-gray-900 dark:text-white font-black shadow-xs'
                             : 'bg-gray-50/50 dark:bg-[#16223A]/60 border-gray-200/80 dark:border-slate-800/90 text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-[#16223A]'
                             }`}
                         >
@@ -565,7 +565,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                             name="sheet-avail-opt"
                             checked={isSelected}
                             onChange={() => setAvailabilityFilter(aOpt.id as any)}
-                            className="w-4.5 h-4.5 text-emerald-500 focus:ring-emerald-500 border-gray-300 cursor-pointer"
+                            className="w-4.5 h-4.5 text-[#0052FF] focus:ring-[#0052FF] border-gray-300 cursor-pointer"
                           />
                           <span className="text-xs sm:text-sm font-bold">{aOpt.label}</span>
                         </label>

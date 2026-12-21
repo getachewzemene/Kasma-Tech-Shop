@@ -245,11 +245,11 @@ export const CourierDispatchPage: React.FC = () => {
                 onClick={() => setIsOnDuty(!isOnDuty)}
                 className={`px-3 py-1.5 rounded-full text-xs font-black flex items-center gap-1.5 transition-all cursor-pointer ${
                   isOnDuty
-                    ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+                    ? 'bg-blue-500/20 text-blue-400 border border-blue-500/40'
                     : 'bg-slate-800 text-slate-400 border border-slate-700'
                 }`}
               >
-                <span className={`w-2 h-2 rounded-full ${isOnDuty ? 'bg-emerald-400 animate-pulse' : 'bg-slate-500'}`} />
+                <span className={`w-2 h-2 rounded-full ${isOnDuty ? 'bg-blue-400 animate-pulse' : 'bg-slate-500'}`} />
                 <span>{isOnDuty ? (language === 'en' ? 'On Duty' : 'ንቁ') : (language === 'en' ? 'Off Duty' : 'እረፍት')}</span>
               </button>
 
@@ -340,10 +340,10 @@ export const CourierDispatchPage: React.FC = () => {
               {language === 'en' ? 'Completed Today' : 'የደረሱ ትዕዛዞች'}
             </span>
             <div className="flex items-baseline gap-1 mt-1">
-              <span className="text-xl sm:text-2xl font-black text-emerald-400">
+              <span className="text-xl sm:text-2xl font-black text-blue-400">
                 {metrics.deliveredCount}
               </span>
-              <span className="text-[10px] text-emerald-400/80 font-bold">
+              <span className="text-[10px] text-blue-400/80 font-bold">
                 {language === 'en' ? 'Delivered' : 'የደረሱ'}
               </span>
             </div>
@@ -466,7 +466,7 @@ export const CourierDispatchPage: React.FC = () => {
               onClick={() => setFilterTab('DELIVERED')}
               className={`px-3 py-1.5 rounded-xl font-bold shrink-0 transition-colors cursor-pointer ${
                 filterTab === 'DELIVERED'
-                  ? 'bg-emerald-600 text-white shadow-md'
+                  ? 'bg-blue-600 text-white shadow-md'
                   : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200'
               }`}
             >
@@ -521,7 +521,7 @@ export const CourierDispatchPage: React.FC = () => {
                       >
                         <span className={`w-6 h-6 rounded-lg text-[10px] font-black flex items-center justify-center shrink-0 ${
                           s.status === 'DELIVERED'
-                            ? 'bg-emerald-500 text-white'
+                            ? 'bg-blue-500 text-white'
                             : s.status === 'IN_TRANSIT'
                             ? 'bg-amber-400 text-black'
                             : 'bg-blue-500 text-white'
@@ -548,7 +548,7 @@ export const CourierDispatchPage: React.FC = () => {
           <section className="space-y-3 pt-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Package className="w-4 h-4 text-emerald-400" />
+              <Package className="w-4 h-4 text-blue-400" />
               <h2 className="text-xs font-black uppercase tracking-wider text-slate-300">
                 {language === 'en' ? `Delivery Run Stops (${filteredStops.length})` : `የማድረሻ ዝርዝሮች (${filteredStops.length})`}
               </h2>
@@ -601,7 +601,7 @@ export const CourierDispatchPage: React.FC = () => {
             <div className="flex items-center gap-2 min-w-0">
               <span className={`px-2 py-0.5 rounded-lg text-xs font-black shrink-0 ${
                 activeStop.status === 'DELIVERED'
-                  ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                  ? 'bg-blue-500/20 text-blue-400 border border-blue-500/30'
                   : activeStop.status === 'IN_TRANSIT'
                   ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
                   : 'bg-blue-500/20 text-blue-400 border border-blue-500/30'
@@ -656,7 +656,7 @@ export const CourierDispatchPage: React.FC = () => {
             {/* 1-Tap Phone Call */}
             <a
               href={generateCustomerCallUrl(activeStop.order.customerPhone)}
-              className="py-2.5 px-2 rounded-2xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-md shadow-emerald-950 transition-all cursor-pointer"
+              className="py-2.5 px-2 rounded-2xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-md shadow-blue-950 transition-all cursor-pointer"
             >
               <Phone className="w-4 h-4 shrink-0" />
               <span className="truncate">{language === 'en' ? 'Call' : 'ደውል'}</span>
@@ -693,8 +693,8 @@ export const CourierDispatchPage: React.FC = () => {
                 <span className="truncate">{language === 'en' ? 'Deliver' : 'አስረክብ'}</span>
               </button>
             ) : (
-              <div className="py-2.5 px-2 rounded-2xl bg-slate-900 border border-emerald-500/30 text-emerald-400 font-black text-xs flex items-center justify-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+              <div className="py-2.5 px-2 rounded-2xl bg-slate-900 border border-blue-500/30 text-blue-400 font-black text-xs flex items-center justify-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-blue-400" />
                 <span className="truncate">{language === 'en' ? 'Delivered' : 'ደርሷል'}</span>
               </div>
             )}

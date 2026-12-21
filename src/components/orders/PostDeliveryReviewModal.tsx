@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Order, CartItem, Product } from '../../types';
 import { useShop } from '../../context/ShopContext';
 import { 
@@ -137,7 +137,7 @@ export const PostDeliveryReviewModal: React.FC<PostDeliveryReviewModalProps> = (
             <div>
               <h2 className="text-sm font-black uppercase tracking-wider text-gray-900 dark:text-slate-100 flex items-center gap-1.5">
                 <span>{language === 'en' ? 'Verified Customer Review' : 'የተረጋገጠ ገዢ ግምገማ'}</span>
-                <span className="text-[10px] bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 px-1.5 py-0.2 rounded font-bold">
+                <span className="text-[10px] bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 px-1.5 py-0.2 rounded font-bold">
                   DELIVERED
                 </span>
               </h2>
@@ -212,7 +212,7 @@ export const PostDeliveryReviewModal: React.FC<PostDeliveryReviewModalProps> = (
                     <p className="text-[11px] text-gray-400 mt-0.5">
                       {activeItem.variantName || 'Standard'} • Seller: {activeItem.product.merchantName || 'Verified Merchant'}
                     </p>
-                    <div className="flex items-center gap-1.5 mt-1 text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">
+                    <div className="flex items-center gap-1.5 mt-1 text-[10px] text-blue-600 dark:text-blue-400 font-bold">
                       <ShieldCheck className="w-3.5 h-3.5" />
                       <span>Verified Addis Handover</span>
                     </div>

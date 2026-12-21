@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Merchant } from '../../types';
 import { 
   UserCheck, 
@@ -85,7 +85,7 @@ export default function KycTab({
           
           <div className={`p-4 rounded-xl border flex gap-3 items-start relative ${
             isApproved || isPending 
-              ? 'bg-emerald-50/10 border-emerald-100/60 dark:border-emerald-950/40' 
+              ? 'bg-blue-50/10 border-blue-100/60 dark:border-blue-950/40' 
               : 'bg-blue-50/10 border-blue-100/60'
           }`}>
             <span className="w-6 h-6 rounded-full bg-[#0052FF] text-white flex items-center justify-center font-bold text-xs shrink-0">1</span>
@@ -93,12 +93,12 @@ export default function KycTab({
               <h5 className="font-bold text-xs text-gray-900 dark:text-white">{language === 'en' ? 'Establish Profile' : 'የመለያ ምዝገባ'}</h5>
               <p className="text-[10px] text-gray-400">{language === 'en' ? 'Store details configured successfully.' : 'የሱቅ መረጃዎች በተሳካ ሁኔታ ተመዝግበዋል።'}</p>
             </div>
-            <span className="absolute top-4 right-4 text-emerald-600 text-xs font-bold">✓</span>
+            <span className="absolute top-4 right-4 text-blue-600 text-xs font-bold">✓</span>
           </div>
 
           <div className={`p-4 rounded-xl border flex gap-3 items-start relative ${
             isApproved 
-              ? 'bg-emerald-50/10 border-emerald-100/60 dark:border-emerald-950/40' 
+              ? 'bg-blue-50/10 border-blue-100/60 dark:border-blue-950/40' 
               : isPending
                 ? 'bg-amber-50/20 border-amber-200 dark:border-amber-950/40 animate-pulse'
                 : 'bg-gray-50/50 border-slate-200 dark:border-slate-800/90 dark:bg-[#142038]/10 dark:border-slate-800/90/40'
@@ -116,13 +116,13 @@ export default function KycTab({
                     : (language === 'en' ? 'Awaiting TIN & License.' : 'TIN እና ፈቃድ ይጠበቃል።')}
               </p>
             </div>
-            {isApproved && <span className="absolute top-4 right-4 text-emerald-600 text-xs font-bold">✓</span>}
+            {isApproved && <span className="absolute top-4 right-4 text-blue-600 text-xs font-bold">✓</span>}
             {isPending && <span className="absolute top-4 right-4 text-amber-600 text-xs font-black">⚙</span>}
           </div>
 
           <div className={`p-4 rounded-xl border flex gap-3 items-start relative ${
             isApproved 
-              ? 'bg-emerald-50/10 border-emerald-100/60 dark:border-emerald-950/40' 
+              ? 'bg-blue-50/10 border-blue-100/60 dark:border-blue-950/40' 
               : 'bg-gray-50/50 border-slate-200 dark:border-slate-800/90 dark:bg-[#142038]/10 dark:border-slate-800/90/40'
           }`}>
             <span className={`w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${
@@ -136,7 +136,7 @@ export default function KycTab({
                   : (language === 'en' ? 'Draft restrictions active.' : 'ረቂቅ ገደቦች ይተገበራሉ።')}
               </p>
             </div>
-            {isApproved && <span className="absolute top-4 right-4 text-emerald-600 text-xs font-bold">✓</span>}
+            {isApproved && <span className="absolute top-4 right-4 text-blue-600 text-xs font-bold">✓</span>}
           </div>
 
         </div>
@@ -150,7 +150,7 @@ export default function KycTab({
           
           {isApproved ? (
             <div className="text-center py-10 space-y-4">
-              <div className="w-16 h-16 bg-emerald-100 dark:bg-emerald-950/40 rounded-full flex items-center justify-center mx-auto text-emerald-600">
+              <div className="w-16 h-16 bg-slate-100 dark:bg-[#16223A] rounded-full flex items-center justify-center mx-auto text-blue-600">
                 <ShieldCheck className="w-10 h-10" />
               </div>
               <div className="space-y-1.5">
@@ -354,21 +354,21 @@ export default function KycTab({
           
           <ul className="space-y-3.5 text-xs text-gray-650 dark:text-slate-300 leading-relaxed font-semibold">
             <li className="flex gap-2.5 items-start">
-              <span className="text-emerald-500 text-xs mt-0.5">✓</span>
+              <span className="text-[#0052FF] dark:text-[#F5A623] text-xs mt-0.5">✓</span>
               <div>
                 <p className="font-bold text-gray-900 dark:text-white">{language === 'en' ? 'Registry Validation' : 'TIN ምዝገባ ማረጋገጫ'}</p>
                 <p className="text-[10.5px] text-gray-400 font-medium">TIN code sequence must strictly contain 10 numeric indexes.</p>
               </div>
             </li>
             <li className="flex gap-2.5 items-start">
-              <span className="text-emerald-500 text-xs mt-0.5">✓</span>
+              <span className="text-[#0052FF] dark:text-[#F5A623] text-xs mt-0.5">✓</span>
               <div>
                 <p className="font-bold text-gray-900 dark:text-white">{language === 'en' ? 'Document Certification' : 'የንግድ ሰነድ ህጋዊነት'}</p>
                 <p className="text-[10.5px] text-gray-400 font-medium"> Scanned trade license must have official state seals visible.</p>
               </div>
             </li>
             <li className="flex gap-2.5 items-start">
-              <span className="text-emerald-500 text-xs mt-0.5">✓</span>
+              <span className="text-[#0052FF] dark:text-[#F5A623] text-xs mt-0.5">✓</span>
               <div>
                 <p className="font-bold text-gray-900 dark:text-white">{language === 'en' ? 'Escrow Limitations' : 'የገንዘብ ገደብ ማስጠንቀቂያ'}</p>
                 <p className="text-[10.5px] text-gray-400 font-medium">Unverified merchants are capped at 5,000 ETB maximum daily payouts.</p>

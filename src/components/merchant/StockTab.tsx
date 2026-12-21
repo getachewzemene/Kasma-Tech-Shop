@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { Product, Variant, Order, StockMovementLog, Merchant } from '../../types';
 import StockMovementTrendsWidget from './StockMovementTrendsWidget';
 import { 
@@ -635,7 +635,7 @@ export default function StockTab({
                       disabled={isDispatching}
                       className={`flex-1 py-1.5 px-2 rounded-lg text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1 transition-all cursor-pointer ${
                         isDispatched
-                          ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
+                          ? 'bg-[#0052FF] dark:bg-[#F5A623]/15 text-[#0052FF] dark:text-[#F5A623] border border-blue-500/30'
                           : 'bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-300 border border-sky-200 dark:border-sky-800 hover:bg-sky-100'
                       }`}
                       title="Send alert to linked Telegram bot"
@@ -643,7 +643,7 @@ export default function StockTab({
                       {isDispatching ? (
                         <RefreshCw className="w-3 h-3 animate-spin" />
                       ) : isDispatched ? (
-                        <Check className="w-3 h-3 text-emerald-500" />
+                        <Check className="w-3 h-3 text-[#0052FF] dark:text-[#F5A623]" />
                       ) : (
                         <Send className="w-3 h-3 text-sky-500" />
                       )}
@@ -681,11 +681,11 @@ export default function StockTab({
           onClick={() => setStockSubTab('TRENDS')}
           className={`flex-1 py-2 px-3 text-xs font-bold rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
             stockSubTab === 'TRENDS'
-              ? 'bg-white dark:bg-[#1E2D4A] text-emerald-600 dark:text-emerald-400 shadow-xs'
+              ? 'bg-white dark:bg-[#1E2D4A] text-[#0052FF] dark:text-[#F5A623] shadow-xs'
               : 'text-gray-500 hover:text-gray-900 dark:hover:text-slate-300'
           }`}
         >
-          <TrendingUp className="w-3.5 h-3.5 text-emerald-500" />
+          <TrendingUp className="w-3.5 h-3.5 text-[#0052FF] dark:text-[#F5A623]" />
           <span>{language === 'en' ? 'Stock Movement Trends' : 'የእቃ ገበታ እንቅስቃሴ'}</span>
         </button>
         <button
@@ -888,8 +888,8 @@ export default function StockTab({
                       <div className="flex items-center gap-1.5">
                         <p className="font-mono text-[10px] font-bold text-[#0052FF] dark:text-blue-400">{item.variant.sku}</p>
                         {isLow && (
-                          <span className="bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/60 text-[8.5px] font-black px-1.5 py-0.2 rounded uppercase tracking-wider flex items-center gap-0.5 animate-pulse">
-                            <AlertTriangle className="w-2.5 h-2.5" />
+                          <span className="bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/60 text-[11px] font-black px-1.5 py-0.2 rounded uppercase tracking-wider flex items-center gap-0.5 animate-pulse">
+                            <AlertTriangle className="w-3.5 h-3.5" />
                             {language === 'en' ? 'Low Stock' : 'ዝቅተኛ'}
                           </span>
                         )}
@@ -989,7 +989,7 @@ export default function StockTab({
                             <p className="font-bold text-gray-900 dark:text-white leading-tight">{item.variant.name}</p>
                             {item.variant.onHand <= item.product.lowStockThreshold && (
                               <span className="bg-red-100 dark:bg-red-950/80 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/60 text-[11px] font-black px-1.5 py-0.5 rounded-md uppercase tracking-wider inline-flex items-center gap-0.5 animate-pulse">
-                                <AlertTriangle className="w-2.5 h-2.5" />
+                                <AlertTriangle className="w-3.5 h-3.5" />
                                 {language === 'en' ? 'Low Stock' : 'ዝቅተኛ ክምችት'}
                               </span>
                             )}
@@ -1008,14 +1008,14 @@ export default function StockTab({
                               className={`w-24 border text-center font-mono font-bold py-1 px-1.5 rounded-lg text-xs focus:outline-none transition-all ${
                                 isNonZero 
                                   ? changeNum > 0
-                                    ? 'border-emerald-500 bg-emerald-50/20 text-emerald-600 dark:text-emerald-400'
+                                    ? 'border-blue-500 bg-blue-50/20 text-[#0052FF] dark:text-[#F5A623]'
                                     : 'border-red-500 bg-red-50/20 text-red-600 dark:text-red-450'
                                   : 'border-gray-200 dark:border-slate-700/80 bg-white dark:bg-[#10192D] text-gray-900 dark:text-white focus:border-black'
                               }`}
                             />
                             {isNonZero && (
                               <span className={`text-[10px] font-bold font-mono px-1.5 py-0.5 rounded-md ${
-                                changeNum > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'
+                                changeNum > 0 ? 'bg-blue-100 text-blue-800' : 'bg-red-100 text-red-800'
                               }`}>
                                 {changeNum > 0 ? '↑' : '↓'} {Math.round(item.variant.onHand + changeNum)}
                               </span>
@@ -1108,7 +1108,7 @@ export default function StockTab({
                 {csvMessage ? (
                   <div className={`p-4 border rounded-xl text-xs space-y-2 leading-relaxed ${
                     csvMessage.type === 'success' 
-                      ? 'bg-emerald-50/40 border-emerald-100 text-emerald-800 dark:bg-emerald-950/10 dark:border-emerald-950/30 dark:text-emerald-400' 
+                      ? 'bg-blue-50/40 border-blue-100 text-blue-800 dark:bg-blue-950/10 dark:border-blue-950/30 dark:text-blue-400' 
                       : 'bg-red-50/40 border-red-100 text-red-800 dark:bg-red-950/10 dark:border-red-950/30 dark:text-red-400'
                   }`}>
                     <div className="flex items-center gap-2 font-bold">
@@ -1181,7 +1181,7 @@ export default function StockTab({
                     <td className="px-4 py-3 text-center">
                       <span className={`font-black font-mono text-[10px] px-2 py-0.5 rounded-full ${
                         log.difference > 0 
-                          ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/20 dark:text-emerald-400' 
+                          ? 'bg-blue-50 text-blue-800 dark:bg-blue-950/20 dark:text-blue-400' 
                           : 'bg-red-50 text-red-800 dark:bg-red-950/20 dark:text-red-400'
                       }`}>
                         {log.difference > 0 ? `+${log.difference}` : log.difference}
@@ -1221,8 +1221,8 @@ export default function StockTab({
               </div>
               <div className="flex items-center gap-2">
                 <span className="flex h-2.5 w-2.5 relative">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#0052FF] dark:bg-[#F5A623]"></span>
                 </span>
                 <span className="text-[10px] font-mono font-bold text-gray-500 dark:text-slate-400 uppercase tracking-widest">
                   {language === 'en' ? 'ML Model v2.4 Active' : 'ኤምኤል ሞዴል v2.4 ንቁ'}
@@ -1429,10 +1429,10 @@ export default function StockTab({
 
                     <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-4 shadow-xs">
                       <div className="flex justify-between items-start text-gray-400">
-                        <Shield className="w-4 h-4 text-emerald-500" />
+                        <Shield className="w-4 h-4 text-[#0052FF] dark:text-[#F5A623]" />
                         <span className="text-[11px] font-mono font-bold uppercase tracking-wider">{language === 'en' ? 'Safety Stock' : 'ደህንነት ክምችት'}</span>
                       </div>
-                      <p className="font-mono font-black text-lg text-emerald-600 dark:text-emerald-400 mt-1.5">{activePrediction.calculatedSafetyStock} <span className="text-xs font-bold font-sans text-gray-400">pcs</span></p>
+                      <p className="font-mono font-black text-lg text-[#0052FF] dark:text-[#F5A623] mt-1.5">{activePrediction.calculatedSafetyStock} <span className="text-xs font-bold font-sans text-gray-400">pcs</span></p>
                       <p className="text-[10px] text-gray-400 dark:text-slate-500 mt-1 leading-tight">{language === 'en' ? 'Buffer for transit delays.' : 'ለሎጂስቲክስ መዘግየት መጠባበቂያ።'}</p>
                     </div>
 
@@ -1665,9 +1665,9 @@ export default function StockTab({
 
                     <div className="shrink-0 w-full md:w-auto">
                       {appliedThresholdSkus.has(activePrediction.sku) ? (
-                        <div className="bg-emerald-50 border border-emerald-200 dark:bg-emerald-950/20 dark:border-emerald-850 p-2.5 rounded-xl flex items-center gap-2 justify-center">
-                          <CheckCircle className="w-4 h-4 text-emerald-500" />
-                          <span className="text-xs font-black text-emerald-700 dark:text-emerald-400">
+                        <div className="bg-blue-50 border border-blue-200 dark:bg-blue-950/20 dark:border-blue-850 p-2.5 rounded-xl flex items-center gap-2 justify-center">
+                          <CheckCircle className="w-4 h-4 text-[#0052FF] dark:text-[#F5A623]" />
+                          <span className="text-xs font-black text-[#0052FF] dark:text-[#F5A623]">
                             {language === 'en' ? 'Threshold Applied & Synced!' : 'ገደብ በተሳካ ሁኔታ ተተግብሯል!'}
                           </span>
                         </div>
@@ -1799,7 +1799,7 @@ export default function StockTab({
                             </span>
                             {isLow && (
                               <span className="bg-red-600 text-white text-[11px] font-black px-2 py-0.5 rounded-md uppercase tracking-wider flex items-center gap-0.5 shadow-xs animate-pulse">
-                                <AlertTriangle className="w-2.5 h-2.5 text-white" />
+                                <AlertTriangle className="w-3.5 h-3.5 text-white" />
                                 {language === 'en' ? 'Low Stock' : 'ዝቅተኛ'}
                               </span>
                             )}
@@ -1877,9 +1877,9 @@ export default function StockTab({
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 0.85 }}
                         exit={{ opacity: 0 }}
-                        className="absolute inset-0 bg-emerald-500/35 z-10 flex items-center justify-center"
+                        className="absolute inset-0 bg-[#0052FF] dark:bg-[#F5A623]/35 z-10 flex items-center justify-center"
                       >
-                        <div className="bg-emerald-600/90 text-white font-mono text-xs font-black uppercase tracking-widest px-4 py-2 rounded-full flex items-center gap-1.5 shadow-lg">
+                        <div className="bg-blue-600/90 text-white font-mono text-xs font-black uppercase tracking-widest px-4 py-2 rounded-full flex items-center gap-1.5 shadow-lg">
                           <Check className="w-4 h-4" /> BEEP! SCAN SUCCESS
                         </div>
                       </motion.div>
@@ -1893,7 +1893,7 @@ export default function StockTab({
                       KASMA LASER SENSOR v4.0 ACTIVE
                     </p>
                     {activeScanSku ? (
-                      <p className="font-mono text-xs text-emerald-400 font-extrabold tracking-tight animate-pulse">
+                      <p className="font-mono text-xs text-blue-400 font-extrabold tracking-tight animate-pulse">
                         SKU LOCKED: {activeScanSku}
                       </p>
                     ) : (
@@ -1939,7 +1939,7 @@ export default function StockTab({
                         }}
                         className={`py-1.5 px-2.5 rounded-lg border transition-all text-left text-[10px] font-mono truncate cursor-pointer ${
                           activeScanSku === item.variant.sku
-                            ? 'border-emerald-500 bg-emerald-950/20 text-emerald-400'
+                            ? 'border-blue-500 bg-blue-950/20 text-blue-400'
                             : 'border-zinc-800 hover:border-zinc-700 bg-zinc-900 text-zinc-400 hover:text-white'
                         }`}
                       >
@@ -2037,7 +2037,7 @@ export default function StockTab({
                             required
                             value={scanAdjustQty || ''}
                             onChange={(e) => setScanAdjustQty(Number(e.target.value))}
-                            className="flex-1 bg-zinc-950 border border-zinc-800 rounded-lg h-8 text-center font-mono font-bold text-xs text-emerald-400 focus:outline-none focus:border-emerald-500"
+                            className="flex-1 bg-zinc-950 border border-zinc-800 rounded-lg h-8 text-center font-mono font-bold text-xs text-blue-400 focus:outline-none focus:border-blue-500"
                             placeholder="0"
                           />
                           <button
@@ -2075,7 +2075,7 @@ export default function StockTab({
                       <button
                         type="submit"
                         disabled={scanAdjustQty === 0}
-                        className="w-full py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-extrabold text-[11px] rounded-xl tracking-wide uppercase transition-all cursor-pointer flex items-center justify-center gap-1"
+                        className="w-full py-2 bg-blue-600 hover:bg-[#0052FF] dark:bg-[#F5A623] disabled:opacity-50 text-white font-extrabold text-[11px] rounded-xl tracking-wide uppercase transition-all cursor-pointer flex items-center justify-center gap-1"
                       >
                         <Check className="w-3.5 h-3.5" />
                         <span>{language === 'en' ? 'Submit Rapid Sync' : 'ለውጦችን መዝግብ'}</span>
@@ -2108,7 +2108,7 @@ export default function StockTab({
                       <div className="text-right shrink-0">
                         <span className={`font-mono font-black px-1.5 py-0.5 rounded-md ${
                           log.delta > 0 
-                            ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/20 dark:text-emerald-400' 
+                            ? 'bg-blue-50 text-blue-800 dark:bg-blue-950/20 dark:text-blue-400' 
                             : 'bg-red-50 text-red-800 dark:bg-red-950/20 dark:text-red-400'
                         }`}>
                           {log.delta > 0 ? `+${log.delta}` : log.delta}

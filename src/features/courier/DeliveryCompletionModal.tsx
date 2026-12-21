@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { 
   CheckCircle2, 
   X, 
@@ -131,12 +131,12 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
       >
         {/* Celebration State Overlay */}
         {isCelebration ? (
-          <div className="p-8 sm:p-10 text-center space-y-4 bg-gradient-to-b from-emerald-950/80 via-slate-900 to-slate-950">
-            <div className="w-20 h-20 rounded-3xl bg-emerald-500/20 text-emerald-400 border-2 border-emerald-500/50 flex items-center justify-center mx-auto shadow-2xl animate-bounce">
+          <div className="p-8 sm:p-10 text-center space-y-4 bg-gradient-to-b from-blue-950/80 via-slate-900 to-slate-950">
+            <div className="w-20 h-20 rounded-3xl bg-[#0052FF] dark:bg-[#F5A623]/20 text-blue-400 border-2 border-blue-500/50 flex items-center justify-center mx-auto shadow-2xl animate-bounce">
               <Sparkles className="w-10 h-10" />
             </div>
             <div className="space-y-1">
-              <span className="text-[11px] font-black uppercase tracking-wider text-emerald-400">
+              <span className="text-[11px] font-black uppercase tracking-wider text-blue-400">
                 {language === 'en' ? '🔐 Escrow Funds Released!' : '🔐 የባንክ እግድ ተለቋል!'}
               </span>
               <h3 className="text-xl sm:text-2xl font-black text-white">
@@ -149,7 +149,7 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
               </p>
             </div>
             <div className="pt-2">
-              <span className="text-[10px] font-mono text-emerald-300 bg-emerald-950/60 px-3 py-1 rounded-full border border-emerald-500/40">
+              <span className="text-[10px] font-mono text-blue-300 bg-blue-950/60 px-3 py-1 rounded-full border border-blue-500/40">
                 Order #{stop.order.id} • Handover Complete ✓
               </span>
             </div>
@@ -159,7 +159,7 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
             {/* Modal Header */}
             <div className="p-4 sm:p-5 bg-[#0F172A] border-b border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center justify-center shrink-0 shadow-sm">
+                <div className="w-10 h-10 rounded-2xl bg-[#0052FF] dark:bg-[#F5A623]/15 text-blue-400 border border-blue-500/30 flex items-center justify-center shrink-0 shadow-sm">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
@@ -236,7 +236,7 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
                       type="checkbox"
                       checked={boxSealChecked}
                       onChange={(e) => setBoxSealChecked(e.target.checked)}
-                      className="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-700 bg-slate-800 shrink-0"
+                      className="mt-0.5 w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-700 bg-slate-800 shrink-0"
                     />
                     <div className="text-[11px] leading-tight">
                       <span className="font-bold text-white block">
@@ -256,7 +256,7 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
                       type="checkbox"
                       checked={powerOnChecked}
                       onChange={(e) => setPowerOnChecked(e.target.checked)}
-                      className="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-700 bg-slate-800 shrink-0"
+                      className="mt-0.5 w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-700 bg-slate-800 shrink-0"
                     />
                     <div className="text-[11px] leading-tight">
                       <span className="font-bold text-white block">
@@ -276,7 +276,7 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
                       type="checkbox"
                       checked={warrantyChecked}
                       onChange={(e) => setWarrantyChecked(e.target.checked)}
-                      className="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-700 bg-slate-800 shrink-0"
+                      className="mt-0.5 w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-700 bg-slate-800 shrink-0"
                     />
                     <div className="text-[11px] leading-tight">
                       <span className="font-bold text-white block">
@@ -295,7 +295,7 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
               {/* 2. 4-Digit Handover PIN Verification */}
               <div className={`p-4 rounded-2xl border-2 transition-all space-y-2.5 ${
                 isPinMatch
-                  ? 'bg-emerald-950/40 border-emerald-500/60 shadow-lg shadow-emerald-950/30'
+                  ? 'bg-blue-950/40 border-blue-500/60 shadow-lg shadow-blue-950/30'
                   : isPinMismatch
                   ? 'bg-rose-950/30 border-rose-500/60 shadow-lg shadow-rose-950/30'
                   : 'bg-slate-950 border-amber-500/40'
@@ -306,7 +306,7 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
                     <span>{language === 'en' ? 'Step 2: 4-Digit Handover PIN' : 'ደረጃ 2፡ ባለ 4-አሃዝ የማስረከቢያ ፒን'}</span>
                   </div>
                   {isPinMatch ? (
-                    <span className="text-[10px] font-black text-emerald-400 bg-emerald-500/20 px-2 py-0.5 rounded-full border border-emerald-500/30 flex items-center gap-1">
+                    <span className="text-[10px] font-black text-blue-400 bg-[#0052FF] dark:bg-[#F5A623]/20 px-2 py-0.5 rounded-full border border-blue-500/30 flex items-center gap-1">
                       <Check className="w-3 h-3" />
                       <span>{language === 'en' ? 'PIN Verified' : 'ፒን ተረጋግጧል'}</span>
                     </span>
@@ -335,7 +335,7 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
                     placeholder="••••"
                     className={`w-44 py-2.5 px-3 rounded-2xl text-center text-2xl font-black font-mono tracking-[0.4em] bg-slate-900 border-2 transition-all focus:outline-none ${
                       isPinMatch
-                        ? 'border-emerald-400 text-emerald-300 ring-2 ring-emerald-500/30'
+                        ? 'border-blue-400 text-blue-300 ring-2 ring-blue-500/30'
                         : isPinMismatch
                         ? 'border-rose-500 text-rose-300 ring-2 ring-rose-500/30'
                         : 'border-slate-700 text-white focus:border-amber-400'
@@ -345,8 +345,8 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
 
                 {/* Dynamic Status Feedback */}
                 {isPinMatch ? (
-                  <div className="p-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center gap-2 text-[11px] text-emerald-300 font-bold">
-                    <Unlock className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <div className="p-2 rounded-xl bg-[#0052FF] dark:bg-[#F5A623]/15 border border-blue-500/30 flex items-center gap-2 text-[11px] text-blue-300 font-bold">
+                    <Unlock className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                     <span>
                       {language === 'en'
                         ? `Valid Handover PIN! ${stop.order.total.toLocaleString()} ETB escrow authorized for release.`
@@ -390,7 +390,7 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
                       type="checkbox"
                       checked={codCollected}
                       onChange={(e) => setCodCollected(e.target.checked)}
-                      className="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-700 bg-slate-800 shrink-0"
+                      className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-700 bg-slate-800 shrink-0"
                     />
                     <span className="text-xs font-bold text-amber-200">
                       {language === 'en' 
@@ -400,8 +400,8 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
                   </label>
                 </div>
               ) : (
-                <div className="p-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center gap-2 text-xs text-emerald-300 font-bold">
-                  <ShieldCheck className="w-4 h-4 shrink-0 text-emerald-400" />
+                <div className="p-2.5 rounded-2xl bg-[#0052FF] dark:bg-[#F5A623]/10 border border-blue-500/30 flex items-center gap-2 text-xs text-blue-300 font-bold">
+                  <ShieldCheck className="w-4 h-4 shrink-0 text-blue-400" />
                   <span>
                     {language === 'en' 
                       ? `Pre-paid via ${stop.order.paymentMethod}. Do NOT collect cash from buyer.` 
@@ -420,7 +420,7 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
                   type="text"
                   value={recipientName}
                   onChange={(e) => setRecipientName(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-emerald-500 transition-colors"
+                  className="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-blue-500 transition-colors"
                   placeholder={stop.order.customerName}
                   required
                 />
@@ -436,7 +436,7 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-emerald-500 transition-colors resize-none"
+                  className="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-blue-500 transition-colors resize-none"
                   placeholder="e.g. Device inspected and verified at gate."
                 />
               </div>
@@ -456,7 +456,7 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
                   disabled={!isInspectionComplete || !isPinMatch || (stop.isCod && !codCollected) || isSubmitting}
                   className={`flex-2 py-3 rounded-2xl text-white text-xs font-black tracking-wide transition-all shadow-lg flex items-center justify-center gap-1.5 cursor-pointer ${
                     isInspectionComplete && isPinMatch && (!stop.isCod || codCollected) && !isSubmitting
-                      ? 'bg-emerald-600 hover:bg-emerald-500 shadow-emerald-950 active:scale-95'
+                      ? 'bg-blue-600 hover:bg-[#0052FF] dark:bg-[#F5A623] shadow-blue-950 active:scale-95'
                       : 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed opacity-60'
                   }`}
                 >

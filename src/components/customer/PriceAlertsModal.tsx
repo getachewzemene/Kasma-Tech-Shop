@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Product, PriceAlert } from '../../types';
 import { Bell, Send, CheckCircle2, Zap, Sparkles } from 'lucide-react';
 import { LazyImage } from '../LazyImage';

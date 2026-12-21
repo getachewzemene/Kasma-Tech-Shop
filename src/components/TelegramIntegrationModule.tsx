@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { 
   Send, 
   CheckCircle2, 
@@ -140,7 +140,7 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-semibold tracking-wide border border-white/30 text-white shadow-xs">
               <Bot className="w-4 h-4 text-sky-200" />
               <span>{isEn ? 'Kasma Automated Messenger Integration' : 'የካስማ አውቶሜትድ ቴሌግራም ማገናኛ'}</span>
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
             </div>
             
             <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight">
@@ -160,7 +160,7 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
               {isEn ? 'Bot Connection Status' : 'የቦት ግንኙነት ሁኔታ'}
             </div>
             <div className="flex items-center justify-center sm:justify-end gap-2">
-              <span className={`w-3 h-3 rounded-full ${settings.isConnected ? 'bg-emerald-400 ring-4 ring-emerald-400/30' : 'bg-rose-400'}`}></span>
+              <span className={`w-3 h-3 rounded-full ${settings.isConnected ? 'bg-blue-400 ring-4 ring-blue-400/30' : 'bg-rose-400'}`}></span>
               <span className="font-extrabold text-base tracking-tight text-white">
                 {settings.isConnected 
                   ? (isEn ? 'CONNECTED' : 'ተያይዟል') 
@@ -196,7 +196,7 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
               onClick={() => handleToggle('isConnected')}
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border ${
                 settings.isConnected 
-                  ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100' 
+                  ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-800 hover:bg-blue-100' 
                   : 'bg-gray-100 dark:bg-[#16223A] text-gray-600 dark:text-slate-400 border-gray-200 dark:border-slate-700/80 hover:bg-gray-200'
               }`}
             >
@@ -266,7 +266,7 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
                   onClick={handleCopyCode}
                   className="px-4 py-2.5 rounded-xl bg-gray-900 dark:bg-zinc-100 text-white dark:text-gray-900 font-bold text-xs hover:bg-black dark:hover:bg-white transition-all flex items-center gap-1.5 shrink-0 cursor-pointer shadow-sm"
                 >
-                  {isCopied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                  {isCopied ? <Check className="w-4 h-4 text-blue-400" /> : <Copy className="w-4 h-4" />}
                   <span>{isCopied ? (isEn ? 'Copied!' : 'ተቀድቷል!') : (isEn ? 'Copy Command' : 'ትእዛዝ ቅዳ')}</span>
                 </button>
               </div>
@@ -311,7 +311,7 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
 
               <div className="pt-1 flex items-center justify-between text-[11px] text-gray-400">
                 <span className="flex items-center gap-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-blue-500" />
                   {isEn ? 'End-to-end encrypted bot routing' : 'የተጠበቀ የቦት ማገናኛ'}
                 </span>
               </div>
@@ -330,7 +330,7 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
                 <h4 className="font-extrabold text-sm text-white flex items-center gap-2">
                   <span>{isEn ? 'Telegram Web Apps SDK v1.0 Inspector' : 'የቴሌግራም ዌብ አፕ ኤስዲኬ v1.0 መፈተሻ'}</span>
                   <span className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-bold ${
-                    isTelegramWebApp() ? 'bg-emerald-500 text-white' : 'bg-sky-500/30 text-sky-200 border border-sky-400/40'
+                    isTelegramWebApp() ? 'bg-blue-500 text-white' : 'bg-sky-500/30 text-sky-200 border border-sky-400/40'
                   }`}>
                     {isTelegramWebApp() ? 'LIVE TMA VIEWPORT' : 'BROWSER / SIMULATED'}
                   </span>
@@ -428,7 +428,7 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
                   isEn ? 'Cart payload dispatched via window.Telegram.WebApp.sendData()' : 'የትዕዛዝ መረጃ በዌብአፕ ተልኳል'
                 );
               }}
-              className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1 cursor-pointer shadow-xs"
+              className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1 cursor-pointer shadow-xs"
             >
               <Send className="w-3.5 h-3.5 fill-current" />
               <span>{isEn ? 'Send Data to Bot' : 'መረጃ ወደ ቦት ላክ'}</span>
@@ -455,7 +455,7 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
           {/* Order Confirmations Toggle */}
           <div className="bg-gray-50 dark:bg-[#0B1222]/60 border border-gray-200 dark:border-slate-800/90 rounded-2xl p-4 flex items-start justify-between gap-3 hover:border-sky-300 dark:hover:border-sky-800 transition-colors">
             <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5 border border-emerald-200 dark:border-emerald-800">
+              <div className="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 mt-0.5 border border-blue-200 dark:border-blue-800">
                 <Package className="w-4 h-4" />
               </div>
               <div className="space-y-1">

@@ -157,7 +157,7 @@ export default function ThirtyDaySalesTrendChart({ orders, language = 'en' }: Th
                 <span className="w-2 h-2 rounded-full bg-blue-500 inline-block" />
                 {isEn ? 'Revenue:' : 'ጠቅላላ ገቢ:'}
               </span>
-              <strong className="text-emerald-400 font-bold">ETB {data.revenue.toLocaleString()}</strong>
+              <strong className="text-blue-400 font-bold">ETB {data.revenue.toLocaleString()}</strong>
             </div>
 
             <div className="flex items-center justify-between">
@@ -277,8 +277,8 @@ export default function ThirtyDaySalesTrendChart({ orders, language = 'en' }: Th
             <span className="text-lg font-black text-slate-900 font-mono">
               ETB {metrics.totalRevenue.toLocaleString()}
             </span>
-            <span className="text-[10px] text-emerald-600 font-bold bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 flex items-center gap-0.5">
-              <ArrowUpRight className="w-2.5 h-2.5" /> +18.4%
+            <span className="text-[10px] text-blue-600 font-bold bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200 flex items-center gap-0.5">
+              <ArrowUpRight className="w-3.5 h-3.5" /> +18.4%
             </span>
           </div>
         </div>
@@ -456,7 +456,7 @@ export default function ThirtyDaySalesTrendChart({ orders, language = 'en' }: Th
                     <tr key={row.dateKey} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-2 px-3 text-slate-400 text-[11px]">{index + 1}</td>
                       <td className="py-2 px-3 font-semibold text-slate-900 font-sans">{row.dateLabel}</td>
-                      <td className="py-2 px-3 text-right text-emerald-700 font-bold">ETB {row.revenue.toLocaleString()}</td>
+                      <td className="py-2 px-3 text-right text-blue-700 font-bold">ETB {row.revenue.toLocaleString()}</td>
                       <td className="py-2 px-3 text-center">
                         <span className="inline-block px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 font-bold text-[11px] border border-amber-200">
                           {row.ordersCount} orders

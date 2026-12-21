@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   Share2, 
@@ -49,7 +49,7 @@ export const renderSocialIcon = (iconKey: SocialIconKey, className: string = "w-
 
 export const getIconBadgeBg = (platform: SocialPlatformConfig) => {
   if (platform.brandColor === 'gradient') {
-    return 'bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white';
+    return 'bg-gradient-to-tr from-amber-500 via-rose-500 to-blue-600 text-white';
   }
   if (platform.brandColor === '#000000') {
     return 'bg-black dark:bg-[#0B1222] text-white border border-slate-700';
@@ -187,7 +187,7 @@ export const SocialFooterSection: React.FC<SocialFooterSectionProps> = ({ langua
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.95 }}
-                    className="absolute inset-0 bg-emerald-600 text-white text-xs font-black flex items-center justify-center gap-1.5 z-20"
+                    className="absolute inset-0 bg-blue-600 text-white text-xs font-black flex items-center justify-center gap-1.5 z-20"
                   >
                     <Check className="w-4 h-4 stroke-[3]" />
                     <span>{language === 'en' ? 'Copied!' : 'ተገልበጠ!'}</span>

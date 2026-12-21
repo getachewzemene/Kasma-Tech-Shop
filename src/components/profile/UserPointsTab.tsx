@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { CheckCircle2, Clock, Gift, Trophy, Zap } from 'lucide-react';
 import { KasmaPointsLog, KasmaPointsReward } from '../../types';
 
@@ -54,13 +54,13 @@ export const UserPointsTab: React.FC<UserPointsTabProps> = ({
           disabled={hasCheckedInToday}
           className={`px-4 py-2 text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shrink-0 ${
             hasCheckedInToday
-              ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 cursor-not-allowed'
+              ? 'bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-300 dark:border-blue-800 cursor-not-allowed'
               : 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-xs active:scale-98'
           }`}
         >
           {hasCheckedInToday ? (
             <>
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
               <span>{language === 'en' ? 'Claimed Today (+50 PTS)' : 'ተወስዷል'}</span>
             </>
           ) : (
@@ -83,13 +83,13 @@ export const UserPointsTab: React.FC<UserPointsTabProps> = ({
               {tierInfo.nextTierPts} PTS Needed ({tierInfo.progressPct}%)
             </span>
           ) : (
-            <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">Max Tier Reached</span>
+            <span className="text-xs font-bold text-blue-600 dark:text-blue-400">Max Tier Reached</span>
           )}
         </div>
 
         <div className="w-full bg-gray-200 dark:bg-[#1E2D4A] h-2.5 rounded-full overflow-hidden">
           <div
-            className="bg-gradient-to-r from-amber-500 to-emerald-500 h-full rounded-full transition-all duration-300"
+            className="bg-gradient-to-r from-amber-500 to-blue-500 h-full rounded-full transition-all duration-300"
             style={{ width: `${Math.max(5, tierInfo.progressPct)}%` }}
           />
         </div>
@@ -122,7 +122,7 @@ export const UserPointsTab: React.FC<UserPointsTabProps> = ({
                     {rw.pointsCost} PTS
                   </span>
                   <h5 className="font-bold text-xs text-gray-900 dark:text-white">{rw.titleEn}</h5>
-                  <p className="text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                  <p className="text-[10px] font-mono font-bold text-blue-600 dark:text-blue-400">
                     {rw.type === 'FREE_SHIPPING' ? 'FREE EXPRESS SHIPPING' : `-${rw.discountValue} ETB DISCOUNT`}
                   </p>
                 </div>
@@ -159,7 +159,7 @@ export const UserPointsTab: React.FC<UserPointsTabProps> = ({
                   <p className="font-bold text-gray-900 dark:text-slate-100">{log.titleEn}</p>
                   <p className="text-[10px] text-gray-400 font-mono">{new Date(log.timestamp).toLocaleDateString()}</p>
                 </div>
-                <span className={`font-mono font-bold ${log.points > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}`}>
+                <span className={`font-mono font-bold ${log.points > 0 ? 'text-blue-600 dark:text-blue-400' : 'text-rose-500'}`}>
                   {log.points > 0 ? `+${log.points}` : log.points} PTS
                 </span>
               </div>

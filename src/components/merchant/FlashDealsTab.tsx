@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { 
   Flame, 
   Zap, 
@@ -228,7 +228,7 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
               </p>
               <p className="text-xl font-black text-white">{activeDealsCount} <span className="text-xs font-semibold text-amber-300">{language === 'en' ? 'Active' : 'ቀጥታ'}</span></p>
             </div>
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-black">
+            <div className="w-8 h-8 rounded-lg bg-[#0052FF] dark:bg-[#F5A623]/20 text-blue-300 flex items-center justify-center font-black">
               ✓
             </div>
           </div>
@@ -293,7 +293,7 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
                   : 'text-gray-500 hover:text-gray-900 dark:hover:text-white bg-gray-50 dark:bg-[#16223A]'
               }`}
             >
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
               <span>{language === 'en' ? 'Active on Homepage' : 'በዋና ገጽ ላይ'}</span>
             </button>
             <button
@@ -356,7 +356,7 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
                 <div className="p-3.5 sm:p-4 border-b border-gray-100 dark:border-zinc-850/80 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span className="px-2 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-orange-500 text-white shadow-xs shrink-0 flex items-center gap-1">
-                      <Zap className="w-2.5 h-2.5 fill-current" />
+                      <Zap className="w-3.5 h-3.5 fill-current" />
                       <span>{deal.bannerTag || `${deal.discountPct}% OFF`}</span>
                     </span>
                     <span className="text-[10px] text-gray-400 font-semibold truncate">
@@ -366,10 +366,10 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
 
                   <span className={`px-2 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider shrink-0 flex items-center gap-1 ${
                     isActive 
-                      ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800'
+                      ? 'bg-blue-50/70 dark:bg-[#16223A] text-[#0052FF] dark:text-[#F5A623] border border-slate-200 dark:border-slate-700/80'
                       : 'bg-gray-200 dark:bg-[#16223A] text-gray-500'
                   }`}>
-                    <span className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-emerald-500 animate-pulse' : 'bg-gray-400'}`} />
+                    <span className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-[#0052FF] dark:bg-[#F5A623] animate-pulse' : 'bg-gray-400'}`} />
                     <span>{isActive ? (language === 'en' ? 'LIVE BANNER' : 'በቀጥታ') : deal.status}</span>
                   </span>
                 </div>
@@ -409,7 +409,7 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
                     </div>
 
                     <div className="flex items-center justify-between text-[10.5px] pt-0.5 border-t border-orange-200/50 dark:border-orange-900/30">
-                      <span className="text-emerald-700 dark:text-emerald-400 font-bold">
+                      <span className="text-[#0052FF] dark:text-[#F5A623] font-bold">
                         {language === 'en' ? `Shopper Saves: ${savings.toLocaleString()} ETB` : `ገዢው የሚቆጥበው፡ ${savings.toLocaleString()} ብር`}
                       </span>
                       <span className="bg-orange-500 text-white font-black text-[11px] px-1.5 py-0.2 rounded font-mono">

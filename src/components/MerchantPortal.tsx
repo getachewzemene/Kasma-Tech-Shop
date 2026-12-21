@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+﻿import React, { useState, useEffect, useMemo } from 'react';
 import { Product, Merchant, StockMovementLog, Order, FlashDealNomination } from '../types';
 import { jsPDF } from 'jspdf';
 import { 
@@ -572,7 +572,7 @@ export default function MerchantPortal({
           
           <div className="flex items-center gap-1.5">
             {!isSidebarCollapsed && (
-              <span className="bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400 text-[8.5px] font-black tracking-widest px-2 py-0.5 rounded-full border border-emerald-100 dark:border-emerald-950/40">
+              <span className="bg-blue-50/70 dark:bg-[#16223A] text-[#0052FF] dark:text-[#F5A623] text-[11px] font-black tracking-widest px-2 py-0.5 rounded-full border border-blue-100 dark:border-blue-950/40">
                 LIVE
               </span>
             )}
@@ -596,7 +596,7 @@ export default function MerchantPortal({
               <div className="truncate min-w-0">
                 <p className="font-extrabold text-xs text-gray-900 dark:text-white truncate">{currentMerchant.storeName}</p>
                 <p className="text-[10px] text-gray-400 font-semibold truncate flex items-center gap-1.5 pt-0.5">
-                  <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${currentMerchant.kycStatus === 'APPROVED' ? 'bg-emerald-500' : 'bg-amber-500'}`} />
+                  <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${currentMerchant.kycStatus === 'APPROVED' ? 'bg-[#0052FF] dark:bg-[#F5A623]' : 'bg-amber-500'}`} />
                   {currentMerchant.kycStatus === 'APPROVED' ? (language === 'en' ? 'Verified Partner' : 'የተረጋገጠ አጋር') : (language === 'en' ? 'Verification Pending' : 'ማረጋገጫ በመጠባበቅ ላይ')}
                 </p>
               </div>
@@ -649,7 +649,7 @@ export default function MerchantPortal({
             }`}
           >
             <span className="flex items-center gap-2.5">
-              <Receipt className="w-4.5 h-4.5 shrink-0 text-emerald-500" />
+              <Receipt className="w-4.5 h-4.5 shrink-0 text-[#0052FF] dark:text-[#F5A623]" />
               {!isSidebarCollapsed && <span>{language === 'en' ? 'Walk-In POS' : 'የሱቅ ሽያጭ (POS)'}</span>}
             </span>
             {!isSidebarCollapsed && <ChevronRight className="w-3.5 h-3.5 opacity-40" />}
@@ -721,11 +721,11 @@ export default function MerchantPortal({
             }`}
           >
             <span className="flex items-center gap-2.5">
-              <ShieldCheck className="w-4.5 h-4.5 shrink-0 text-emerald-500" />
+              <ShieldCheck className="w-4.5 h-4.5 shrink-0 text-[#0052FF] dark:text-[#F5A623]" />
               {!isSidebarCollapsed && <span>{language === 'en' ? 'Warranty & Claims' : 'ዋስትና & ክሌሞች'}</span>}
             </span>
             {!isSidebarCollapsed && (
-              <span className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[11px] px-1.5 py-0.5 rounded font-black uppercase">
+              <span className="bg-[#0052FF] dark:bg-[#F5A623]/10 text-[#0052FF] dark:text-[#F5A623] text-[11px] px-1.5 py-0.5 rounded font-black uppercase">
                 CARE
               </span>
             )}
@@ -765,11 +765,11 @@ export default function MerchantPortal({
             }`}
           >
             <span className="flex items-center gap-2.5">
-              <History className="w-4.5 h-4.5 text-emerald-500 shrink-0" />
+              <History className="w-4.5 h-4.5 text-[#0052FF] dark:text-[#F5A623] shrink-0" />
               {!isSidebarCollapsed && <span>{language === 'en' ? 'Stock Activity' : 'የክምችት እንቅስቃሴ'}</span>}
             </span>
             {!isSidebarCollapsed && (
-              <span className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[11px] px-1.5 py-0.5 rounded font-black uppercase">
+              <span className="bg-[#0052FF] dark:bg-[#F5A623]/10 text-[#0052FF] dark:text-[#F5A623] text-[11px] px-1.5 py-0.5 rounded font-black uppercase">
                 LOGS
               </span>
             )}
@@ -846,7 +846,7 @@ export default function MerchantPortal({
             </span>
             {!isSidebarCollapsed && (
               <span className={`text-[11px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded ${
-                currentMerchant.kycStatus === 'APPROVED' ? 'bg-emerald-500/15 text-emerald-500' : 'bg-amber-500/15 text-amber-500 animate-pulse'
+                currentMerchant.kycStatus === 'APPROVED' ? 'bg-[#0052FF] dark:bg-[#F5A623]/15 text-[#0052FF] dark:text-[#F5A623]' : 'bg-amber-500/15 text-amber-500 animate-pulse'
               }`}>
                 {currentMerchant.kycStatus}
               </span>
@@ -895,8 +895,8 @@ export default function MerchantPortal({
           
           <div className="flex items-center gap-2 shrink-0">
             <SyncStatusButton showText={false} />
-            <span className={`text-[8.5px] font-black uppercase px-2 py-0.5 rounded-full ${
-              currentMerchant.kycStatus === 'APPROVED' ? 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400' : 'bg-amber-50 text-amber-600'
+            <span className={`text-[11px] font-black uppercase px-2 py-0.5 rounded-full ${
+              currentMerchant.kycStatus === 'APPROVED' ? 'bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-400' : 'bg-amber-50 text-amber-600'
             }`}>
               {currentMerchant.kycStatus === 'APPROVED' ? 'Verified' : 'Pending'}
             </span>
@@ -946,7 +946,7 @@ export default function MerchantPortal({
                 : 'text-gray-600 dark:text-slate-400 bg-gray-100 dark:bg-[#10192D]'
             }`}
           >
-            <Receipt className="w-3.5 h-3.5 text-emerald-500" />
+            <Receipt className="w-3.5 h-3.5 text-[#0052FF] dark:text-[#F5A623]" />
             <span>{language === 'en' ? 'Walk-In POS' : 'ቀጥታ ሽያጭ'}</span>
           </button>
 
@@ -994,7 +994,7 @@ export default function MerchantPortal({
                 : 'text-gray-600 dark:text-slate-400 bg-gray-100 dark:bg-[#10192D]'
             }`}
           >
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+            <ShieldCheck className="w-3.5 h-3.5 text-[#0052FF] dark:text-[#F5A623]" />
             <span>{language === 'en' ? 'Warranty Desk' : 'ዋስትና'}</span>
           </button>
 
@@ -1137,7 +1137,7 @@ export default function MerchantPortal({
                                 dispatchBulkWhatsAppLowStockAlert(items, currentMerchant.storeName, currentMerchant.phone, language);
                                 showToast(language === 'en' ? 'Dispatched WhatsApp bulk low-stock report' : 'የዋትስአፕ አጠቃላይ ሪፖርት ተከፍቷል', 'success');
                               }}
-                              className="text-[8.5px] font-black bg-[#25D366] hover:bg-[#20bd5a] text-white px-2 py-1 rounded-lg flex items-center gap-1 shadow-xs transition-all cursor-pointer shrink-0"
+                              className="text-[11px] font-black bg-[#25D366] hover:bg-[#20bd5a] text-white px-2 py-1 rounded-lg flex items-center gap-1 shadow-xs transition-all cursor-pointer shrink-0"
                               title="Send Bulk WhatsApp Low Stock Report"
                             >
                               <MessageCircle className="w-3 h-3 fill-current shrink-0" />
@@ -1182,7 +1182,7 @@ export default function MerchantPortal({
                                   }, currentMerchant.phone, language);
                                   showToast(language === 'en' ? 'Opened WhatsApp low stock alert template' : 'የዋትስአፕ ማስታወቂያ ተከፍቷል', 'info');
                                 }}
-                                className="text-[8.5px] font-black text-[#25D366] hover:bg-[#25D366]/10 border border-[#25D366]/30 px-2 py-0.5 rounded-md flex items-center gap-1 transition-all cursor-pointer"
+                                className="text-[11px] font-black text-[#25D366] hover:bg-[#25D366]/10 border border-[#25D366]/30 px-2 py-0.5 rounded-md flex items-center gap-1 transition-all cursor-pointer"
                               >
                                 <MessageCircle className="w-3 h-3 fill-current shrink-0" />
                                 <span>WhatsApp Alert</span>
@@ -1216,7 +1216,7 @@ export default function MerchantPortal({
                               <span className="font-mono text-[11px] font-bold text-[#0052FF] dark:text-[#F5A623] bg-blue-100/70 dark:bg-blue-950/50 px-1.5 py-0.5 rounded">
                                 {item.sku}
                               </span>
-                              <span className="text-[10px] font-black text-emerald-600 dark:text-emerald-400">
+                              <span className="text-[10px] font-black text-[#0052FF] dark:text-[#F5A623]">
                                 🔥 {item.unitsSold} {language === 'en' ? 'sold / 7d' : 'በ7 ቀን ተሽጧል'}
                               </span>
                             </div>
@@ -1237,7 +1237,7 @@ export default function MerchantPortal({
 
                         {activeAlertsCount === 0 && fastMovingAlerts.length === 0 && (
                           <div className="p-8 text-center text-gray-400 space-y-1.5">
-                            <div className="w-8 h-8 bg-emerald-50 dark:bg-emerald-950/20 rounded-full flex items-center justify-center text-emerald-600 mx-auto font-bold">✓</div>
+                            <div className="w-8 h-8 bg-blue-50/70 dark:bg-[#16223A] rounded-full flex items-center justify-center text-blue-600 mx-auto font-bold">✓</div>
                             <p className="font-bold text-gray-800 dark:text-slate-200">
                               {language === 'en' ? 'Warehouse SLA optimal' : 'ሁሉም እቃዎች ተስማሚ መጠን አላቸው'}
                             </p>

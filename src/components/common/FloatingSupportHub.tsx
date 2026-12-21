@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+﻿import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MessageCircle, Send, Phone, X, Headphones, Sparkles, ChevronRight, CheckCircle2 } from 'lucide-react';
 import { useShop } from '../../context/ShopContext';
@@ -71,7 +71,7 @@ export const FloatingSupportHub: React.FC = () => {
                       {isEn ? 'Kasma Live Customer Care' : 'የካስማ የቀጥታ የደንበኞች ድጋፍ'}
                     </h4>
                     <div className="flex items-center gap-1.5 mt-0.5">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
                       <span className="text-[10px] font-medium text-blue-100">
                         {isEn ? 'Online • Instant reply in Addis' : 'አሁን ክፍት ነው • ፈጣን ምላሽ'}
                       </span>
@@ -127,7 +127,7 @@ export const FloatingSupportHub: React.FC = () => {
                     </span>
                   </div>
                 </div>
-                <ChevronRight className="w-4 h-4 text-emerald-600 dark:text-emerald-400 group-hover:translate-x-0.5 transition-transform" />
+                <ChevronRight className="w-4 h-4 text-blue-600 dark:text-blue-400 group-hover:translate-x-0.5 transition-transform" />
               </a>
 
               {/* Telegram Button */}
@@ -212,7 +212,7 @@ export const FloatingSupportHub: React.FC = () => {
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-label={isOpen ? 'Close Support' : 'Open WhatsApp and Telegram Support'}
-        className="group relative flex items-center gap-2 p-2.5 sm:p-3 rounded-full bg-gradient-to-r from-[#25D366] via-emerald-600 to-[#229ED9] text-white shadow-xl shadow-emerald-500/25 hover:shadow-emerald-500/40 border border-white/30 backdrop-blur-md transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+        className="group relative flex items-center gap-2 p-2.5 sm:p-3 rounded-full bg-gradient-to-r from-[#25D366] via-blue-600 to-[#229ED9] text-white shadow-xl shadow-blue-500/25 hover:shadow-blue-500/40 border border-white/30 backdrop-blur-md transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
       >
         <div className="relative">
           {isOpen ? (
@@ -229,7 +229,7 @@ export const FloatingSupportHub: React.FC = () => {
           )}
 
           {/* Active Status Pulse Dot */}
-          <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-300 ring-2 ring-white dark:ring-zinc-900 animate-pulse" />
+          <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-blue-300 ring-2 ring-white dark:ring-zinc-900 animate-pulse" />
         </div>
 
         {/* Text Pill on Desktop Hover / Idle */}

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { Product, Variant, Order, StockMovementLog, Merchant } from '../../types';
 import { 
   TrendingUp, 
@@ -370,14 +370,14 @@ export default function ForecastTab({
         </div>
 
         {/* Global SLA Health Status Card */}
-        <div className="bg-white/5 border border-white/10 rounded-2xl p-4 shrink-0 min-w-[200px] text-center md:text-left">
-          <span className="text-[10px] text-indigo-300 uppercase font-black tracking-wider block">
+        <div className="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-4 shrink-0 w-full sm:w-auto sm:min-w-[200px] text-center md:text-left">
+          <span className="text-[11px] text-indigo-300 uppercase font-black tracking-wider block">
             {language === 'en' ? 'Urgent Actions Pending' : 'አስቸኳይ መፍትሄ የሚሹ'}
           </span>
-          <span className="text-3xl font-black text-white font-mono block mt-1">
+          <span className="text-2xl sm:text-3xl font-black text-white font-mono block mt-1">
             {urgentRestockItems.length}
           </span>
-          <span className="text-[10px] text-gray-450 block mt-1 font-semibold">
+          <span className="text-[11px] text-gray-450 block mt-1 font-semibold">
             {language === 'en' ? 'SKUs running out in 14 days' : 'በ14 ቀን ውስጥ ክምችታቸው የሚያልቅ'}
           </span>
         </div>
@@ -390,7 +390,7 @@ export default function ForecastTab({
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="p-4 bg-emerald-600 text-white rounded-2xl shadow-xl flex items-center justify-between text-xs font-bold"
+            className="p-4 bg-blue-600 text-white rounded-2xl shadow-xl flex items-center justify-between text-xs font-bold"
           >
             <div className="flex items-center gap-2">
               <CheckCircle className="w-5 h-5" />
@@ -440,7 +440,7 @@ export default function ForecastTab({
 
         {urgentRestockItems.length === 0 ? (
           <div className="text-center py-10 space-y-2">
-            <div className="w-12 h-12 bg-emerald-50 dark:bg-emerald-950/20 rounded-full flex items-center justify-center text-emerald-600 dark:text-emerald-400 mx-auto">
+            <div className="w-12 h-12 bg-blue-50/70 dark:bg-[#16223A] rounded-full flex items-center justify-center text-[#0052FF] dark:text-[#F5A623] mx-auto">
               <CheckCircle className="w-6 h-6" />
             </div>
             <h4 className="font-bold text-xs text-zinc-900 dark:text-white">
@@ -595,7 +595,7 @@ export default function ForecastTab({
             
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
               <div>
-                <span className="text-[9.5px] font-mono font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400 block">
+                <span className="text-[11px] font-mono font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400 block">
                   {language === 'en' ? 'OLS Linear Regression Trend' : 'ኦኤልኤስ ሊኒያር ሬግሬሽን ፕሎት'}
                 </span>
                 <h4 className="font-extrabold text-base text-zinc-900 dark:text-white mt-0.5">
@@ -605,7 +605,7 @@ export default function ForecastTab({
               </div>
 
               <div className="text-right">
-                <span className="text-[9.5px] text-gray-400 dark:text-slate-500 font-semibold block uppercase">
+                <span className="text-[11px] text-gray-400 dark:text-slate-500 font-semibold block uppercase">
                   {language === 'en' ? 'Predicted Depletion date' : 'ክምችቱ የሚያልቅበት ቀን'}
                 </span>
                 <span className="font-mono font-black text-sm text-rose-600 dark:text-rose-400">
@@ -687,14 +687,14 @@ export default function ForecastTab({
             <div className="mt-4 flex flex-col sm:flex-row justify-between items-start sm:items-center bg-gray-50 dark:bg-[#10192D] rounded-2xl p-4 gap-4 border border-gray-100 dark:border-slate-800/90">
               <div className="flex gap-4 text-xs">
                 <div>
-                  <span className="text-gray-400 dark:text-slate-500 block text-[9.5px] uppercase font-bold">{language === 'en' ? 'Daily Sales Rate:' : 'የቀን ሽያጭ መጠን:'}</span>
+                  <span className="text-gray-400 dark:text-slate-500 block text-[11px] uppercase font-bold">{language === 'en' ? 'Daily Sales Rate:' : 'የቀን ሽያጭ መጠን:'}</span>
                   <span className="font-bold text-zinc-900 dark:text-white font-mono flex items-center gap-1">
                     <TrendingUp className="w-3.5 h-3.5 text-indigo-500" />
                     {Math.round(activeForecast.dailyBurnRate * 100) / 100} units/day
                   </span>
                 </div>
                 <div>
-                  <span className="text-gray-400 dark:text-slate-500 block text-[9.5px] uppercase font-bold">{language === 'en' ? 'Weekly Volume:' : 'ሳምንታዊ ሽያጭ:'}</span>
+                  <span className="text-gray-400 dark:text-slate-500 block text-[11px] uppercase font-bold">{language === 'en' ? 'Weekly Volume:' : 'ሳምንታዊ ሽያጭ:'}</span>
                   <span className="font-bold text-zinc-900 dark:text-white font-mono">
                     {Math.round(activeForecast.dailyBurnRate * 7)} units
                   </span>
@@ -748,7 +748,7 @@ export default function ForecastTab({
 
               {/* Statistical Precision Metrics */}
               <div className="space-y-2 text-xs">
-                <span className="text-[9.5px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest block">
+                <span className="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest block">
                   {language === 'en' ? 'Model Accuracy Indices' : 'የሞዴል ትክክለኛነት መለኪያ'}
                 </span>
 
@@ -762,7 +762,7 @@ export default function ForecastTab({
 
                   <div className="p-3 border border-slate-200 dark:border-slate-800/90 dark:border-[#10192D] rounded-xl bg-gray-50/50 dark:bg-[#10192D]/30">
                     <span className="text-[11px] text-gray-450 block uppercase font-bold">{language === 'en' ? 'Confidence:' : 'እርግጠኝነት:'}</span>
-                    <span className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 font-mono block mt-1">
+                    <span className="text-sm font-extrabold text-[#0052FF] dark:text-[#F5A623] font-mono block mt-1">
                       {activeForecast.rSquared > 0.8 ? 'High' : activeForecast.rSquared > 0.5 ? 'Medium' : 'Low'}
                     </span>
                   </div>
@@ -854,7 +854,7 @@ export default function ForecastTab({
                   const daysLeft = item.forecast.daysRemaining;
                   const isSelected = selectedSku === item.variant.sku;
 
-                  let runwayBadgeColor = 'bg-emerald-50 text-emerald-700 border-emerald-100 dark:bg-emerald-950/20 dark:text-emerald-400 dark:border-emerald-900/20';
+                  let runwayBadgeColor = 'bg-blue-50 text-blue-700 border-blue-100 dark:bg-blue-950/20 dark:text-blue-400 dark:border-blue-900/20';
                   let runwayText = language === 'en' ? 'Stable (> 14 days)' : 'አስተማማኝ (> 14 ቀን)';
                   if (daysLeft <= 3) {
                     runwayBadgeColor = 'bg-rose-50 text-rose-700 border-rose-150 dark:bg-rose-950/20 dark:text-rose-400 dark:border-rose-900/20';

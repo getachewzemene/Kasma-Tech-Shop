@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { WifiOff, Wifi, RefreshCw, Package, Phone, CheckCircle2, Database, AlertCircle } from 'lucide-react';
 
@@ -93,10 +93,10 @@ export const OfflineConnectionNotice: React.FC<OfflineConnectionNoticeProps> = (
       >
         {justReconnected ? (
           // Reconnection Success Banner
-          <div className="bg-emerald-600 text-white px-3.5 py-2 text-xs font-bold flex items-center justify-between gap-2 border-b border-emerald-500/40">
+          <div className="bg-blue-600 text-white px-3.5 py-2 text-xs font-bold flex items-center justify-between gap-2 border-b border-blue-500/40">
             <div className="flex items-center gap-2 max-w-4xl mx-auto w-full justify-between">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-200 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-blue-200 shrink-0" />
                 <span>
                   {isEn
                     ? '⚡ Back online! Live product inventory & courier tracking synchronized.'
@@ -106,7 +106,7 @@ export const OfflineConnectionNotice: React.FC<OfflineConnectionNoticeProps> = (
               <button
                 type="button"
                 onClick={() => setJustReconnected(false)}
-                className="text-emerald-200 hover:text-white px-1.5 py-0.5 rounded cursor-pointer text-xs"
+                className="text-blue-200 hover:text-white px-1.5 py-0.5 rounded cursor-pointer text-xs"
               >
                 ✕
               </button>

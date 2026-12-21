@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { Product, TechSpecs } from '../../types';
 import { useShop } from '../../context/ShopContext';
 import { 
@@ -162,7 +162,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
       id: 'price',
       labelEn: 'Official Price (ETB)',
       labelAm: 'ኦፊሴላዊ ዋጋ (በብር)',
-      icon: <DollarSign className="w-4 h-4 text-emerald-600" />,
+      icon: <DollarSign className="w-4 h-4 text-blue-600" />,
       valA: productA ? `${productA.price.toLocaleString()} ETB` : '—',
       valB: productB ? `${productB.price.toLocaleString()} ETB` : '—',
       highlightA: productA && productB ? productA.price < productB.price : false,
@@ -196,7 +196,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
       id: 'battery',
       labelEn: 'Battery & Runtime',
       labelAm: 'የባትሪ አቅም እና ቆይታ',
-      icon: <Battery className="w-4 h-4 text-emerald-500" />,
+      icon: <Battery className="w-4 h-4 text-blue-500" />,
       valA: specsA.battery || '—',
       valB: specsB.battery || '—',
     },
@@ -330,9 +330,9 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
 
         {/* Price Advantage Alert Banner */}
         {priceDiffInfo && !priceDiffInfo.equal && (
-          <div className="bg-gradient-to-r from-emerald-500/10 via-blue-500/10 to-blue-500/10 border-b border-emerald-500/20 px-6 py-2.5 flex items-center justify-between text-xs">
-            <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-bold">
-              <Sparkles className="w-4 h-4 text-emerald-600 shrink-0" />
+          <div className="bg-gradient-to-r from-blue-500/10 via-blue-500/10 to-blue-500/10 border-b border-blue-500/20 px-6 py-2.5 flex items-center justify-between text-xs">
+            <div className="flex items-center gap-2 text-blue-800 dark:text-blue-300 font-bold">
+              <Sparkles className="w-4 h-4 text-blue-600 shrink-0" />
               <span>
                 {language === 'en'
                   ? `💡 Value Difference: ${priceDiffInfo.cheaperName} is ${priceDiffInfo.absDiff.toLocaleString()} ETB cheaper (-${priceDiffInfo.pct}%).`
@@ -541,14 +541,14 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
 
                   {/* Device A Spec Value */}
                   <div className={`md:col-span-4 p-2.5 rounded-2xl md:border-l border-slate-200 dark:border-slate-800/90 font-medium ${
-                    row.highlightA ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-300 font-bold' : 'text-gray-800 dark:text-slate-200'
+                    row.highlightA ? 'bg-blue-50 dark:bg-blue-950/30 text-blue-900 dark:text-blue-300 font-bold' : 'text-gray-800 dark:text-slate-200'
                   }`}>
                     <span className="md:hidden block text-[11px] uppercase font-bold text-gray-400 mb-0.5">
                       {productA ? productA.brand : 'Device 01'}:
                     </span>
                     <span className="leading-relaxed block">{row.valA}</span>
                     {row.highlightA && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-emerald-600 mt-1">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-blue-600 mt-1">
                         <Check className="w-3 h-3" /> {language === 'en' ? 'Advantage' : 'ብልጫ'}
                       </span>
                     )}
@@ -577,7 +577,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
         {/* Modal Footer */}
         <div className="px-6 py-4 border-t border-slate-200 dark:border-slate-800/90 flex flex-col sm:flex-row items-center justify-between gap-3 bg-gray-50/70 dark:bg-[#142038]/60 shrink-0">
           <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-slate-400">
-            <ShieldCheck className="w-4 h-4 text-emerald-600" />
+            <ShieldCheck className="w-4 h-4 text-blue-600" />
             <span>
               {language === 'en'
                 ? 'Both products inspected & warrantied with Bole Service Hub coverage.'

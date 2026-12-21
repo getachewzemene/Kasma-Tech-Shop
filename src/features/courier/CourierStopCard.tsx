@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { 
   Phone, 
   MapPin, 
@@ -72,7 +72,7 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
     switch (stop.status) {
       case 'DELIVERED':
         return {
-          bg: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
+          bg: 'bg-[#0052FF] dark:bg-[#F5A623]/20 text-blue-400 border-blue-500/30',
           textEn: 'DELIVERED',
           textAm: 'ደርሷል'
         };
@@ -112,7 +112,7 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
           <div className="flex items-center gap-3">
             <div className={`w-10 h-10 rounded-2xl flex items-center justify-center font-black text-sm shrink-0 shadow-md ${
               stop.status === 'DELIVERED'
-                ? 'bg-emerald-600 text-white'
+                ? 'bg-blue-600 text-white'
                 : stop.status === 'IN_TRANSIT'
                 ? 'bg-amber-500 text-black'
                 : 'bg-blue-600 text-white'
@@ -129,13 +129,13 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
                   {language === 'en' ? statusBadge.textEn : statusBadge.textAm}
                 </span>
                 {stop.order.escrowStatus === 'RELEASED_TO_MERCHANT' ? (
-                  <span className="text-[11px] font-black uppercase px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-0.5">
-                    <ShieldCheck className="w-2.5 h-2.5" />
+                  <span className="text-[11px] font-black uppercase px-1.5 py-0.5 rounded-full bg-[#0052FF] dark:bg-[#F5A623]/20 text-blue-300 border border-blue-500/30 flex items-center gap-0.5">
+                    <ShieldCheck className="w-3.5 h-3.5" />
                     <span>{language === 'en' ? 'Escrow Released' : 'ክፍያ ተለቋል'}</span>
                   </span>
                 ) : (
                   <span className="text-[11px] font-black uppercase px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-0.5">
-                    <Lock className="w-2.5 h-2.5" />
+                    <Lock className="w-3.5 h-3.5" />
                     <span>{language === 'en' ? 'Handover PIN' : 'ፒን'}</span>
                   </span>
                 )}
@@ -186,7 +186,7 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
                 title={language === 'en' ? 'Copy Landmark Instructions' : 'መመሪያ ቅዳ'}
               >
                 {copiedLandmark ? (
-                  <span className="flex items-center gap-1 text-emerald-400 font-bold text-[10px]">
+                  <span className="flex items-center gap-1 text-blue-400 font-bold text-[10px]">
                     <Check className="w-3 h-3" />
                   </span>
                 ) : (
@@ -234,7 +234,7 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
           <a
             href={generateCustomerCallUrl(stop.order.customerPhone)}
             onClick={(e) => e.stopPropagation()}
-            className="w-full py-2.5 sm:py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 active:scale-98 text-white font-black text-xs sm:text-sm flex items-center justify-between shadow-lg shadow-emerald-950/60 transition-all cursor-pointer border border-emerald-500/50"
+            className="w-full py-2.5 sm:py-3 px-4 rounded-2xl bg-blue-600 hover:bg-[#0052FF] dark:bg-[#F5A623] active:scale-98 text-white font-black text-xs sm:text-sm flex items-center justify-between shadow-lg shadow-blue-950/60 transition-all cursor-pointer border border-blue-500/50"
             title="Call Customer Directly"
           >
             <div className="flex items-center gap-2.5">
@@ -243,7 +243,7 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
               </div>
               <div className="text-left leading-tight">
                 <span className="block font-black">{language === 'en' ? 'Call Customer (1-Tap)' : 'ለደንበኛ ደውል (1-ንክኪ)'}</span>
-                <span className="text-[10px] text-emerald-100 font-mono font-bold opacity-90">{stop.order.customerPhone}</span>
+                <span className="text-[10px] text-blue-100 font-mono font-bold opacity-90">{stop.order.customerPhone}</span>
               </div>
             </div>
             <span className="text-[10px] bg-white/20 px-2 py-0.5 rounded-full uppercase font-mono tracking-wider font-extrabold shrink-0">
@@ -322,16 +322,16 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
               )}
             </div>
           ) : (
-            <div className="p-2.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-between text-xs text-emerald-300 font-bold">
+            <div className="p-2.5 rounded-2xl bg-[#0052FF] dark:bg-[#F5A623]/15 border border-blue-500/30 flex items-center justify-between text-xs text-blue-300 font-bold">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <ShieldCheck className="w-4 h-4 text-blue-400" />
                 <span>
                   {language === 'en'
                     ? `Pre-Paid (${stop.order.paymentMethod}) • Do Not Collect Cash`
                     : `በ${stop.order.paymentMethod} አስቀድሞ የተከፈለ • ጥሬ ገንዘብ አይቀበሉ`}
                 </span>
               </div>
-              <span className="font-mono text-emerald-200">
+              <span className="font-mono text-blue-200">
                 {stop.order.total.toLocaleString()} ETB
               </span>
             </div>
@@ -459,7 +459,7 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
                     e.stopPropagation();
                     onOpenDeliveryModal(stop);
                   }}
-                  className="flex-2 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs tracking-wide shadow-lg shadow-emerald-950 flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                  className="flex-2 py-3 rounded-2xl bg-blue-600 hover:bg-[#0052FF] dark:bg-[#F5A623] text-white font-black text-xs tracking-wide shadow-lg shadow-blue-950 flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                 >
                   <Unlock className="w-4 h-4" />
                   <span>{language === 'en' ? 'Verify PIN & Release Escrow' : 'ፒን አረጋግጥ & አስረክብ'}</span>
@@ -468,8 +468,8 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
             )}
 
             {stop.status === 'DELIVERED' && (
-              <div className="w-full py-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center gap-2 text-xs font-black text-emerald-300">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <div className="w-full py-2.5 rounded-2xl bg-[#0052FF] dark:bg-[#F5A623]/10 border border-blue-500/30 flex items-center justify-center gap-2 text-xs font-black text-blue-300">
+                <ShieldCheck className="w-4 h-4 text-blue-400" />
                 <span>
                   {language === 'en' ? 'Delivered • Escrow Released to Merchant' : 'ደርሷል • ክፍያው ለነጋዴው ተለቋል'}
                 </span>

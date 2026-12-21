@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
+﻿import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
 import {
   Product,
   Merchant,
@@ -1763,7 +1763,7 @@ return (
         <div
           key={t.id}
           className={`pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs font-bold border flex items-center gap-2.5 transition-all transform animate-bounce-short ${t.type === 'success'
-            ? 'bg-emerald-600 text-white border-emerald-500'
+            ? 'bg-blue-600 text-white border-blue-500'
             : t.type === 'warning'
               ? 'bg-amber-500 text-black border-amber-400'
               : t.type === 'error'

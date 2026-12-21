@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { 
   Wrench, 
   X, 
@@ -154,12 +154,12 @@ export const WarrantyClaimModal: React.FC<WarrantyClaimModalProps> = ({
           {submittedClaim ? (
             /* Success confirmation screen */
             <div className="text-center py-4 space-y-4">
-              <div className="w-16 h-16 rounded-3xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/10">
+              <div className="w-16 h-16 rounded-3xl bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto shadow-lg shadow-blue-500/10">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
 
               <div>
-                <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+                <span className="text-[10px] font-black uppercase tracking-widest text-blue-600 px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800">
                   {language === 'en' ? 'Claim Registered' : 'ጥያቄዎ ተመዝግቧል'}
                 </span>
                 <h4 className="text-lg font-black text-gray-900 dark:text-slate-100 mt-2">

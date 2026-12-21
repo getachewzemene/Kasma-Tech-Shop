@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+﻿import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
 import { DeliveryTimeEstimator } from '../../components/DeliveryTimeEstimator';
@@ -301,7 +301,7 @@ export const OrderTrackingPage: React.FC = () => {
                 </button>
                 <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
                   activeOrder.status === 'DELIVERED'
-                    ? 'bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300'
+                    ? 'bg-slate-100 dark:bg-[#16223A] text-slate-700 dark:text-slate-200'
                     : activeOrder.status === 'SHIPPED'
                     ? 'bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300'
                     : activeOrder.status === 'PROCESSING'
@@ -370,14 +370,14 @@ export const OrderTrackingPage: React.FC = () => {
             return (
               <div className={`p-5 sm:p-6 rounded-3xl border transition-all ${
                 isEscrowReleased
-                  ? 'bg-[#091A14] border-emerald-500/30 text-white'
+                  ? 'bg-[#091A14] border-blue-500/30 text-white'
                   : 'bg-[#0F172A] border-amber-500/30 text-white shadow-md'
               }`}>
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div className="flex items-start gap-3.5">
                     <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border shadow-sm ${
                       isEscrowReleased
-                        ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
+                        ? 'bg-[#0052FF] dark:bg-[#F5A623]/15 text-blue-400 border-blue-500/30'
                         : 'bg-amber-500/15 text-amber-400 border-amber-500/30'
                     }`}>
                       {isEscrowReleased ? <Unlock className="w-6 h-6" /> : <Lock className="w-6 h-6" />}
@@ -385,7 +385,7 @@ export const OrderTrackingPage: React.FC = () => {
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className={`text-xs sm:text-sm font-bold uppercase tracking-wider ${
-                          isEscrowReleased ? 'text-emerald-300' : 'text-amber-300'
+                          isEscrowReleased ? 'text-blue-300' : 'text-amber-300'
                         }`}>
                           {isEscrowReleased
                             ? (language === 'en' ? '✓ Handover Complete & Escrow Released' : '✓ እቃው ተረክቧል & ክፍያ ተለቋል')
@@ -393,7 +393,7 @@ export const OrderTrackingPage: React.FC = () => {
                         </span>
                         <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
                           isEscrowReleased
-                            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
+                            ? 'bg-[#0052FF] dark:bg-[#F5A623]/20 text-blue-300 border-blue-500/30'
                             : 'bg-amber-500/20 text-amber-300 border-amber-500/30'
                         }`}>
                           {isEscrowReleased
@@ -421,7 +421,7 @@ export const OrderTrackingPage: React.FC = () => {
                           key={i}
                           className={`w-11 h-13 sm:w-12 sm:h-14 rounded-2xl flex items-center justify-center text-xl sm:text-2xl font-black font-mono shadow-inner border ${
                             isEscrowReleased
-                              ? 'bg-[#0B2319] border-emerald-500/40 text-emerald-300'
+                              ? 'bg-[#0B2319] border-blue-500/40 text-blue-300'
                               : 'bg-[#141C2E] border-amber-400/40 text-amber-300'
                           }`}
                         >
@@ -458,7 +458,7 @@ export const OrderTrackingPage: React.FC = () => {
             <div className="relative pl-7 sm:pl-9 border-l-2 border-gray-200 dark:border-slate-800/90 space-y-8">
               {/* Step 1: Placed & Escrow Held */}
               <div className="relative">
-                <div className="absolute -left-[32px] sm:-left-[40px] top-0 w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold ring-4 ring-white dark:ring-zinc-900">
+                <div className="absolute -left-[32px] sm:-left-[40px] top-0 w-6 h-6 rounded-full bg-[#0052FF] dark:bg-[#F5A623] text-white flex items-center justify-center text-xs font-bold ring-4 ring-white dark:ring-zinc-900">
                   ✓
                 </div>
                 <div>
@@ -477,7 +477,7 @@ export const OrderTrackingPage: React.FC = () => {
               <div className="relative">
                 <div className={`absolute -left-[32px] sm:-left-[40px] top-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ring-4 ring-white dark:ring-zinc-900 ${
                   getStepStatus(1, activeOrder.status) === 'completed'
-                    ? 'bg-emerald-500 text-white'
+                    ? 'bg-[#0052FF] dark:bg-[#F5A623] text-white'
                     : 'bg-gray-200 dark:bg-[#16223A] text-gray-500'
                 }`}>
                   {getStepStatus(1, activeOrder.status) === 'completed' ? '✓' : '2'}
@@ -498,7 +498,7 @@ export const OrderTrackingPage: React.FC = () => {
               <div className="relative">
                 <div className={`absolute -left-[32px] sm:-left-[40px] top-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ring-4 ring-white dark:ring-zinc-900 ${
                   getStepStatus(2, activeOrder.status) === 'completed'
-                    ? 'bg-emerald-500 text-white'
+                    ? 'bg-[#0052FF] dark:bg-[#F5A623] text-white'
                     : activeOrder.status === 'SHIPPED'
                     ? 'bg-blue-600 text-white animate-pulse'
                     : 'bg-gray-200 dark:bg-[#16223A] text-gray-500'
@@ -527,7 +527,7 @@ export const OrderTrackingPage: React.FC = () => {
               <div className="relative">
                 <div className={`absolute -left-[32px] sm:-left-[40px] top-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ring-4 ring-white dark:ring-zinc-900 ${
                   getStepStatus(3, activeOrder.status) === 'completed'
-                    ? 'bg-emerald-500 text-white'
+                    ? 'bg-[#0052FF] dark:bg-[#F5A623] text-white'
                     : 'bg-gray-200 dark:bg-[#16223A] text-gray-500'
                 }`}>
                   {getStepStatus(3, activeOrder.status) === 'completed' ? '✓' : '4'}
@@ -539,7 +539,7 @@ export const OrderTrackingPage: React.FC = () => {
                     </h3>
                     <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                       (activeOrder.escrowStatus === 'RELEASED_TO_MERCHANT' || activeOrder.status === 'DELIVERED')
-                        ? 'bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800'
+                        ? 'bg-slate-100 dark:bg-[#16223A] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80'
                         : 'bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-800'
                     }`}>
                       {(activeOrder.escrowStatus === 'RELEASED_TO_MERCHANT' || activeOrder.status === 'DELIVERED')
@@ -607,7 +607,7 @@ export const OrderTrackingPage: React.FC = () => {
                         {language === 'en' ? 'Verified Post-Delivery Review & Rating' : 'የተረጋገጠ የገዢ ደረጃ እና አስተያየት'}
                       </h3>
                       {activeOrder.reviewed && (
-                        <span className="text-[10px] bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+                        <span className="text-[10px] bg-slate-100 dark:bg-[#16223A] text-slate-700 dark:text-slate-200 font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" />
                           <span>{language === 'en' ? 'Reviewed' : 'ተገምግሟል'}</span>
                         </span>

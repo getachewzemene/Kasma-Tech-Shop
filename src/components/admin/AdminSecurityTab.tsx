@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Download, Play, RefreshCw, Search, Terminal } from 'lucide-react';
 import { AuditLog } from '../../types';
 
@@ -64,7 +64,7 @@ export const AdminSecurityTab: React.FC<AdminSecurityTabProps> = ({
                 <Terminal className="w-4 h-4 text-indigo-400 shrink-0" />
                 <span>Core Compliance Logging Engine</span>
               </span>
-              <span className="text-emerald-400">Parity verified</span>
+              <span className="text-blue-400">Parity verified</span>
             </div>
 
             <div className="space-y-3 max-h-[360px] overflow-y-auto leading-relaxed scrollbar-thin">
@@ -95,7 +95,7 @@ export const AdminSecurityTab: React.FC<AdminSecurityTabProps> = ({
                       <span className="text-zinc-600 text-[11px] font-bold font-mono">{log.timestamp}</span>
                     </div>
                     <p className="text-zinc-300 text-[11px] font-sans leading-relaxed">{log.details}</p>
-                    <div className="flex justify-between items-center text-[9.5px] text-zinc-600 pt-0.5">
+                    <div className="flex justify-between items-center text-[11px] text-zinc-600 pt-0.5">
                       <span>Actor Node: {log.actor}</span>
                       <span className="font-mono text-[11px]">SHA-256: 4f82d9...</span>
                     </div>
@@ -158,7 +158,7 @@ export const AdminSecurityTab: React.FC<AdminSecurityTabProps> = ({
             </div>
             <div className="flex justify-between items-center">
               <span>Gateway handshakes</span>
-              <span className="font-mono text-emerald-600 font-bold">100% SUCCESS</span>
+              <span className="font-mono text-blue-600 font-bold">100% SUCCESS</span>
             </div>
           </div>
         </div>

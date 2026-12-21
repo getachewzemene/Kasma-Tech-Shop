@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { Product, Merchant, Order, StockMovementLog } from '../../types';
 import {
   TrendingUp,
@@ -306,7 +306,7 @@ export default function Visual30DayDashboardWidget({
           <p className="text-xl font-black font-mono text-[#0052FF] dark:text-white">
             {total30DaySales.toLocaleString()} <span className="text-xs text-gray-400 font-sans font-normal">ETB</span>
           </p>
-          <div className="flex items-center gap-1 text-[9.5px] font-bold text-emerald-600 dark:text-emerald-400 pt-0.5">
+          <div className="flex items-center gap-1 text-[11px] font-bold text-[#0052FF] dark:text-[#F5A623] pt-0.5">
             <ArrowUpRight className="w-3 h-3" />
             <span>+16.4% {language === 'en' ? 'vs prior 30 days' : 'ከባለፈው ወር'}</span>
           </div>
@@ -319,7 +319,7 @@ export default function Visual30DayDashboardWidget({
           <p className="text-xl font-black font-mono text-gray-900 dark:text-white">
             {avgDailySales.toLocaleString()} <span className="text-xs text-gray-400 font-sans font-normal">ETB / day</span>
           </p>
-          <p className="text-[9.5px] text-gray-500 dark:text-slate-400 font-medium pt-0.5">
+          <p className="text-[11px] text-gray-500 dark:text-slate-400 font-medium pt-0.5">
             {language === 'en' ? `Peak Day: ${peakSalesDay?.formattedDate}` : `ከፍተኛ፡ ${peakSalesDay?.formattedDate}`}
           </p>
         </div>
@@ -331,7 +331,7 @@ export default function Visual30DayDashboardWidget({
           <p className="text-xl font-black font-mono text-[#C5A059]">
             {total30DayUnitsSold} <span className="text-xs text-gray-400 font-sans font-normal">units sold</span>
           </p>
-          <div className="flex items-center gap-1 text-[9.5px] font-bold text-amber-600 dark:text-amber-400 pt-0.5">
+          <div className="flex items-center gap-1 text-[11px] font-bold text-amber-600 dark:text-amber-400 pt-0.5">
             <Zap className="w-3 h-3" />
             <span>Avg {avgDailyVelocity} units/day velocity</span>
           </div>
@@ -341,10 +341,10 @@ export default function Visual30DayDashboardWidget({
           <span className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-slate-500 block">
             {language === 'en' ? 'Peak Single Day Velocity' : 'ከፍተኛ የእለት ዝውውር'}
           </span>
-          <p className="text-xl font-black font-mono text-emerald-600 dark:text-emerald-400">
+          <p className="text-xl font-black font-mono text-[#0052FF] dark:text-[#F5A623]">
             {peakVelocityDay?.stockVelocity} <span className="text-xs text-gray-400 font-sans font-normal">units</span>
           </p>
-          <p className="text-[9.5px] text-gray-500 dark:text-slate-400 font-medium pt-0.5">
+          <p className="text-[11px] text-gray-500 dark:text-slate-400 font-medium pt-0.5">
             {language === 'en' ? `Recorded on ${peakVelocityDay?.formattedDate}` : `የተመዘገበው፡ ${peakVelocityDay?.formattedDate}`}
           </p>
         </div>

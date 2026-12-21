@@ -39,7 +39,7 @@ export const SyncStatusButton: React.FC<SyncStatusButtonProps> = ({ className = 
           ? 'bg-amber-50 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border-amber-300/80 dark:border-amber-800/80'
           : offlineOrders.length > 0
           ? 'bg-[#0052FF] text-white border-blue-600 animate-pulse'
-          : 'bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border-emerald-300/80 dark:border-emerald-800/80'
+          : 'bg-blue-50 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 border-blue-300/80 dark:border-blue-800/80'
       } ${className}`}
       title={
         isOfflineSimulated
@@ -55,8 +55,8 @@ export const SyncStatusButton: React.FC<SyncStatusButtonProps> = ({ className = 
         <WifiOff className="w-3.5 h-3.5 text-amber-600" />
       ) : (
         <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-emerald-500" />
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-blue-500" />
+          <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500" />
         </span>
       )}
       {showText && (

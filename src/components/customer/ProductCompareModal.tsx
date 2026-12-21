@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { GitCompare, Star, Eye, ShoppingCart } from 'lucide-react';
 import { Product, Variant } from '../../types';
 import { LazyImage } from '../LazyImage';
@@ -234,7 +234,7 @@ export const ProductCompareModal: React.FC<ProductCompareModalProps> = ({
                           {language === 'en' ? 'Out of Stock' : 'ክምችት አልቋል'}
                         </span>
                       ) : (
-                        <span className="text-emerald-700 dark:text-emerald-400 font-bold uppercase text-[11px] bg-emerald-50 dark:bg-emerald-950/20 px-2 py-0.5 rounded-md border border-emerald-100 dark:border-emerald-900/40">
+                        <span className="text-blue-700 dark:text-blue-400 font-bold uppercase text-[11px] bg-blue-50 dark:bg-blue-950/20 px-2 py-0.5 rounded-md border border-blue-100 dark:border-blue-900/40">
                           {language === 'en' ? `${totalStock} units available` : `${totalStock} ዕቃዎች አሉ`}
                         </span>
                       )}

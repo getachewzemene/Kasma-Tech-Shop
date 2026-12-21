@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { useShop } from '../../context/ShopContext';
 import { Scale, ArrowRight, X, Trash2 } from 'lucide-react';
 
@@ -36,7 +36,7 @@ export const FloatingCompareDock: React.FC = () => {
               </span>
               <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                 isFull 
-                  ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400' 
+                  ? 'bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400' 
                   : 'bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400'
               }`}>
                 {comparedProductIds.length} / 2

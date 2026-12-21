@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { LazyImage } from '../../components/LazyImage';
 import { Link, useNavigate } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
@@ -196,7 +196,7 @@ export const CartPage: React.FC = () => {
               </div>
 
               {appliedPromo && (
-                <div className="flex items-center justify-between p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs">
+                <div className="flex items-center justify-between p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs">
                   <div className="flex items-center gap-1.5 font-bold">
                     <Tag className="w-3.5 h-3.5" />
                     <span>{appliedPromo.code}</span>
@@ -222,7 +222,7 @@ export const CartPage: React.FC = () => {
                 <span className="font-bold text-gray-900 dark:text-slate-100">+{estimatedShipping} ETB</span>
               </div>
               {discountAmount > 0 && (
-                <div className="flex justify-between text-emerald-600 font-bold">
+                <div className="flex justify-between text-blue-600 font-bold">
                   <span>{language === 'en' ? 'Promo Discount' : 'የቅናሽ ቅነሳ'}</span>
                   <span>-{discountAmount.toLocaleString()} ETB</span>
                 </div>

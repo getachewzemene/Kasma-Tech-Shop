@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { 
   Package, 
   Truck, 
@@ -238,7 +238,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                 <h2 className="text-xs sm:text-base font-bold text-white font-sans truncate">
                   {language === 'en' ? 'My Orders & Purchase History' : 'የእኔ ትዕዛዞች እና የገዙት ታሪክ'}
                 </h2>
-                <span className="bg-white/10 text-white text-[11px] sm:text-[10px] font-mono font-bold px-2 py-0.5 rounded-full backdrop-blur-xs border border-white/10 shrink-0">
+                <span className="bg-white/10 text-white text-[11px] font-mono font-bold px-2 py-0.5 rounded-full backdrop-blur-xs border border-white/10 shrink-0">
                   {allOrders.length} {language === 'en' ? 'Total' : 'በጠቅላላ'}
                 </span>
               </div>
@@ -262,7 +262,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
         {/* Compact Top Summary Metrics Banner */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 px-3 py-2 sm:px-5 sm:py-2.5 bg-gray-50/80 dark:bg-[#142038]/60 border-b border-slate-200 dark:border-slate-800/90 shrink-0">
           <div className="bg-white dark:bg-[#10192D] px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800/90/60 dark:border-slate-800/90/80 shadow-2xs flex items-center justify-between">
-            <span className="text-[11px] sm:text-[10px] font-extrabold uppercase tracking-wider text-gray-400 flex items-center gap-1">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 flex items-center gap-1">
               <Package className="w-3.5 h-3.5 text-[#0052FF]" />
               <span>{language === 'en' ? 'Total Orders' : 'ትዕዛዞች'}</span>
             </span>
@@ -272,7 +272,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
           </div>
 
           <div className="bg-white dark:bg-[#10192D] px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800/90/60 dark:border-slate-800/90/80 shadow-2xs flex items-center justify-between">
-            <span className="text-[11px] sm:text-[10px] font-extrabold uppercase tracking-wider text-gray-400 flex items-center gap-1">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 flex items-center gap-1">
               <Truck className="w-3.5 h-3.5 text-amber-500" />
               <span>{language === 'en' ? 'In Transit' : 'በጉዞ ላይ'}</span>
             </span>
@@ -285,17 +285,17 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
           </div>
 
           <div className="bg-white dark:bg-[#10192D] px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800/90/60 dark:border-slate-800/90/80 shadow-2xs flex items-center justify-between">
-            <span className="text-[11px] sm:text-[10px] font-extrabold uppercase tracking-wider text-gray-400 flex items-center gap-1">
-              <CreditCard className="w-3.5 h-3.5 text-emerald-500" />
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 flex items-center gap-1">
+              <CreditCard className="w-3.5 h-3.5 text-[#0052FF] dark:text-[#F5A623]" />
               <span>{language === 'en' ? 'Total Spent' : 'ጠቅላላ ወጪ'}</span>
             </span>
-            <p className="text-xs sm:text-sm font-black text-emerald-600 dark:text-emerald-400 font-mono">
+            <p className="text-xs sm:text-sm font-black text-[#0052FF] dark:text-[#F5A623] font-mono">
               {stats.totalSpent.toLocaleString()} ETB
             </p>
           </div>
 
           <div className="bg-white dark:bg-[#10192D] px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800/90/60 dark:border-slate-800/90/80 shadow-2xs flex items-center justify-between">
-            <span className="text-[11px] sm:text-[10px] font-extrabold uppercase tracking-wider text-gray-400 flex items-center gap-1">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 flex items-center gap-1">
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
               <span>{language === 'en' ? 'Savings' : 'ተቆጠበ'}</span>
             </span>
@@ -432,7 +432,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
 
                         <span className="font-mono font-black text-sm md:text-base text-gray-950 dark:text-white flex items-center gap-1.5">
                           <span className={`w-2 h-2 rounded-full ${
-                            ord.status === 'DELIVERED' ? 'bg-emerald-500' :
+                            ord.status === 'DELIVERED' ? 'bg-[#0052FF] dark:bg-[#F5A623]' :
                             ord.status === 'CANCELLED' ? 'bg-red-500' :
                             isOfflinePending ? 'bg-amber-500 animate-pulse' :
                             'bg-[#0052FF] animate-pulse'
@@ -443,7 +443,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                         {/* Status Badge */}
                         <span className={`text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full flex items-center gap-1 ${
                           isOfflinePending ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20' :
-                          ord.status === 'DELIVERED' ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20' :
+                          ord.status === 'DELIVERED' ? 'bg-[#0052FF] dark:bg-[#F5A623]/10 text-[#0052FF] dark:text-[#F5A623] border border-blue-500/20' :
                           ord.status === 'SHIPPED' ? 'bg-[#0052FF]/10 text-[#0052FF] dark:text-blue-400 border border-blue-500/20' :
                           ord.status === 'PROCESSING' ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20' :
                           ord.status === 'CANCELLED' ? 'bg-red-500/10 text-red-600 border border-red-500/20' :
@@ -493,7 +493,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                         <span className="text-[11px] font-extrabold uppercase text-gray-400 tracking-wider block">
                           {language === 'en' ? 'Total Amount' : 'ጠቅላላ ክፍያ'}
                         </span>
-                        <p className="text-base font-black text-emerald-600 dark:text-emerald-400 font-mono">
+                        <p className="text-base font-black text-[#0052FF] dark:text-[#F5A623] font-mono">
                           {ord.total.toLocaleString()} ETB
                         </p>
                       </div>
@@ -634,7 +634,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                           <Truck className="w-3.5 h-3.5" />
                           <span>{language === 'en' ? 'Live Courier Tracking' : 'የቀጥታ ስርጭት መከታተያ'}</span>
                           {ord.status !== 'DELIVERED' && ord.status !== 'CANCELLED' && (
-                            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                            <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
                           )}
                         </button>
 
@@ -766,7 +766,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                             {/* Financial Summary */}
                             <div className="bg-white dark:bg-[#10192D] rounded-2xl border border-slate-200 dark:border-slate-800/90 p-4 space-y-2 text-xs">
                               <h4 className="text-[11px] font-black uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
-                                <FileText className="w-3.5 h-3.5 text-emerald-500" />
+                                <FileText className="w-3.5 h-3.5 text-[#0052FF] dark:text-[#F5A623]" />
                                 <span>{language === 'en' ? 'Financial Summary' : 'የክፍያ ማጠቃለያ'}</span>
                               </h4>
 
@@ -786,7 +786,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                                 </div>
 
                                 {ord.discountAmount && ord.discountAmount > 0 && (
-                                  <div className="flex justify-between text-emerald-600 dark:text-emerald-400 font-bold">
+                                  <div className="flex justify-between text-[#0052FF] dark:text-[#F5A623] font-bold">
                                     <span className="flex items-center gap-1">
                                       <Tag className="w-3 h-3" />
                                       {language === 'en' ? 'Discount Code' : 'የቅናሽ ኮድ'} ({ord.discountCode}):
@@ -799,7 +799,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
 
                                 <div className="pt-2 border-t border-gray-100 dark:border-slate-800/90 flex justify-between items-center text-sm font-black text-gray-950 dark:text-white">
                                   <span>{language === 'en' ? 'Net Paid' : 'ጠቅላላ የተከፈለ'}:</span>
-                                  <span className="font-mono text-emerald-600 dark:text-emerald-400 text-base">
+                                  <span className="font-mono text-[#0052FF] dark:text-[#F5A623] text-base">
                                     {ord.total.toLocaleString()} ETB
                                   </span>
                                 </div>
@@ -900,8 +900,8 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                                     <Truck className="w-4 h-4 text-[#0052FF]" />
                                     <span>{language === 'en' ? 'Courier Dispatch Status' : 'የመልዕክተኛ ሁኔታ'}</span>
                                   </h4>
-                                  <span className="text-[11px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2.5 py-0.5 rounded-full font-extrabold uppercase tracking-widest flex items-center gap-1">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                                  <span className="text-[11px] bg-[#0052FF] dark:bg-[#F5A623]/10 text-[#0052FF] dark:text-[#F5A623] px-2.5 py-0.5 rounded-full font-extrabold uppercase tracking-widest flex items-center gap-1">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-[#0052FF] dark:bg-[#F5A623]" />
                                     <span>{language === 'en' ? 'Active Dispatch' : 'ገቢር'}</span>
                                   </span>
                                 </div>
@@ -961,7 +961,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                                       {language === 'en' ? 'Verified Post-Delivery Review' : 'የተረጋገጠ የገዢ ደረጃ እና አስተያየት'}
                                     </h4>
                                     {ord.reviewed && (
-                                      <span className="text-[10px] bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+                                      <span className="text-[10px] bg-slate-100 dark:bg-[#16223A] text-slate-700 dark:text-slate-200 font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
                                         <CheckCircle2 className="w-3 h-3" />
                                         <span>{language === 'en' ? 'Verified' : 'የተረጋገጠ'}</span>
                                       </span>
@@ -1060,7 +1060,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                                 <FileBadge className="w-3.5 h-3.5 text-[#0052FF]" />
                                 <span>{language === 'en' ? 'Hardware Serials & Tamper-Proof Passes' : 'የእቃዎች መለያ ቁጥር እና የዋስትና ሰነዶች'}</span>
                               </h4>
-                              <span className="text-[10px] font-mono text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-full font-bold">
+                              <span className="text-[10px] font-mono text-blue-600 bg-blue-50/70 dark:bg-[#16223A] px-2 py-0.5 rounded-full font-bold">
                                 {language === 'en' ? 'Bole Hub Guaranteed' : 'በቦሌ ማዕከል የተረጋገጠ'}
                               </span>
                             </div>
@@ -1150,13 +1150,13 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                                       <div className="space-y-1">
                                         <div className="flex justify-between text-[10px]">
                                           <span className="text-gray-400 uppercase font-bold">Coverage Status:</span>
-                                          <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                                          <span className="font-bold text-[#0052FF] dark:text-[#F5A623]">
                                             {coverage.daysRemaining} days left ({itemWarranty.warrantyMonths}M)
                                           </span>
                                         </div>
                                         <div className="w-full bg-gray-200 dark:bg-[#16223A] rounded-full h-1.5 overflow-hidden">
                                           <div
-                                            className="h-full bg-gradient-to-r from-blue-500 to-emerald-400 rounded-full"
+                                            className="h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full"
                                             style={{ width: `${coverage.percentageRemaining}%` }}
                                           />
                                         </div>
@@ -1206,7 +1206,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
         {/* Modal Sticky Bottom Footer */}
         <div className="px-4 sm:px-6 py-3.5 bg-white/95 dark:bg-[#10192D]/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800/90 flex items-center justify-between shrink-0 text-xs z-10">
           <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-slate-400 font-medium min-w-0">
-            <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+            <ShieldCheck className="w-4 h-4 text-[#0052FF] dark:text-[#F5A623] shrink-0" />
             <span className="truncate">
               {language === 'en' 
                 ? 'All purchases are backed by Kasma 100% Escrow Buyer Protection.' 
@@ -1268,7 +1268,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
               </div>
               <div>
                 <span className="text-[11px] text-gray-400 uppercase block font-bold">Status</span>
-                <span className="font-extrabold text-emerald-600">{selectedReceiptOrder.status}</span>
+                <span className="font-extrabold text-blue-600">{selectedReceiptOrder.status}</span>
               </div>
             </div>
 
@@ -1320,14 +1320,14 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                 <span>{selectedReceiptOrder.shippingFee === 0 ? 'FREE' : `${selectedReceiptOrder.shippingFee.toLocaleString()} ETB`}</span>
               </div>
               {selectedReceiptOrder.discountAmount && (
-                <div className="flex justify-between text-emerald-600 font-bold">
+                <div className="flex justify-between text-blue-600 font-bold">
                   <span>Discount ({selectedReceiptOrder.discountCode}):</span>
                   <span>-{selectedReceiptOrder.discountAmount.toLocaleString()} ETB</span>
                 </div>
               )}
               <div className="flex justify-between font-black text-sm text-gray-900 pt-2 border-t border-gray-200">
                 <span>Total Amount Paid:</span>
-                <span className="text-emerald-600">{selectedReceiptOrder.total.toLocaleString()} ETB</span>
+                <span className="text-blue-600">{selectedReceiptOrder.total.toLocaleString()} ETB</span>
               </div>
             </div>
 

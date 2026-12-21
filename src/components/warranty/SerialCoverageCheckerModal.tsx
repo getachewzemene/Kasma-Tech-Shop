@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { 
   ShieldCheck, 
   Search, 
@@ -140,7 +140,7 @@ export const SerialCoverageCheckerModal: React.FC<SerialCoverageCheckerModalProp
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Cryptographic Accent */}
-        <div className="h-2 bg-gradient-to-r from-blue-600 via-indigo-500 to-emerald-400" />
+        <div className="h-2 bg-gradient-to-r from-blue-600 via-indigo-500 to-blue-400" />
 
         {/* Modal Header */}
         <div className="p-4 sm:p-5 flex items-center justify-between border-b border-slate-200 dark:border-slate-800/90 bg-gray-50/60 dark:bg-[#0B1222]/40">
@@ -220,15 +220,15 @@ export const SerialCoverageCheckerModal: React.FC<SerialCoverageCheckerModalProp
               {searchResult.found && searchResult.pass ? (
                 <div className="space-y-4">
                   {/* Verified Card */}
-                  <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-950 dark:text-emerald-100 space-y-3">
+                  <div className="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/30 text-blue-950 dark:text-blue-100 space-y-3">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                        <span className="text-xs font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                        <CheckCircle2 className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" />
+                        <span className="text-xs font-black uppercase tracking-wider text-blue-700 dark:text-blue-300">
                           {language === 'en' ? 'Genuine Unit Verified' : 'ትክክለኛ እቃ መሆኑ ተረጋግጧል'}
                         </span>
                       </div>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white uppercase">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-600 text-white uppercase">
                         {language === 'en' ? 'Active Coverage' : 'ገቢር ዋስትና'}
                       </span>
                     </div>
@@ -242,7 +242,7 @@ export const SerialCoverageCheckerModal: React.FC<SerialCoverageCheckerModalProp
                       </p>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 pt-2 border-t border-emerald-500/20 text-xs">
+                    <div className="grid grid-cols-2 gap-2 pt-2 border-t border-blue-500/20 text-xs">
                       <div>
                         <span className="text-[10px] text-gray-500 block uppercase">
                           {language === 'en' ? 'Warranty Term' : 'የዋስትና ጊዜ'}
@@ -299,7 +299,7 @@ export const SerialCoverageCheckerModal: React.FC<SerialCoverageCheckerModalProp
           {/* Authentic Guarantee Explainer */}
           <div className="p-4 rounded-2xl bg-gray-50 dark:bg-[#0B1222] border border-slate-200 dark:border-slate-800/90 space-y-2 text-xs">
             <h5 className="font-bold text-gray-900 dark:text-slate-100 flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
+              <ShieldCheck className="w-4 h-4 text-blue-600" />
               <span>{language === 'en' ? 'Why Serial & IMEI Verification Matters' : 'የመለያ ቁጥር እና IMEI ማረጋገጫ ለምን አስፈለገ?'}</span>
             </h5>
             <p className="text-[11px] text-gray-500 leading-relaxed">

@@ -241,7 +241,7 @@ export const CartModal: React.FC<CartModalProps> = ({
                   const amountLeft = Math.max(0, freeShippingThreshold - cartSubtotal);
                   const progress = Math.min(100, Math.round((cartSubtotal / freeShippingThreshold) * 100));
                   return (
-                    <div className="bg-gradient-to-r from-amber-500/10 via-blue-500/10 to-indigo-500/10 dark:from-amber-500/20 dark:via-blue-500/20 dark:to-indigo-500/20 p-3 rounded-2xl border border-blue-200/60 dark:border-blue-800/50 shadow-2xs space-y-2">
+                    <div className="bg-slate-50 dark:bg-[#142038] p-3 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-2xs space-y-2">
                       <div className="flex justify-between items-center text-xs">
                         <span className="font-extrabold text-gray-900 dark:text-slate-100 flex items-center gap-1.5 text-[11px] sm:text-xs">
                           <Truck className="w-4 h-4 text-[#0052FF] dark:text-blue-400 shrink-0" />
@@ -261,7 +261,7 @@ export const CartModal: React.FC<CartModalProps> = ({
                       </div>
                       <div className="w-full bg-gray-200 dark:bg-[#16223A] h-2 rounded-full overflow-hidden p-0.5">
                         <div
-                          className="bg-gradient-to-r from-blue-500 via-indigo-500 to-emerald-500 h-full rounded-full transition-all duration-500 shadow-xs"
+                          className="bg-[#0052FF] dark:bg-[#F5A623] h-full rounded-full transition-all duration-500 shadow-xs"
                           style={{ width: `${progress}%` }}
                         />
                       </div>
@@ -312,7 +312,7 @@ export const CartModal: React.FC<CartModalProps> = ({
                 )}
 
                 {promoSuccessMessage && (
-                  <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold px-1 leading-relaxed">{promoSuccessMessage}</p>
+                  <p className="text-[10px] text-[#0052FF] dark:text-[#F5A623] font-bold px-1 leading-relaxed">{promoSuccessMessage}</p>
                 )}
 
                 {/* Available Offers Accordion */}
@@ -343,7 +343,7 @@ export const CartModal: React.FC<CartModalProps> = ({
                               }
                             }}
                             className={`p-2 rounded-xl border transition-all text-left text-[11px] flex justify-between items-center ${appliedPromo?.code === promo.code
-                              ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300'
+                              ? 'bg-blue-50 dark:bg-blue-950/30 border-blue-200 dark:border-blue-800 text-[#0B1D33] dark:text-blue-200'
                               : isEligible
                                 ? 'bg-gray-50 dark:bg-[#0B1222] hover:bg-gray-100 dark:hover:bg-zinc-850 border-slate-200 dark:border-slate-800/90 text-gray-700 dark:text-slate-300 hover:text-black cursor-pointer'
                                 : 'bg-gray-50/40 dark:bg-[#0B1222]/20 border-gray-100 dark:border-zinc-850 text-gray-400 dark:text-slate-500 cursor-not-allowed opacity-60'
@@ -454,7 +454,7 @@ export const CartModal: React.FC<CartModalProps> = ({
                 <span className="font-mono font-bold text-gray-900 dark:text-slate-200">{cartSubtotal.toLocaleString()} ETB</span>
               </div>
               {activeDiscount > 0 && (
-                <div className="flex justify-between text-emerald-600 dark:text-emerald-400 font-bold">
+                <div className="flex justify-between text-[#0052FF] dark:text-[#F5A623] font-bold">
                   <span>{language === 'en' ? `Discount (${appliedPromo?.code})` : `የቅናሽ መጠን (${appliedPromo?.code})`}</span>
                   <span className="font-mono">-{activeDiscount.toLocaleString()} ETB</span>
                 </div>

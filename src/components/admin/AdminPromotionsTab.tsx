@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { AlertTriangle, CheckCircle, Plus, Tag, Trash2 } from 'lucide-react';
 import { PromoCode } from '../../types';
 
@@ -80,7 +80,7 @@ export const AdminPromotionsTab: React.FC<AdminPromotionsTabProps> = ({
           <h3 className="font-bold text-sm sm:text-base text-slate-900 dark:text-slate-100">Platform Promotions &amp; Loyalty Campaign Manager</h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Deploy, activate, and review dynamic loyalty promo codes, set minimum subtotal requirements, and track overall savings.</p>
         </div>
-        <span className="text-xs bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-200 dark:border-emerald-800 px-3 py-1 rounded-full">
+        <span className="text-xs bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-semibold border border-blue-200 dark:border-blue-800 px-3 py-1 rounded-full">
           {promoCodes.length} Active Promos
         </span>
       </div>
@@ -99,7 +99,7 @@ export const AdminPromotionsTab: React.FC<AdminPromotionsTabProps> = ({
           )}
 
           {promoSuccess && (
-            <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-600 text-xs rounded-xl flex items-center gap-1.5 font-bold">
+            <div className="p-3 bg-blue-50 border border-blue-200 text-blue-600 text-xs rounded-xl flex items-center gap-1.5 font-bold">
               <CheckCircle className="w-4 h-4 shrink-0" />
               <span>{promoSuccess}</span>
             </div>
@@ -239,7 +239,7 @@ export const AdminPromotionsTab: React.FC<AdminPromotionsTabProps> = ({
 
                 <div className="border-t border-slate-200/80 dark:border-slate-800/90 pt-2.5 mt-4 flex justify-between items-center text-[11px] text-gray-400 font-bold uppercase tracking-wider">
                   <span>Ledger parity</span>
-                  <span className="text-emerald-500 font-bold">● ACTIVE ON STOREFRONT</span>
+                  <span className="text-blue-500 font-bold">● ACTIVE ON STOREFRONT</span>
                 </div>
               </div>
             ))}

@@ -155,13 +155,13 @@ export const PwaInstallPrompt: React.FC<PwaInstallPromptProps> = ({ language = '
         <div 
           className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2 shadow-xl backdrop-blur-md transition-all duration-300 animate-in fade-in slide-in-from-top-4 ${
             isOnline 
-              ? 'bg-emerald-600/90 text-white border border-emerald-400/30' 
+              ? 'bg-blue-600/90 text-white border border-blue-400/30' 
               : 'bg-amber-600/95 text-white border border-amber-400/30'
           }`}
         >
           {isOnline ? (
             <>
-              <Wifi className="w-4 h-4 text-emerald-200" />
+              <Wifi className="w-4 h-4 text-blue-200" />
               <span>{language === 'am' ? 'ኢንተርኔት ተገናኝቷል • መተግበሪያው ዘምኗል' : 'Back Online • Catalog Synchronized'}</span>
             </>
           ) : (
@@ -190,7 +190,7 @@ export const PwaInstallPrompt: React.FC<PwaInstallPromptProps> = ({ language = '
                 )}
               </div>
               <span>{language === 'am' ? 'ካስማ መተግበሪያን ጫን' : 'Install App'}</span>
-              <span className="text-[10px] bg-emerald-500 text-slate-950 font-black px-1.5 py-0.5 rounded-full">
+              <span className="text-[10px] bg-blue-500 text-slate-950 font-black px-1.5 py-0.5 rounded-full">
                 ⚡ 0ms
               </span>
             </button>
@@ -222,7 +222,7 @@ export const PwaInstallPrompt: React.FC<PwaInstallPromptProps> = ({ language = '
                     (e.target as HTMLImageElement).src = '/favicon.png';
                   }}
                 />
-                <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-[11px] text-white font-black shadow">
+                <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-blue-500 text-[11px] text-white font-black shadow">
                   ⚡
                 </span>
               </div>
@@ -358,16 +358,16 @@ export const PwaInstallPrompt: React.FC<PwaInstallPromptProps> = ({ language = '
                   </span>
                   <p className="text-slate-700 dark:text-slate-300">
                     {language === 'am' ? (
-                      <>ወደ ታች ዝቅ ብለው <strong>"Add to Home Screen" (<PlusSquare className="w-3.5 h-3.5 inline mx-0.5 text-emerald-500" />)</strong> የሚለውን ይምረጡና "Add" ይበሉ።</>
+                      <>ወደ ታች ዝቅ ብለው <strong>"Add to Home Screen" (<PlusSquare className="w-3.5 h-3.5 inline mx-0.5 text-blue-500" />)</strong> የሚለውን ይምረጡና "Add" ይበሉ።</>
                     ) : (
-                      <>Scroll down the sheet and select <strong>"Add to Home Screen"</strong> (<PlusSquare className="w-3.5 h-3.5 inline mx-0.5 text-emerald-500" />) &rarr; tap <strong>Add</strong>.</>
+                      <>Scroll down the sheet and select <strong>"Add to Home Screen"</strong> (<PlusSquare className="w-3.5 h-3.5 inline mx-0.5 text-blue-500" />) &rarr; tap <strong>Add</strong>.</>
                     )}
                   </p>
                 </div>
 
                 {/* Outcome */}
                 <div className="flex items-start gap-3 pt-1 border-t border-slate-200 dark:border-slate-800">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900/40 text-[11px] font-bold text-blue-600 dark:text-blue-400">
                     ✓
                   </span>
                   <p className="text-slate-700 dark:text-slate-300 font-medium">

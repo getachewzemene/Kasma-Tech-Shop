@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Product, Variant, CartItem } from '../../types';
 import { Heart, ShoppingCart, X } from 'lucide-react';
 import { LazyImage } from '../LazyImage';
@@ -125,7 +125,7 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
                               {language === 'en' ? 'Out of Stock' : 'አልቋል'}
                             </span>
                           ) : (
-                            <span className="text-[10px] sm:text-xs font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded leading-none">
+                            <span className="text-[10px] sm:text-xs font-bold text-blue-600 bg-blue-50 dark:bg-blue-950/40 px-2 py-0.5 rounded leading-none">
                               {language === 'en' ? 'In Stock' : 'አለ'}
                             </span>
                           )}

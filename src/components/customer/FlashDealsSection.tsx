@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Zap, Clock, ChevronRight } from 'lucide-react';
 import { Product, Variant, FlashDealNomination } from '../../types';
 import { SectionHeader } from '../SectionHeader';
@@ -131,11 +131,11 @@ export const FlashDealsSection: React.FC<FlashDealsSectionProps> = ({
             viewAllClassName="!hidden sm:!inline-flex sm:bg-white sm:dark:bg-[#16223A] sm:text-[#EA580C] sm:dark:text-orange-400 sm:border sm:border-orange-200/90 sm:dark:border-slate-700/80 sm:px-3.5 sm:py-2 sm:rounded-xl sm:shadow-xs sm:hover:bg-[#F97316] sm:hover:text-white sm:hover:border-[#F97316] sm:hover:no-underline sm:active:scale-95"
             rightContent={
               <div className="flex items-center gap-1 sm:gap-2 bg-white dark:bg-[#16223A] px-1.5 py-0.5 xs:px-2 xs:py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl border border-orange-200/90 dark:border-slate-700/80 shadow-xs shrink-0">
-                <Clock className="w-2.5 h-2.5 xs:w-3 xs:h-3 sm:w-3.5 sm:h-3.5 text-[#F97316] shrink-0" />
-                <span className="text-[9.5px] xs:text-[10px] sm:text-xs text-zinc-600 dark:text-slate-300 font-semibold sm:font-bold shrink-0 leading-none">
+                <Clock className="w-3.5 h-3.5 sm:w-3.5 sm:h-3.5 text-[#F97316] shrink-0" />
+                <span className="text-[11px] sm:text-xs text-zinc-600 dark:text-slate-300 font-semibold sm:font-bold shrink-0 leading-none">
                   {language === 'en' ? 'Ends in:' : 'የሚቀረው:'}
                 </span>
-                <div className="flex items-center gap-0.5 sm:gap-1 font-mono font-bold sm:font-black text-[10px] xs:text-[11px] sm:text-sm tabular-nums">
+                <div className="flex items-center gap-0.5 sm:gap-1 font-mono font-bold sm:font-black text-[11px] sm:text-sm tabular-nums">
                   <span className="inline-flex items-center justify-center min-w-[20px] xs:min-w-[22px] sm:min-w-[26px] h-5 sm:h-6 px-1 bg-[#FFF7ED] dark:bg-[#10192D] text-[#EA580C] dark:text-orange-400 rounded-md border border-orange-200/90 dark:border-orange-900/60 shadow-2xs leading-none">
                     {String(flashTimeLeft.hours).padStart(2, '0')}
                   </span>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { 
   ShieldCheck, 
@@ -74,7 +74,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Decorative Cryptographic Bar */}
-        <div className="h-2.5 bg-gradient-to-r from-[#0052FF] via-indigo-500 to-emerald-400" />
+        <div className="h-2.5 bg-gradient-to-r from-[#0052FF] via-indigo-500 to-blue-400" />
 
         {/* Modal Header */}
         <div className="p-4 sm:p-5 flex items-center justify-between border-b border-slate-200 dark:border-slate-800/90 bg-gray-50/60 dark:bg-[#0B1222]/40">
@@ -121,7 +121,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="space-y-1 max-w-[280px]">
-                <span className="text-[10px] font-bold tracking-widest uppercase text-emerald-400 flex items-center gap-1.5">
+                <span className="text-[10px] font-bold tracking-widest uppercase text-blue-400 flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5" />
                   <span>{language === 'en' ? coverage.statusLabelEn : coverage.statusLabelAm}</span>
                 </span>
@@ -167,7 +167,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
                       ? 'bg-rose-500' 
                       : coverage.daysRemaining <= 30 
                       ? 'bg-amber-400' 
-                      : 'bg-gradient-to-r from-blue-500 to-emerald-400'
+                      : 'bg-gradient-to-r from-blue-500 to-blue-400'
                   }`}
                   style={{ width: `${coverage.percentageRemaining}%` }}
                 />
@@ -201,7 +201,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
                     title="Copy Serial"
                   >
                     {copiedField === 'serial' ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
+                      <Check className="w-3.5 h-3.5 text-blue-600" />
                     ) : (
                       <Copy className="w-3.5 h-3.5" />
                     )}
@@ -210,7 +210,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
                 <p className="font-mono font-bold text-xs text-gray-900 dark:text-slate-100 select-all truncate">
                   {warranty.serialNumber}
                 </p>
-                <span className="text-[9.5px] text-emerald-600 font-semibold flex items-center gap-1">
+                <span className="text-[11px] text-blue-600 font-semibold flex items-center gap-1">
                   <CheckCircle2 className="w-3 h-3" />
                   <span>{language === 'en' ? 'Kasma Certified Genuine' : 'የተረጋገጠ ትክክለኛ'}</span>
                 </span>
@@ -230,7 +230,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
                       title="Copy IMEI"
                     >
                       {copiedField === 'imei' ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
+                        <Check className="w-3.5 h-3.5 text-blue-600" />
                       ) : (
                         <Copy className="w-3.5 h-3.5" />
                       )}
@@ -239,7 +239,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
                   <p className="font-mono font-bold text-xs text-gray-900 dark:text-slate-100 select-all truncate">
                     {warranty.imei}
                   </p>
-                  <span className="text-[9.5px] text-blue-600 font-semibold flex items-center gap-1">
+                  <span className="text-[11px] text-blue-600 font-semibold flex items-center gap-1">
                     <Smartphone className="w-3 h-3" />
                     <span>{language === 'en' ? 'Ethio Telecom Registered' : 'የኢትዮ ቴሌኮም ምዝገባ'}</span>
                   </span>
@@ -252,7 +252,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
                   <p className="font-bold text-xs text-gray-900 dark:text-slate-100 truncate">
                     {warranty.merchantName}
                   </p>
-                  <span className="text-[9.5px] text-blue-600 font-semibold flex items-center gap-1">
+                  <span className="text-[11px] text-blue-600 font-semibold flex items-center gap-1">
                     <ShieldCheck className="w-3 h-3" />
                     <span>{language === 'en' ? 'Kasma Escrow Backed' : 'በካስማ ዋስትና የተጠበቀ'}</span>
                   </span>
@@ -279,7 +279,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
                 className="p-1.5 rounded-lg text-blue-600 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors shrink-0"
                 title="Copy Hash"
               >
-                {copiedField === 'hash' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                {copiedField === 'hash' ? <Check className="w-3.5 h-3.5 text-blue-600" /> : <Copy className="w-3.5 h-3.5" />}
               </button>
             </div>
           </div>
@@ -293,7 +293,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
             
             <ul className="space-y-1.5 text-[11px] text-gray-600 dark:text-slate-300">
               <li className="flex items-start gap-2">
-                <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                <Check className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" />
                 <span>
                   {language === 'en' 
                     ? '100% Genuine factory replacement for hardware defects & motherboard faults.' 
@@ -301,7 +301,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                <Check className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" />
                 <span>
                   {language === 'en'
                     ? 'Free courier pickup service in Addis Ababa (Bole, Kazanchis, Piassa, CMC) for active claims.'
@@ -309,7 +309,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                <Check className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" />
                 <span>
                   {language === 'en'
                     ? 'Direct walk-in diagnostics at Kasma Tech Center (Bole Medhanealem Hub).'

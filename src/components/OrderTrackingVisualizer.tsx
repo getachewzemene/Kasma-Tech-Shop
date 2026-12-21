@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+﻿import React, { useState, useRef, useEffect } from 'react';
 import { 
   Package, 
   CheckCircle2, 
@@ -82,14 +82,14 @@ const STAGE_COLOR_THEMES = [
   },
   {
     name: 'DELIVERED',
-    pillBg: 'bg-emerald-500/15 border-emerald-500/40 text-emerald-700 dark:text-emerald-300',
-    nodeActive: 'bg-emerald-600 border-emerald-200 text-white ring-4 ring-emerald-500/50 shadow-xl shadow-emerald-500/30 scale-110',
-    nodeCompleted: 'bg-emerald-600 border-emerald-300 text-white',
-    stepText: 'text-emerald-600 dark:text-emerald-400 font-extrabold',
-    cardBg: 'bg-emerald-50/80 dark:bg-emerald-950/30 border-2 border-emerald-500 dark:border-emerald-700/80 ring-2 ring-emerald-500/20',
-    cardHeaderIcon: 'bg-emerald-600 text-white border-emerald-300 shadow-sm',
-    cardHeaderLabel: 'text-emerald-800 dark:text-emerald-300',
-    simBtnActive: 'bg-emerald-600 text-white border-emerald-600 font-black shadow-sm ring-2 ring-emerald-500/40',
+    pillBg: 'bg-blue-500/15 border-blue-500/40 text-blue-700 dark:text-blue-300',
+    nodeActive: 'bg-blue-600 border-blue-200 text-white ring-4 ring-blue-500/50 shadow-xl shadow-blue-500/30 scale-110',
+    nodeCompleted: 'bg-blue-600 border-blue-300 text-white',
+    stepText: 'text-blue-600 dark:text-blue-400 font-extrabold',
+    cardBg: 'bg-blue-50/80 dark:bg-blue-950/30 border-2 border-blue-500 dark:border-blue-700/80 ring-2 ring-blue-500/20',
+    cardHeaderIcon: 'bg-blue-600 text-white border-blue-300 shadow-sm',
+    cardHeaderLabel: 'text-blue-800 dark:text-blue-300',
+    simBtnActive: 'bg-blue-600 text-white border-blue-600 font-black shadow-sm ring-2 ring-blue-500/40',
   }
 ];
 
@@ -315,7 +315,7 @@ export function OrderTrackingVisualizer({
 
           {/* Active Progress Line Fill with Distinct Multi-Color Gradient */}
           <div 
-            className="absolute top-6 left-8 h-2 bg-gradient-to-r from-amber-500 via-blue-500 via-indigo-500 to-emerald-500 rounded-full transition-all duration-700 ease-out shadow-sm"
+            className="absolute top-6 left-8 h-2 bg-gradient-to-r from-amber-500 via-blue-500 via-indigo-500 to-blue-500 rounded-full transition-all duration-700 ease-out shadow-sm"
             style={{ width: `calc(${progressPercent}% * 0.88)` }}
           />
 

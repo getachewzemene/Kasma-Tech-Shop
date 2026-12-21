@@ -196,7 +196,7 @@ export default function MerchantTelegramNotificationCard({
               <ShieldCheck className="w-4 h-4 text-sky-400" />
               {isEn ? 'Bot Credentials & Channel' : 'የቦት መረጃ እና ቻናል'}
             </span>
-            <span className="text-xs text-emerald-400 font-medium flex items-center gap-1 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+            <span className="text-xs text-blue-400 font-medium flex items-center gap-1 bg-[#0052FF] dark:bg-[#F5A623]/10 px-2 py-0.5 rounded-full border border-blue-500/20">
               <CheckCircle2 className="w-3 h-3" />
               {isEn ? 'Active' : 'ንቁ'}
             </span>
@@ -302,7 +302,7 @@ export default function MerchantTelegramNotificationCard({
             </button>
 
             {savedSuccess && (
-              <span className="text-xs text-emerald-400 font-medium flex items-center gap-1 animate-fade-in">
+              <span className="text-xs text-blue-400 font-medium flex items-center gap-1 animate-fade-in">
                 <Check className="w-3.5 h-3.5" />
                 {isEn ? 'Saved!' : 'ተቀምጧል!'}
               </span>
@@ -319,7 +319,7 @@ export default function MerchantTelegramNotificationCard({
               className="p-1 hover:bg-slate-800 rounded text-slate-400 hover:text-white transition-colors cursor-pointer"
               title="Copy bot handle"
             >
-              {copiedBot ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+              {copiedBot ? <Check className="w-3.5 h-3.5 text-blue-400" /> : <Copy className="w-3.5 h-3.5" />}
             </button>
           </div>
         </div>
@@ -414,7 +414,7 @@ export default function MerchantTelegramNotificationCard({
                     <span className="font-semibold text-white">YOUR STORE'S ORDERED PRODUCTS:</span>{'\n'}
                     • Samsung Galaxy S24 Ultra x1 @ 95,000 ETB = 95,000 ETB{'\n\n'}
                     <strong>Store Subtotal:</strong> 95,000 ETB{'\n'}
-                    <strong>Net Settlement (97%):</strong> 💰 <span className="text-emerald-400 font-bold">92,150 ETB</span>{'\n'}
+                    <strong>Net Settlement (97%):</strong> 💰 <span className="text-blue-400 font-bold">92,150 ETB</span>{'\n'}
                     <strong>Payment Method:</strong> Telebirr Instant{'\n'}
                     <span className="text-sky-400 text-[11px] font-medium mt-1 inline-block">⚡ Dispatch SLA: Active (Dispatch within 24 Hours)</span>
                   </motion.div>
