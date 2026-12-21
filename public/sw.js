@@ -6,12 +6,13 @@
 //   3. Navigation (HTML Pages) -> Network-First with App Shell Fallback
 // ==============================================================================
 
-const CACHE_NAME = 'addisbay-pwa-v2.0';
-const API_CACHE_NAME = 'addisbay-api-v2.0';
+const CACHE_NAME = 'addisbay-pwa-v2.1';
+const API_CACHE_NAME = 'addisbay-api-v2.1';
 
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
+  '/offline.html',
   '/manifest.json',
   '/favicon.ico',
   '/favicon.png',
@@ -20,9 +21,8 @@ const PRECACHE_ASSETS = [
   '/apple-touch-icon.png'
 ];
 
-// 1. Service Worker Installation
+// 1. Service Worker Installation (waits for user-approved refresh toast before activating)
 self.addEventListener('install', (event) => {
-  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       return cache.addAll(PRECACHE_ASSETS).catch((err) => {
@@ -145,7 +145,11 @@ self.addEventListener('fetch', (event) => {
           if (cachedShell) {
             return cachedShell;
           }
-          return new Response('<h1>Offline - Kasma Tech Shop</h1><p>Please check your internet connection.</p>', {
+          const offlineFallback = await caches.match('/offline.html');
+          if (offlineFallback) {
+            return offlineFallback;
+          }
+          return new Response('<h1>Offline - AddisBay</h1><p>Please check your internet connection.</p>', {
             headers: { 'Content-Type': 'text/html' }
           });
         })

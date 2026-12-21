@@ -1,8 +1,10 @@
-﻿import React, { Suspense } from 'react';
+import React, { Suspense, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ShopProvider } from './context/ShopContext';
 import { RootLayout } from './components/layout/RootLayout';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
+import { initTelegramWebApp } from './utils/telegramWebApp';
+import { useTelegramMiniAppSync } from './hooks/useTelegramMiniAppSync';
 
 // Domain Feature Pages with Code-Splitting
 const CatalogPage = React.lazy(() => import('./features/catalog/CatalogPage').then(m => ({ default: m.CatalogPage })));
@@ -19,11 +21,19 @@ import { CustomerWebSkeleton } from './components/Skeletons';
 
 const PageLoadingFallback = () => <CustomerWebSkeleton />;
 
+function TelegramMiniAppBridge() {
+  useEffect(() => {
+    initTelegramWebApp();
+  }, []);
+  useTelegramMiniAppSync();
+  return null;
+}
 
 export default function App() {
   return (
     <BrowserRouter>
       <ShopProvider>
+        <TelegramMiniAppBridge />
         <Suspense fallback={<PageLoadingFallback />}>
           <Routes>
             <Route path="/" element={<RootLayout />}>

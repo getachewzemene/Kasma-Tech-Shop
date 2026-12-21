@@ -859,7 +859,7 @@ export default function AdminDashboard({
   ];
 
   return (
-    <div className="flex bg-slate-50 dark:bg-[#0B1222] min-h-screen w-full font-sans text-slate-900 dark:text-slate-100 lg:rounded-2xl overflow-x-hidden border-y lg:border border-slate-200/80 dark:border-slate-800/90 shadow-sm">
+    <div className="flex bg-slate-50 dark:bg-[#0B1222] min-h-[100dvh] w-full font-sans text-slate-900 dark:text-slate-100 lg:rounded-2xl overflow-x-hidden border-y lg:border border-slate-200/80 dark:border-slate-800/90 shadow-sm">
 
       {/* Toast Alert Popup */}
       {toast && (

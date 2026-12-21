@@ -11,6 +11,8 @@ export interface PwaStatus {
 
 let deferredPrompt: any = null;
 const installListeners = new Set<(canInstall: boolean) => void>();
+let waitingWorker: ServiceWorker | null = null;
+const updateListeners = new Set<(hasUpdate: boolean) => void>();
 
 /**
  * Registers the Service Worker on window load
@@ -24,7 +26,12 @@ export function registerServiceWorker(): void {
     navigator.serviceWorker
       .register('/sw.js', { scope: '/' })
       .then((registration) => {
-        console.log('[PWA ACTIVE] Kasma Service Worker registered successfully with scope:', registration.scope);
+        console.log('[PWA ACTIVE] AddisBay Service Worker registered successfully with scope:', registration.scope);
+
+        if (registration.waiting && navigator.serviceWorker.controller) {
+          waitingWorker = registration.waiting;
+          updateListeners.forEach((listener) => listener(true));
+        }
 
         // Check for updates
         registration.onupdatefound = () => {
@@ -32,7 +39,9 @@ export function registerServiceWorker(): void {
           if (installingWorker) {
             installingWorker.onstatechange = () => {
               if (installingWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                console.log('[PWA UPDATE] New version available! Reloading for freshest bundle.');
+                waitingWorker = installingWorker;
+                updateListeners.forEach((listener) => listener(true));
+                console.log('[PWA UPDATE] New version available.');
               }
             };
           }
@@ -55,7 +64,7 @@ export function registerServiceWorker(): void {
   window.addEventListener('appinstalled', () => {
     deferredPrompt = null;
     installListeners.forEach((listener) => listener(false));
-    console.log('[PWA INSTALLED] Kasma Tech Shop was added to Home Screen.');
+    console.log('[PWA INSTALLED] AddisBay was added to Home Screen.');
   });
 }
 
@@ -117,4 +126,26 @@ export function subscribeToInstallPrompt(callback: (canInstall: boolean) => void
   return () => {
     installListeners.delete(callback);
   };
+}
+
+/**
+ * Subscribe to Service Worker update-available notifications
+ */
+export function subscribeToUpdateAvailable(callback: (hasUpdate: boolean) => void): () => void {
+  updateListeners.add(callback);
+  callback(Boolean(waitingWorker));
+  return () => {
+    updateListeners.delete(callback);
+  };
+}
+
+/**
+ * Activates a waiting Service Worker update and reloads cleanly
+ */
+export function applyPwaUpdate(): void {
+  if (waitingWorker) {
+    waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+    waitingWorker = null;
+  }
+  window.location.reload();
 }

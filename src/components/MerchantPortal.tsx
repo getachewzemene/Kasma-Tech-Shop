@@ -547,7 +547,7 @@ export default function MerchantPortal({
   const activeAlertsCount = activeAlerts.filter(a => !a.dismissed).length;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 flex flex-col lg:flex-row">
+    <div className="min-h-[100dvh] bg-slate-50 dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 flex flex-col lg:flex-row">
       
       {/* Desktop Sidebar Command Console */}
       <aside className={`hidden lg:flex lg:flex-col ${isSidebarCollapsed ? 'lg:w-20' : 'lg:w-72'} bg-white dark:bg-[#0B1222] border-r border-slate-200 dark:border-slate-800/90 dark:border-[#10192D] shrink-0 transition-all duration-300 ease-in-out`}>

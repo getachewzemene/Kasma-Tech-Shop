@@ -20,6 +20,8 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
 }
 
 body {
@@ -28,6 +30,17 @@ body {
   width: 100%;
   position: relative;
   font-family: var(--font-sans);
+  overscroll-behavior-y: none;
+}
+
+/* Add bottom clearance when Telegram Mini App native MainButton is visible */
+body.tma-main-btn-active {
+  padding-bottom: calc(64px + env(safe-area-inset-bottom));
+}
+
+body.tma-main-btn-active nav[aria-label="Mobile navigation"],
+body.tma-main-btn-active .fixed.bottom-0 {
+  bottom: 56px;
 }
 
 #root {

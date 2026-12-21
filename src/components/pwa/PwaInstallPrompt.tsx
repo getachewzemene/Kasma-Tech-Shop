@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Download, 
   X, 
@@ -18,8 +18,11 @@ import {
   isIosDevice, 
   isInAppBrowser,
   triggerPwaInstall, 
-  subscribeToInstallPrompt 
+  subscribeToInstallPrompt,
+  subscribeToUpdateAvailable,
+  applyPwaUpdate
 } from '../../pwaRegister';
+import { isTelegramWebApp } from '../../utils/telegramWebApp';
 
 interface PwaInstallPromptProps {
   language?: 'en' | 'am';
@@ -36,12 +39,18 @@ export const PwaInstallPrompt: React.FC<PwaInstallPromptProps> = ({ language = '
   const [displayMode, setDisplayMode] = useState<'banner' | 'floating' | 'hidden'>('banner');
   const [isOnline, setIsOnline] = useState(typeof navigator !== 'undefined' ? navigator.onLine : true);
   const [showOfflineBadge, setShowOfflineBadge] = useState(false);
+  const [updateAvailable, setUpdateAvailable] = useState(false);
 
   useEffect(() => {
-    // 1. Check if already installed & running standalone
+    const unsubscribeUpdate = subscribeToUpdateAvailable(setUpdateAvailable);
+    return unsubscribeUpdate;
+  }, []);
+
+  useEffect(() => {
+    // 1. Hide completely inside Telegram Mini App or when already installed standalone
     const standalone = isPwaStandalone();
     setIsStandalone(standalone);
-    if (standalone) {
+    if (standalone || isTelegramWebApp()) {
       setDisplayMode('hidden');
       return;
     }
@@ -209,14 +218,17 @@ export const PwaInstallPrompt: React.FC<PwaInstallPromptProps> = ({ language = '
 
       {/* OPTION 2: Full Bottom Banner (Prominent Mobile Bar with Bottom Nav Clearance) */}
       {displayMode === 'banner' && (
-        <div className="fixed bottom-16 sm:bottom-0 left-0 right-0 z-40 p-3 sm:p-4 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800/80 shadow-[0_-8px_30px_rgba(0,0,0,0.15)] animate-in slide-in-from-bottom duration-300">
+        <div
+          style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
+          className="fixed bottom-16 sm:bottom-0 left-0 right-0 z-40 p-3 sm:p-4 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800/80 shadow-[0_-8px_30px_rgba(0,0,0,0.15)] animate-in slide-in-from-bottom duration-300"
+        >
           <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
             {/* App Branding & Highlights */}
             <div className="flex items-center gap-3 w-full sm:w-auto">
               <div className="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0052FF] to-blue-700 p-0.5 shadow-lg shadow-blue-500/20 shrink-0">
                 <img 
                   src="/icon-192.png" 
-                  alt="Kasma Tech App" 
+                  alt="AddisBay App" 
                   className="w-full h-full object-cover rounded-[14px]"
                   onError={(e) => {
                     (e.target as HTMLImageElement).src = '/favicon.png';
@@ -372,8 +384,8 @@ export const PwaInstallPrompt: React.FC<PwaInstallPromptProps> = ({ language = '
                   </span>
                   <p className="text-slate-700 dark:text-slate-300 font-medium">
                     {language === 'am'
-                      ? 'ካስማ ልክ እንደ ኦፊሴላዊ የሞባይል መተግበሪያ 0ms በሆነ ፍጥነት በስልክዎ ላይ ይከፈታል!'
-                      : 'Kasma will launch full-screen with offline caching enabled!'}
+                      ? 'አዲስባይ ልክ እንደ ኦፊሴላዊ የሞባይል መተግበሪያ በስልክዎ ላይ ይከፈታል!'
+                      : 'AddisBay will launch full-screen with offline caching enabled!'}
                   </p>
                 </div>
               </div>
@@ -399,6 +411,35 @@ export const PwaInstallPrompt: React.FC<PwaInstallPromptProps> = ({ language = '
               <ArrowDown className="w-6 h-6 text-white drop-shadow-lg" />
             </div>
           )}
+        </div>
+      )}
+
+      {/* New Version Available Toast (Prevents mid-checkout asset mismatches after deploys) */}
+      {updateAvailable && (
+        <div
+          style={{ top: 'max(0.75rem, env(safe-area-inset-top))' }}
+          className="fixed left-1/2 -translate-x-1/2 z-50 w-[calc(100%-1.5rem)] max-w-md bg-[#0B1D33] text-white border border-[#F5A623]/40 rounded-2xl px-3.5 py-2.5 shadow-2xl flex items-center justify-between gap-3"
+        >
+          <p className="text-xs font-semibold leading-snug">
+            {language === 'am' ? 'አዲስ የአዲስባይ እትም ዝግጁ ነው።' : 'A new version of AddisBay is available.'}
+          </p>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={applyPwaUpdate}
+              className="px-3 py-1.5 rounded-lg bg-[#F5A623] text-[#0B1D33] text-xs font-bold cursor-pointer hover:bg-[#FFB800] transition-colors"
+            >
+              {language === 'am' ? 'አድስ' : 'Refresh'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setUpdateAvailable(false)}
+              aria-label="Dismiss update notice"
+              className="p-1 text-slate-300 hover:text-white cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       )}
     </>

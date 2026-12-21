@@ -447,7 +447,10 @@ export const CartModal: React.FC<CartModalProps> = ({
 
         {/* 3. Sticky Footer: Price Breakdown & Prominent Checkout Button */}
         {cart.length > 0 && (
-          <div className="p-3.5 sm:p-5 bg-gray-50/95 dark:bg-[#0B1222]/95 backdrop-blur-md border-t border-gray-200 dark:border-slate-800/90/80 space-y-3 shrink-0 shadow-[0_-8px_24px_rgba(0,0,0,0.12)]">
+          <div
+            style={{ paddingBottom: 'max(0.875rem, env(safe-area-inset-bottom))' }}
+            className="p-3.5 sm:p-5 bg-gray-50/95 dark:bg-[#0B1222]/95 backdrop-blur-md border-t border-gray-200 dark:border-slate-800/90 space-y-3 shrink-0 shadow-[0_-8px_24px_rgba(0,0,0,0.12)]"
+          >
             <div className="space-y-1 text-xs">
               <div className="flex justify-between text-gray-500 dark:text-slate-400">
                 <span>{language === 'en' ? 'Subtotal' : 'ከፊል ድምር'}</span>
@@ -460,7 +463,7 @@ export const CartModal: React.FC<CartModalProps> = ({
                 </div>
               )}
               <div className="flex justify-between text-gray-500 dark:text-slate-400">
-                <span>{language === 'en' ? 'Shipping (Kasma Express)' : 'የማጓጓዣ ዋጋ (ካስማ ኤክስፕረስ)'}</span>
+                <span>{language === 'en' ? 'Shipping (AddisBay Express)' : 'የማጓጓዣ ዋጋ (አዲስባይ ኤክስፕረስ)'}</span>
                 <span className="font-mono font-bold text-gray-900 dark:text-slate-200">{shippingFee.toLocaleString()} ETB</span>
               </div>
               <div className="flex justify-between font-extrabold text-gray-950 dark:text-white text-sm pt-1.5 border-t border-gray-200 dark:border-slate-800/90/80">

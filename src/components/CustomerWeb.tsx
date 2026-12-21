@@ -2296,7 +2296,7 @@ export default function CustomerWeb({
   const slideMeta = activeEntry?.meta;
 
   return (
-    <div className="w-full max-w-full bg-slate-50 dark:bg-[#0B0F17] min-h-screen pb-3 sm:pb-4 font-sans text-slate-900 dark:text-slate-100 transition-colors duration-200">
+    <div className="w-full max-w-full bg-slate-50 dark:bg-[#0B0F17] min-h-[100dvh] pb-3 sm:pb-4 font-sans text-slate-900 dark:text-slate-100 transition-colors duration-200">
 
       {/* IndexedDB & Cache API Offline Catalog Cache Status Banner */}
       {(!isOnline || isOfflineSimulated) && (

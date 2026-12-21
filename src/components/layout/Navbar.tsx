@@ -243,7 +243,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
   };
 
   return (
-    <header className={`sticky top-0 z-40 w-full transition-all duration-300 ease-in-out border-b ${
+    <header
+      style={{ paddingTop: 'env(safe-area-inset-top)' }}
+      className={`sticky top-0 z-40 w-full transition-all duration-300 ease-in-out border-b ${
       isScrolled
         ? 'bg-white/95 dark:bg-[#0B0F17]/95 backdrop-blur-xl border-slate-200/90 dark:border-slate-800 shadow-md py-1.5 sm:py-2'
         : 'bg-white/95 dark:bg-[#0B0F17]/95 backdrop-blur-md border-slate-200/80 dark:border-slate-800/80 shadow-xs py-2 sm:py-2.5 lg:py-3.5'

@@ -66,7 +66,12 @@ export interface TelegramWebApp {
   showAlert: (message: string, callback?: () => void) => void;
   showConfirm: (message: string, callback?: (confirmed: boolean) => void) => void;
   
-  hapticFeedback: {
+  HapticFeedback?: {
+    impactOccurred: (style: 'light' | 'medium' | 'heavy' | 'rigid' | 'soft') => void;
+    notificationOccurred: (type: 'error' | 'success' | 'warning') => void;
+    selectionChanged: () => void;
+  };
+  hapticFeedback?: {
     impactOccurred: (style: 'light' | 'medium' | 'heavy' | 'rigid' | 'soft') => void;
     notificationOccurred: (type: 'error' | 'success' | 'warning') => void;
     selectionChanged: () => void;
@@ -100,6 +105,10 @@ export interface TelegramWebApp {
 
   setHeaderColor: (color: string) => void;
   setBackgroundColor: (color: string) => void;
+  setBottomBarColor?: (color: string) => void;
+  disableVerticalSwipes?: () => void;
+  enableVerticalSwipes?: () => void;
+  requestContact?: (callback: (sent: boolean, response?: { responseUnsafe?: { contact?: { phone_number?: string } } }) => void) => void;
   
   onEvent?: (eventType: 'themeChanged' | 'viewportChanged' | 'mainButtonClicked' | 'backButtonClicked' | 'settingsButtonClicked' | 'invoiceClosed', callback: () => void) => void;
   offEvent?: (eventType: 'themeChanged' | 'viewportChanged' | 'mainButtonClicked' | 'backButtonClicked' | 'settingsButtonClicked' | 'invoiceClosed', callback: () => void) => void;
@@ -130,15 +139,14 @@ export function initTelegramWebApp(): (TelegramWebApp & { user?: TelegramWebAppU
     tg.ready();
     tg.expand();
 
-    // Configure header theme to match Kasma primary brand
-    if (tg.setHeaderColor) {
-      tg.setHeaderColor('#0052FF');
-    }
+    // Match AddisBay Navy (#0B1D33) or Light (#FFFFFF) header, background, and bottom bar
+    const isDark = tg.colorScheme
+      ? tg.colorScheme === 'dark'
+      : document.documentElement.classList.contains('dark');
+    syncTelegramTheme(isDark);
 
-    // Enable closing confirmation to prevent accidental swipe dismissals during checkout
-    if (tg.enableClosingConfirmation) {
-      tg.enableClosingConfirmation();
-    }
+    // Prevent accidental swipe-down dismissals while scrolling drawers/modals
+    setTelegramVerticalSwipesDisabled(true);
 
     console.log(`[Telegram SDK] Initialized inside Telegram v${tg.version} (${tg.platform})`);
     
@@ -182,12 +190,116 @@ export function getTelegramInitData(): string {
 }
 
 /**
+ * Retrieve Telegram Mini App start_param for deep linking
+ * (e.g. https://t.me/YourBot/shop?startapp=product_123)
+ */
+export function getTelegramStartParam(): string {
+  if (typeof window === 'undefined') return '';
+  const fromInitData = (window.Telegram?.WebApp?.initDataUnsafe as { start_param?: string } | undefined)?.start_param;
+  if (fromInitData) return fromInitData.trim();
+  try {
+    const params = new URLSearchParams(window.location.search);
+    return (params.get('tgWebAppStartParam') || params.get('startapp') || '').trim();
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * One-tap Telegram native phone sharing (requestContact)
+ * Resolves to normalized phone number (e.g. "+2519...") or null if cancelled/unsupported.
+ */
+export function requestTelegramContact(): Promise<string | null> {
+  return new Promise((resolve) => {
+    if (typeof window === 'undefined') {
+      resolve(null);
+      return;
+    }
+    const tg = window.Telegram?.WebApp;
+    if (!tg?.requestContact) {
+      resolve(null);
+      return;
+    }
+    try {
+      tg.requestContact((sent, response) => {
+        if (!sent) {
+          resolve(null);
+          return;
+        }
+        const raw = response?.responseUnsafe?.contact?.phone_number?.trim();
+        if (!raw) {
+          resolve(null);
+          return;
+        }
+        resolve(raw.startsWith('+') ? raw : `+${raw}`);
+      });
+    } catch {
+      resolve(null);
+    }
+  });
+}
+
+/**
+ * Sync Telegram Mini App chrome (header, background, bottom bar) with AddisBay theme
+ */
+export function syncTelegramTheme(isDark: boolean): void {
+  if (typeof window === 'undefined') return;
+  const tg = window.Telegram?.WebApp;
+  if (!tg) return;
+  const color = isDark ? '#0B1D33' : '#FFFFFF';
+  try {
+    tg.setHeaderColor?.(color);
+    tg.setBackgroundColor?.(color);
+    tg.setBottomBarColor?.(color);
+  } catch {
+    // Ignore on older Telegram clients that don't support these colors
+  }
+}
+
+/**
+ * Dynamically enable/disable closing confirmation (e.g. only on checkout or non-empty cart)
+ */
+export function setTelegramClosingConfirmation(enabled: boolean): void {
+  if (typeof window === 'undefined') return;
+  const tg = window.Telegram?.WebApp;
+  if (!tg) return;
+  try {
+    if (enabled) {
+      tg.enableClosingConfirmation?.();
+    } else {
+      tg.disableClosingConfirmation?.();
+    }
+  } catch {
+    // Unsupported in older WebApp SDK versions
+  }
+}
+
+/**
+ * Safely disable/enable accidental vertical swipe-to-close gestures inside TMA
+ */
+export function setTelegramVerticalSwipesDisabled(disabled: boolean): void {
+  if (typeof window === 'undefined') return;
+  const tg = window.Telegram?.WebApp;
+  if (!tg) return;
+  try {
+    if (disabled) {
+      tg.disableVerticalSwipes?.();
+    } else {
+      tg.enableVerticalSwipes?.();
+    }
+  } catch {
+    // Unsupported in older WebApp SDK versions
+  }
+}
+
+/**
  * Trigger Haptic Feedback
  */
 export function triggerHaptic(type: 'success' | 'warning' | 'error' | 'light' | 'medium' | 'heavy' | 'rigid' | 'soft' = 'light') {
-  if (typeof window === 'undefined' || !window.Telegram?.WebApp?.hapticFeedback) return;
-  
-  const haptic = window.Telegram.WebApp.hapticFeedback;
+  if (typeof window === 'undefined') return;
+  const webApp = window.Telegram?.WebApp;
+  const haptic = webApp?.HapticFeedback || webApp?.hapticFeedback;
+  if (!haptic) return;
   if (type === 'success' || type === 'warning' || type === 'error') {
     haptic.notificationOccurred(type);
   } else {

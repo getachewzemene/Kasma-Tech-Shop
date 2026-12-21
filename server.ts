@@ -224,7 +224,7 @@ async function startServer() {
     res.status(isHealthy ? 200 : 503).json({
       status: isHealthy ? 'ok' : 'degraded',
       version: '1.0.0',
-      service: 'Kasma Marketplace & Telegram Web App Engine',
+      service: 'AddisBay Marketplace & Telegram Web App Engine',
       environment: process.env.NODE_ENV || 'development',
       database: databaseStatus,
       mediaStorageProvider: getMediaStorageProvider(),

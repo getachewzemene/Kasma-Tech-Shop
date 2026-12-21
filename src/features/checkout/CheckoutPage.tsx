@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { LazyImage } from '../../components/LazyImage';
 import { useNavigate, Link } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
@@ -7,6 +7,7 @@ import { Order } from '../../types';
 import { uploadMediaFile } from '../../utils/mediaUpload';
 import { AddisLocationPicker } from '../../components/checkout/AddisLocationPicker';
 import { GoogleIcon, FacebookIcon } from '../../components/checkout/CheckoutAuthModal';
+import { isTelegramWebApp, requestTelegramContact, triggerHaptic } from '../../utils/telegramWebApp';
 import {
   ShieldCheck,
   Truck,
@@ -1021,6 +1022,27 @@ export const CheckoutPage: React.FC = () => {
                     className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#0B1222] text-xs font-semibold text-gray-900 dark:text-slate-100 outline-none focus:border-[#0052FF]"
                     required
                   />
+                  {isTelegramWebApp() && (
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        triggerHaptic('light');
+                        const shared = await requestTelegramContact();
+                        if (shared) {
+                          setPhone(shared);
+                          triggerHaptic('success');
+                          showToast(
+                            language === 'en' ? 'Phone number imported from Telegram!' : 'ስልክ ቁጥርዎ ከቴሌግራም ተሞልቷል!',
+                            'success'
+                          );
+                        }
+                      }}
+                      className="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0052FF]/10 hover:bg-[#0052FF]/20 text-[#0052FF] dark:text-[#F5A623] text-[11px] font-bold transition-colors cursor-pointer"
+                    >
+                      <Phone className="w-3.5 h-3.5" />
+                      <span>{language === 'en' ? 'Use Telegram Phone' : 'የቴሌግራም ስልክ ተጠቀም'}</span>
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
