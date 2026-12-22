@@ -1,4 +1,4 @@
-﻿import React, { Suspense, useState, useEffect } from 'react';
+import React, { Suspense, useState, useEffect } from 'react';
 import { Product, Variant, CartItem, Order, PriceAlert, PromoCode, DeliveryAddress, SavedPaymentMethod, KasmaPointsReward, KasmaPointsLog, FlashDealNomination, QAItem, Review } from '../types';
 import { ShoppingCart, Heart, Search, Eye, Sparkles, Check, ChevronRight, ChevronLeft, MapPin, Phone, ShieldCheck, CreditCard, RefreshCw, SlidersHorizontal, ArrowRight, Truck, Package, Clock, Star, MessageSquare, ThumbsUp, Bell, TrendingDown, GitCompare, Gamepad2, Laptop, Camera, Tv, Watch, Smartphone, Headphones, Cpu, ChevronDown, ChevronUp, Menu, Flame, Percent, User, Lock, Award, Plus, Zap, Scale, Box, Wifi, WifiOff, Database, Battery, QrCode, Copy, ExternalLink, Download, CheckCircle2, Home, Share2, Link2, Send, MessageCircle, RotateCcw, X, Layers, Filter, Tag, Printer, Activity, Info, BarChart2, Trash2, LogIn, UserPlus, Globe, Building2, Upload, HelpCircle } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
@@ -461,7 +461,7 @@ export default function CustomerWeb({
   const [customerEmail, setCustomerEmail] = useState(authCustomerEmail || '');
   const [customerLandmark, setCustomerLandmark] = useState('');
   const [shippingAddress, setShippingAddress] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState<'TELEBIRR' | 'CBE_BIRR' | 'CHAPA' | 'COD' | 'BANK'>('TELEBIRR');
+  const [paymentMethod, setPaymentMethod] = useState<'TELEBIRR' | 'CBE_BIRR' | 'CHAPA' | 'COD' | 'BANK'>('COD');
   const [selectedSubCity, setSelectedSubCity] = useState<string>('bole');
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [paymentScreenshot, setPaymentScreenshot] = useState<string | null>(null);

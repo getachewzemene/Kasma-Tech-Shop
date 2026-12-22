@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import {
   Package, MapPin, Info, Truck, ShieldCheck, Building2, Send, MessageCircle,
   RefreshCw, CreditCard, QrCode, Smartphone, CheckCircle2, Copy, Phone,
@@ -138,6 +138,14 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
   setIsMyOrdersOpen,
   showToast
 }) => {
+const MVP1_ENABLE_ONLINE_GATEWAYS = false;
+
+  React.useEffect(() => {
+    if (!MVP1_ENABLE_ONLINE_GATEWAYS && (paymentMethod === 'TELEBIRR' || paymentMethod === 'CBE_BIRR' || paymentMethod === 'CHAPA')) {
+      setPaymentMethod('COD');
+    }
+  }, [paymentMethod, setPaymentMethod]);
+
   if (!isOpen) return null;
 
   return (
@@ -148,7 +156,7 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
         <div className="p-4 sm:p-5 bg-white dark:bg-[#10192D] text-gray-900 dark:text-slate-100 border-b border-gray-100 dark:border-slate-800/90 flex justify-between items-center shrink-0">
           <div>
             <h3 className="font-bold text-xs sm:text-sm uppercase tracking-wider text-gray-900 dark:text-white">{language === 'en' ? 'Secure Checkout Portal' : 'ደህንነቱ የተጠበቀ መክፈያ'}</h3>
-            <p className="text-[10px] text-gray-400 dark:text-slate-400 mt-0.5">{language === 'en' ? 'Powered by Kasma Gateway Services' : 'በካስማ የክፍያ አገልግሎት የሚሰራ'}</p>
+            <p className="text-[11px] text-gray-400 dark:text-slate-400 mt-0.5">{language === 'en' ? 'AddisBay Secure Checkout • COD & Bank Slip' : 'አዲስባይ ደህንነቱ የተጠበቀ መክፈያ • በርክክብ ወይም በደረሰኝ'}</p>
           </div>
           {paymentStep !== 'GATEWAY' && paymentStep !== 'OTP' && (
             <button
@@ -347,10 +355,11 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
 
               {/* Section 2: Integrated Payment Methods */}
               <h4 className="font-bold text-gray-900 dark:text-slate-200 text-[10px] border-b border-gray-100 dark:border-slate-800/90 pb-2 uppercase tracking-widest pt-2">
-                {language === 'en' ? '2. Integrated Payment Methods & Gateways' : '2. የተቀናጁ የክፍያ መንገዶች'}
+                {language === 'en' ? '2. Select Payment Method (MVP 1)' : '2. የክፍያ መንገድ ይምረጡ'}
               </h4>
 
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              <div className={`grid gap-2.5 ${MVP1_ENABLE_ONLINE_GATEWAYS ? 'grid-cols-2 sm:grid-cols-5' : 'grid-cols-1 sm:grid-cols-2'}`}>
+                {MVP1_ENABLE_ONLINE_GATEWAYS && (
                 <button
                   type="button"
                   id="payment-method-telebirr"
@@ -367,39 +376,50 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                   <span className="font-extrabold text-[11px] text-gray-900 dark:text-white truncate">telebirr</span>
                   <span className="text-[11px] text-gray-400 dark:text-slate-400 font-medium">*127# Push</span>
                 </button>
-
-                <button
-                  type="button"
-                  id="payment-method-bank"
-                  onClick={() => setPaymentMethod('BANK')}
-                  className={`p-2.5 rounded-2xl border text-center transition-all flex flex-col items-center justify-center gap-1.5 cursor-pointer ${paymentMethod === 'BANK'
-                    ? 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/40 ring-2 ring-indigo-600/30 shadow-xs'
-                    : 'border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D] hover:bg-gray-50 dark:hover:bg-[#16223A]/60'
-                    }`}
-                >
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-900 via-blue-900 to-indigo-950 text-white font-mono font-black text-xs flex items-center justify-center shadow-xs border border-white/20">
-                    <Building2 className="w-4 h-4 text-amber-300" />
-                  </div>
-                  <span className="font-extrabold text-[11px] text-gray-900 dark:text-white truncate">Bank Transfer</span>
-                  <span className="text-[11px] text-indigo-700 dark:text-indigo-300 font-medium">CBE / BoA / Slip</span>
-                </button>
+                )}
 
                 <button
                   type="button"
                   id="payment-method-cod"
                   onClick={() => setPaymentMethod('COD')}
-                  className={`p-2.5 rounded-2xl border text-center transition-all flex flex-col items-center justify-center gap-1.5 cursor-pointer ${paymentMethod === 'COD'
-                    ? 'border-[#229ED9] bg-[#229ED9]/10 dark:bg-[#229ED9]/25 ring-2 ring-[#229ED9]/30 shadow-xs'
+                  className={`p-3 rounded-2xl border text-center transition-all flex flex-col items-center justify-center gap-1.5 cursor-pointer ${paymentMethod === 'COD'
+                    ? 'border-[#0052FF] bg-blue-50/70 dark:bg-blue-950/35 ring-2 ring-[#0052FF]/30 shadow-xs'
                     : 'border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D] hover:bg-gray-50 dark:hover:bg-[#16223A]/60'
                     }`}
                 >
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#229ED9] via-sky-600 to-blue-700 text-white font-black text-xs flex items-center justify-center shadow-xs border border-white/30">
-                    <Truck className="w-4 h-4 text-white" />
+                  <div className="w-8 h-8 rounded-xl bg-[#0B1D33] text-white font-black text-xs flex items-center justify-center shadow-xs border border-white/20">
+                    <Truck className="w-4 h-4 text-[#F5A623]" />
                   </div>
-                  <span className="font-extrabold text-[11px] text-gray-900 dark:text-white truncate">Cash / CoD</span>
-                  <span className="text-[11px] text-gray-400 dark:text-slate-400 font-medium">Telegram Deal</span>
+                  <span className="font-extrabold text-xs text-gray-900 dark:text-white truncate">
+                    {language === 'en' ? 'Cash on Delivery (COD)' : 'በዕቃ ርክክብ (COD)'}
+                  </span>
+                  <span className="text-[11px] text-gray-500 dark:text-slate-400 font-medium">
+                    {language === 'en' ? 'Pay upon doorstep delivery' : 'ሲደርስ በጥሬ ገንዘብ ይክፈሉ'}
+                  </span>
                 </button>
 
+                <button
+                  type="button"
+                  id="payment-method-bank"
+                  onClick={() => setPaymentMethod('BANK')}
+                  className={`p-3 rounded-2xl border text-center transition-all flex flex-col items-center justify-center gap-1.5 cursor-pointer ${paymentMethod === 'BANK'
+                    ? 'border-[#0052FF] bg-blue-50/70 dark:bg-blue-950/35 ring-2 ring-[#0052FF]/30 shadow-xs'
+                    : 'border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D] hover:bg-gray-50 dark:hover:bg-[#16223A]/60'
+                    }`}
+                >
+                  <div className="w-8 h-8 rounded-xl bg-[#0B1D33] text-white font-mono font-black text-xs flex items-center justify-center shadow-xs border border-white/20">
+                    <Building2 className="w-4 h-4 text-[#F5A623]" />
+                  </div>
+                  <span className="font-extrabold text-xs text-gray-900 dark:text-white truncate">
+                    {language === 'en' ? 'Screenshot Upload' : 'ደረሰኝ ስክሪንሾት መላክ'}
+                  </span>
+                  <span className="text-[11px] text-gray-500 dark:text-slate-400 font-medium">
+                    {language === 'en' ? 'Bank Transfer • Attach Slip' : 'የባንክ ዝውውር • ደረሰኝ ያያይዙ'}
+                  </span>
+                </button>
+
+                {MVP1_ENABLE_ONLINE_GATEWAYS && (
+                <>
                 <button
                   type="button"
                   id="payment-method-cbe"
@@ -431,6 +451,8 @@ export const CheckoutGatewayModal: React.FC<CheckoutGatewayModalProps> = ({
                   <span className="font-extrabold text-[11px] text-gray-900 dark:text-white truncate">Chapa (ጫፓ)</span>
                   <span className="text-[11px] text-gray-400 dark:text-slate-400 font-medium">Cards & Banks</span>
                 </button>
+                </>
+                )}
               </div>
 
               {/* COD Merchant Deal Callout Banner */}
