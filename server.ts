@@ -995,6 +995,69 @@ async function startServer() {
     res.json(ProductService.getProducts());
   });
 
+  // 2b. Meta Commerce Manager Live Product Catalog Feed (Facebook & Instagram Ads)
+  app.get('/api/feeds/meta-catalog.csv', (req, res) => {
+    const csvCell = (val: unknown): string => {
+      const str = String(val ?? '').replace(/\r?\n/g, ' ').trim();
+      return `"${str.replace(/"/g, '""')}"`;
+    };
+
+    const envUrl = process.env.APP_URL?.trim().replace(/\/+$/, '');
+    const proto = (req.headers['x-forwarded-proto'] as string)?.split(',')[0]?.trim() || req.protocol || 'https';
+    const host = req.get('host');
+    const baseUrl = envUrl && !envUrl.includes('localhost')
+      ? envUrl
+      : (host ? `${proto}://${host}` : 'https://addisbay.et');
+
+    const toAbsoluteUrl = (rawUrl: string): string => {
+      if (!rawUrl) return `${baseUrl}/addisbay-logo.png`;
+      if (/^https?:\/\//i.test(rawUrl)) return rawUrl;
+      return `${baseUrl}${rawUrl.startsWith('/') ? '' : '/'}${rawUrl}`;
+    };
+
+    const mapCondition = (condition?: string): string => {
+      if (condition === 'CERTIFIED_REFURBISHED') return 'refurbished';
+      if (condition === 'OPEN_BOX') return 'used';
+      return 'new';
+    };
+
+    const header = [
+      'id',
+      'title',
+      'description',
+      'availability',
+      'condition',
+      'price',
+      'link',
+      'image_link',
+      'brand',
+      'google_product_category'
+    ].join(',');
+
+    const approvedProducts = ProductService.getProducts().filter((p) => p.status === 'APPROVED');
+    const rows = approvedProducts.map((p) => {
+      const totalStock = Array.isArray(p.variants)
+        ? p.variants.reduce((sum, v) => sum + Math.max(0, (Number(v.onHand) || 0) - (Number(v.reserved) || 0)), 0)
+        : 0;
+      return [
+        csvCell(p.id),
+        csvCell(p.nameEn),
+        csvCell(p.descriptionEn || p.nameEn),
+        csvCell(totalStock > 0 ? 'in stock' : 'out of stock'),
+        csvCell(mapCondition(p.condition)),
+        csvCell(`${Number(p.price || 0).toFixed(2)} ETB`),
+        csvCell(`${baseUrl}/product/${encodeURIComponent(p.id)}`),
+        csvCell(toAbsoluteUrl(p.image)),
+        csvCell(p.brand || 'AddisBay'),
+        csvCell(p.category || 'Electronics')
+      ].join(',');
+    });
+
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    res.send([header, ...rows].join('\n'));
+  });
+
   app.post('/api/products', requireMerchant, validateProductPayload, async (req: AuthRequest, res) => {
     try {
       const productData = req.body as Product;

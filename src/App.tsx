@@ -5,6 +5,7 @@ import { RootLayout } from './components/layout/RootLayout';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { initTelegramWebApp } from './utils/telegramWebApp';
 import { useTelegramMiniAppSync } from './hooks/useTelegramMiniAppSync';
+import { initMetaPixel } from './utils/metaPixel';
 
 // Domain Feature Pages with Code-Splitting
 const CatalogPage = React.lazy(() => import('./features/catalog/CatalogPage').then(m => ({ default: m.CatalogPage })));
@@ -24,6 +25,7 @@ const PageLoadingFallback = () => <CustomerWebSkeleton />;
 function TelegramMiniAppBridge() {
   useEffect(() => {
     initTelegramWebApp();
+    initMetaPixel();
   }, []);
   useTelegramMiniAppSync();
   return null;
