@@ -192,7 +192,7 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
               <span className="p-1.5 rounded-lg bg-black/30 backdrop-blur-md text-amber-300 border border-white/20 shadow-xs flex items-center justify-center">
                 <Flame className="w-5 h-5 fill-amber-300 text-amber-300 animate-pulse" />
               </span>
-              <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-amber-200 bg-black/25 px-2.5 py-0.5 rounded-full border border-amber-300/30">
+              <span className="text-[11px] sm:text-xs font-black uppercase tracking-widest text-amber-200 bg-black/25 px-2.5 py-0.5 rounded-full border border-amber-300/30">
                 {language === 'en' ? 'Homepage Promotion Desk' : 'የዋናው ገጽ ቅናሽ ማዕከል'}
               </span>
             </div>
@@ -223,7 +223,7 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3.5 pt-5 relative z-10 border-t border-white/15 mt-5">
           <div className="bg-black/25 backdrop-blur-md rounded-xl p-3 border border-white/10 flex items-center justify-between">
             <div>
-              <p className="text-[10px] text-amber-200 font-bold uppercase tracking-wider">
+              <p className="text-[11px] text-amber-200 font-bold uppercase tracking-wider">
                 {language === 'en' ? 'Live on Homepage' : 'በዋና ገጽ ላይ የሚታዩ'}
               </p>
               <p className="text-xl font-black text-white">{activeDealsCount} <span className="text-xs font-semibold text-amber-300">{language === 'en' ? 'Active' : 'ቀጥታ'}</span></p>
@@ -235,7 +235,7 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
 
           <div className="bg-black/25 backdrop-blur-md rounded-xl p-3 border border-white/10 flex items-center justify-between">
             <div>
-              <p className="text-[10px] text-amber-200 font-bold uppercase tracking-wider">
+              <p className="text-[11px] text-amber-200 font-bold uppercase tracking-wider">
                 {language === 'en' ? 'Reserved Inventory' : 'ለቅናሽ የተመደበ ክምችት'}
               </p>
               <p className="text-xl font-black text-white">{totalUnitsAllocated} <span className="text-xs font-semibold text-amber-300">{language === 'en' ? 'Units' : 'ፍሬዎች'}</span></p>
@@ -247,7 +247,7 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
 
           <div className="bg-black/25 backdrop-blur-md rounded-xl p-3 border border-white/10 flex items-center justify-between">
             <div>
-              <p className="text-[10px] text-amber-200 font-bold uppercase tracking-wider">
+              <p className="text-[11px] text-amber-200 font-bold uppercase tracking-wider">
                 {language === 'en' ? 'Customer Claims' : 'የተገዙ ቅናሾች'}
               </p>
               <p className="text-xl font-black text-white">{totalUnitsClaimed} <span className="text-xs font-semibold text-amber-300">{totalUnitsAllocated > 0 ? `${Math.round((totalUnitsClaimed / totalUnitsAllocated) * 100)}%` : '0%'}</span></p>
@@ -269,7 +269,7 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
               <Tag className="w-4 h-4 text-orange-600 dark:text-orange-400" />
               <span>{language === 'en' ? 'Your Nominated Flash Deals' : 'እርስዎ የመረጧቸው የፈጣን ቅናሾች'}</span>
             </h2>
-            <span className="bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 text-[10px] font-black px-2 py-0.5 rounded-full border border-orange-200 dark:border-orange-800">
+            <span className="bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 text-[11px] font-black px-2 py-0.5 rounded-full border border-orange-200 dark:border-orange-800">
               {merchantDeals.length}
             </span>
           </div>
@@ -359,7 +359,7 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
                       <Zap className="w-3.5 h-3.5 fill-current" />
                       <span>{deal.bannerTag || `${deal.discountPct}% OFF`}</span>
                     </span>
-                    <span className="text-[10px] text-gray-400 font-semibold truncate">
+                    <span className="text-[11px] text-gray-400 font-semibold truncate">
                       {deal.category}
                     </span>
                   </div>
@@ -386,7 +386,7 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
                       <h4 className="font-black text-xs sm:text-sm text-gray-900 dark:text-white line-clamp-2 leading-snug">
                         {language === 'en' ? deal.productNameEn : deal.productNameAm}
                       </h4>
-                      <p className="text-[10px] text-gray-400 font-mono pt-1">
+                      <p className="text-[11px] text-gray-400 font-mono pt-1">
                         ID: {deal.productId}
                       </p>
                     </div>
@@ -395,12 +395,12 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
                   {/* Financial Price Breakdown Box */}
                   <div className="bg-gradient-to-br from-orange-50/70 to-amber-50/70 dark:from-orange-950/20 dark:to-amber-950/20 rounded-xl p-3 border border-orange-100 dark:border-orange-900/40 space-y-1.5">
                     <div className="flex items-baseline justify-between">
-                      <span className="text-[10px] text-gray-500 dark:text-slate-400 font-bold uppercase">
+                      <span className="text-[11px] text-gray-500 dark:text-slate-400 font-bold uppercase">
                         {language === 'en' ? 'Flash Deal Price' : 'የፈጣን ቅናሽ ዋጋ'}
                       </span>
                       <div className="flex items-baseline gap-1.5">
                         <span className="text-base sm:text-lg font-black font-mono text-orange-600 dark:text-orange-400">
-                          {deal.flashPrice.toLocaleString()} <span className="text-[10px] font-sans">ETB</span>
+                          {deal.flashPrice.toLocaleString()} <span className="text-[11px] font-sans">ETB</span>
                         </span>
                         <span className="text-[11px] font-mono text-gray-400 line-through">
                           {deal.originalPrice.toLocaleString()} ETB
@@ -420,7 +420,7 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
 
                   {/* Claimed Inventory Progress Bar */}
                   <div className="space-y-1">
-                    <div className="flex justify-between items-center text-[10px] font-bold">
+                    <div className="flex justify-between items-center text-[11px] font-bold">
                       <span className="text-gray-500 dark:text-slate-400">
                         {language === 'en' ? 'Deal Stock Claimed:' : 'የተሸጠ መጠን:'}
                       </span>
@@ -437,7 +437,7 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
                   </div>
 
                   {/* Duration Schedule */}
-                  <div className="flex items-center justify-between text-[10px] text-gray-400 font-semibold pt-1 border-t border-gray-100 dark:border-slate-800/90">
+                  <div className="flex items-center justify-between text-[11px] text-gray-400 font-semibold pt-1 border-t border-gray-100 dark:border-slate-800/90">
                     <span className="flex items-center gap-1">
                       <Clock className="w-3 h-3 text-orange-500" />
                       <span>{language === 'en' ? `Duration: ${deal.durationHours}h` : `ቆይታ፡ ${deal.durationHours} ሰዓት`}</span>
@@ -463,7 +463,7 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
                   {isActive && (
                     <button
                       onClick={() => handleCancelDeal(deal.id)}
-                      className="px-2.5 py-1 text-[10px] font-bold text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/20 rounded-lg transition-colors cursor-pointer border border-red-200 dark:border-red-900/40"
+                      className="px-2.5 py-1 text-[11px] font-bold text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/20 rounded-lg transition-colors cursor-pointer border border-red-200 dark:border-red-900/40"
                     >
                       {language === 'en' ? 'Cancel Deal' : 'ዘመቻውን ሰርዝ'}
                     </button>
@@ -495,7 +495,7 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
                     <h3 className="font-black text-sm sm:text-base text-gray-900 dark:text-white">
                       {language === 'en' ? 'Nominate Product for Flash Deals' : 'ምርት ለፈጣን ቅናሽ ምረጥ'}
                     </h3>
-                    <p className="text-[10px] text-gray-400">
+                    <p className="text-[11px] text-gray-400">
                       {language === 'en' ? 'Feature in Kasma’s top homepage banner with custom discounts' : 'በካስማ የፊት ገጽ ባነር ላይ በልዩ ቅናሽ እንዲታይ ያድርጉ'}
                     </p>
                   </div>
@@ -638,7 +638,7 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
                         placeholder="e.g. 5"
                         required
                       />
-                      <p className="text-[10px] text-gray-400">
+                      <p className="text-[11px] text-gray-400">
                         {language === 'en' ? `Available in inventory: ${availableStock} units` : `በክምችት ያለው፡ ${availableStock} ፍሬዎች`}
                       </p>
                     </div>
@@ -671,7 +671,7 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
                           key={tag}
                           type="button"
                           onClick={() => setBannerTag(tag)}
-                          className={`px-2.5 py-1 rounded-lg text-[10px] font-black cursor-pointer transition-all ${
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-black cursor-pointer transition-all ${
                             bannerTag === tag
                               ? 'bg-black text-white dark:bg-white dark:text-zinc-900 shadow-xs'
                               : 'bg-gray-100 dark:bg-[#16223A] text-gray-600 dark:text-slate-400 hover:bg-gray-200'

@@ -139,7 +139,7 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
           <div className="space-y-2 max-w-xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-semibold tracking-wide border border-white/30 text-white shadow-xs">
               <Bot className="w-4 h-4 text-sky-200" />
-              <span>{isEn ? 'Kasma Automated Messenger Integration' : 'የካስማ አውቶሜትድ ቴሌግራም ማገናኛ'}</span>
+              <span>{isEn ? 'AddisBay Automated Messenger Integration' : 'የአዲስባይ አውቶሜትድ ቴሌግራም ማገናኛ'}</span>
               <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
             </div>
             
@@ -329,7 +329,7 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
               <div>
                 <h4 className="font-extrabold text-sm text-white flex items-center gap-2">
                   <span>{isEn ? 'Telegram Web Apps SDK v1.0 Inspector' : 'የቴሌግራም ዌብ አፕ ኤስዲኬ v1.0 መፈተሻ'}</span>
-                  <span className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-bold ${
+                  <span className={`px-2 py-0.5 rounded-md text-[11px] font-mono font-bold ${
                     isTelegramWebApp() ? 'bg-blue-500 text-white' : 'bg-sky-500/30 text-sky-200 border border-sky-400/40'
                   }`}>
                     {isTelegramWebApp() ? 'LIVE TMA VIEWPORT' : 'BROWSER / SIMULATED'}
@@ -350,14 +350,14 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
             <div className="bg-slate-950/70 p-3 rounded-xl border border-sky-800/40">
-              <span className="text-[10px] text-sky-400 block uppercase font-sans font-bold">Client User:</span>
+              <span className="text-[11px] text-sky-400 block uppercase font-sans font-bold">Client User:</span>
               <span className="font-extrabold text-white">
                 {getTelegramUser() ? `${getTelegramUser()?.first_name} (@${getTelegramUser()?.username || 'no_handle'})` : 'Girma (Simulated)'}
               </span>
             </div>
 
             <div className="bg-slate-950/70 p-3 rounded-xl border border-sky-800/40">
-              <span className="text-[10px] text-sky-400 block uppercase font-sans font-bold">Platform / Ver:</span>
+              <span className="text-[11px] text-sky-400 block uppercase font-sans font-bold">Platform / Ver:</span>
               <span className="font-extrabold text-white">
                 {typeof window !== 'undefined' && window.Telegram?.WebApp?.platform 
                   ? `${window.Telegram.WebApp.platform} (v${window.Telegram.WebApp.version || '7.0'})` 
@@ -366,7 +366,7 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
             </div>
 
             <div className="bg-slate-950/70 p-3 rounded-xl border border-sky-800/40">
-              <span className="text-[10px] text-sky-400 block uppercase font-sans font-bold">Color Theme:</span>
+              <span className="text-[11px] text-sky-400 block uppercase font-sans font-bold">Color Theme:</span>
               <span className="font-extrabold text-white capitalize">
                 {typeof window !== 'undefined' && window.Telegram?.WebApp?.colorScheme 
                   ? window.Telegram.WebApp.colorScheme 
@@ -687,9 +687,9 @@ export const TelegramIntegrationModule: React.FC<TelegramIntegrationModuleProps>
                     <div className="flex items-center gap-1.5">
                       <span className="font-extrabold text-sky-400">@KasmaShopBot</span>
                       <CheckCircle2 className="w-3.5 h-3.5 text-sky-400 fill-sky-400/20" />
-                      <span className="text-[10px] bg-sky-950 text-sky-300 px-1.5 py-0.5 rounded border border-sky-800">BOT</span>
+                      <span className="text-[11px] bg-sky-950 text-sky-300 px-1.5 py-0.5 rounded border border-sky-800">BOT</span>
                     </div>
-                    <span className="text-[10px] text-slate-400 font-mono">{log.timestamp}</span>
+                    <span className="text-[11px] text-slate-400 font-mono">{log.timestamp}</span>
                   </div>
 
                   {/* Message Content */}

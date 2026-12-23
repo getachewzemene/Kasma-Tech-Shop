@@ -185,7 +185,7 @@ export default function StockMovementTrendsWidget({
           <div>
             <h3 className="font-black text-lg text-gray-900 dark:text-white tracking-tight flex items-center gap-2">
               <span>{language === 'en' ? 'Stock Movement Trends (30-Day Volume)' : 'የ30 ቀን የእቃ ዝውውር እና ክምችት ገበታ'}</span>
-              <span className="bg-slate-100 dark:bg-[#16223A] text-[#0052FF] dark:text-[#F5A623] text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-700/80 uppercase">
+              <span className="bg-slate-100 dark:bg-[#16223A] text-[#0052FF] dark:text-[#F5A623] text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-700/80 uppercase">
                 {language === 'en' ? 'Recharts Analytics' : 'ቀጥታ ገበታ'}
               </span>
             </h3>
@@ -276,7 +276,7 @@ export default function StockMovementTrendsWidget({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         
         <div className="bg-blue-50/70 dark:bg-[#16223A] border border-blue-100 dark:border-blue-900/50 p-4 rounded-2xl space-y-1">
-          <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#0052FF] dark:text-[#F5A623] block">
+          <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#0052FF] dark:text-[#F5A623] block">
             {language === 'en' ? '30-Day Restock Inflow' : 'የ30 ቀን ገቢ እቃዎች'}
           </span>
           <p className="text-xl font-black font-mono text-slate-700 dark:text-slate-200">
@@ -288,7 +288,7 @@ export default function StockMovementTrendsWidget({
         </div>
 
         <div className="bg-rose-50/50 dark:bg-rose-950/20 border border-rose-100 dark:border-rose-900/50 p-4 rounded-2xl space-y-1">
-          <span className="text-[10px] font-extrabold uppercase tracking-widest text-rose-700 dark:text-rose-400 block">
+          <span className="text-[11px] font-extrabold uppercase tracking-widest text-rose-700 dark:text-rose-400 block">
             {language === 'en' ? '30-Day Dispatches / Sales' : 'የ30 ቀን ወጪ/ሽያጭ'}
           </span>
           <p className="text-xl font-black font-mono text-rose-700 dark:text-rose-300">
@@ -300,7 +300,7 @@ export default function StockMovementTrendsWidget({
         </div>
 
         <div className="bg-blue-50/50 dark:bg-blue-950/20 border border-blue-100 dark:border-blue-900/50 p-4 rounded-2xl space-y-1">
-          <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#0052FF] dark:text-blue-400 block">
+          <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#0052FF] dark:text-blue-400 block">
             {language === 'en' ? 'Net Stock Balance Change' : 'የክምችት የተጣራ ለውጥ'}
           </span>
           <p className={`text-xl font-black font-mono ${netVolumeDelta >= 0 ? 'text-[#0052FF] dark:text-[#F5A623]' : 'text-rose-600 dark:text-rose-400'}`}>
@@ -312,7 +312,7 @@ export default function StockMovementTrendsWidget({
         </div>
 
         <div className="bg-gray-50 dark:bg-[#142038]/40 border border-slate-200 dark:border-slate-800/90 p-4 rounded-2xl space-y-1">
-          <span className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-slate-500 block">
+          <span className="text-[11px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-slate-500 block">
             {language === 'en' ? 'Average Daily Outflow' : 'የእለት አማካይ ወጪ'}
           </span>
           <p className="text-xl font-black font-mono text-gray-900 dark:text-white">
@@ -343,7 +343,7 @@ export default function StockMovementTrendsWidget({
             </span>
           </div>
 
-          <span className="text-[10px] font-mono font-bold text-gray-400 dark:text-slate-500">
+          <span className="text-[11px] font-mono font-bold text-gray-400 dark:text-slate-500">
             {language === 'en' ? '30 Continuous Data Points' : '30 ቀናት'}
           </span>
         </div>

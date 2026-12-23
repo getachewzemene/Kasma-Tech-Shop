@@ -269,7 +269,7 @@ export function OrderTrackingVisualizer({
             <h3 className="text-base font-black text-gray-950 dark:text-white uppercase tracking-tight flex items-center gap-2">
               {language === 'en' ? 'Live Order Tracking Visualizer' : 'የቀጥታ ትዕዛዝ መከታተያ'}
             </h3>
-            <span className="text-[10px] bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-400 border border-blue-200/60 dark:border-blue-900/40 px-2.5 py-0.5 rounded-full font-mono font-bold">
+            <span className="text-[11px] bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-400 border border-blue-200/60 dark:border-blue-900/40 px-2.5 py-0.5 rounded-full font-mono font-bold">
               {order ? order.id : 'KS-3829'}
             </span>
           </div>
@@ -298,7 +298,7 @@ export function OrderTrackingVisualizer({
         
         {/* Progress percent counter label */}
         <div className="flex justify-between items-center text-xs">
-          <span className="text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-slate-400 flex items-center gap-1.5">
+          <span className="text-[11px] font-black uppercase tracking-widest text-gray-500 dark:text-slate-400 flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-amber-500" />
             {language === 'en' ? 'Fulfillment Progress Rate' : 'የትዕዛዝ ማጠናቀቂያ መጠን'}
           </span>
@@ -381,7 +381,7 @@ export function OrderTrackingVisualizer({
 
         {/* Interactive Controls / Simulation Bar */}
         <div className="bg-gray-100/80 dark:bg-[#142038]/80 p-3.5 rounded-2xl border border-gray-200 dark:border-zinc-750 flex flex-wrap items-center justify-between gap-2.5 text-xs">
-          <span className="text-[10px] font-black uppercase tracking-wider text-gray-600 dark:text-slate-300 flex items-center gap-1.5">
+          <span className="text-[11px] font-black uppercase tracking-wider text-gray-600 dark:text-slate-300 flex items-center gap-1.5">
             <Info className="w-4 h-4 text-[#0052FF]" />
             {language === 'en' ? 'Quick Stage Switcher:' : 'ደረጃውን በሙከራ ይቀይሩ:'}
           </span>
@@ -391,7 +391,7 @@ export function OrderTrackingVisualizer({
               <button
                 key={`sim-${stg.key}`}
                 onClick={() => handleSimulateStatus(stg.key)}
-                className={`px-3 py-1.5 rounded-xl text-[10px] font-extrabold uppercase tracking-wider transition-all cursor-pointer border ${
+                className={`px-3 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wider transition-all cursor-pointer border ${
                   stages[currentStageIndex]?.key === stg.key
                     ? STAGE_COLOR_THEMES[stgIdx].simBtnActive
                     : 'bg-white dark:bg-[#10192D] text-gray-800 dark:text-slate-200 border-slate-200 dark:border-slate-700/80 dark:border-slate-700/80 hover:bg-gray-100 dark:hover:bg-[#16223A]'
@@ -413,7 +413,7 @@ export function OrderTrackingVisualizer({
         >
           {/* Un-missable Selected Area Header Badge */}
           <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-black/10 dark:border-white/10">
-            <span className="bg-[#0052FF] text-white text-[10px] font-black uppercase px-3 py-1 rounded-lg tracking-wider shadow-sm flex items-center gap-1.5">
+            <span className="bg-[#0052FF] text-white text-[11px] font-black uppercase px-3 py-1 rounded-lg tracking-wider shadow-sm flex items-center gap-1.5">
               <CheckSquare className="w-3.5 h-3.5" />
               <span>{language === 'en' ? 'SELECTED STAGE INSPECTION' : 'የተመረጠው ደረጃ ዝርዝር'}</span>
             </span>
@@ -453,7 +453,7 @@ export function OrderTrackingVisualizer({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-black/10 dark:border-white/10 text-xs">
             
             <div className="space-y-1.5">
-              <span className="text-[10px] font-black uppercase tracking-wider text-gray-600 dark:text-slate-300 flex items-center gap-1">
+              <span className="text-[11px] font-black uppercase tracking-wider text-gray-600 dark:text-slate-300 flex items-center gap-1">
                 <MapPin className="w-3.5 h-3.5 text-rose-500" />
                 {language === 'en' ? 'Hub / Checkpoint Location' : 'የአሁኑ መገኛ ቦታ'}
               </span>
@@ -463,7 +463,7 @@ export function OrderTrackingVisualizer({
             </div>
 
             <div className="space-y-1.5">
-              <span className="text-[10px] font-black uppercase tracking-wider text-gray-600 dark:text-slate-300">
+              <span className="text-[11px] font-black uppercase tracking-wider text-gray-600 dark:text-slate-300">
                 {language === 'en' ? 'Automated Log Checkpoints' : 'የተመዘገቡ ሂደት መረጃዎች'}
               </span>
               <ul className="space-y-1.5 bg-white/90 dark:bg-[#142038] p-3 rounded-xl border border-black/10 dark:border-white/10 shadow-2xs">
@@ -485,7 +485,7 @@ export function OrderTrackingVisualizer({
       {order && showItemsSummary && (
         <div className="pt-3 border-t border-gray-200 dark:border-slate-800/90 space-y-3">
           <div className="flex justify-between items-center">
-            <span className="text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-slate-400">
+            <span className="text-[11px] font-black uppercase tracking-widest text-gray-500 dark:text-slate-400">
               {language === 'en' ? 'Package Contents & Destination' : 'የእቃው ዝርዝር እና መድረሻ'}
             </span>
             <span className="font-mono font-black text-xs text-gray-900 dark:text-slate-100 bg-gray-100 dark:bg-[#16223A] px-2.5 py-1 rounded-lg">

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   Flame, 
@@ -199,11 +199,11 @@ export const FlashDealsView: React.FC<FlashDealsViewProps> = ({
                   <h2 className="text-sm sm:text-base md:text-lg font-black text-white truncate font-sans">
                     {language === 'en' ? 'Flash Deals' : 'ፈጣን የቅናሽ ሽያጭ'}
                   </h2>
-                  <span className="hidden sm:inline-block bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">
+                  <span className="hidden sm:inline-block bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0">
                     {language === 'en' ? 'Up to 50% OFF' : 'እስከ 50% ቅናሽ'}
                   </span>
                 </div>
-                <p className="text-[10px] text-zinc-400 font-medium truncate hidden sm:block">
+                <p className="text-[11px] text-zinc-400 font-medium truncate hidden sm:block">
                   {language === 'en'
                     ? 'Limited time authentic discounts • Free express delivery available'
                     : 'በከፍተኛ ደረጃ እቃዎች ላይ የተደረጉ ውስን ጊዜ ቅናሾች'}
@@ -216,7 +216,7 @@ export const FlashDealsView: React.FC<FlashDealsViewProps> = ({
               {/* Compact Countdown Ticker */}
               <div className="flex items-center gap-1.5 bg-zinc-800/90 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl border border-zinc-700/80 shadow-inner">
                 <Clock className="w-3.5 h-3.5 text-amber-400 animate-spin shrink-0" style={{ animationDuration: '8s' }} />
-                <span className="text-[10px] font-bold text-zinc-400 hidden sm:inline">
+                <span className="text-[11px] font-bold text-zinc-400 hidden sm:inline">
                   {language === 'en' ? 'Ends in:' : 'የሚቀረው:'}
                 </span>
                 <div className="flex items-center font-mono font-black text-xs sm:text-sm text-amber-300">
@@ -256,7 +256,7 @@ export const FlashDealsView: React.FC<FlashDealsViewProps> = ({
                 >
                   <Flame className="w-3.5 h-3.5 fill-current shrink-0" />
                   <span>{language === 'en' ? 'All Deals' : 'ሁሉም'}</span>
-                  <span className="ml-1 bg-black/10 dark:bg-white/20 px-1.5 py-0.2 rounded-full text-[10px]">
+                  <span className="ml-1 bg-black/10 dark:bg-white/20 px-1.5 py-0.2 rounded-full text-[11px]">
                     {flashSaleItems.length}
                   </span>
                 </button>
@@ -307,7 +307,7 @@ export const FlashDealsView: React.FC<FlashDealsViewProps> = ({
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as any)}
-                  className="bg-gray-100 dark:bg-[#16223A] text-gray-900 dark:text-white text-[10px] sm:text-[11px] font-bold rounded-lg px-2 sm:px-2.5 py-1 border border-gray-200 dark:border-slate-700/80 focus:outline-none focus:ring-1 focus:ring-amber-500 cursor-pointer max-w-[125px] sm:max-w-none truncate"
+                  className="bg-gray-100 dark:bg-[#16223A] text-gray-900 dark:text-white text-[11px] font-bold rounded-lg px-2 sm:px-2.5 py-1 border border-gray-200 dark:border-slate-700/80 focus:outline-none focus:ring-1 focus:ring-amber-500 cursor-pointer max-w-[125px] sm:max-w-none truncate"
                 >
                   <option value="discount">{language === 'en' ? 'Highest Discount' : 'ከፍተኛ ቅናሽ'}</option>
                   <option value="claimed">{language === 'en' ? 'Most Claimed' : 'በብዛት የተያዘ'}</option>
@@ -319,7 +319,7 @@ export const FlashDealsView: React.FC<FlashDealsViewProps> = ({
 
             {/* Row 2: Category Filters */}
             <div className="flex items-center gap-2 pt-0.5 min-w-0 w-full">
-              <span className="text-[10px] sm:text-xs font-semibold text-gray-400 dark:text-slate-500 shrink-0 flex items-center gap-1 whitespace-nowrap">
+              <span className="text-[11px] sm:text-xs font-semibold text-gray-400 dark:text-slate-500 shrink-0 flex items-center gap-1 whitespace-nowrap">
                 <Filter className="w-3 h-3 text-amber-500" />
                 {language === 'en' ? 'FILTER:' : 'ማጣሪያ:'}
               </span>

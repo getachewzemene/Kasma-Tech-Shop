@@ -220,7 +220,7 @@ export default function Visual30DayDashboardWidget({
             <div>
               <h3 className="font-black text-lg text-gray-900 dark:text-white tracking-tight flex items-center gap-2">
                 <span>{language === 'en' ? '30-Day Merchant Visual Dashboard' : 'የ30 ቀናት የነጋዴ ምስላዊ ዳሽቦርድ'}</span>
-                <span className="bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-400 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border border-amber-200 dark:border-amber-900/50 uppercase">
+                <span className="bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-amber-200 dark:border-amber-900/50 uppercase">
                   {language === 'en' ? 'Live Analytics' : 'በቀጥታ'}
                 </span>
               </h3>
@@ -300,7 +300,7 @@ export default function Visual30DayDashboardWidget({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         
         <div className="bg-gray-50/70 dark:bg-[#142038]/40 border border-slate-200 dark:border-slate-800/90 p-4 rounded-2xl space-y-1">
-          <span className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-slate-500 block">
+          <span className="text-[11px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-slate-500 block">
             {language === 'en' ? '30-Day Total Sales' : 'የ30 ቀን አጠቃላይ ሽያጭ'}
           </span>
           <p className="text-xl font-black font-mono text-[#0052FF] dark:text-white">
@@ -313,7 +313,7 @@ export default function Visual30DayDashboardWidget({
         </div>
 
         <div className="bg-gray-50/70 dark:bg-[#142038]/40 border border-slate-200 dark:border-slate-800/90 p-4 rounded-2xl space-y-1">
-          <span className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-slate-500 block">
+          <span className="text-[11px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-slate-500 block">
             {language === 'en' ? 'Daily Average Revenue' : 'የእለት አማካይ ገቢ'}
           </span>
           <p className="text-xl font-black font-mono text-gray-900 dark:text-white">
@@ -325,7 +325,7 @@ export default function Visual30DayDashboardWidget({
         </div>
 
         <div className="bg-gray-50/70 dark:bg-[#142038]/40 border border-slate-200 dark:border-slate-800/90 p-4 rounded-2xl space-y-1">
-          <span className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-slate-500 block">
+          <span className="text-[11px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-slate-500 block">
             {language === 'en' ? '30-Day Stock Velocity' : 'የ30 ቀን የእቃ ዝውውር'}
           </span>
           <p className="text-xl font-black font-mono text-[#C5A059]">
@@ -338,7 +338,7 @@ export default function Visual30DayDashboardWidget({
         </div>
 
         <div className="bg-gray-50/70 dark:bg-[#142038]/40 border border-slate-200 dark:border-slate-800/90 p-4 rounded-2xl space-y-1">
-          <span className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-slate-500 block">
+          <span className="text-[11px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-slate-500 block">
             {language === 'en' ? 'Peak Single Day Velocity' : 'ከፍተኛ የእለት ዝውውር'}
           </span>
           <p className="text-xl font-black font-mono text-[#0052FF] dark:text-[#F5A623]">
@@ -359,7 +359,7 @@ export default function Visual30DayDashboardWidget({
               <span className="w-2.5 h-2.5 rounded-full bg-[#0052FF]" />
               <span>{language === 'en' ? 'Line Chart: 30-Day Daily Sales Trends (Revenue ETB)' : 'የ30 ቀን የእለት ተእለት ሽያጭ መስመር ገበታ'}</span>
             </h4>
-            <span className="text-[10px] font-mono text-[#0052FF] font-bold">
+            <span className="text-[11px] font-mono text-[#0052FF] font-bold">
               {language === 'en' ? '30 Days Continuous Line' : 'የ30 ቀናት ተከታታይ ገበታ'}
             </span>
           </div>
@@ -426,7 +426,7 @@ export default function Visual30DayDashboardWidget({
               <span className="w-2.5 h-2.5 rounded-full bg-[#C5A059]" />
               <span>{language === 'en' ? 'Bar Chart: 30-Day Stock Velocity (Units Outflow/Day)' : 'የ30 ቀን የእቃ ዝውውር ባር ገበታ (የተሸጡ እቃዎች)'}</span>
             </h4>
-            <div className="flex items-center gap-3 text-[10px] font-bold">
+            <div className="flex items-center gap-3 text-[11px] font-bold">
               <span className="flex items-center gap-1 text-amber-600 dark:text-amber-400">
                 <span className="w-2.5 h-2.5 rounded bg-[#C5A059]" />
                 {language === 'en' ? 'Daily Units Outflow' : 'የእለት እቃዎች'}
@@ -501,7 +501,7 @@ export default function Visual30DayDashboardWidget({
               {language === 'en' ? 'Actionable Merchant Data & Intelligence' : 'ለነጋዴዎች ተግባራዊ ውሳኔ ሃሳቦች'}
             </h4>
           </div>
-          <span className="text-[10px] font-mono text-gray-400 bg-zinc-800 px-2.5 py-1 rounded-md border border-zinc-700">
+          <span className="text-[11px] font-mono text-gray-400 bg-zinc-800 px-2.5 py-1 rounded-md border border-zinc-700">
             {language === 'en' ? 'Automated Insights Engine' : 'አውቶማቲክ ትንተና'}
           </span>
         </div>
@@ -524,7 +524,7 @@ export default function Visual30DayDashboardWidget({
               {onNavigateToStock && (
                 <button
                   onClick={onNavigateToStock}
-                  className="mt-2 text-[10px] font-black uppercase tracking-wider text-[#0052FF] hover:text-blue-400 flex items-center gap-1 cursor-pointer pt-2 border-t border-zinc-850"
+                  className="mt-2 text-[11px] font-black uppercase tracking-wider text-[#0052FF] hover:text-blue-400 flex items-center gap-1 cursor-pointer pt-2 border-t border-zinc-850"
                 >
                   <span>{language === 'en' ? insight.actionEn : insight.actionAm}</span>
                   <ChevronRight className="w-3 h-3" />

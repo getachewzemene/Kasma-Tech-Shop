@@ -287,7 +287,7 @@ export default function SalesVelocityTrendWidget({
             </div>
             <h3 className="text-lg font-extrabold tracking-tight text-gray-950 dark:text-white flex items-center gap-2">
               {language === 'en' ? 'Sales Trends & Stock Velocity Analyzer' : 'የሽያጭ ሁኔታ እና የክምችት ዝውውር ፍጥነት ማዕከል'}
-              <span className="hidden sm:inline-flex bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full items-center gap-1">
+              <span className="hidden sm:inline-flex bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full items-center gap-1">
                 <Sparkles className="w-3 h-3 text-amber-500" />
                 Recharts Analytics
               </span>
@@ -371,7 +371,7 @@ export default function SalesVelocityTrendWidget({
         {/* Total Sales Revenue */}
         <div className="bg-gray-50/70 dark:bg-[#0B1222]/40 border border-slate-200 dark:border-slate-800/90/80 p-4.5 rounded-2xl space-y-2">
           <div className="flex justify-between items-center text-gray-400">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider">
               {language === 'en' ? 'Period Sales Revenue' : 'የወቅቱ የሽያጭ ገቢ'}
             </span>
             <span className="p-1.5 bg-[#0052FF]/10 text-[#0052FF] rounded-lg">
@@ -381,7 +381,7 @@ export default function SalesVelocityTrendWidget({
           <p className="text-2xl font-black font-mono text-gray-950 dark:text-white tracking-tight">
             {summaryMetrics.totalRev.toLocaleString()} <span className="text-xs font-sans text-gray-500 font-medium">ETB</span>
           </p>
-          <p className="text-[10px] text-gray-400 font-medium">
+          <p className="text-[11px] text-gray-400 font-medium">
             {language === 'en' ? 'Daily Avg: ' : 'የእለት አማካይ፡ '}
             <strong className="text-gray-700 dark:text-slate-300 font-mono">{summaryMetrics.avgDailyRevenue.toLocaleString()} ETB</strong>
           </p>
@@ -390,7 +390,7 @@ export default function SalesVelocityTrendWidget({
         {/* Daily Units Velocity */}
         <div className="bg-gray-50/70 dark:bg-[#0B1222]/40 border border-slate-200 dark:border-slate-800/90/80 p-4.5 rounded-2xl space-y-2">
           <div className="flex justify-between items-center text-gray-400">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider">
               {language === 'en' ? 'Daily Outflow Velocity' : 'የእለት የሽያጭ ፍጥነት'}
             </span>
             <span className="p-1.5 bg-amber-500/10 text-amber-500 rounded-lg">
@@ -401,12 +401,12 @@ export default function SalesVelocityTrendWidget({
             <p className="text-2xl font-black font-mono text-gray-950 dark:text-white tracking-tight">
               {summaryMetrics.avgDailyUnits} <span className="text-xs font-sans text-gray-500 font-medium">units/day</span>
             </p>
-            <span className="text-[10px] font-bold text-[#0052FF] dark:text-[#F5A623] bg-[#0052FF] dark:bg-[#F5A623]/10 px-1.5 py-0.5 rounded flex items-center gap-0.5">
+            <span className="text-[11px] font-bold text-[#0052FF] dark:text-[#F5A623] bg-[#0052FF] dark:bg-[#F5A623]/10 px-1.5 py-0.5 rounded flex items-center gap-0.5">
               <ArrowUpRight className="w-3 h-3" />
               +14.5%
             </span>
           </div>
-          <p className="text-[10px] text-gray-400 font-medium">
+          <p className="text-[11px] text-gray-400 font-medium">
             {language === 'en' ? 'Total Period Units: ' : 'በድምሩ የተሸጡ፡ '}
             <strong className="text-gray-700 dark:text-slate-300 font-mono">{summaryMetrics.totalUnits} units</strong>
           </p>
@@ -415,7 +415,7 @@ export default function SalesVelocityTrendWidget({
         {/* Stock Runway Remaining */}
         <div className="bg-gray-50/70 dark:bg-[#0B1222]/40 border border-slate-200 dark:border-slate-800/90/80 p-4.5 rounded-2xl space-y-2">
           <div className="flex justify-between items-center text-gray-400">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider">
               {language === 'en' ? 'Estimated Stock Runway' : 'የክምችት ማቆያ ጊዜ'}
             </span>
             <span className="p-1.5 bg-indigo-500/10 text-indigo-500 rounded-lg">
@@ -434,7 +434,7 @@ export default function SalesVelocityTrendWidget({
               </span>
             )}
           </div>
-          <p className="text-[10px] text-gray-400 font-medium">
+          <p className="text-[11px] text-gray-400 font-medium">
             {language === 'en' ? 'Total Reserve: ' : 'አጠቃላይ ክምችት፡ '}
             <strong className="text-gray-700 dark:text-slate-300 font-mono">{summaryMetrics.totalStockOnHand} units</strong>
           </p>
@@ -443,7 +443,7 @@ export default function SalesVelocityTrendWidget({
         {/* Turnover Velocity Health */}
         <div className="bg-gray-50/70 dark:bg-[#0B1222]/40 border border-slate-200 dark:border-slate-800/90/80 p-4.5 rounded-2xl space-y-2">
           <div className="flex justify-between items-center text-gray-400">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider">
               {language === 'en' ? 'Turnover Velocity Health' : 'የዝውውር ፍጥነት ጤና'}
             </span>
             <span className="p-1.5 bg-[#0052FF] dark:bg-[#F5A623]/10 text-[#0052FF] dark:text-[#F5A623] rounded-lg">
@@ -454,7 +454,7 @@ export default function SalesVelocityTrendWidget({
             <p className="text-2xl font-black font-mono text-[#C5A059] tracking-tight">
               {summaryMetrics.avgVelocityIndex}%
             </p>
-            <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
+            <span className={`text-[11px] font-bold px-2 py-0.5 rounded ${
               summaryMetrics.velocityStatus === 'HIGH' 
                 ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400' 
                 : summaryMetrics.velocityStatus === 'LOW'
@@ -464,7 +464,7 @@ export default function SalesVelocityTrendWidget({
               {summaryMetrics.velocityStatus === 'HIGH' ? 'High Velocity' : summaryMetrics.velocityStatus === 'LOW' ? 'Slow Moving' : 'Optimal Velocity'}
             </span>
           </div>
-          <p className="text-[10px] text-gray-400 font-medium">
+          <p className="text-[11px] text-gray-400 font-medium">
             {language === 'en' ? 'Target Turnover: ' : 'ተመራጭ የዝውውር መጠን፡ '}
             <strong className="text-gray-700 dark:text-slate-300 font-mono">25% - 50%</strong>
           </p>
@@ -574,7 +574,7 @@ export default function SalesVelocityTrendWidget({
             <Sparkles className="w-4 h-4 text-amber-500" />
             <span>{language === 'en' ? 'Automated Decision Recommendations' : 'ራስ-ሰር የውሳኔ ሃሳቦች'}</span>
           </h4>
-          <span className="text-[10px] font-bold text-gray-400">
+          <span className="text-[11px] font-bold text-gray-400">
             {language === 'en' ? 'Updated Real-time' : 'በቅጽበት የተዘመነ'}
           </span>
         </div>

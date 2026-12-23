@@ -412,7 +412,7 @@ export const AddisLocationPicker: React.FC<AddisLocationPickerProps> = ({
             <span className="text-[11px] font-bold text-gray-900 dark:text-slate-100">
               {activeSubCity.nameEn} ({activeSubCity.nameAm})
             </span>
-            <span className="text-[10px] text-gray-400">• Drag pin or tap map</span>
+            <span className="text-[11px] text-gray-400">• Drag pin or tap map</span>
           </div>
 
           {/* Quick Google Maps Preview for Courier */}
@@ -420,7 +420,7 @@ export const AddisLocationPicker: React.FC<AddisLocationPickerProps> = ({
             href={`https://www.google.com/maps/search/?api=1&query=${currentLat},${currentLng}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-white/95 dark:bg-[#10192D]/95 backdrop-blur-md px-2.5 py-1.5 rounded-xl border border-gray-200 dark:border-slate-800/90 shadow-sm text-[10px] font-bold text-[#0052FF] hover:bg-blue-50 dark:hover:bg-blue-950/50 flex items-center gap-1 transition-all pointer-events-auto"
+            className="bg-white/95 dark:bg-[#10192D]/95 backdrop-blur-md px-2.5 py-1.5 rounded-xl border border-gray-200 dark:border-slate-800/90 shadow-sm text-[11px] font-bold text-[#0052FF] hover:bg-blue-50 dark:hover:bg-blue-950/50 flex items-center gap-1 transition-all pointer-events-auto"
             title="Preview how courier driver navigates via Google Maps"
           >
             <span>Google Maps</span>
@@ -439,11 +439,11 @@ export const AddisLocationPicker: React.FC<AddisLocationPickerProps> = ({
         <div className="p-2.5 bg-white/95 dark:bg-[#10192D]/95 backdrop-blur-md border-t border-gray-200 dark:border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-[11px]">
           <div className="flex items-center gap-2 truncate">
             <Compass className="w-3.5 h-3.5 text-[#0052FF] shrink-0" />
-            <span className="text-gray-500 font-mono text-[10px]">
+            <span className="text-gray-500 font-mono text-[11px]">
               GPS: {currentLat.toFixed(5)}°N, {currentLng.toFixed(5)}°E
             </span>
             {nearestLandmarkInfo && (
-              <span className="hidden sm:inline-block px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-300 font-medium text-[10px] truncate">
+              <span className="hidden sm:inline-block px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-300 font-medium text-[11px] truncate">
                 ~{nearestLandmarkInfo.distanceKm} km {language === 'en' ? 'from' : 'ከ'} {language === 'en' ? nearestLandmarkInfo.landmark.nameEn.split('/')[0] : nearestLandmarkInfo.landmark.nameAm.split('/')[0]}
               </span>
             )}
@@ -452,7 +452,7 @@ export const AddisLocationPicker: React.FC<AddisLocationPickerProps> = ({
           <button
             type="button"
             onClick={handleCopyCoords}
-            className="px-2 py-1 rounded-lg border border-gray-200 dark:border-slate-700/80 bg-gray-50 dark:bg-[#16223A] text-[10px] font-bold text-gray-700 dark:text-slate-200 hover:border-gray-300 flex items-center gap-1 cursor-pointer transition-all"
+            className="px-2 py-1 rounded-lg border border-gray-200 dark:border-slate-700/80 bg-gray-50 dark:bg-[#16223A] text-[11px] font-bold text-gray-700 dark:text-slate-200 hover:border-gray-300 flex items-center gap-1 cursor-pointer transition-all"
           >
             {copiedCoords ? <Check className="w-3 h-3 text-blue-600" /> : <Copy className="w-3 h-3" />}
             <span>{copiedCoords ? (language === 'en' ? 'Copied' : 'ተቀድቷል') : (language === 'en' ? 'Copy GPS' : 'ኮፒ')}</span>
@@ -471,7 +471,7 @@ export const AddisLocationPicker: React.FC<AddisLocationPickerProps> = ({
           </div>
 
           {/* Subcity vs All Filter Tabs */}
-          <div className="flex items-center gap-1 text-[10px] font-bold">
+          <div className="flex items-center gap-1 text-[11px] font-bold">
             <button
               type="button"
               onClick={() => setActiveTab('subcity')}
@@ -551,7 +551,7 @@ export const AddisLocationPicker: React.FC<AddisLocationPickerProps> = ({
               key={idx}
               type="button"
               onClick={() => handleAppendCue(language === 'en' ? cue.en : cue.am)}
-              className="px-2 py-1 rounded-lg border border-dashed border-gray-200 dark:border-slate-700/80 hover:border-[#0052FF] bg-gray-50/70 dark:bg-[#16223A]/50 text-[10px] text-gray-600 dark:text-slate-300 hover:text-[#0052FF] transition-all cursor-pointer"
+              className="px-2 py-1 rounded-lg border border-dashed border-gray-200 dark:border-slate-700/80 hover:border-[#0052FF] bg-gray-50/70 dark:bg-[#16223A]/50 text-[11px] text-gray-600 dark:text-slate-300 hover:text-[#0052FF] transition-all cursor-pointer"
             >
               + {language === 'en' ? cue.en : cue.am}
             </button>

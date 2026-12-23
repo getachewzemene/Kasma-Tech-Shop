@@ -314,7 +314,7 @@ export default function ProductTour({
                 <IconComponent className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block font-mono">
+                <span className="text-[11px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block font-mono">
                   {language === 'en' ? `STEP ${currentStepIndex + 1} OF ${steps.length}` : `ደረጃ ${currentStepIndex + 1} ከ ${steps.length}`}
                 </span>
                 <h3 className="text-base font-extrabold text-gray-900 dark:text-white leading-tight font-sans">

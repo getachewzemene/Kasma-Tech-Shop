@@ -91,7 +91,7 @@ export default function KycTab({
             <span className="w-6 h-6 rounded-full bg-[#0052FF] text-white flex items-center justify-center font-bold text-xs shrink-0">1</span>
             <div className="space-y-1">
               <h5 className="font-bold text-xs text-gray-900 dark:text-white">{language === 'en' ? 'Establish Profile' : 'የመለያ ምዝገባ'}</h5>
-              <p className="text-[10px] text-gray-400">{language === 'en' ? 'Store details configured successfully.' : 'የሱቅ መረጃዎች በተሳካ ሁኔታ ተመዝግበዋል።'}</p>
+              <p className="text-[11px] text-gray-400">{language === 'en' ? 'Store details configured successfully.' : 'የሱቅ መረጃዎች በተሳካ ሁኔታ ተመዝግበዋል።'}</p>
             </div>
             <span className="absolute top-4 right-4 text-blue-600 text-xs font-bold">✓</span>
           </div>
@@ -108,7 +108,7 @@ export default function KycTab({
             }`}>2</span>
             <div className="space-y-1">
               <h5 className="font-bold text-xs text-gray-900 dark:text-white">{language === 'en' ? 'License Verification' : 'የንግድ ፈቃድ ማረጋገጫ'}</h5>
-              <p className="text-[10px] text-gray-400">
+              <p className="text-[11px] text-gray-400">
                 {isApproved 
                   ? (language === 'en' ? 'Legally certified.' : 'የጸደቀ ንግድ።') 
                   : isPending 
@@ -130,7 +130,7 @@ export default function KycTab({
             }`}>3</span>
             <div className="space-y-1">
               <h5 className="font-bold text-xs text-gray-900 dark:text-white">{language === 'en' ? 'Live Verification' : 'ባለሙሉ መብት ማረጋገጫ'}</h5>
-              <p className="text-[10px] text-gray-400">
+              <p className="text-[11px] text-gray-400">
                 {isApproved 
                   ? (language === 'en' ? 'Approved merchant status.' : 'ንቁ የህግ ባለቤትነት የተረጋገጠ።') 
                   : (language === 'en' ? 'Draft restrictions active.' : 'ረቂቅ ገደቦች ይተገበራሉ።')}
@@ -164,7 +164,7 @@ export default function KycTab({
                 </p>
               </div>
               <div className="bg-gray-50 dark:bg-[#142038]/20 p-4 rounded-xl border border-slate-200 dark:border-slate-800/90 max-w-sm mx-auto text-left space-y-1 text-xs">
-                <p className="text-gray-450 text-[10px] uppercase font-bold tracking-wider">Active Certificate Document:</p>
+                <p className="text-gray-450 text-[11px] uppercase font-bold tracking-wider">Active Certificate Document:</p>
                 <p className="font-bold text-gray-800 dark:text-slate-200 flex items-center gap-1.5">
                   <FileText className="w-4 h-4 text-[#C5A059]" />
                   {currentMerchant.kycDocument || 'Corporate_License_Federal_Audit.pdf'}
@@ -187,7 +187,7 @@ export default function KycTab({
                 </p>
               </div>
               <div className="bg-gray-50/50 dark:bg-[#142038]/20 p-4 rounded-xl border border-slate-200 dark:border-slate-800/90 max-w-sm mx-auto text-left space-y-1 text-xs">
-                <p className="text-gray-450 text-[10px] uppercase font-bold tracking-wider">Submitted Document Under Audit:</p>
+                <p className="text-gray-450 text-[11px] uppercase font-bold tracking-wider">Submitted Document Under Audit:</p>
                 <p className="font-bold text-gray-800 dark:text-slate-200 flex items-center gap-1.5">
                   <FileText className="w-4 h-4 text-[#0052FF]" />
                   {currentMerchant.kycDocument || 'Submitted_Trade_License.pdf'}
@@ -205,7 +205,7 @@ export default function KycTab({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">
+                  <label className="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">
                     {language === 'en' ? 'Registry TIN Code *' : 'የTIN መለያ ቁጥር *'}
                   </label>
                   <input
@@ -219,7 +219,7 @@ export default function KycTab({
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">
+                  <label className="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">
                     {language === 'en' ? 'Business Registration Type' : 'የድርጅት አይነት'}
                   </label>
                   <select
@@ -236,7 +236,7 @@ export default function KycTab({
 
               {/* Upload Dropzone */}
               <div className="space-y-1.5">
-                <span className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest block">
+                <span className="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest block">
                   {language === 'en' ? 'Upload Business License (PDF / Scanned Image)' : 'የንግድ ፈቃድ ሰነድ ይጫኑ (PDF / ምስል)'}
                 </span>
 
@@ -268,7 +268,7 @@ export default function KycTab({
                       {docName}
                     </p>
                     {docUrl && (
-                      <p className="text-[10px] font-mono text-gray-500 truncate">{docUrl}</p>
+                      <p className="text-[11px] font-mono text-gray-500 truncate">{docUrl}</p>
                     )}
                     <button 
                       type="button" 
@@ -276,7 +276,7 @@ export default function KycTab({
                         setDocName('');
                         setDocUrl('');
                       }}
-                      className="text-[10px] font-bold text-red-500 hover:underline cursor-pointer"
+                      className="text-[11px] font-bold text-red-500 hover:underline cursor-pointer"
                     >
                       Remove and Select other
                     </button>
@@ -289,7 +289,7 @@ export default function KycTab({
                     <UploadCloud className="w-10 h-10 text-gray-400 mx-auto" />
                     <div className="space-y-1">
                       <p className="text-xs font-bold text-gray-800 dark:text-slate-200">Click to upload scanned license or PDF</p>
-                      <p className="text-[10px] text-gray-400">Accepted formats: PDF, JPEG, PNG, WebP up to 10MB</p>
+                      <p className="text-[11px] text-gray-400">Accepted formats: PDF, JPEG, PNG, WebP up to 10MB</p>
                     </div>
                   </div>
                 )}
@@ -305,7 +305,7 @@ export default function KycTab({
                         key={name}
                         type="button"
                         onClick={() => handleMockUploadFile(name)}
-                        className={`p-2.5 rounded-lg border text-[10px] font-bold text-left transition-all truncate hover:bg-gray-50 dark:hover:bg-zinc-850 cursor-pointer ${
+                        className={`p-2.5 rounded-lg border text-[11px] font-bold text-left transition-all truncate hover:bg-gray-50 dark:hover:bg-zinc-850 cursor-pointer ${
                           docName === name 
                             ? 'border-[#0052FF] bg-blue-50/20 text-[#0052FF]' 
                             : 'border-gray-200 dark:border-slate-800/90/80'

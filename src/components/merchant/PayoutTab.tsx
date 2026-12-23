@@ -507,7 +507,7 @@ export default function PayoutTab({
               <h3 className="font-black text-sm text-gray-900 dark:text-white uppercase tracking-wider">
                 {language === 'en' ? 'Saved Bank & Telebirr Profiles' : 'የተቀመጡ የባንክ እና ቴሌብር ሂሳቦች'}
               </h3>
-              <span className="text-[10px] font-black bg-blue-50 dark:bg-blue-950 text-[#0052FF] px-2 py-0.5 rounded-full border border-blue-200 dark:border-blue-900">
+              <span className="text-[11px] font-black bg-blue-50 dark:bg-blue-950 text-[#0052FF] px-2 py-0.5 rounded-full border border-blue-200 dark:border-blue-900">
                 1-Click Remittance
               </span>
             </div>
@@ -554,7 +554,7 @@ export default function PayoutTab({
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-500 mb-1">
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1">
                       {language === 'en' ? 'Ethiopian Bank Rail' : 'የባንክ አይነት'}
                     </label>
                     <select
@@ -576,7 +576,7 @@ export default function PayoutTab({
                   {/* If Custom Bank is Selected: Custom Bank Name Input & Quick Suggestions */}
                   {newBankName === 'OTHER_CUSTOM' && (
                     <div className="sm:col-span-2 space-y-2">
-                      <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-500">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-500">
                         {language === 'en' ? 'Custom Ethiopian Bank Name *' : 'የባንኩ ስም (ለምሳሌ፡ ንብ ባንክ፣ ኅብረት ባንክ) *'}
                       </label>
                       <div className="relative">
@@ -611,7 +611,7 @@ export default function PayoutTab({
                   )}
 
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-500 mb-1 flex justify-between">
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1 flex justify-between">
                       <span>{language === 'en' ? 'Account Number / Phone' : 'የሂሳብ ቁጥር / ስልክ'}</span>
                       {newBankName.includes('CBE') && (
                         <span className={`text-[11px] font-mono font-bold ${newAccountNumber.replace(/\D/g, '').length === 13 ? 'text-blue-600' : 'text-amber-600'}`}>
@@ -635,7 +635,7 @@ export default function PayoutTab({
                       onChange={(e) => setNewAccountNumber(e.target.value)}
                       className="w-full px-3 py-2 text-xs font-mono font-bold rounded-xl border border-slate-200 dark:border-slate-700/80 dark:border-slate-700/80 bg-white dark:bg-[#10192D] text-gray-900 dark:text-white outline-none focus:border-[#0052FF]"
                     />
-                    <p className="text-[10px] text-gray-400 mt-0.5">
+                    <p className="text-[11px] text-gray-400 mt-0.5">
                       {newBankName.includes('CBE') 
                         ? (language === 'en' ? 'CBE format: exactly 13 numeric digits.' : 'ንግድ ባንክ፡ በትክክል ባለ 13 አሃዝ ቁጥር።')
                         : newBankName.includes('Abyssinia')
@@ -645,7 +645,7 @@ export default function PayoutTab({
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-500 mb-1">
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1">
                       {language === 'en' ? 'Beneficiary Name' : 'የሂሳብ ባለቤት ስም'}
                     </label>
                     <input
@@ -716,7 +716,7 @@ export default function PayoutTab({
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span 
-                      className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider text-white shadow-xs"
+                      className="px-2 py-0.5 rounded-md text-[11px] font-black uppercase tracking-wider text-white shadow-xs"
                       style={{ backgroundColor: bankConf.color }}
                     >
                       {bankConf.code}
@@ -739,7 +739,7 @@ export default function PayoutTab({
                           e.stopPropagation();
                           handleSetDefault(acc.id);
                         }}
-                        className="p-1 rounded text-gray-400 hover:text-amber-500 hover:bg-gray-100 dark:hover:bg-[#16223A] text-[10px] transition-colors"
+                        className="p-1 rounded text-gray-400 hover:text-amber-500 hover:bg-gray-100 dark:hover:bg-[#16223A] text-[11px] transition-colors"
                         title={language === 'en' ? 'Make Default Account' : 'ዋና ተመራጭ አድርግ'}
                       >
                         <Star className="w-3.5 h-3.5" />
@@ -750,7 +750,7 @@ export default function PayoutTab({
                       <button
                         type="button"
                         onClick={(e) => handleDeleteAccount(acc.id, e)}
-                        className="p-1 rounded text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 text-[10px] transition-colors"
+                        className="p-1 rounded text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 text-[11px] transition-colors"
                         title={language === 'en' ? 'Remove Account' : 'አስወግድ'}
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -763,19 +763,19 @@ export default function PayoutTab({
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-1.5">
                     {isCbeAcc ? (
-                      <span className="text-[10px] font-bold text-blue-700 dark:text-blue-300 bg-blue-100/70 dark:bg-blue-950/50 px-1.5 py-0.2 rounded font-mono">
+                      <span className="text-[11px] font-bold text-blue-700 dark:text-blue-300 bg-blue-100/70 dark:bg-blue-950/50 px-1.5 py-0.2 rounded font-mono">
                         13-DIGIT CBE
                       </span>
                     ) : isTelebirrAcc ? (
-                      <span className="text-[10px] font-bold text-blue-700 dark:text-blue-300 bg-blue-100/70 dark:bg-blue-950/50 px-1.5 py-0.2 rounded font-mono">
+                      <span className="text-[11px] font-bold text-blue-700 dark:text-blue-300 bg-blue-100/70 dark:bg-blue-950/50 px-1.5 py-0.2 rounded font-mono">
                         TELEBIRR
                       </span>
                     ) : isBoaAcc ? (
-                      <span className="text-[10px] font-bold text-amber-700 dark:text-amber-300 bg-amber-100/70 dark:bg-amber-950/50 px-1.5 py-0.2 rounded font-mono">
+                      <span className="text-[11px] font-bold text-amber-700 dark:text-amber-300 bg-amber-100/70 dark:bg-amber-950/50 px-1.5 py-0.2 rounded font-mono">
                         ABYSSINIA
                       </span>
                     ) : (
-                      <span className="text-[10px] font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-100/70 dark:bg-indigo-950/50 px-1.5 py-0.2 rounded font-mono">
+                      <span className="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-100/70 dark:bg-indigo-950/50 px-1.5 py-0.2 rounded font-mono">
                         CUSTOM BANK
                       </span>
                     )}
@@ -789,7 +789,7 @@ export default function PayoutTab({
                 </div>
 
                 {/* Bottom Row: Active Selection indicator */}
-                <div className="pt-2 border-t border-gray-100 dark:border-slate-800/90 flex items-center justify-between text-[10px]">
+                <div className="pt-2 border-t border-gray-100 dark:border-slate-800/90 flex items-center justify-between text-[11px]">
                   {isSelected ? (
                     <span className="text-[#0052FF] font-black flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5" />
@@ -831,7 +831,7 @@ export default function PayoutTab({
 
           {/* Settled Ledger Balance Card */}
           <div className="bg-gradient-to-br from-gray-50 to-blue-50/30 dark:from-zinc-850/60 dark:to-blue-950/20 border border-gray-200 dark:border-slate-800/90 p-4 rounded-2xl space-y-1">
-            <span className="text-[10px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest flex items-center justify-between">
+            <span className="text-[11px] font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest flex items-center justify-between">
               <span>{language === 'en' ? 'Settled Ledger Balance' : 'ለመውጣት የተዘጋጀ ቀሪ ሂሳብ'}</span>
               <span className="text-[#0052FF] dark:text-[#F5A623] font-bold flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" />
@@ -849,7 +849,7 @@ export default function PayoutTab({
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#0052FF] animate-pulse" />
                 <div>
-                  <span className="text-gray-500 dark:text-slate-400 text-[10px] font-bold block">
+                  <span className="text-gray-500 dark:text-slate-400 text-[11px] font-bold block">
                     {language === 'en' ? 'PRE-FILLED FOR WITHDRAWAL' : 'ለማስተላለፍ የተዘጋጀ ሂሳብ'}:
                   </span>
                   <span className="font-extrabold text-[#0052FF] dark:text-blue-400 font-mono">
@@ -863,7 +863,7 @@ export default function PayoutTab({
                   setSelectedAccountId(null);
                   setAccount('');
                 }}
-                className="text-[10px] font-bold text-gray-500 hover:text-gray-900 dark:hover:text-slate-200 underline cursor-pointer"
+                className="text-[11px] font-bold text-gray-500 hover:text-gray-900 dark:hover:text-slate-200 underline cursor-pointer"
               >
                 {language === 'en' ? 'Edit / Manual' : 'በእጅ ቀይር'}
               </button>
@@ -874,7 +874,7 @@ export default function PayoutTab({
             
             {/* Withdrawal Amount Input */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest flex justify-between">
+              <label className="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest flex justify-between">
                 <span>{language === 'en' ? 'Withdrawal Amount (ETB)' : 'የሚወጣው የገንዘብ መጠን'}</span>
                 <span className="text-[11px] text-[#0052FF] font-black">{language === 'en' ? 'SLA: Zero commission' : 'ያለ ምንም ኮሚሽን'}</span>
               </label>
@@ -899,21 +899,21 @@ export default function PayoutTab({
                 <button
                   type="button"
                   onClick={() => handleQuickPreFill(0.25)}
-                  className="px-2.5 py-1 text-[10px] font-bold border border-gray-200 dark:border-slate-800/90 rounded-lg hover:bg-gray-50 dark:hover:bg-[#16223A] text-gray-500 hover:text-black dark:hover:text-white cursor-pointer"
+                  className="px-2.5 py-1 text-[11px] font-bold border border-gray-200 dark:border-slate-800/90 rounded-lg hover:bg-gray-50 dark:hover:bg-[#16223A] text-gray-500 hover:text-black dark:hover:text-white cursor-pointer"
                 >
                   25%
                 </button>
                 <button
                   type="button"
                   onClick={() => handleQuickPreFill(0.5)}
-                  className="px-2.5 py-1 text-[10px] font-bold border border-gray-200 dark:border-slate-800/90 rounded-lg hover:bg-gray-50 dark:hover:bg-[#16223A] text-gray-500 hover:text-black dark:hover:text-white cursor-pointer"
+                  className="px-2.5 py-1 text-[11px] font-bold border border-gray-200 dark:border-slate-800/90 rounded-lg hover:bg-gray-50 dark:hover:bg-[#16223A] text-gray-500 hover:text-black dark:hover:text-white cursor-pointer"
                 >
                   50%
                 </button>
                 <button
                   type="button"
                   onClick={() => handleQuickPreFill(1)}
-                  className="px-2.5 py-1 text-[10px] font-bold border border-[#0052FF]/20 bg-blue-50/30 text-[#0052FF] rounded-lg hover:bg-blue-50/60 cursor-pointer"
+                  className="px-2.5 py-1 text-[11px] font-bold border border-[#0052FF]/20 bg-blue-50/30 text-[#0052FF] rounded-lg hover:bg-blue-50/60 cursor-pointer"
                 >
                   {language === 'en' ? 'Max Settled Balance' : 'ሁሉንም ቀሪ ሂሳብ'}
                 </button>
@@ -922,7 +922,7 @@ export default function PayoutTab({
 
             {/* Destination Bank Dropdown */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">
+              <label className="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">
                 {language === 'en' ? 'Select Destination Local Bank' : 'ተቀባይ የባንክ አይነት'}
               </label>
               <select
@@ -947,7 +947,7 @@ export default function PayoutTab({
             {/* Custom Bank Name Input for Remittance Form */}
             {bank === 'OTHER_CUSTOM' && (
               <div className="space-y-1.5 p-3 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/80">
-                <label className="block text-[10px] font-bold uppercase tracking-wider text-indigo-900 dark:text-indigo-200">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-indigo-900 dark:text-indigo-200">
                   {language === 'en' ? 'Custom Bank Name *' : 'የባንኩ ስም *'}
                 </label>
                 <input
@@ -976,11 +976,11 @@ export default function PayoutTab({
             {/* Destination Account Number with live 13-digit counter */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">
+                <label className="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">
                   {language === 'en' ? 'Destination Account Number / Phone *' : 'የባንክ ሂሳብ ቁጥር / ስልክ *'}
                 </label>
                 {isCbe && (
-                  <span className={`text-[10px] font-mono font-bold ${isCbeValid13 ? 'text-[#0052FF] dark:text-[#F5A623]' : 'text-blue-600'}`}>
+                  <span className={`text-[11px] font-mono font-bold ${isCbeValid13 ? 'text-[#0052FF] dark:text-[#F5A623]' : 'text-blue-600'}`}>
                     {cleanDigits.length} / 13 digits
                   </span>
                 )}
@@ -1013,7 +1013,7 @@ export default function PayoutTab({
 
               {/* Dynamic validation badge */}
               {isCbe && (
-                <div className="text-[10px] flex items-center gap-1.5 pt-0.5">
+                <div className="text-[11px] flex items-center gap-1.5 pt-0.5">
                   {isCbeValid13 ? (
                     <span className="text-[#0052FF] dark:text-[#F5A623] font-bold flex items-center gap-1">
                       <Check className="w-3 h-3" />
@@ -1030,7 +1030,7 @@ export default function PayoutTab({
               )}
 
               {isTelebirr && (
-                <div className="text-[10px] flex items-center gap-1.5 pt-0.5">
+                <div className="text-[11px] flex items-center gap-1.5 pt-0.5">
                   {isTelebirrValid ? (
                     <span className="text-[#0052FF] dark:text-[#F5A623] font-bold flex items-center gap-1">
                       <Check className="w-3 h-3" />
@@ -1047,7 +1047,7 @@ export default function PayoutTab({
 
             {/* Account Holder Name */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">
+              <label className="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">
                 {language === 'en' ? 'Account Holder / Beneficiary Name' : 'የሂሳብ ባለቤት ስም'}
               </label>
               <input
@@ -1102,7 +1102,7 @@ export default function PayoutTab({
 
           </form>
 
-          <div className="flex items-center gap-2 text-[10px] text-gray-400 bg-gray-50/50 dark:bg-[#142038]/40 p-3 rounded-xl border border-slate-200 dark:border-slate-800/90/60 font-medium">
+          <div className="flex items-center gap-2 text-[11px] text-gray-400 bg-gray-50/50 dark:bg-[#142038]/40 p-3 rounded-xl border border-slate-200 dark:border-slate-800/90/60 font-medium">
             <ShieldCheck className="w-4 h-4 text-blue-600 shrink-0" />
             <p>
               {language === 'en'
@@ -1119,7 +1119,7 @@ export default function PayoutTab({
               <History className="w-4 h-4 text-[#0052FF]" />
               <span>{language === 'en' ? 'Disbursement Ledger History' : 'የክፍያ ታሪክ ምዝግብ'}</span>
             </h4>
-            <span className="text-[10px] font-mono text-blue-600 font-bold bg-blue-50/70 dark:bg-[#16223A] px-2 py-0.5 rounded-full">
+            <span className="text-[11px] font-mono text-blue-600 font-bold bg-blue-50/70 dark:bg-[#16223A] px-2 py-0.5 rounded-full">
               Audit Clear
             </span>
           </div>
@@ -1138,7 +1138,7 @@ export default function PayoutTab({
                   <div className="flex justify-between items-start">
                     <div>
                       <p className="font-mono text-xs font-black text-gray-900 dark:text-white">
-                        {payout.amount.toLocaleString()} <span className="text-[10px] text-gray-500 font-sans font-normal">ETB</span>
+                        {payout.amount.toLocaleString()} <span className="text-[11px] text-gray-500 font-sans font-normal">ETB</span>
                       </p>
                       <p className="text-[11px] text-gray-400 font-bold flex items-center gap-1">
                         <Building className="w-3.5 h-3.5 shrink-0" />

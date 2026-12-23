@@ -56,7 +56,7 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
               <h3 className="font-bold text-sm text-gray-900 dark:text-slate-100">
                 {language === 'en' ? 'My Wishlist' : 'የእኔ ምኞት ዝርዝር'}
               </h3>
-              <p className="text-[10px] text-gray-400 dark:text-slate-500 font-medium">
+              <p className="text-[11px] text-gray-400 dark:text-slate-500 font-medium">
                 {favorites.length === 0
                   ? (language === 'en' ? '0 saved items' : '0 የተቀመጡ እቃዎች')
                   : (language === 'en' ? `${favorites.length} saved ${favorites.length === 1 ? 'item' : 'items'}` : `${favorites.length} የተቀመጡ እቃዎች`)}
@@ -121,11 +121,11 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
                             {product.brand}
                           </p>
                           {isOutOfStock ? (
-                            <span className="text-[10px] sm:text-xs font-bold text-rose-500 bg-rose-50 dark:bg-rose-950/40 px-2 py-0.5 rounded leading-none">
+                            <span className="text-[11px] sm:text-xs font-bold text-rose-500 bg-rose-50 dark:bg-rose-950/40 px-2 py-0.5 rounded leading-none">
                               {language === 'en' ? 'Out of Stock' : 'አልቋል'}
                             </span>
                           ) : (
-                            <span className="text-[10px] sm:text-xs font-bold text-blue-600 bg-blue-50 dark:bg-blue-950/40 px-2 py-0.5 rounded leading-none">
+                            <span className="text-[11px] sm:text-xs font-bold text-blue-600 bg-blue-50 dark:bg-blue-950/40 px-2 py-0.5 rounded leading-none">
                               {language === 'en' ? 'In Stock' : 'አለ'}
                             </span>
                           )}
@@ -168,7 +168,7 @@ export const WishlistModal: React.FC<WishlistModalProps> = ({
                               );
                             }
                           }}
-                          className={`py-1.5 px-3 rounded-xl text-[10px] sm:text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap shadow-xs active:scale-95 ${isOutOfStock
+                          className={`py-1.5 px-3 rounded-xl text-[11px] sm:text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap shadow-xs active:scale-95 ${isOutOfStock
                             ? 'bg-zinc-100 dark:bg-[#16223A] text-zinc-400 dark:text-slate-500 border border-zinc-200 dark:border-zinc-750 cursor-not-allowed'
                             : 'bg-[#0052FF] hover:bg-blue-600 text-white'
                             }`}

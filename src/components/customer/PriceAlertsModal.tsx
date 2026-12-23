@@ -86,7 +86,7 @@ export const PriceAlertsModal: React.FC<PriceAlertsModalProps> = ({
                 <h4 className="text-xs font-black text-gray-900 dark:text-white uppercase tracking-wider">
                   {language === 'en' ? 'Telegram Drop & Stock Alerts' : 'የቴሌግራም ዋጋ ቅናሽ እና ክምችት ማንቂያ'}
                 </h4>
-                <p className="text-[10px] text-gray-500 dark:text-slate-400 font-medium">
+                <p className="text-[11px] text-gray-500 dark:text-slate-400 font-medium">
                   {language === 'en' ? 'Instant bot alerts for price drops & restocked items' : 'ዋጋ ሲቀንስ እና እቃ ሲገባ ወዲያውኑ በቴሌግራም ይነገርዎታል'}
                 </p>
               </div>
@@ -95,7 +95,7 @@ export const PriceAlertsModal: React.FC<PriceAlertsModalProps> = ({
             <button
               type="button"
               onClick={() => setIsTelegramEnabled(!isTelegramEnabled)}
-              className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer border ${isTelegramEnabled
+              className={`px-2.5 py-1 rounded-full text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer border ${isTelegramEnabled
                 ? 'bg-sky-100 dark:bg-sky-950/60 text-[#229ED9] border-sky-300 dark:border-sky-800'
                 : 'bg-gray-100 dark:bg-[#16223A] text-gray-400 border-gray-200 dark:border-slate-700/80'
                 }`}
@@ -184,7 +184,7 @@ export const PriceAlertsModal: React.FC<PriceAlertsModalProps> = ({
                         <h4 className="font-bold text-xs text-gray-900 dark:text-slate-100 truncate">
                           {language === 'en' ? product.nameEn : product.nameAm}
                         </h4>
-                        <p className="text-[10px] text-gray-400 dark:text-slate-500 font-medium">
+                        <p className="text-[11px] text-gray-400 dark:text-slate-500 font-medium">
                           {product.brand}
                         </p>
 

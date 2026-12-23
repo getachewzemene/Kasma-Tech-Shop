@@ -392,8 +392,8 @@ export const MerchantPortalPage: React.FC = () => {
                       <p className="font-bold text-slate-700 dark:text-slate-300">
                         {language === 'en' ? 'Demo Store Credentials:' : 'የሙከራ ሱቅ መለያዎች:'}
                       </p>
-                      <p className="font-mono text-[10px]">Email: <span className="text-[#0052FF]">girma.tech@gmail.com</span></p>
-                      <p className="font-mono text-[10px]">Pass: <span className="text-[#0052FF]">DEMO_MERCHANT_PASSWORD (.env)</span></p>
+                      <p className="font-mono text-[11px]">Email: <span className="text-[#0052FF]">girma.tech@gmail.com</span></p>
+                      <p className="font-mono text-[11px]">Pass: <span className="text-[#0052FF]">DEMO_MERCHANT_PASSWORD (.env)</span></p>
                     </div>
                   )}
                 </form>
@@ -408,7 +408,7 @@ export const MerchantPortalPage: React.FC = () => {
           ) : (
             <form onSubmit={handleRegister} className="space-y-3">
               <div>
-                <label className="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">
+                <label className="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">
                   {language === 'en' ? 'Store Name *' : 'የሱቅ ስም *'}
                 </label>
                 <input
@@ -422,7 +422,7 @@ export const MerchantPortalPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">
+                <label className="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">
                   {language === 'en' ? 'Owner / Manager Full Name' : 'የባለቤት ወይም ሥራ አስኪያጅ ሙሉ ስም'}
                 </label>
                 <input
@@ -435,7 +435,7 @@ export const MerchantPortalPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">
+                <label className="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">
                   {language === 'en' ? 'Store Email *' : 'የሱቅ ኢሜይል *'}
                 </label>
                 <input
@@ -449,7 +449,7 @@ export const MerchantPortalPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">
+                <label className="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">
                   {language === 'en' ? 'Phone Number' : 'ስልክ ቁጥር'}
                 </label>
                 <input
@@ -462,7 +462,7 @@ export const MerchantPortalPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">
+                <label className="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">
                   {language === 'en' ? 'Create Password *' : 'የይለፍ ቃል ይፍጠሩ *'}
                 </label>
                 <input

@@ -124,7 +124,7 @@ ${itemsList}
                 <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-300">
                   {language === 'en' ? '🔐 4-Digit Delivery Handover PIN' : '🔐 ባለ 4-አሃዝ የእቃ ማስረከቢያ ሚስጥር ቁጥር'}
                 </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#0052FF] dark:bg-[#F5A623]/20 text-blue-300 border border-blue-500/30">
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#0052FF] dark:bg-[#F5A623]/20 text-blue-300 border border-blue-500/30">
                   {language === 'en' ? 'Escrow Protected' : 'በእምነት ዋስትና የተጠበቀ'}
                 </span>
               </div>
@@ -192,7 +192,7 @@ ${itemsList}
         {/* Header row */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-200 dark:border-slate-800/90 gap-4">
           <div>
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400">Order Reference</span>
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-gray-400">Order Reference</span>
             <p className="text-base font-black text-gray-900 dark:text-slate-100 font-mono">
               #{order ? order.id : id}
             </p>
@@ -200,7 +200,7 @@ ${itemsList}
           <div className="flex items-center gap-3">
             {/* Courier Verification PIN */}
             <div className="p-2.5 px-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-center">
-              <span className="text-[10px] font-black uppercase text-amber-600 dark:text-amber-400 tracking-wider block">Handover PIN</span>
+              <span className="text-[11px] font-black uppercase text-amber-600 dark:text-amber-400 tracking-wider block">Handover PIN</span>
               <span className="text-sm font-black font-mono text-gray-900 dark:text-slate-100">{handoverPin}</span>
             </div>
             <div className="p-2 rounded-xl bg-gray-100 dark:bg-[#16223A]">
@@ -212,7 +212,7 @@ ${itemsList}
         {/* Delivery Details */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
           <div className="p-4 rounded-2xl bg-gray-50 dark:bg-[#0B1222] border border-slate-200 dark:border-slate-800/90 space-y-1">
-            <span className="font-bold text-gray-500 uppercase text-[10px] flex items-center gap-1.5">
+            <span className="font-bold text-gray-500 uppercase text-[11px] flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-[#0052FF]" />
               <span>{language === 'en' ? 'Shipping Destination' : 'የማድረሻ አድራሻ'}</span>
             </span>
@@ -221,14 +221,14 @@ ${itemsList}
             </p>
             {order?.coordinates && (
               <div className="pt-1 flex items-center gap-2">
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-300 border border-blue-200 dark:border-blue-900/40">
+                <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-300 border border-blue-200 dark:border-blue-900/40">
                   📍 GPS: {order.coordinates.lat.toFixed(4)}°N, {order.coordinates.lng.toFixed(4)}°E
                 </span>
                 <a
                   href={`https://www.google.com/maps/search/?api=1&query=${order.coordinates.lat},${order.coordinates.lng}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[10px] font-bold text-[#0052FF] hover:underline flex items-center gap-0.5"
+                  className="text-[11px] font-bold text-[#0052FF] hover:underline flex items-center gap-0.5"
                 >
                   <span>Google Maps</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -241,7 +241,7 @@ ${itemsList}
           </div>
 
           <div className="p-4 rounded-2xl bg-gray-50 dark:bg-[#0B1222] border border-slate-200 dark:border-slate-800/90 space-y-1">
-            <span className="font-bold text-gray-500 uppercase text-[10px] flex items-center gap-1.5">
+            <span className="font-bold text-gray-500 uppercase text-[11px] flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-blue-600" />
               <span>{language === 'en' ? 'Estimated Delivery' : 'የሚደርስበት ግምት'}</span>
             </span>
@@ -257,7 +257,7 @@ ${itemsList}
               </span>
             </p>
             {order?.paymentReceipt && (
-              <span className="text-[10px] font-bold text-[#0052FF] dark:text-[#F5A623] block mt-0.5">
+              <span className="text-[11px] font-bold text-[#0052FF] dark:text-[#F5A623] block mt-0.5">
                 ✓ {language === 'en' ? 'Transfer Screenshot Attached' : 'የዝውውር ደረሰኝ ተያይዟል'}
               </span>
             )}
@@ -280,7 +280,7 @@ ${itemsList}
                 </h4>
               </div>
             </div>
-            <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#0052FF] dark:bg-[#F5A623]/20 text-slate-700 dark:text-slate-200 border border-blue-500/30">
+            <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-[#0052FF] dark:bg-[#F5A623]/20 text-slate-700 dark:text-slate-200 border border-blue-500/30">
               {language === 'en' ? '⚡ DISPATCH EN ROUTE' : '⚡ በመንገድ ላይ'}
             </span>
           </div>
@@ -305,15 +305,15 @@ ${itemsList}
         {/* Multi-Channel Notification Badges */}
         <div id="dispatch-notifications-status-card" className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
           <div className="p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200/60 dark:border-blue-900/40 space-y-0.5">
-            <span className="text-[10px] font-bold text-blue-700 dark:text-blue-300 uppercase block">📧 Email Dispatched</span>
+            <span className="text-[11px] font-bold text-blue-700 dark:text-blue-300 uppercase block">📧 Email Dispatched</span>
             <p className="text-[11px] text-gray-600 dark:text-slate-400 truncate">{customerEmail || 'abebe@gmail.com'}</p>
           </div>
           <div className="p-3 rounded-xl bg-blue-50/70 dark:bg-[#16223A] border border-slate-200 dark:border-slate-700/80 space-y-0.5">
-            <span className="text-[10px] font-bold text-slate-700 dark:text-slate-200 uppercase block">📱 SMS Dispatched</span>
+            <span className="text-[11px] font-bold text-slate-700 dark:text-slate-200 uppercase block">📱 SMS Dispatched</span>
             <p className="text-[11px] text-gray-600 dark:text-slate-400 truncate">{order?.customerPhone || customerPhone || '+251 91 122 3344'}</p>
           </div>
           <div className="p-3 rounded-xl bg-sky-50/70 dark:bg-sky-950/40 border border-sky-200/60 dark:border-sky-900/40 space-y-0.5">
-            <span className="text-[10px] font-bold text-sky-700 dark:text-sky-300 uppercase block">✈️ Telegram Alert</span>
+            <span className="text-[11px] font-bold text-sky-700 dark:text-sky-300 uppercase block">✈️ Telegram Alert</span>
             <p className="text-[11px] text-gray-600 dark:text-slate-400 truncate">@KasmaShopBot Sent</p>
           </div>
         </div>
@@ -330,7 +330,7 @@ ${itemsList}
                   <img loading="lazy" decoding="async" src={item.product.image} alt="" className="w-10 h-10 rounded-xl object-cover bg-gray-100" />
                   <div>
                     <p className="font-bold text-gray-900 dark:text-slate-100">{item.product.nameEn}</p>
-                    <p className="text-[10px] text-gray-400">Variant: {item.variantName} • Qty: {item.quantity}</p>
+                    <p className="text-[11px] text-gray-400">Variant: {item.variantName} • Qty: {item.quantity}</p>
                   </div>
                 </div>
                 <span className="font-black text-gray-900 dark:text-slate-100">

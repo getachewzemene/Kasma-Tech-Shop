@@ -1,4 +1,4 @@
-import crypto from 'crypto';
+﻿import crypto from 'crypto';
 
 export interface ChapaInitializeRequest {
   amount: number | string;
@@ -61,7 +61,7 @@ export async function initializeChapaTransaction(
     txRef,
     callbackUrl = 'https://kasma.et/api/payment/webhook',
     returnUrl = 'https://kasma.et/orders/confirmation',
-    customizationTitle = 'Kasma Tech Shop - Electronics & Gadgets',
+    customizationTitle = 'AddisBay - Electronics & Gadgets',
     customizationDescription = 'Secure checkout with Telebirr, CBE Birr & Cards',
   } = params;
 

@@ -156,7 +156,7 @@ export const QuickBuyModal: React.FC<QuickBuyModalProps> = ({
                 />
 
                 {/* Category Pill Tag */}
-                <span className="absolute top-2 left-2 bg-black/60 backdrop-blur-md text-white text-[10px] font-bold capitalize px-2 py-0.5 rounded-md">
+                <span className="absolute top-2 left-2 bg-black/60 backdrop-blur-md text-white text-[11px] font-bold capitalize px-2 py-0.5 rounded-md">
                   {product.category}
                 </span>
 

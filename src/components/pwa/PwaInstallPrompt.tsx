@@ -199,7 +199,7 @@ export const PwaInstallPrompt: React.FC<PwaInstallPromptProps> = ({ language = '
                 )}
               </div>
               <span>{language === 'am' ? 'ካስማ መተግበሪያን ጫን' : 'Install App'}</span>
-              <span className="text-[10px] bg-blue-500 text-slate-950 font-black px-1.5 py-0.5 rounded-full">
+              <span className="text-[11px] bg-blue-500 text-slate-950 font-black px-1.5 py-0.5 rounded-full">
                 ⚡ 0ms
               </span>
             </button>
@@ -207,7 +207,7 @@ export const PwaInstallPrompt: React.FC<PwaInstallPromptProps> = ({ language = '
             {/* Floating Pill Mini Close Button */}
             <button
               onClick={handleDismissFab}
-              className="absolute -top-1.5 -right-1.5 w-4.5 h-4.5 rounded-full bg-slate-800 text-slate-300 hover:text-white hover:bg-rose-600 flex items-center justify-center text-[10px] border border-white/20 shadow-md cursor-pointer transition-colors"
+              className="absolute -top-1.5 -right-1.5 w-4.5 h-4.5 rounded-full bg-slate-800 text-slate-300 hover:text-white hover:bg-rose-600 flex items-center justify-center text-[11px] border border-white/20 shadow-md cursor-pointer transition-colors"
               title="Hide"
             >
               <X className="w-3 h-3" />
@@ -244,7 +244,7 @@ export const PwaInstallPrompt: React.FC<PwaInstallPromptProps> = ({ language = '
                   <h4 className="font-bold text-sm text-slate-900 dark:text-white truncate">
                     {language === 'am' ? 'ካስማ ቴክ ሾፕ (Kasma App)' : 'Kasma Tech Shop App'}
                   </h4>
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-100 text-[#0052FF] dark:bg-blue-950 dark:text-blue-400">
+                  <span className="text-[11px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-100 text-[#0052FF] dark:bg-blue-950 dark:text-blue-400">
                     PWA 2.0
                   </span>
                 </div>

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+﻿import React, { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
 import { ThemeToggle } from '../ThemeToggle';
@@ -270,7 +270,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                     ADDIS<span className="text-[#F5A623] font-black">BAY</span>
                   </span>
                 </div>
-                <span className={`hidden sm:block text-[11px] sm:text-[11px] lg:text-[10px] text-slate-500 dark:text-slate-400 tracking-wider font-extrabold uppercase leading-none transition-all duration-300 ${
+                <span className={`hidden sm:block text-[11px] lg:text-[11px] text-slate-500 dark:text-slate-400 tracking-wider font-extrabold uppercase leading-none transition-all duration-300 ${
                   isScrolled ? 'h-0 opacity-0 overflow-hidden m-0' : 'opacity-100 mt-1'
                 }`}>
                   {language === 'en' ? 'EASY, TRUSTED SHOPPING' : 'ቀላል እና አስተማማኝ ግብይት'}
@@ -431,7 +431,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
             >
               <ShoppingBag className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-slate-700 dark:text-slate-200" />
               {cartCount > 0 && (
-                <span className="absolute top-0.5 right-0.5 bg-[#0052FF] dark:bg-[#F5A623] text-white dark:text-[#0B1D33] text-[10px] font-black w-4.5 h-4.5 rounded-full flex items-center justify-center border-2 border-white dark:border-[#10192D] shadow-xs">
+                <span className="absolute top-0.5 right-0.5 bg-[#0052FF] dark:bg-[#F5A623] text-white dark:text-[#0B1D33] text-[11px] font-black w-4.5 h-4.5 rounded-full flex items-center justify-center border-2 border-white dark:border-[#10192D] shadow-xs">
                   {cartCount}
                 </span>
               )}
@@ -446,7 +446,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
             >
               <Heart strokeWidth={1.8} className={`w-4.5 h-4.5 sm:w-5 sm:h-5 transition-transform ${favorites.length > 0 ? 'fill-red-500 text-red-500 dark:fill-red-400 dark:text-red-400 scale-105' : 'text-slate-600 dark:text-slate-300'}`} />
               {favorites.length > 0 && (
-                <span className="absolute top-0.5 right-0.5 bg-red-500 text-white text-[10px] font-bold w-4.5 h-4.5 rounded-full flex items-center justify-center border-2 border-white dark:border-[#10192D] shadow-xs">
+                <span className="absolute top-0.5 right-0.5 bg-red-500 text-white text-[11px] font-bold w-4.5 h-4.5 rounded-full flex items-center justify-center border-2 border-white dark:border-[#10192D] shadow-xs">
                   {favorites.length}
                 </span>
               )}
@@ -461,7 +461,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
             >
               <Bell className={`w-4.5 h-4.5 sm:w-5 sm:h-5 ${priceAlerts.length > 0 ? 'text-amber-500 dark:text-[#F5A623]' : 'text-slate-600 dark:text-slate-200'}`} />
               {priceAlerts.length > 0 && (
-                <span className="absolute top-0.5 right-0.5 bg-amber-500 text-white text-[10px] font-black w-4.5 h-4.5 rounded-full flex items-center justify-center border-2 border-white dark:border-[#10192D] shadow-xs">
+                <span className="absolute top-0.5 right-0.5 bg-amber-500 text-white text-[11px] font-black w-4.5 h-4.5 rounded-full flex items-center justify-center border-2 border-white dark:border-[#10192D] shadow-xs">
                   {priceAlerts.length}
                 </span>
               )}
@@ -700,7 +700,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                 <Truck className="w-4 h-4 text-[#0052FF] dark:text-[#F5A623]" />
                 <span>{language === 'en' ? 'Track Order / Status' : 'ትዕዛዝ ተከታተል'}</span>
               </div>
-              <span className="text-[10px] font-bold text-[#0052FF] bg-blue-100/70 dark:bg-blue-900/60 px-2 py-0.5 rounded-full font-mono">
+              <span className="text-[11px] font-bold text-[#0052FF] bg-blue-100/70 dark:bg-blue-900/60 px-2 py-0.5 rounded-full font-mono">
                 Live GPS
               </span>
             </Link>
@@ -838,7 +838,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProfile, onOpenMyOrders })
                   <Smartphone className="w-4 h-4 text-white" />
                   <span>{language === 'en' ? 'Install AddisBay App (PWA)' : 'አዲስባይ መተግበሪያን ጫን (PWA)'}</span>
                 </div>
-                <span className="text-[10px] bg-white/20 px-2 py-0.5 rounded-full font-black">
+                <span className="text-[11px] bg-white/20 px-2 py-0.5 rounded-full font-black">
                   {language === 'en' ? '⚡ 0ms LOAD' : '⚡ ፈጣን'}
                 </span>
               </button>

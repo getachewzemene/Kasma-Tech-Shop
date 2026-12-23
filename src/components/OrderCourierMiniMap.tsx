@@ -362,7 +362,7 @@ export const OrderCourierMiniMap: React.FC<OrderCourierMiniMapProps> = ({
                   Express Courier
                 </span>
               </div>
-              <p className="text-[10px] text-slate-400 truncate">
+              <p className="text-[11px] text-slate-400 truncate">
                 {language === 'en' ? `En route to ${destInfo.landmarkEn}` : `ወደ ${destInfo.landmarkAm} በመጓዝ ላይ`}
               </p>
             </div>
@@ -371,7 +371,7 @@ export const OrderCourierMiniMap: React.FC<OrderCourierMiniMapProps> = ({
           <div className="flex items-center gap-1.5 shrink-0">
             <a
               href="tel:+251966123456"
-              className="bg-blue-600 hover:bg-blue-500 text-white p-1.5 rounded-lg transition-colors flex items-center justify-center text-[10px] font-bold gap-1"
+              className="bg-blue-600 hover:bg-blue-500 text-white p-1.5 rounded-lg transition-colors flex items-center justify-center text-[11px] font-bold gap-1"
               title={language === 'en' ? 'Call Express Courier' : 'ለአነዳጁ ይደውሉ'}
             >
               <Phone className="w-3 h-3" />

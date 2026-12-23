@@ -148,7 +148,7 @@ export default function ThirtyDaySalesTrendChart({ orders, language = 'en' }: Th
         <div className="bg-slate-900/95 border border-slate-700/80 p-3.5 rounded-xl shadow-2xl text-xs backdrop-blur-md font-sans text-slate-100 min-w-[200px]">
           <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-800">
             <span className="font-bold text-sky-400">{data.dateLabel}</span>
-            <span className="text-[10px] text-slate-400 font-mono">Day {chartData.indexOf(data) + 1}</span>
+            <span className="text-[11px] text-slate-400 font-mono">Day {chartData.indexOf(data) + 1}</span>
           </div>
 
           <div className="space-y-1.5 font-mono">
@@ -192,7 +192,7 @@ export default function ThirtyDaySalesTrendChart({ orders, language = 'en' }: Th
               <h3 className="text-base font-extrabold text-slate-900 tracking-tight">
                 {isEn ? '30-Day Daily Sales Volume & Revenue Trends' : 'የ30 ቀን ዕለታዊ የሽያጭ መጠን እና የገቢ አዝማሚያዎች'}
               </h3>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-blue-100/60 text-blue-700 border border-blue-200">
+              <span className="px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-blue-100/60 text-blue-700 border border-blue-200">
                 {isEn ? 'Recharts Analytics' : 'መረጃ ሰንጠረዥ'}
               </span>
             </div>
@@ -277,7 +277,7 @@ export default function ThirtyDaySalesTrendChart({ orders, language = 'en' }: Th
             <span className="text-lg font-black text-slate-900 font-mono">
               ETB {metrics.totalRevenue.toLocaleString()}
             </span>
-            <span className="text-[10px] text-blue-600 font-bold bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200 flex items-center gap-0.5">
+            <span className="text-[11px] text-blue-600 font-bold bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200 flex items-center gap-0.5">
               <ArrowUpRight className="w-3.5 h-3.5" /> +18.4%
             </span>
           </div>
@@ -291,7 +291,7 @@ export default function ThirtyDaySalesTrendChart({ orders, language = 'en' }: Th
             <span className="text-lg font-black text-amber-600 font-mono">
               {metrics.totalOrders.toLocaleString()} <span className="text-xs font-medium text-slate-500">orders</span>
             </span>
-            <span className="text-[10px] text-amber-700 font-bold bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">
+            <span className="text-[11px] text-amber-700 font-bold bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">
               {metrics.totalItems} items
             </span>
           </div>
@@ -305,7 +305,7 @@ export default function ThirtyDaySalesTrendChart({ orders, language = 'en' }: Th
             <span className="text-lg font-black text-blue-600 font-mono">
               ETB {metrics.avgDailyRevenue.toLocaleString()}
             </span>
-            <span className="text-[10px] text-slate-400 block mt-0.5">
+            <span className="text-[11px] text-slate-400 block mt-0.5">
               {isEn ? 'per day average' : 'በአማካይ በቀን'}
             </span>
           </div>
@@ -319,7 +319,7 @@ export default function ThirtyDaySalesTrendChart({ orders, language = 'en' }: Th
             <span className="text-sm font-bold text-slate-900 block truncate">
               {metrics.peakDay?.shortDate || 'N/A'} — ETB {(metrics.peakDay?.revenue || 0).toLocaleString()}
             </span>
-            <span className="text-[10px] text-slate-500 font-mono">
+            <span className="text-[11px] text-slate-500 font-mono">
               {metrics.peakDay?.ordersCount || 0} orders completed
             </span>
           </div>
@@ -437,7 +437,7 @@ export default function ThirtyDaySalesTrendChart({ orders, language = 'en' }: Th
 
           <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-2xs">
             <table className="w-full text-left text-xs font-sans min-w-[620px]">
-              <thead className="bg-slate-50 text-slate-600 uppercase text-[10px] font-bold tracking-wider border-b border-slate-200 whitespace-nowrap">
+              <thead className="bg-slate-50 text-slate-600 uppercase text-[11px] font-bold tracking-wider border-b border-slate-200 whitespace-nowrap">
                 <tr>
                   <th className="py-2.5 px-3">#</th>
                   <th className="py-2.5 px-3">{isEn ? 'Date' : 'ቀን'}</th>

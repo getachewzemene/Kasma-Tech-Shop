@@ -200,11 +200,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
           {/* Discount Badge */}
           {flashDiscountPct !== undefined ? (
-            <div className="absolute top-1 left-1 xs:top-1.5 xs:left-1.5 sm:top-2 sm:left-2 bg-[#F97316] text-white font-black text-[10px] xs:text-[11px] sm:text-xs tracking-wider px-1.5 xs:px-2 py-0.5 rounded-full flex items-center justify-center shadow-md z-20 pointer-events-none">
+            <div className="absolute top-1 left-1 xs:top-1.5 xs:left-1.5 sm:top-2 sm:left-2 bg-[#F97316] text-white font-black text-[11px] sm:text-xs tracking-wider px-1.5 xs:px-2 py-0.5 rounded-full flex items-center justify-center shadow-md z-20 pointer-events-none">
               <span>-{flashDiscountPct}%</span>
             </div>
           ) : badgeText ? (
-            <span className={`absolute top-1 left-1 xs:top-1.5 xs:left-1.5 sm:top-2 sm:left-2 ${badgeStyles[badgeColor]} text-[10px] xs:text-[11px] sm:text-xs font-bold px-1.5 xs:px-2 py-0.5 rounded-md shadow-xs z-20 pointer-events-none whitespace-nowrap`}>
+            <span className={`absolute top-1 left-1 xs:top-1.5 xs:left-1.5 sm:top-2 sm:left-2 ${badgeStyles[badgeColor]} text-[11px] sm:text-xs font-bold px-1.5 xs:px-2 py-0.5 rounded-md shadow-xs z-20 pointer-events-none whitespace-nowrap`}>
               {badgeText}
             </span>
           ) : null}
@@ -238,7 +238,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <div className="space-y-1 sm:space-y-1.5">
             {/* Brand & Authentic Rating Capsule */}
             <div className="flex items-center justify-between gap-1 min-w-0">
-              <div className="flex items-center gap-0.5 sm:gap-1 text-[10px] sm:text-xs font-semibold text-gray-500 dark:text-slate-400 truncate min-w-0">
+              <div className="flex items-center gap-0.5 sm:gap-1 text-[11px] sm:text-xs font-semibold text-gray-500 dark:text-slate-400 truncate min-w-0">
                 <Tag className="w-3.5 h-3.5 text-gray-400 shrink-0" />
                 <span className="truncate">{product.brand}</span>
               </div>
@@ -247,23 +247,23 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               {avg !== null ? (
                 <div
                   title={language === 'en' ? `${avg} out of 5 stars (${count} customer reviews)` : `${avg} ከ 5 ኮከቦች (${count} የደንበኛ አስተያየቶች)`}
-                  className="flex items-center gap-0.5 sm:gap-1 bg-amber-50 dark:bg-amber-950/30 border border-amber-200/50 dark:border-amber-900/40 text-amber-800 dark:text-amber-300 font-bold text-[10px] sm:text-xs px-1.5 py-0.5 sm:px-2 rounded-full shrink-0 whitespace-nowrap"
+                  className="flex items-center gap-0.5 sm:gap-1 bg-amber-50 dark:bg-amber-950/30 border border-amber-200/50 dark:border-amber-900/40 text-amber-800 dark:text-amber-300 font-bold text-[11px] sm:text-xs px-1.5 py-0.5 sm:px-2 rounded-full shrink-0 whitespace-nowrap"
                 >
                   <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400 shrink-0" />
                   <span className="font-bold text-amber-900 dark:text-amber-200">{avg}</span>
                   {count > 0 && (
-                    <span className="text-[10px] sm:text-xs text-amber-700/90 dark:text-amber-400/90 font-medium hidden sm:inline">
+                    <span className="text-[11px] sm:text-xs text-amber-700/90 dark:text-amber-400/90 font-medium hidden sm:inline">
                       ({count})
                     </span>
                   )}
                 </div>
               ) : isNewlyAdded ? (
-                <div className="flex items-center gap-0.5 sm:gap-1 bg-slate-100 dark:bg-[#16223A] border border-slate-200/80 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 font-bold text-[10px] sm:text-xs px-1.5 py-0.5 sm:px-2 rounded-full shrink-0 whitespace-nowrap">
+                <div className="flex items-center gap-0.5 sm:gap-1 bg-slate-100 dark:bg-[#16223A] border border-slate-200/80 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 font-bold text-[11px] sm:text-xs px-1.5 py-0.5 sm:px-2 rounded-full shrink-0 whitespace-nowrap">
                   <Sparkles className="w-3.5 h-3.5 text-[#F5A623] shrink-0" />
                   <span>{language === 'en' ? 'New' : 'አዲስ'}</span>
                 </div>
               ) : (
-                <div className="flex items-center gap-0.5 sm:gap-1 bg-slate-100 dark:bg-[#16223A] border border-slate-200/80 dark:border-slate-700/80 text-slate-500 dark:text-slate-400 font-semibold text-[10px] sm:text-xs px-1.5 py-0.5 sm:px-2 rounded-full shrink-0 whitespace-nowrap">
+                <div className="flex items-center gap-0.5 sm:gap-1 bg-slate-100 dark:bg-[#16223A] border border-slate-200/80 dark:border-slate-700/80 text-slate-500 dark:text-slate-400 font-semibold text-[11px] sm:text-xs px-1.5 py-0.5 sm:px-2 rounded-full shrink-0 whitespace-nowrap">
                   <Star className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 shrink-0" />
                   <span>{language === 'en' ? 'No reviews' : 'ግምገማ የለም'}</span>
                 </div>
@@ -295,16 +295,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
                 <div className="flex items-center gap-1 min-w-0 mt-0.5">
                   {flashDiscountPct !== undefined ? (
-                    <span className="text-[10px] xs:text-[11px] sm:text-xs font-mono text-gray-400 dark:text-slate-500 line-through truncate">
+                    <span className="text-[11px] sm:text-xs font-mono text-gray-400 dark:text-slate-500 line-through truncate">
                       {originalPrice.toLocaleString()} ETB
                     </span>
                   ) : remainingQty !== undefined && remainingQty <= 5 ? (
-                    <span className="text-rose-500 dark:text-rose-400 font-extrabold text-[10px] xs:text-[11px] sm:text-xs flex items-center gap-0.5 truncate">
+                    <span className="text-rose-500 dark:text-rose-400 font-extrabold text-[11px] sm:text-xs flex items-center gap-0.5 truncate">
                       <Flame className="w-3.5 h-3.5 fill-current shrink-0" />
                       <span className="truncate">{language === 'en' ? `${remainingQty} left` : `${remainingQty} ቀርቷል`}</span>
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-0.5 sm:gap-1 text-[10px] xs:text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 font-semibold truncate">
+                    <span className="inline-flex items-center gap-0.5 sm:gap-1 text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 font-semibold truncate">
                       <ShieldCheck className="w-3.5 h-3.5 sm:w-3.5 sm:h-3.5 text-[#0052FF] dark:text-[#F5A623] shrink-0" />
                       <span className="truncate">{language === 'en' ? 'Genuine' : 'ኦሪጅናል'}</span>
                     </span>
@@ -317,7 +317,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 type="button"
                 disabled={isOutOfStock}
                 onClick={handleInstantBuyClick}
-                className={`h-7 xs:h-7.5 sm:h-9 min-h-[28px] sm:min-h-[36px] px-1.5 xs:px-2.5 sm:px-3.5 rounded-lg sm:rounded-xl transition-all duration-200 flex items-center justify-center gap-1 text-[10px] xs:text-[11px] sm:text-xs font-bold shrink-0 whitespace-nowrap cursor-pointer shadow-xs active:scale-95 ${isOutOfStock
+                className={`h-7 xs:h-7.5 sm:h-9 min-h-[28px] sm:min-h-[36px] px-1.5 xs:px-2.5 sm:px-3.5 rounded-lg sm:rounded-xl transition-all duration-200 flex items-center justify-center gap-1 text-[11px] sm:text-xs font-bold shrink-0 whitespace-nowrap cursor-pointer shadow-xs active:scale-95 ${isOutOfStock
                   ? 'bg-zinc-100 dark:bg-slate-800 text-zinc-400 dark:text-slate-500 cursor-not-allowed border border-zinc-200 dark:border-slate-700'
                   : 'bg-[#155EEF] hover:bg-[#1044A5] active:scale-95 text-white shadow-xs hover:shadow-md'
                   }`}

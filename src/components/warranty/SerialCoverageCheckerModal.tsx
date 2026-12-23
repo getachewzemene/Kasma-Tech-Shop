@@ -228,7 +228,7 @@ export const SerialCoverageCheckerModal: React.FC<SerialCoverageCheckerModalProp
                           {language === 'en' ? 'Genuine Unit Verified' : 'ትክክለኛ እቃ መሆኑ ተረጋግጧል'}
                         </span>
                       </div>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-600 text-white uppercase">
+                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-600 text-white uppercase">
                         {language === 'en' ? 'Active Coverage' : 'ገቢር ዋስትና'}
                       </span>
                     </div>
@@ -244,7 +244,7 @@ export const SerialCoverageCheckerModal: React.FC<SerialCoverageCheckerModalProp
 
                     <div className="grid grid-cols-2 gap-2 pt-2 border-t border-blue-500/20 text-xs">
                       <div>
-                        <span className="text-[10px] text-gray-500 block uppercase">
+                        <span className="text-[11px] text-gray-500 block uppercase">
                           {language === 'en' ? 'Warranty Term' : 'የዋስትና ጊዜ'}
                         </span>
                         <span className="font-bold text-gray-900 dark:text-slate-100">
@@ -252,7 +252,7 @@ export const SerialCoverageCheckerModal: React.FC<SerialCoverageCheckerModalProp
                         </span>
                       </div>
                       <div>
-                        <span className="text-[10px] text-gray-500 block uppercase">
+                        <span className="text-[11px] text-gray-500 block uppercase">
                           {language === 'en' ? 'Expires On' : 'የሚያበቃበት ቀን'}
                         </span>
                         <span className="font-bold text-gray-900 dark:text-slate-100 font-mono">
@@ -261,7 +261,7 @@ export const SerialCoverageCheckerModal: React.FC<SerialCoverageCheckerModalProp
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 text-[10px] text-gray-500 font-mono bg-white/70 dark:bg-[#10192D]/70 p-2 rounded-xl">
+                    <div className="flex items-center gap-2 text-[11px] text-gray-500 font-mono bg-white/70 dark:bg-[#10192D]/70 p-2 rounded-xl">
                       <Lock className="w-3 h-3 text-[#0052FF]" />
                       <span className="truncate">Seal: {searchResult.pass.tamperProofHash}</span>
                     </div>

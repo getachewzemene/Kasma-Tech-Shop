@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, X } from 'lucide-react';
 
@@ -72,7 +72,7 @@ export const SignalsModal: React.FC<SignalsModalProps> = ({
                 {/* Signal 1: product_view */}
                 <div className="bg-gray-50 dark:bg-[#16223A]/60 p-3 rounded-2xl border border-gray-100 dark:border-slate-800/90 flex flex-col justify-between space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400">product_view</span>
+                    <span className="text-[11px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400">product_view</span>
                     <span className="text-xs font-bold font-mono px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
                       {recommendationSignalCounts.product_view}
                     </span>
@@ -80,7 +80,7 @@ export const SignalsModal: React.FC<SignalsModalProps> = ({
                   <p className="text-[11px] font-bold text-gray-800 dark:text-slate-200">
                     {language === 'en' ? 'Product Views' : 'የተመለከቷቸው ምርቶች'}
                   </p>
-                  <p className="text-[10px] text-gray-400">
+                  <p className="text-[11px] text-gray-400">
                     {language === 'en' ? 'Recent clicks & detail views' : 'የቅርብ ጊዜ የእይታ ታሪክ'}
                   </p>
                 </div>
@@ -88,7 +88,7 @@ export const SignalsModal: React.FC<SignalsModalProps> = ({
                 {/* Signal 2: search */}
                 <div className="bg-gray-50 dark:bg-[#16223A]/60 p-3 rounded-2xl border border-gray-100 dark:border-slate-800/90 flex flex-col justify-between space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400">search</span>
+                    <span className="text-[11px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400">search</span>
                     <span className="text-xs font-bold font-mono px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
                       {recommendationSignalCounts.search}
                     </span>
@@ -96,7 +96,7 @@ export const SignalsModal: React.FC<SignalsModalProps> = ({
                   <p className="text-[11px] font-bold text-gray-800 dark:text-slate-200">
                     {language === 'en' ? 'Search Queries' : 'የፍለጋ ቃላት'}
                   </p>
-                  <p className="text-[10px] text-gray-400">
+                  <p className="text-[11px] text-gray-400">
                     {language === 'en' ? 'Keywords & search terms' : 'የፈለጓቸው ቃላት'}
                   </p>
                 </div>
@@ -104,7 +104,7 @@ export const SignalsModal: React.FC<SignalsModalProps> = ({
                 {/* Signal 3: wishlist */}
                 <div className="bg-gray-50 dark:bg-[#16223A]/60 p-3 rounded-2xl border border-gray-100 dark:border-slate-800/90 flex flex-col justify-between space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400">wishlist</span>
+                    <span className="text-[11px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400">wishlist</span>
                     <span className="text-xs font-bold font-mono px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
                       {recommendationSignalCounts.wishlist}
                     </span>
@@ -112,7 +112,7 @@ export const SignalsModal: React.FC<SignalsModalProps> = ({
                   <p className="text-[11px] font-bold text-gray-800 dark:text-slate-200">
                     {language === 'en' ? 'Wishlist Items' : 'የተወደዱ እቃዎች'}
                   </p>
-                  <p className="text-[10px] text-gray-400">
+                  <p className="text-[11px] text-gray-400">
                     {language === 'en' ? 'Saved favorite products' : 'በምኞት ዝርዝር ያሉ'}
                   </p>
                 </div>
@@ -120,7 +120,7 @@ export const SignalsModal: React.FC<SignalsModalProps> = ({
                 {/* Signal 4: add_to_cart */}
                 <div className="bg-gray-50 dark:bg-[#16223A]/60 p-3 rounded-2xl border border-gray-100 dark:border-slate-800/90 flex flex-col justify-between space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400">add_to_cart</span>
+                    <span className="text-[11px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400">add_to_cart</span>
                     <span className="text-xs font-bold font-mono px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
                       {recommendationSignalCounts.add_to_cart}
                     </span>
@@ -128,7 +128,7 @@ export const SignalsModal: React.FC<SignalsModalProps> = ({
                   <p className="text-[11px] font-bold text-gray-800 dark:text-slate-200">
                     {language === 'en' ? 'Cart Items' : 'በጋሪ ያሉ እቃዎች'}
                   </p>
-                  <p className="text-[10px] text-gray-400">
+                  <p className="text-[11px] text-gray-400">
                     {language === 'en' ? 'Active cart additions' : 'ወደ ጋሪ የታከሉ'}
                   </p>
                 </div>
@@ -136,7 +136,7 @@ export const SignalsModal: React.FC<SignalsModalProps> = ({
                 {/* Signal 5: purchase */}
                 <div className="bg-gray-50 dark:bg-[#16223A]/60 p-3 rounded-2xl border border-gray-100 dark:border-slate-800/90 flex flex-col justify-between space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400">purchase</span>
+                    <span className="text-[11px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400">purchase</span>
                     <span className="text-xs font-bold font-mono px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
                       {recommendationSignalCounts.purchase}
                     </span>
@@ -144,7 +144,7 @@ export const SignalsModal: React.FC<SignalsModalProps> = ({
                   <p className="text-[11px] font-bold text-gray-800 dark:text-slate-200">
                     {language === 'en' ? 'Past Purchases' : 'የቀደሙ ትዕዛዞች'}
                   </p>
-                  <p className="text-[10px] text-gray-400">
+                  <p className="text-[11px] text-gray-400">
                     {language === 'en' ? 'Completed orders history' : 'የቀድሞ ግዢዎች'}
                   </p>
                 </div>
@@ -152,7 +152,7 @@ export const SignalsModal: React.FC<SignalsModalProps> = ({
                 {/* Signal 6: category_view */}
                 <div className="bg-gray-50 dark:bg-[#16223A]/60 p-3 rounded-2xl border border-gray-100 dark:border-slate-800/90 flex flex-col justify-between space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400">category_view</span>
+                    <span className="text-[11px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400">category_view</span>
                     <span className="text-xs font-bold font-mono px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
                       {recommendationSignalCounts.category_view}
                     </span>
@@ -160,7 +160,7 @@ export const SignalsModal: React.FC<SignalsModalProps> = ({
                   <p className="text-[11px] font-bold text-gray-800 dark:text-slate-200">
                     {language === 'en' ? 'Category Views' : 'የምድብ አሰሳ'}
                   </p>
-                  <p className="text-[10px] text-gray-400">
+                  <p className="text-[11px] text-gray-400">
                     {language === 'en' ? 'Explored category tabs' : 'የተጎበኙ ምድቦች'}
                   </p>
                 </div>

@@ -220,15 +220,15 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative z-10">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3 py-1 bg-indigo-600/30 text-indigo-300 border border-indigo-500/40 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <span className="px-3 py-1 bg-indigo-600/30 text-indigo-300 border border-indigo-500/40 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5">
                 <Sparkles className="w-3 h-3 text-indigo-400 animate-pulse" />
                 SEO & GEO Intelligence Suite v2.4
               </span>
-              <span className="px-2.5 py-1 bg-[#0052FF] dark:bg-[#F5A623]/20 text-blue-400 border border-blue-500/30 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1">
+              <span className="px-2.5 py-1 bg-[#0052FF] dark:bg-[#F5A623]/20 text-blue-400 border border-blue-500/30 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider flex items-center gap-1">
                 <CheckCircle className="w-3 h-3" />
                 Google Indexed
               </span>
-              <span className="px-2.5 py-1 bg-blue-500/20 text-blue-400 border border-blue-500/30 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1">
+              <span className="px-2.5 py-1 bg-blue-500/20 text-blue-400 border border-blue-500/30 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider flex items-center gap-1">
                 <Bot className="w-3 h-3" />
                 AI Citations Ready
               </span>
@@ -377,7 +377,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
                     Global Metadata Settings
                   </h3>
                 </div>
-                <span className="text-[10px] font-mono font-bold text-blue-600 bg-blue-50/70 dark:bg-[#16223A] px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/80">
+                <span className="text-[11px] font-mono font-bold text-blue-600 bg-blue-50/70 dark:bg-[#16223A] px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700/80">
                   LIVE IN HTML HEAD
                 </span>
               </div>
@@ -522,7 +522,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
                     Robots.txt Rules
                   </h3>
                 </div>
-                <span className="text-[10px] font-mono text-gray-400">/robots.txt</span>
+                <span className="text-[11px] font-mono text-gray-400">/robots.txt</span>
               </div>
 
               <textarea
@@ -609,7 +609,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
                     AI Crawler Access Permissions
                   </h3>
                 </div>
-                <span className="text-[10px] font-mono font-bold text-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 px-2.5 py-1 rounded-full border border-indigo-200 dark:border-indigo-800">
+                <span className="text-[11px] font-mono font-bold text-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 px-2.5 py-1 rounded-full border border-indigo-200 dark:border-indigo-800">
                   5 CRAWLERS ACTIVE
                 </span>
               </div>
@@ -627,7 +627,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
                     <div key={crawler.key} className="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800/90/80 bg-gray-50/50 dark:bg-[#0B1222]/50">
                       <div className="space-y-0.5">
                         <span className="text-xs font-extrabold text-gray-900 dark:text-white block">{crawler.name}</span>
-                        <span className="text-[10px] text-gray-500 dark:text-slate-400 block">{crawler.desc}</span>
+                        <span className="text-[11px] text-gray-500 dark:text-slate-400 block">{crawler.desc}</span>
                       </div>
                       
                       <button
@@ -685,10 +685,10 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
                 {aiSimulationOutput && (
                   <div className="p-4 rounded-2xl bg-zinc-950 text-zinc-100 border border-zinc-800 space-y-2 text-xs leading-relaxed font-sans">
                     <div className="flex items-center justify-between border-b border-zinc-800 pb-2">
-                      <span className="font-mono text-[10px] uppercase text-indigo-400 font-bold flex items-center gap-1">
+                      <span className="font-mono text-[11px] uppercase text-indigo-400 font-bold flex items-center gap-1">
                         <Sparkles className="w-3 h-3" /> Gemini / ChatGPT Synthesized Citation Response
                       </span>
-                      <span className="text-[10px] text-blue-400 font-mono font-bold">100% Match Citation</span>
+                      <span className="text-[11px] text-blue-400 font-mono font-bold">100% Match Citation</span>
                     </div>
                     <div className="whitespace-pre-line text-zinc-200 font-medium text-xs pt-1">
                       {aiSimulationOutput}
@@ -799,7 +799,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
                 <div key={hub.city} className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#0B1222]/50 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-black text-gray-900 dark:text-white uppercase tracking-wider">{hub.city}</span>
-                    <span className="text-[10px] font-mono font-bold text-indigo-600 bg-indigo-50 dark:bg-indigo-950 px-2 py-0.5 rounded-md border border-indigo-200 dark:border-indigo-800">
+                    <span className="text-[11px] font-mono font-bold text-indigo-600 bg-indigo-50 dark:bg-indigo-950 px-2 py-0.5 rounded-md border border-indigo-200 dark:border-indigo-800">
                       {hub.region}
                     </span>
                   </div>

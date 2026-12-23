@@ -279,7 +279,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
                 <h2 className="text-base sm:text-lg font-black text-gray-900 dark:text-white tracking-tight">
                   {language === 'en' ? '⚖️ Side-by-Side Tech Specs Comparison Tool' : '⚖️ ጎን ለጎን የቴክኖሎጂ ዝርዝር መግለጫ ማነጻጸሪያ'}
                 </h2>
-                <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-blue-100 dark:bg-blue-950/70 text-[#0052FF] dark:text-blue-400">
+                <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[11px] font-extrabold uppercase bg-blue-100 dark:bg-blue-950/70 text-[#0052FF] dark:text-blue-400">
                   {categoryLabel}
                 </span>
               </div>
@@ -355,7 +355,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
             {/* Device A Header Card */}
             <div className="p-4 sm:p-5 rounded-3xl bg-gray-50/80 dark:bg-[#16223A]/60 border border-gray-200 dark:border-zinc-750 relative space-y-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-lg">
+                <span className="text-[11px] font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-lg">
                   {language === 'en' ? 'Device 01' : 'መሳሪያ 1'}
                 </span>
                 
@@ -384,7 +384,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
                       />
                     </div>
                     <div className="space-y-1 text-center sm:text-left min-w-0">
-                      <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest block">
+                      <span className="text-[11px] font-bold text-gray-400 uppercase tracking-widest block">
                         {productA.brand}
                       </span>
                       <h3 className="text-xs sm:text-sm font-black text-gray-950 dark:text-white line-clamp-2 leading-tight">
@@ -430,7 +430,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
             {/* Device B Header Card */}
             <div className="p-4 sm:p-5 rounded-3xl bg-gray-50/80 dark:bg-[#16223A]/60 border border-gray-200 dark:border-zinc-750 relative space-y-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-lg">
+                <span className="text-[11px] font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-lg">
                   {language === 'en' ? 'Device 02' : 'መሳሪያ 2'}
                 </span>
 
@@ -459,7 +459,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
                       />
                     </div>
                     <div className="space-y-1 text-center sm:text-left min-w-0">
-                      <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest block">
+                      <span className="text-[11px] font-bold text-gray-400 uppercase tracking-widest block">
                         {productB.brand}
                       </span>
                       <h3 className="text-xs sm:text-sm font-black text-gray-950 dark:text-white line-clamp-2 leading-tight">
@@ -532,7 +532,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
                         {language === 'en' ? row.labelEn : row.labelAm}
                       </span>
                       {row.valA !== row.valB && (
-                        <span className="text-[10px] text-amber-600 dark:text-amber-400 font-semibold uppercase tracking-wider">
+                        <span className="text-[11px] text-amber-600 dark:text-amber-400 font-semibold uppercase tracking-wider">
                           {language === 'en' ? 'Differs' : 'የሚለያይ'}
                         </span>
                       )}
@@ -548,7 +548,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
                     </span>
                     <span className="leading-relaxed block">{row.valA}</span>
                     {row.highlightA && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-blue-600 mt-1">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-blue-600 mt-1">
                         <Check className="w-3 h-3" /> {language === 'en' ? 'Advantage' : 'ብልጫ'}
                       </span>
                     )}
@@ -563,7 +563,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
                     </span>
                     <span className="leading-relaxed block">{row.valB}</span>
                     {row.highlightB && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-blue-600 mt-1">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-blue-600 mt-1">
                         <Check className="w-3 h-3" /> {language === 'en' ? 'Advantage' : 'ብልጫ'}
                       </span>
                     )}

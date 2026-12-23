@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
 import {
@@ -233,7 +233,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           aria-label={language === 'en' ? 'Home' : 'ዋና ገጽ'}
         >
           <Home className="w-5 h-5 mb-0.5 stroke-[2.2px]" />
-          <span className="text-[10px] tracking-tight leading-none">{language === 'en' ? 'Home' : 'ዋና ገጽ'}</span>
+          <span className="text-[11px] tracking-tight leading-none">{language === 'en' ? 'Home' : 'ዋና ገጽ'}</span>
         </button>
 
         {/* 2. CATEGORIES TAB */}
@@ -248,7 +248,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           aria-label={language === 'en' ? 'Categories' : 'ምድቦች'}
         >
           <LayoutGrid className="w-5 h-5 mb-0.5 stroke-[2.2px]" />
-          <span className="text-[10px] tracking-tight leading-none">{language === 'en' ? 'Categories' : 'ምድቦች'}</span>
+          <span className="text-[11px] tracking-tight leading-none">{language === 'en' ? 'Categories' : 'ምድቦች'}</span>
         </button>
 
         {/* 3. SEARCH TAB */}
@@ -259,7 +259,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           aria-label={language === 'en' ? 'Search' : 'ፈልግ'}
         >
           <Search className="w-5 h-5 mb-0.5 stroke-[2.2px]" />
-          <span className="text-[10px] tracking-tight leading-none">{language === 'en' ? 'Search' : 'ፈልግ'}</span>
+          <span className="text-[11px] tracking-tight leading-none">{language === 'en' ? 'Search' : 'ፈልግ'}</span>
         </button>
 
         {/* 4. CART TAB */}
@@ -281,7 +281,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
               </span>
             )}
           </div>
-          <span className="text-[10px] tracking-tight leading-none">{language === 'en' ? 'Cart' : 'ጋሪ'}</span>
+          <span className="text-[11px] tracking-tight leading-none">{language === 'en' ? 'Cart' : 'ጋሪ'}</span>
         </button>
 
         {/* 5. ACCOUNT TAB */}
@@ -301,7 +301,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
               <span className="absolute -top-0.5 -right-1 w-2.5 h-2.5 bg-[#F5A623] rounded-full border border-white dark:border-[#10192D]" />
             )}
           </div>
-          <span className="text-[10px] tracking-tight leading-none">{language === 'en' ? 'Account' : 'መለያ'}</span>
+          <span className="text-[11px] tracking-tight leading-none">{language === 'en' ? 'Account' : 'መለያ'}</span>
         </button>
       </nav>
     </>

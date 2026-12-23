@@ -76,7 +76,7 @@ export const CourierRouteMap: React.FC<CourierRouteMapProps> = ({
       {/* Top Map HUD Bar */}
       <div className="absolute top-0 inset-x-0 z-20 bg-gradient-to-b from-slate-950/95 via-slate-950/80 to-transparent p-3 sm:p-4 flex items-center justify-between pointer-events-none">
         <div className="flex items-center gap-2 pointer-events-auto">
-          <div className="flex items-center gap-1.5 bg-blue-500/20 text-blue-400 border border-blue-500/30 px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-black tracking-wide">
+          <div className="flex items-center gap-1.5 bg-blue-500/20 text-blue-400 border border-blue-500/30 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-black tracking-wide">
             <Radio className="w-3.5 h-3.5 animate-pulse text-blue-400" />
             <span>{language === 'en' ? 'LIVE ADDIS ROUTE' : 'የቀጥታ ስርጭት መስመር'}</span>
           </div>
@@ -394,7 +394,7 @@ export const CourierRouteMap: React.FC<CourierRouteMapProps> = ({
                   </span>
                 )}
               </div>
-              <p className="text-[10px] text-slate-300 truncate mt-0.5">
+              <p className="text-[11px] text-slate-300 truncate mt-0.5">
                 📍 <span className="font-semibold">{language === 'en' ? activeStop.landmark.nameEn : activeStop.landmark.nameAm}</span>
                 <span className="text-slate-400"> • {activeStop.distanceKm} km (~{activeStop.estimatedMins}m)</span>
               </p>
@@ -425,7 +425,7 @@ export const CourierRouteMap: React.FC<CourierRouteMapProps> = ({
       )}
 
       {/* Bottom Map Legend Bar */}
-      <div className="absolute bottom-2 inset-x-2 z-20 bg-slate-950/90 backdrop-blur-md px-3 py-2 rounded-2xl border border-slate-800 flex items-center justify-between text-[10px] sm:text-xs">
+      <div className="absolute bottom-2 inset-x-2 z-20 bg-slate-950/90 backdrop-blur-md px-3 py-2 rounded-2xl border border-slate-800 flex items-center justify-between text-[11px] sm:text-xs">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-blue-500 inline-block" />
@@ -441,7 +441,7 @@ export const CourierRouteMap: React.FC<CourierRouteMapProps> = ({
           </div>
         </div>
 
-        <div className="text-slate-400 font-mono text-[11px] sm:text-[10px]">
+        <div className="text-slate-400 font-mono text-[11px]">
           {stops.filter(s => s.status !== 'DELIVERED').length} {language === 'en' ? 'Stops Remaining' : 'የቀሩ ማድረሻዎች'}
         </div>
       </div>

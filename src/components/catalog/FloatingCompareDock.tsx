@@ -34,7 +34,7 @@ export const FloatingCompareDock: React.FC = () => {
               <span className="font-black text-gray-950 dark:text-white uppercase tracking-wider text-[11px]">
                 {language === 'en' ? 'Side-by-Side Comparison' : 'ጎን ለጎን ማነጻጸሪያ'}
               </span>
-              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+              <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
                 isFull 
                   ? 'bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400' 
                   : 'bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400'
@@ -43,7 +43,7 @@ export const FloatingCompareDock: React.FC = () => {
               </span>
             </div>
 
-            <p className="text-[10px] text-gray-500 dark:text-slate-400 truncate">
+            <p className="text-[11px] text-gray-500 dark:text-slate-400 truncate">
               {isFull 
                 ? (language === 'en' ? '2 devices ready to compare side-by-side' : '2 እቃዎች ተመርጠዋል')
                 : (language === 'en' ? 'Pick 1 more laptop or smartphone' : '1 ተጨማሪ እቃ ይምረጡ')}
@@ -69,7 +69,7 @@ export const FloatingCompareDock: React.FC = () => {
                   e.stopPropagation();
                   removeFromCompare(p!.id);
                 }}
-                className="absolute inset-0 bg-rose-600/90 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-[10px] cursor-pointer"
+                className="absolute inset-0 bg-rose-600/90 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-[11px] cursor-pointer"
                 title="Remove"
               >
                 <X className="w-3.5 h-3.5" />

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { 
   Smartphone, 
   Tablet, 
@@ -76,7 +76,7 @@ export const ResponsiveDeviceTester: React.FC = () => {
           
           <span className="font-mono text-[11px]">{viewportWidth}×{viewportHeight}</span>
           
-          <span className={`text-[10px] font-black px-1.5 py-0.5 rounded-full ${
+          <span className={`text-[11px] font-black px-1.5 py-0.5 rounded-full ${
             activeTier === 'small' 
               ? 'bg-blue-500/20 text-blue-300' 
               : activeTier === 'medium' 
@@ -103,7 +103,7 @@ export const ResponsiveDeviceTester: React.FC = () => {
                 <h4 className="font-bold text-xs text-slate-900 dark:text-white">
                   Responsive Device Inspector
                 </h4>
-                <p className="text-[10px] text-slate-500 font-mono">
+                <p className="text-[11px] text-slate-500 font-mono">
                   {viewportWidth}px × {viewportHeight}px • {getBreakpointLabel()}
                 </p>
               </div>
@@ -145,7 +145,7 @@ export const ResponsiveDeviceTester: React.FC = () => {
 
           {/* Standard Target Device Viewports */}
           <div className="space-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
               Target Device Matrix (Small, Medium, Large)
             </span>
             <div className="grid grid-cols-3 gap-2">

@@ -357,15 +357,15 @@ export default function MerchantTelegramNotificationCard({
             <div className="bg-[#17212b] p-4 rounded-xl border border-[#2b394a] shadow-inner font-sans text-xs text-slate-200 space-y-2 relative">
               <div className="flex items-center justify-between border-b border-[#2b394a] pb-2 mb-2">
                 <div className="flex items-center gap-2">
-                  <div className="w-6 h-6 rounded-full bg-sky-500 flex items-center justify-center text-white text-[10px] font-bold">
+                  <div className="w-6 h-6 rounded-full bg-sky-500 flex items-center justify-center text-white text-[11px] font-bold">
                     K
                   </div>
                   <div>
                     <span className="font-semibold text-white block leading-none">Kasma Merchant Order Bot</span>
-                    <span className="text-[10px] text-sky-400">bot</span>
+                    <span className="text-[11px] text-sky-400">bot</span>
                   </div>
                 </div>
-                <span className="text-[10px] text-slate-400">{new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                <span className="text-[11px] text-slate-400">{new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
               </div>
 
               <AnimatePresence mode="wait">

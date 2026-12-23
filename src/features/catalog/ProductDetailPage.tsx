@@ -324,7 +324,7 @@ export const ProductDetailPage: React.FC = () => {
               containerClassName="w-full h-full"
             />
             {/* Condition Badge */}
-            <div className="absolute top-4 left-4 bg-black/80 backdrop-blur-md text-white text-[10px] font-black uppercase px-2.5 py-1 rounded-xl tracking-wider">
+            <div className="absolute top-4 left-4 bg-black/80 backdrop-blur-md text-white text-[11px] font-black uppercase px-2.5 py-1 rounded-xl tracking-wider">
               {product.conditionTextEn || 'Factory Sealed'}
             </div>
             {/* Wishlist Button */}
@@ -354,7 +354,7 @@ export const ProductDetailPage: React.FC = () => {
                 <p className="text-[11px] font-bold text-gray-900 dark:text-slate-100 group-hover:text-[#0052FF] transition-colors truncate">
                   {product.warrantyTextEn || 'Official Warranty'}
                 </p>
-                <p className="text-[10px] text-gray-500 dark:text-slate-400 flex items-center gap-1">
+                <p className="text-[11px] text-gray-500 dark:text-slate-400 flex items-center gap-1">
                   <span>{language === 'en' ? 'Verify S/N' : 'መለያ ቁጥር ፈትሽ'}</span>
                   <span className="text-[#0052FF] font-bold underline">→</span>
                 </p>
@@ -367,7 +367,7 @@ export const ProductDetailPage: React.FC = () => {
                 <p className="text-[11px] font-bold text-gray-900 dark:text-slate-100">
                   {language === 'en' ? '2-4h Addis Courier' : 'ከ2-4 ሰዓት ማድረሻ'}
                 </p>
-                <p className="text-[10px] text-gray-500 dark:text-slate-400">
+                <p className="text-[11px] text-gray-500 dark:text-slate-400">
                   {language === 'en' ? 'Bole, Kirkos, Yeka, Arada' : 'ቦሌ፣ ኪርቆስ፣ የካ፣ አራዳ'}
                 </p>
               </div>
@@ -385,7 +385,7 @@ export const ProductDetailPage: React.FC = () => {
                   {language === 'en' ? 'Tamper-Evident Warranty Pass' : 'የዲጂታል ዋስትና ሰነድ እና መለያ ቁጥር'}
                 </h4>
               </div>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 font-mono">
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 font-mono">
                 {product.warrantyMonths || 12}M OFFICIAL
               </span>
             </div>
@@ -422,7 +422,7 @@ export const ProductDetailPage: React.FC = () => {
         <div className="lg:col-span-6 space-y-6">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-400">
+              <span className="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-400">
                 {product.brand}
               </span>
               <span className="text-xs text-gray-400 dark:text-slate-500 flex items-center gap-1">
@@ -457,7 +457,7 @@ export const ProductDetailPage: React.FC = () => {
               <span className="text-xs text-gray-500 line-through font-mono whitespace-nowrap">
                 {Math.round(unitPrice * 1.12).toLocaleString()} ETB
               </span>
-              <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-400 whitespace-nowrap">
+              <span className="text-[11px] font-black uppercase px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-400 whitespace-nowrap">
                 Save 12%
               </span>
             </div>
@@ -492,10 +492,10 @@ export const ProductDetailPage: React.FC = () => {
                       }`}
                     >
                       <p className="text-xs truncate font-bold">{v.name}</p>
-                      <p className="text-[10px] text-gray-500 dark:text-slate-400 mt-0.5">
+                      <p className="text-[11px] text-gray-500 dark:text-slate-400 mt-0.5">
                         {v.priceOffset !== 0 ? `+${v.priceOffset.toLocaleString()} ETB` : 'Base price'}
                       </p>
-                      <p className="text-[10px] text-blue-600 font-medium mt-1">
+                      <p className="text-[11px] text-blue-600 font-medium mt-1">
                         {v.onHand} in stock
                       </p>
                     </button>
@@ -612,7 +612,7 @@ export const ProductDetailPage: React.FC = () => {
                       <span className="font-extrabold tracking-wide text-white">
                         {language === 'en' ? 'Chat with Seller on Telegram' : 'ከነጋዴው ጋር በቴሌግራም ተወያዩ'}
                       </span>
-                      <span className="text-[10px] bg-white/20 px-1.5 py-0.5 rounded-full font-mono font-medium text-white">
+                      <span className="text-[11px] bg-white/20 px-1.5 py-0.5 rounded-full font-mono font-medium text-white">
                         @{cleanTelegramHandle}
                       </span>
                     </div>
@@ -632,34 +632,34 @@ export const ProductDetailPage: React.FC = () => {
 
               {/* Quick Conversational Inquiry Pills */}
               <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-slate-500">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-slate-500">
                   {language === 'en' ? 'Quick Ask:' : 'ፈጣን ጥያቄ፡'}
                 </span>
                 <button
                   type="button"
                   onClick={() => handleChatOnTelegram('stock')}
-                  className="px-2 py-1 rounded-lg border border-dashed border-[#229ED9]/40 hover:border-[#229ED9] bg-[#229ED9]/5 hover:bg-[#229ED9]/15 text-[10px] font-semibold text-[#0088cc] dark:text-[#38a5e0] transition-colors cursor-pointer"
+                  className="px-2 py-1 rounded-lg border border-dashed border-[#229ED9]/40 hover:border-[#229ED9] bg-[#229ED9]/5 hover:bg-[#229ED9]/15 text-[11px] font-semibold text-[#0088cc] dark:text-[#38a5e0] transition-colors cursor-pointer"
                 >
                   {language === 'en' ? '📦 Check Stock' : '📦 ክምችት አለ?'}
                 </button>
                 <button
                   type="button"
                   onClick={() => handleChatOnTelegram('color')}
-                  className="px-2 py-1 rounded-lg border border-dashed border-[#229ED9]/40 hover:border-[#229ED9] bg-[#229ED9]/5 hover:bg-[#229ED9]/15 text-[10px] font-semibold text-[#0088cc] dark:text-[#38a5e0] transition-colors cursor-pointer"
+                  className="px-2 py-1 rounded-lg border border-dashed border-[#229ED9]/40 hover:border-[#229ED9] bg-[#229ED9]/5 hover:bg-[#229ED9]/15 text-[11px] font-semibold text-[#0088cc] dark:text-[#38a5e0] transition-colors cursor-pointer"
                 >
                   {language === 'en' ? '🎨 Color Variants' : '🎨 ምን ከለር አለ?'}
                 </button>
                 <button
                   type="button"
                   onClick={() => handleChatOnTelegram('delivery')}
-                  className="px-2 py-1 rounded-lg border border-dashed border-[#229ED9]/40 hover:border-[#229ED9] bg-[#229ED9]/5 hover:bg-[#229ED9]/15 text-[10px] font-semibold text-[#0088cc] dark:text-[#38a5e0] transition-colors cursor-pointer"
+                  className="px-2 py-1 rounded-lg border border-dashed border-[#229ED9]/40 hover:border-[#229ED9] bg-[#229ED9]/5 hover:bg-[#229ED9]/15 text-[11px] font-semibold text-[#0088cc] dark:text-[#38a5e0] transition-colors cursor-pointer"
                 >
                   {language === 'en' ? '🛵 Today Delivery' : '🛵 ዛሬ ይደርሳል?'}
                 </button>
                 <button
                   type="button"
                   onClick={() => handleChatOnTelegram('warranty')}
-                  className="px-2 py-1 rounded-lg border border-dashed border-[#229ED9]/40 hover:border-[#229ED9] bg-[#229ED9]/5 hover:bg-[#229ED9]/15 text-[10px] font-semibold text-[#0088cc] dark:text-[#38a5e0] transition-colors cursor-pointer"
+                  className="px-2 py-1 rounded-lg border border-dashed border-[#229ED9]/40 hover:border-[#229ED9] bg-[#229ED9]/5 hover:bg-[#229ED9]/15 text-[11px] font-semibold text-[#0088cc] dark:text-[#38a5e0] transition-colors cursor-pointer"
                 >
                   {language === 'en' ? '🛡️ Warranty & Tax' : '🛡️ ዋስትና/ደረሰኝ'}
                 </button>
@@ -706,7 +706,7 @@ export const ProductDetailPage: React.FC = () => {
                   <p className="text-xs font-bold text-gray-900 dark:text-slate-100">
                     {merchant?.storeName || product.merchantName || 'Kasma Verified Merchant'}
                   </p>
-                  <span className="text-[10px] font-mono text-[#229ED9] bg-[#229ED9]/10 px-1.5 py-0.5 rounded">
+                  <span className="text-[11px] font-mono text-[#229ED9] bg-[#229ED9]/10 px-1.5 py-0.5 rounded">
                     @{cleanTelegramHandle}
                   </span>
                 </div>
@@ -925,7 +925,7 @@ export const ProductDetailPage: React.FC = () => {
                             {rev.reviewerName}
                           </span>
                           {(rev.verifiedPurchase ?? true) && (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-2 py-0.5 rounded-full border border-blue-200 dark:border-blue-800/60">
+                            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-2 py-0.5 rounded-full border border-blue-200 dark:border-blue-800/60">
                               <Check className="w-3 h-3" />
                               {language === 'en' ? 'Verified Buyer' : 'የተረጋገጠ ገዢ'}
                             </span>
@@ -960,7 +960,7 @@ export const ProductDetailPage: React.FC = () => {
                       <ThumbsUp className="w-3 h-3" />
                       {language === 'en' ? 'Helpful (12)' : 'ጠቃሚ (12)'}
                     </span>
-                    <span className="font-mono text-[10px]">
+                    <span className="font-mono text-[11px]">
                       {language === 'en' ? 'Kasma Addis Verified' : 'ካስማ አዲስ የተረጋገጠ'}
                     </span>
                   </div>

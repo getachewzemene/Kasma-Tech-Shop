@@ -133,11 +133,11 @@ export default function StoreProfileTab({
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 text-[10px] font-black uppercase tracking-wider border border-blue-400/30 flex items-center gap-1">
+              <span className="px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-black uppercase tracking-wider border border-blue-400/30 flex items-center gap-1">
                 <Store className="w-3 h-3" />
                 <span>{language === 'en' ? 'Verified Addis Retailer' : 'የተረጋገጠ የአዲስ አበባ ሱቅ'}</span>
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#0052FF] dark:bg-[#F5A623]/20 text-blue-300 text-[10px] font-black uppercase tracking-wider border border-blue-400/30">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#0052FF] dark:bg-[#F5A623]/20 text-blue-300 text-[11px] font-black uppercase tracking-wider border border-blue-400/30">
                 {allowCustomerPickup ? (language === 'en' ? 'Pickup Active' : 'መውሰድ ይቻላል') : (language === 'en' ? 'Delivery Only' : 'ማድረስ ብቻ')}
               </span>
             </div>
@@ -152,7 +152,7 @@ export default function StoreProfileTab({
           </div>
 
           <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10 text-center sm:text-right shrink-0">
-            <span className="text-[10px] text-slate-300 font-bold uppercase tracking-wider block">
+            <span className="text-[11px] text-slate-300 font-bold uppercase tracking-wider block">
               {language === 'en' ? 'Current Storefront' : 'የተመዘገበ ሱቅ'}
             </span>
             <span className="font-extrabold text-base text-white block mt-0.5">
@@ -416,7 +416,7 @@ export default function StoreProfileTab({
                       </h5>
                       <ShieldCheck className="w-3.5 h-3.5 text-blue-500 shrink-0" />
                     </div>
-                    <span className="text-[10px] text-slate-500 font-mono block">
+                    <span className="text-[11px] text-slate-500 font-mono block">
                       📍 {subCity}, Addis Ababa
                     </span>
                   </div>
@@ -429,11 +429,11 @@ export default function StoreProfileTab({
                   <Building className="w-3.5 h-3.5 text-blue-500 shrink-0" />
                   <span className="truncate">{building}</span>
                 </div>
-                <div className="text-slate-500 dark:text-slate-400 pl-4.5 text-[10px]">
+                <div className="text-slate-500 dark:text-slate-400 pl-4.5 text-[11px]">
                   {shopNumber} • {woreda}
                 </div>
                 {landmark && (
-                  <div className="text-[10px] text-amber-600 dark:text-amber-400 pl-4.5 font-medium">
+                  <div className="text-[11px] text-amber-600 dark:text-amber-400 pl-4.5 font-medium">
                     📍 {landmark}
                   </div>
                 )}
@@ -441,21 +441,21 @@ export default function StoreProfileTab({
 
               {/* Status and Working Hours */}
               <div className="space-y-1 text-[11px] pt-1">
-                <div className="flex items-center justify-between text-[10px]">
+                <div className="flex items-center justify-between text-[11px]">
                   <span className="text-slate-500 font-bold">{language === 'en' ? 'In-Store Pickup:' : 'በአካል መውሰድ:'}</span>
                   <span className={`font-bold ${allowCustomerPickup ? 'text-blue-600' : 'text-slate-400'}`}>
                     {allowCustomerPickup ? '✓ Available (0 ETB fee)' : '✗ Not Available'}
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between text-[10px]">
+                <div className="flex items-center justify-between text-[11px]">
                   <span className="text-slate-500 font-bold">{language === 'en' ? 'Hours:' : 'ሰዓት:'}</span>
                   <span className="font-mono text-slate-700 dark:text-slate-300 truncate max-w-[150px]">
                     {openingHours}
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between text-[10px]">
+                <div className="flex items-center justify-between text-[11px]">
                   <span className="text-slate-500 font-bold">{language === 'en' ? 'Direct Phone:' : 'ስልክ:'}</span>
                   <span className="font-mono text-slate-700 dark:text-slate-300">
                     {phone || '+251 91 122 3344'}
@@ -469,7 +469,7 @@ export default function StoreProfileTab({
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>{language === 'en' ? 'Addis Courier Integration' : 'የአዲስ አበባ ተላላኪዎች'}</span>
               </span>
-              <p className="text-[10px] leading-relaxed">
+              <p className="text-[11px] leading-relaxed">
                 {language === 'en'
                   ? 'When customers place orders, Kasma express couriers will navigate directly to this address for swift package dispatch.'
                   : 'ደንበኞች ትዕዛዝ ሲሰጡ የካስማ ፈጣን ተላላኪዎች እቃውን ለመረከብ በቀጥታ ወደዚህ የተመዘገበ አድራሻ ይጓዛሉ።'}

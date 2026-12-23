@@ -148,7 +148,7 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
 
           {/* Subcity & Distance ETA badge */}
           <div className="text-right shrink-0">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
               {language === 'en' ? stop.subCity.nameEn : stop.subCity.nameAm}
             </span>
             <div className="flex items-center gap-1 text-[11px] font-mono font-bold text-blue-400 mt-0.5">
@@ -165,7 +165,7 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
             <div className="flex items-start gap-2 min-w-0">
               <MapPin className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
               <div className="min-w-0">
-                <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">
+                <span className="text-[11px] uppercase font-bold text-slate-400 tracking-wider block">
                   {language === 'en' ? 'Key Addis Landmark' : 'ዋና መለያ ምልክት'}
                 </span>
                 <p className="text-xs sm:text-sm font-black text-white leading-tight">
@@ -182,11 +182,11 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
               <button
                 type="button"
                 onClick={handleCopyLandmark}
-                className="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800 text-[10px] transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800 text-[11px] transition-colors cursor-pointer"
                 title={language === 'en' ? 'Copy Landmark Instructions' : 'መመሪያ ቅዳ'}
               >
                 {copiedLandmark ? (
-                  <span className="flex items-center gap-1 text-blue-400 font-bold text-[10px]">
+                  <span className="flex items-center gap-1 text-blue-400 font-bold text-[11px]">
                     <Check className="w-3 h-3" />
                   </span>
                 ) : (
@@ -198,7 +198,7 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="p-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/30 text-[10px] transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/30 text-[11px] transition-colors cursor-pointer"
                 title="GPS Route"
               >
                 <Navigation className="w-3 h-3" />
@@ -243,10 +243,10 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
               </div>
               <div className="text-left leading-tight">
                 <span className="block font-black">{language === 'en' ? 'Call Customer (1-Tap)' : 'ለደንበኛ ደውል (1-ንክኪ)'}</span>
-                <span className="text-[10px] text-blue-100 font-mono font-bold opacity-90">{stop.order.customerPhone}</span>
+                <span className="text-[11px] text-blue-100 font-mono font-bold opacity-90">{stop.order.customerPhone}</span>
               </div>
             </div>
-            <span className="text-[10px] bg-white/20 px-2 py-0.5 rounded-full uppercase font-mono tracking-wider font-extrabold shrink-0">
+            <span className="text-[11px] bg-white/20 px-2 py-0.5 rounded-full uppercase font-mono tracking-wider font-extrabold shrink-0">
               {language === 'en' ? 'Direct Tel' : 'ስልክ'}
             </span>
           </a>
@@ -263,7 +263,7 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
               title="Open Telegram Chat"
             >
               <Send className="w-3.5 h-3.5 shrink-0" />
-              <span className="text-[10px] font-bold truncate">Telegram</span>
+              <span className="text-[11px] font-bold truncate">Telegram</span>
             </a>
 
             {/* WhatsApp Chat */}
@@ -276,7 +276,7 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
               title="Open WhatsApp Chat"
             >
               <MessageCircle className="w-3.5 h-3.5 shrink-0" />
-              <span className="text-[10px] font-bold truncate">WhatsApp</span>
+              <span className="text-[11px] font-bold truncate">WhatsApp</span>
             </a>
 
             {/* ETA SMS Alert */}
@@ -287,7 +287,7 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
               title="Send ETA SMS Alert"
             >
               <MessageSquare className="w-3.5 h-3.5 shrink-0" />
-              <span className="text-[10px] font-bold truncate">SMS ETA</span>
+              <span className="text-[11px] font-bold truncate">SMS ETA</span>
             </a>
           </div>
         </div>
@@ -347,7 +347,7 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
             e.stopPropagation();
             setIsExpanded(!isExpanded);
           }}
-          className="w-full py-1.5 flex items-center justify-center gap-1 text-[10px] font-bold text-slate-400 hover:text-slate-200 uppercase tracking-wider border-t border-slate-800/60 transition-colors cursor-pointer"
+          className="w-full py-1.5 flex items-center justify-center gap-1 text-[11px] font-bold text-slate-400 hover:text-slate-200 uppercase tracking-wider border-t border-slate-800/60 transition-colors cursor-pointer"
         >
           <span>{isExpanded ? (language === 'en' ? 'Hide Package Details' : 'ዝርዝር ደብቅ') : (language === 'en' ? 'View Package Items & Navigation' : 'የእቃ ዝርዝር እና ካርታ አሳይ')}</span>
           {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -359,7 +359,7 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
         <div className="p-4 sm:p-5 pt-1 bg-slate-950/60 border-t border-slate-800/80 space-y-3.5">
           {/* Items In Package */}
           <div className="space-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
               <Package className="w-3.5 h-3.5 text-blue-400" />
               <span>{language === 'en' ? 'Package Manifest' : 'የእቃዎች ዝርዝር'}</span>
             </span>
@@ -386,7 +386,7 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
                       <p className="font-bold text-white truncate text-[11px]">
                         {language === 'en' ? item.product.nameEn : item.product.nameAm}
                       </p>
-                      <p className="text-[10px] text-slate-400">
+                      <p className="text-[11px] text-slate-400">
                         {item.variantName || 'Standard'} • Qty: {item.quantity}
                       </p>
                     </div>

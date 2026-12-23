@@ -72,7 +72,7 @@ export const FloatingSupportHub: React.FC = () => {
                     </h4>
                     <div className="flex items-center gap-1.5 mt-0.5">
                       <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
-                      <span className="text-[10px] font-medium text-blue-100">
+                      <span className="text-[11px] font-medium text-blue-100">
                         {isEn ? 'Online • Instant reply in Addis' : 'አሁን ክፍት ነው • ፈጣን ምላሽ'}
                       </span>
                     </div>
@@ -122,7 +122,7 @@ export const FloatingSupportHub: React.FC = () => {
                         Fastest
                       </span>
                     </div>
-                    <span className="text-[10px] text-gray-500 dark:text-slate-400 block mt-0.5">
+                    <span className="text-[11px] text-gray-500 dark:text-slate-400 block mt-0.5">
                       {isEn ? 'Chat directly with support team' : 'ከድጋፍ ሰጪ ቡድኑ ጋር በቀጥታ ያውሩ'}
                     </span>
                   </div>
@@ -151,7 +151,7 @@ export const FloatingSupportHub: React.FC = () => {
                         Bot + Human
                       </span>
                     </div>
-                    <span className="text-[10px] text-gray-500 dark:text-slate-400 block mt-0.5">
+                    <span className="text-[11px] text-gray-500 dark:text-slate-400 block mt-0.5">
                       @KasmaShopSupport
                     </span>
                   </div>
@@ -172,19 +172,19 @@ export const FloatingSupportHub: React.FC = () => {
                     <span className="text-[11px] font-bold text-gray-800 dark:text-slate-200 block">
                       {isEn ? 'Call Dispatch Hotline' : 'የስልክ ጥሪ መስመር'}
                     </span>
-                    <span className="text-[10px] text-gray-400 font-mono">
+                    <span className="text-[11px] text-gray-400 font-mono">
                       +251 911 22 33 44
                     </span>
                   </div>
                 </div>
-                <span className="text-[10px] font-bold text-[#0052FF] dark:text-blue-400">
+                <span className="text-[11px] font-bold text-[#0052FF] dark:text-blue-400">
                   {isEn ? 'Dial' : 'ደውል'}
                 </span>
               </a>
 
               {/* Suggested Questions */}
               <div className="pt-1.5 border-t border-slate-200 dark:border-slate-800/90">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-slate-500 block mb-1.5">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-slate-500 block mb-1.5">
                   {isEn ? 'Common Inquiries' : 'ተደጋጋሚ ጥያቄዎች'}
                 </span>
                 <div className="space-y-1">

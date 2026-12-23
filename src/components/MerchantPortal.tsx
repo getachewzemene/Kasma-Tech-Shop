@@ -1,4 +1,4 @@
-import React, { Suspense, useState, useEffect, useMemo } from 'react';
+﻿import React, { Suspense, useState, useEffect, useMemo } from 'react';
 import { Product, Merchant, StockMovementLog, Order, FlashDealNomination } from '../types';
 import { 
   Store, 
@@ -595,7 +595,7 @@ export default function MerchantPortal({
             {!isSidebarCollapsed && (
               <div className="truncate min-w-0">
                 <p className="font-extrabold text-xs text-gray-900 dark:text-white truncate">{currentMerchant.storeName}</p>
-                <p className="text-[10px] text-gray-400 font-semibold truncate flex items-center gap-1.5 pt-0.5">
+                <p className="text-[11px] text-gray-400 font-semibold truncate flex items-center gap-1.5 pt-0.5">
                   <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${currentMerchant.kycStatus === 'APPROVED' ? 'bg-[#0052FF] dark:bg-[#F5A623]' : 'bg-amber-500'}`} />
                   {currentMerchant.kycStatus === 'APPROVED' ? (language === 'en' ? 'Verified Partner' : 'የተረጋገጠ አጋር') : (language === 'en' ? 'Verification Pending' : 'ማረጋገጫ በመጠባበቅ ላይ')}
                 </p>
@@ -870,8 +870,8 @@ export default function MerchantPortal({
 
         {/* Sidebar Footer */}
         {!isSidebarCollapsed && (
-          <div className="p-4 border-t border-gray-100 dark:border-[#10192D] text-center text-[10px] text-gray-400 font-semibold space-y-0.5 bg-gray-50/20 dark:bg-[#0B1222]/40">
-            <p>© 2026 Kasma Technologies LLC.</p>
+          <div className="p-4 border-t border-gray-100 dark:border-[#10192D] text-center text-[11px] text-gray-400 font-semibold space-y-0.5 bg-gray-50/20 dark:bg-[#0B1222]/40">
+            <p>© 2026 AddisBay Marketplace PLC.</p>
             <p>Federal Revenues Partner ID: 39401</p>
           </div>
         )}
@@ -889,7 +889,7 @@ export default function MerchantPortal({
               <h1 className="font-black text-xs tracking-wider uppercase text-gray-950 dark:text-white leading-tight">
                 KASMA<span className="text-[#0052FF] dark:text-[#F5A623]">Hub</span>
               </h1>
-              <p className="text-[10px] font-bold text-gray-500 truncate">{currentMerchant.storeName}</p>
+              <p className="text-[11px] font-bold text-gray-500 truncate">{currentMerchant.storeName}</p>
             </div>
           </div>
           
@@ -1120,7 +1120,7 @@ export default function MerchantPortal({
                       className="absolute right-0 mt-2 w-80 bg-white dark:bg-[#0B1222] border border-slate-200 dark:border-slate-800/90 rounded-2xl shadow-xl z-50 overflow-hidden text-xs"
                     >
                       <div className="p-4 border-b border-gray-100 dark:border-[#10192D] flex justify-between items-center gap-2">
-                        <h4 className="font-extrabold text-gray-900 dark:text-white uppercase tracking-wider text-[10px] shrink-0">
+                        <h4 className="font-extrabold text-gray-900 dark:text-white uppercase tracking-wider text-[11px] shrink-0">
                           {language === 'en' ? 'SLA Alert Center' : 'የማስጠንቀቂያዎች ማዕከል'} ({activeAlertsCount})
                         </h4>
                         <div className="flex items-center gap-1.5">
@@ -1167,7 +1167,7 @@ export default function MerchantPortal({
                                 ? `Stock depleted to ${alert.onHand} units (Threshold: ${alert.threshold}).`
                                 : `የክምችት መጠን ወደ ${alert.onHand} ዝቅ ብሏል (ገደብ፡ ${alert.threshold})።`}
                             </p>
-                            <p className="text-[10px] text-gray-400 dark:text-slate-500 font-semibold">{alert.productName}</p>
+                            <p className="text-[11px] text-gray-400 dark:text-slate-500 font-semibold">{alert.productName}</p>
                             
                             <div className="flex items-center justify-between pt-1 gap-2">
                               <button
@@ -1216,7 +1216,7 @@ export default function MerchantPortal({
                               <span className="font-mono text-[11px] font-bold text-[#0052FF] dark:text-[#F5A623] bg-blue-100/70 dark:bg-blue-950/50 px-1.5 py-0.5 rounded">
                                 {item.sku}
                               </span>
-                              <span className="text-[10px] font-black text-[#0052FF] dark:text-[#F5A623]">
+                              <span className="text-[11px] font-black text-[#0052FF] dark:text-[#F5A623]">
                                 🔥 {item.unitsSold} {language === 'en' ? 'sold / 7d' : 'በ7 ቀን ተሽጧል'}
                               </span>
                             </div>
@@ -1241,7 +1241,7 @@ export default function MerchantPortal({
                             <p className="font-bold text-gray-800 dark:text-slate-200">
                               {language === 'en' ? 'Warehouse SLA optimal' : 'ሁሉም እቃዎች ተስማሚ መጠን አላቸው'}
                             </p>
-                            <p className="text-[10px] text-gray-400">No low stock items detected.</p>
+                            <p className="text-[11px] text-gray-400">No low stock items detected.</p>
                           </div>
                         )}
                       </div>

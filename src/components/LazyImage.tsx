@@ -14,7 +14,7 @@ const FALLBACK_IMAGE =
       `<rect x="150" y="95" width="100" height="85" rx="14" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>` +
       `<circle cx="182" cy="126" r="10" fill="#94a3b8"/>` +
       `<path d="M162 164l26-24 18 16 14-12 18 20H162z" fill="#94a3b8"/>` +
-      `<text x="200" y="210" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#64748b">Kasma Tech</text>` +
+      `<text x="200" y="210" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#64748b">AddisBay</text>` +
     `</svg>`
   );
 

@@ -285,11 +285,11 @@ export default function PerformanceTab({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
-              <span className="bg-[#0052FF]/10 text-[#0052FF] text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg flex items-center gap-1.5">
+              <span className="bg-[#0052FF]/10 text-[#0052FF] text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg flex items-center gap-1.5">
                 <Sparkles className="w-3 h-3" />
                 {language === 'en' ? 'Sales Analytics Engine' : 'የሽያጭ ትንታኔ መቆጣጠሪያ'}
               </span>
-              <span className="text-[10px] font-extrabold text-blue-600 bg-[#0052FF] dark:bg-[#F5A623]/10 px-2.5 py-1 rounded-lg flex items-center gap-1">
+              <span className="text-[11px] font-extrabold text-blue-600 bg-[#0052FF] dark:bg-[#F5A623]/10 px-2.5 py-1 rounded-lg flex items-center gap-1">
                 <Clock className="w-3 h-3" />
                 {timeframe} {language === 'en' ? 'Days Window' : 'ቀናት'}
               </span>
@@ -368,7 +368,7 @@ export default function PerformanceTab({
         {/* Card 1: Total Revenue */}
         <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden group">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-slate-500">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-slate-500">
               {language === 'en' ? '30-Day Store Revenue' : 'የ30 ቀን አጠቃላይ ገቢ'}
             </span>
             <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-[#0052FF] flex items-center justify-center font-bold">
@@ -390,7 +390,7 @@ export default function PerformanceTab({
         {/* Card 2: Total Units Sold */}
         <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden group">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-slate-500">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-slate-500">
               {language === 'en' ? 'Total Volume Sold' : 'የተሸጠ አጠቃላይ ብዛት'}
             </span>
             <div className="w-8 h-8 rounded-xl bg-blue-50/70 dark:bg-[#16223A] text-blue-600 flex items-center justify-center font-bold">
@@ -411,7 +411,7 @@ export default function PerformanceTab({
         {/* Card 3: Top Performing Product */}
         <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden group">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-slate-500">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-slate-500">
               {language === 'en' ? 'Top SKU Leader' : 'ከፍተኛ ተፈላጊ ምርት'}
             </span>
             <div className="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 flex items-center justify-center font-bold">
@@ -436,7 +436,7 @@ export default function PerformanceTab({
         {/* Card 4: Avg Revenue Per Product */}
         <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 space-y-2 shadow-xs relative overflow-hidden group">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-slate-500">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-slate-500">
               {language === 'en' ? 'Avg Revenue / Product' : 'አማካይ ገቢ በምርት'}
             </span>
             <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 flex items-center justify-center font-bold">
@@ -476,7 +476,7 @@ export default function PerformanceTab({
 
             {/* Focus Product Dropdown */}
             <div className="flex items-center gap-2">
-              <label className="text-[10px] font-extrabold text-gray-400 uppercase tracking-wider shrink-0">
+              <label className="text-[11px] font-extrabold text-gray-400 uppercase tracking-wider shrink-0">
                 {language === 'en' ? 'Focus SKU:' : 'ምርት:'}
               </label>
               <select
@@ -608,7 +608,7 @@ export default function PerformanceTab({
                         <div className="bg-zinc-950 text-white p-2.5 rounded-xl shadow-xl text-xs space-y-1 border border-zinc-800">
                           <p className="font-extrabold" style={{ color: data.color }}>{data.name}</p>
                           <p className="font-mono font-bold">{data.revenue.toLocaleString()} ETB ({data.percentage}%)</p>
-                          <p className="text-[10px] text-zinc-400">{data.volume} {language === 'en' ? 'units sold' : 'ተሸጧል'}</p>
+                          <p className="text-[11px] text-zinc-400">{data.volume} {language === 'en' ? 'units sold' : 'ተሸጧል'}</p>
                         </div>
                       );
                     }
@@ -757,7 +757,7 @@ export default function PerformanceTab({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800/90 text-[10px] font-black uppercase tracking-wider text-gray-400 dark:text-slate-500">
+              <tr className="border-b border-slate-200 dark:border-slate-800/90 text-[11px] font-black uppercase tracking-wider text-gray-400 dark:text-slate-500">
                 <th className="py-3 px-3">{language === 'en' ? 'Rank & Product' : 'ደረጃ እና ምርት'}</th>
                 <th className="py-3 px-3">{language === 'en' ? 'Category' : 'ምድብ'}</th>
                 <th className="py-3 px-3 text-right">{language === 'en' ? 'Base Price' : 'ዋጋ'}</th>
@@ -775,7 +775,7 @@ export default function PerformanceTab({
                   {/* Rank & Product */}
                   <td className="py-3.5 px-3">
                     <div className="flex items-center gap-3">
-                      <span className={`w-5 h-5 rounded-full font-black text-[10px] flex items-center justify-center shrink-0 ${
+                      <span className={`w-5 h-5 rounded-full font-black text-[11px] flex items-center justify-center shrink-0 ${
                         idx === 0 ? 'bg-amber-500 text-white' : idx === 1 ? 'bg-gray-300 text-gray-800' : idx === 2 ? 'bg-amber-700 text-white' : 'bg-gray-100 dark:bg-[#16223A] text-gray-500'
                       }`}>
                         {idx + 1}
@@ -789,14 +789,14 @@ export default function PerformanceTab({
                         <p className="font-bold text-gray-900 dark:text-white truncate max-w-[200px]" title={item.nameEn}>
                           {item.nameEn}
                         </p>
-                        <p className="text-[10px] text-gray-400 truncate max-w-[200px]">{item.nameAm}</p>
+                        <p className="text-[11px] text-gray-400 truncate max-w-[200px]">{item.nameAm}</p>
                       </div>
                     </div>
                   </td>
 
                   {/* Category */}
                   <td className="py-3.5 px-3">
-                    <span className="bg-gray-100 dark:bg-[#16223A] text-gray-700 dark:text-slate-300 text-[10px] font-extrabold px-2 py-0.5 rounded-md">
+                    <span className="bg-gray-100 dark:bg-[#16223A] text-gray-700 dark:text-slate-300 text-[11px] font-extrabold px-2 py-0.5 rounded-md">
                       {item.category}
                     </span>
                   </td>
@@ -852,7 +852,7 @@ export default function PerformanceTab({
                         setSelectedProductId(item.id);
                         window.scrollTo({ top: 300, behavior: 'smooth' });
                       }}
-                      className="text-[10px] font-extrabold bg-[#0052FF]/10 hover:bg-[#0052FF] text-[#0052FF] hover:text-white px-2.5 py-1 rounded-lg transition-all cursor-pointer"
+                      className="text-[11px] font-extrabold bg-[#0052FF]/10 hover:bg-[#0052FF] text-[#0052FF] hover:text-white px-2.5 py-1 rounded-lg transition-all cursor-pointer"
                     >
                       {language === 'en' ? 'Focus Chart' : 'ቻርት ተመልከት'}
                     </button>

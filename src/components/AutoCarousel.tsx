@@ -62,7 +62,7 @@ export const AutoCarousel: React.FC<AutoCarouselProps> = ({
         rightContent={
           timeLeft ? (
             <div className="flex items-center gap-1 sm:gap-1.5 font-mono text-xs">
-              <span className="text-[10px] font-bold text-gray-500 uppercase mr-1">
+              <span className="text-[11px] font-bold text-gray-500 uppercase mr-1">
                 {language === 'en' ? 'Ends in:' : 'የቀረው:'}
               </span>
               <span className="bg-black text-white dark:bg-[#16223A] px-1.5 py-0.5 rounded font-black text-xs">

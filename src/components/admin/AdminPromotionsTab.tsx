@@ -208,7 +208,7 @@ export const AdminPromotionsTab: React.FC<AdminPromotionsTabProps> = ({
                       <span className="bg-black text-white font-mono text-xs font-black px-2.5 py-1 rounded-md tracking-wider">
                         {promo.code}
                       </span>
-                      <span className="ml-2 text-[10px] font-black uppercase text-indigo-600">
+                      <span className="ml-2 text-[11px] font-black uppercase text-indigo-600">
                         {promo.type === 'PERCENTAGE' ? `${promo.value}% OFF` : promo.type === 'FLAT' ? `${promo.value.toLocaleString()} ETB OFF` : 'Free Shipping'}
                       </span>
                     </div>
@@ -248,7 +248,7 @@ export const AdminPromotionsTab: React.FC<AdminPromotionsTabProps> = ({
               <div className="md:col-span-2 py-16 text-center border border-dashed border-slate-200 dark:border-slate-800/90 rounded-2xl bg-gray-50/10">
                 <Tag className="w-8 h-8 text-zinc-300 mx-auto mb-3" />
                 <p className="text-xs text-gray-500 font-bold uppercase tracking-wider">No Active Promo Codes</p>
-                <p className="text-[10px] text-gray-400 mt-0.5">Deploy new campaign coupons using the creator form on the left.</p>
+                <p className="text-[11px] text-gray-400 mt-0.5">Deploy new campaign coupons using the creator form on the left.</p>
               </div>
             )}
           </div>

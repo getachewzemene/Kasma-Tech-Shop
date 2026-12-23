@@ -1,4 +1,4 @@
-import fs from 'fs';
+﻿import fs from 'fs';
 import path from 'path';
 import { Product, Merchant, Order, StockMovementLog, AuditLog, TelegramAlert, Payout, DigitalWarrantyPass, WarrantyClaim, SavedBankAccount, FlashDealNomination } from '../types';
 import { 
@@ -720,7 +720,7 @@ export class OrderService {
       'ORDER_NEW',
       `🛍️ NEW SALE REGISTERED: Order #${order.id} completed via ${order.channel}. Total: ${order.total.toLocaleString()} ETB. Payer: ${order.customerName} (${order.customerPhone}). Shipping Address: ${order.shippingAddress}. Dispatch SLA: Active.`
     );
-    const primaryMerchantName = db.merchants.find(m => m.id === (order.items[0]?.product?.merchantId))?.storeName || 'Kasma Electronics Hub';
+    const primaryMerchantName = db.merchants.find(m => m.id === (order.items[0]?.product?.merchantId))?.storeName || 'AddisBay Hub';
     sendDispatchGroupAlertToTelegram(order, primaryMerchantName)
       .catch(err => console.warn('[DISPATCH TELEGRAM ALERT ERROR]:', err));
   }
@@ -823,7 +823,7 @@ export class OrderService {
     );
 
     // 6. Send Live Telegram Dispatch Fleet Notification with One-Click Accept & Location
-    const primaryMerchantName = db.merchants.find(m => m.id === (order.items[0]?.product?.merchantId))?.storeName || 'Kasma Electronics Hub';
+    const primaryMerchantName = db.merchants.find(m => m.id === (order.items[0]?.product?.merchantId))?.storeName || 'AddisBay Hub';
     sendDispatchGroupAlertToTelegram(order, primaryMerchantName)
       .catch(err => console.warn('[DISPATCH TELEGRAM ALERT ERROR]:', err));
 
@@ -1006,7 +1006,7 @@ export class OrderService {
     if (details?.courierName || status === 'SHIPPED') {
       const primaryMerchantId = order.items[0]?.product?.merchantId;
       const merchantObj = db.merchants.find(m => m.id === primaryMerchantId);
-      sendDispatchGroupAlertToTelegram(order, merchantObj?.storeName || 'Kasma Electronics Hub')
+      sendDispatchGroupAlertToTelegram(order, merchantObj?.storeName || 'AddisBay Hub')
         .catch(err => console.warn('Telegram dispatch group alert warning:', err));
     }
 

@@ -159,7 +159,7 @@ export const WarrantyClaimModal: React.FC<WarrantyClaimModalProps> = ({
               </div>
 
               <div>
-                <span className="text-[10px] font-black uppercase tracking-widest text-blue-600 px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800">
+                <span className="text-[11px] font-black uppercase tracking-widest text-blue-600 px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800">
                   {language === 'en' ? 'Claim Registered' : 'ጥያቄዎ ተመዝግቧል'}
                 </span>
                 <h4 className="text-lg font-black text-gray-900 dark:text-slate-100 mt-2">
@@ -192,7 +192,7 @@ export const WarrantyClaimModal: React.FC<WarrantyClaimModalProps> = ({
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-gray-400">{language === 'en' ? 'Status:' : 'ሁኔታ:'}</span>
-                  <span className="font-bold text-amber-600 bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded-md text-[10px]">
+                  <span className="font-bold text-amber-600 bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded-md text-[11px]">
                     {language === 'en' ? 'Under Review' : 'በግምገማ ላይ'}
                   </span>
                 </div>
@@ -218,7 +218,7 @@ export const WarrantyClaimModal: React.FC<WarrantyClaimModalProps> = ({
                     {warranty.brand} • {warranty.variantName}
                   </p>
                 </div>
-                <span className="font-mono text-[10px] bg-white dark:bg-[#16223A] px-2 py-1 rounded-lg border border-blue-200 dark:border-blue-800 text-[#0052FF] font-bold">
+                <span className="font-mono text-[11px] bg-white dark:bg-[#16223A] px-2 py-1 rounded-lg border border-blue-200 dark:border-blue-800 text-[#0052FF] font-bold">
                   {warranty.serialNumber}
                 </span>
               </div>
@@ -290,7 +290,7 @@ export const WarrantyClaimModal: React.FC<WarrantyClaimModalProps> = ({
                       <Truck className="w-4 h-4 text-[#0052FF]" />
                       <span className="text-xs font-bold">{language === 'en' ? 'Courier Pickup' : 'የኩሪየር መቀበያ'}</span>
                     </div>
-                    <p className="text-[10px] text-gray-500 mt-1">
+                    <p className="text-[11px] text-gray-500 mt-1">
                       {language === 'en' ? 'Free door pickup within Addis Ababa' : 'በአዲስ አበባ ውስጥ ከደጃፍዎ በነጻ መውሰድ'}
                     </p>
                   </button>
@@ -308,7 +308,7 @@ export const WarrantyClaimModal: React.FC<WarrantyClaimModalProps> = ({
                       <Building2 className="w-4 h-4 text-blue-600" />
                       <span className="text-xs font-bold">{language === 'en' ? 'Bole Hub Walk-In' : 'ቦሌ ማዕከል መሄድ'}</span>
                     </div>
-                    <p className="text-[10px] text-gray-500 mt-1">
+                    <p className="text-[11px] text-gray-500 mt-1">
                       {language === 'en' ? 'Immediate diagnostics at Bole Medhanealem' : 'በቦሌ መድኃኔዓለም ማዕከል ፈጣን ፍተሻ'}
                     </p>
                   </button>
@@ -318,7 +318,7 @@ export const WarrantyClaimModal: React.FC<WarrantyClaimModalProps> = ({
               {/* Contact Confirmation */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1">
                     {language === 'en' ? 'Contact Name:' : 'ስም፡'}
                   </label>
                   <input
@@ -329,7 +329,7 @@ export const WarrantyClaimModal: React.FC<WarrantyClaimModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1">
                     {language === 'en' ? 'Phone Number:' : 'ስልክ ቁጥር፡'}
                   </label>
                   <input

@@ -59,7 +59,7 @@ export const AdminSecurityTab: React.FC<AdminSecurityTabProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-4">
           <div className="bg-zinc-950 p-5 rounded-2xl font-mono text-xs text-zinc-400 border border-zinc-900 shadow-2xl relative">
-            <div className="flex items-center justify-between border-b border-zinc-900 pb-3 mb-3 text-zinc-500 text-[10px] uppercase font-bold tracking-wider">
+            <div className="flex items-center justify-between border-b border-zinc-900 pb-3 mb-3 text-zinc-500 text-[11px] uppercase font-bold tracking-wider">
               <span className="flex items-center gap-2">
                 <Terminal className="w-4 h-4 text-indigo-400 shrink-0" />
                 <span>Core Compliance Logging Engine</span>
@@ -80,7 +80,7 @@ export const AdminSecurityTab: React.FC<AdminSecurityTabProps> = ({
                 })
                 .map((log) => (
                   <div key={log.id} className="p-2.5 border-b border-zinc-900 hover:bg-zinc-900/30 transition-colors space-y-1">
-                    <div className="flex justify-between items-center text-[10px]">
+                    <div className="flex justify-between items-center text-[11px]">
                       <span
                         className={`font-bold px-2 py-0.5 rounded text-[11px] uppercase tracking-wider ${
                           log.severity === 'CRITICAL'
@@ -135,14 +135,14 @@ export const AdminSecurityTab: React.FC<AdminSecurityTabProps> = ({
               </div>
 
               <div className="p-3 bg-zinc-50 border border-zinc-200/60 rounded-xl space-y-1">
-                <strong className="text-[10px] text-zinc-800 uppercase font-bold block">Encrypted Archives</strong>
+                <strong className="text-[11px] text-zinc-800 uppercase font-bold block">Encrypted Archives</strong>
                 <p className="text-[11px] text-gray-500 leading-relaxed">Download complete cryptographically-sealed operational statement log history (.LOG.GZ).</p>
                 <button
                   onClick={() => {
                     showToast('Encryption key authorized. GZIP compiled.', 'success');
                     alert('Encrypted operations logs saved securely to administrator node downloads folder.');
                   }}
-                  className="w-full bg-white hover:bg-zinc-50 border border-gray-200 text-black font-bold py-1.5 rounded-lg text-[10px] uppercase mt-2.5 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="w-full bg-white hover:bg-zinc-50 border border-gray-200 text-black font-bold py-1.5 rounded-lg text-[11px] uppercase mt-2.5 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <Download className="w-3 h-3" />
                   <span>Download Encrypted (.LOG.GZ)</span>
@@ -151,7 +151,7 @@ export const AdminSecurityTab: React.FC<AdminSecurityTabProps> = ({
             </div>
           </div>
 
-          <div className="border-t border-gray-100 pt-4 mt-4 space-y-2 text-[10px] text-gray-400">
+          <div className="border-t border-gray-100 pt-4 mt-4 space-y-2 text-[11px] text-gray-400">
             <div className="flex justify-between items-center">
               <span>Security Core</span>
               <span className="font-mono text-zinc-800 font-bold">SHA-256 Parity v4.1</span>

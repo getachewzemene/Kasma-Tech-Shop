@@ -354,7 +354,7 @@ export const QrCodeScannerOverlay: React.FC<QrCodeScannerOverlayProps> = ({
                   <h3 className="font-extrabold text-base text-white tracking-tight">
                     {isEn ? 'Product Tag QR Scanner' : 'የምርት QR ኮድ ስካነር'}
                   </h3>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30">
+                  <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30">
                     Live Camera
                   </span>
                 </div>
@@ -569,7 +569,7 @@ export const QrCodeScannerOverlay: React.FC<QrCodeScannerOverlayProps> = ({
                           <h5 className="font-bold text-xs text-white group-hover:text-blue-400 transition-colors truncate">
                             {isEn ? product.nameEn : product.nameAm}
                           </h5>
-                          <span className="text-[10px] font-mono text-slate-400 block truncate">
+                          <span className="text-[11px] font-mono text-slate-400 block truncate">
                             SKU: {primarySku}
                           </span>
                           <span className="text-[11px] font-bold text-blue-400 mt-0.5 block">
@@ -670,7 +670,7 @@ export const QrCodeScannerOverlay: React.FC<QrCodeScannerOverlayProps> = ({
                         <CheckCircle2 className="w-5 h-5" />
                       </div>
                       <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-blue-400 block">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-blue-400 block">
                           {scannedResult.product ? (isEn ? 'MATCHED STORE PRODUCT' : 'የተገኘ ምርት') : (isEn ? 'SCANNED PAYLOAD' : 'የተነበበ ኮድ')}
                         </span>
                         <h4 className="font-extrabold text-sm text-white">
@@ -694,11 +694,11 @@ export const QrCodeScannerOverlay: React.FC<QrCodeScannerOverlayProps> = ({
                   {scannedResult.product && (
                     <div className="flex items-center justify-between p-3 rounded-xl bg-slate-950/60 border border-blue-500/30 text-xs">
                       <div>
-                        <span className="text-slate-400 text-[10px] block">Brand & Category</span>
+                        <span className="text-slate-400 text-[11px] block">Brand & Category</span>
                         <strong className="text-slate-200">{scannedResult.product.brand}</strong>
                       </div>
                       <div className="text-right">
-                        <span className="text-slate-400 text-[10px] block">Listed Price</span>
+                        <span className="text-slate-400 text-[11px] block">Listed Price</span>
                         <strong className="text-blue-400 font-bold">ETB {scannedResult.product.price.toLocaleString()}</strong>
                       </div>
                     </div>

@@ -887,7 +887,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                         ? (language === 'en' ? 'Sign In' : 'መለያ መግቢያ') 
                         : (language === 'en' ? 'Create Account' : 'አዲስ መለያ መፍጠሪያ'))}
                 </h2>
-                <p className="text-[10px] text-gray-500 dark:text-slate-400 font-medium truncate">
+                <p className="text-[11px] text-gray-500 dark:text-slate-400 font-medium truncate">
                   {isLoggedIn 
                     ? `${customerPhone} • ${tierInfo.nameEn}` 
                     : (language === 'en' ? 'Access your AddisBay profile & orders' : 'ወደ አዲስባይ መለያዎ ይግቡ')}
@@ -1074,7 +1074,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                       <div className="space-y-1.5">
                         <label className="text-xs font-bold text-gray-700 dark:text-slate-300 flex items-center justify-between">
                           <span>{language === 'en' ? 'Ethiopian Mobile Number' : 'የኢትዮጵያ ሞባይል ስልክ ቁጥር'}</span>
-                          <span className="text-[10px] text-blue-600 font-bold">AfroMessage / Ethio Telecom</span>
+                          <span className="text-[11px] text-blue-600 font-bold">AfroMessage / Ethio Telecom</span>
                         </label>
                         <div className="relative flex">
                           <span className="inline-flex items-center px-3 rounded-l-xl border border-r-0 border-gray-200 dark:border-slate-700/80 bg-gray-100 dark:bg-[#16223A] text-xs font-bold text-gray-700 dark:text-slate-300">
@@ -1092,7 +1092,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                             className="w-full px-3.5 py-2.5 bg-gray-50 dark:bg-[#16223A]/60 border border-gray-200 dark:border-slate-700/80 rounded-r-xl text-xs font-semibold text-gray-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0052FF] disabled:opacity-75"
                           />
                         </div>
-                        <p className="text-[10px] text-gray-400">
+                        <p className="text-[11px] text-gray-400">
                           {language === 'en' ? 'Supports all 09... (Ethio Telecom) and 07... (Safaricom) numbers.' : 'ሁሉንም የ09... እና 07... የኢትዮጵያ ስልኮች ይደግፋል።'}
                         </p>
                       </div>
@@ -1131,14 +1131,14 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                                 {language === 'en' ? '6-Digit Verification Code' : 'የ6-አሃዝ ማረጋገጫ ኮድ'}
                               </label>
                               {resendCountdown > 0 ? (
-                                <span className="text-[10px] font-mono text-gray-400">
+                                <span className="text-[11px] font-mono text-gray-400">
                                   {language === 'en' ? `Resend in ${resendCountdown}s` : `በ${resendCountdown}ሰከንድ ውስጥ`}
                                 </span>
                               ) : (
                                 <button
                                   type="button"
                                   onClick={handleSendSmsOtp}
-                                  className="text-[10px] font-bold text-[#0052FF] hover:underline cursor-pointer"
+                                  className="text-[11px] font-bold text-[#0052FF] hover:underline cursor-pointer"
                                 >
                                   {language === 'en' ? 'Resend SMS Code' : 'ኮድ በድጋሚ ላክ'}
                                 </button>
@@ -1190,7 +1190,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                     <div className="space-y-1.5">
                       <label className="text-xs font-bold text-gray-700 dark:text-slate-300 flex items-center justify-between">
                         <span>{language === 'en' ? 'Username, Email or Phone' : 'የተጠቃሚ ስም፣ ኢሜይል ወይም ስልክ'}</span>
-                        <span className="text-[10px] text-gray-400 font-normal">Required</span>
+                        <span className="text-[11px] text-gray-400 font-normal">Required</span>
                       </label>
                       <div className="relative">
                         <span className="absolute left-3.5 top-3 text-gray-400">
@@ -1272,7 +1272,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   {/* Demo Quick Auto-Fill credentials buttons */}
                   {import.meta.env.DEV && (
                     <div className="p-3.5 bg-gray-50 dark:bg-[#142038]/70 rounded-xl border border-gray-200/80 dark:border-slate-800/90 space-y-2">
-                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-500 dark:text-slate-400 flex items-center gap-1">
+                      <span className="text-[11px] font-extrabold uppercase tracking-wider text-gray-500 dark:text-slate-400 flex items-center gap-1">
                         <Zap className="w-3 h-3 text-amber-500" />
                         <span>{language === 'en' ? 'Quick Test Sign In Options:' : 'ፈጣን የሙከራ መግቢያዎች:'}</span>
                       </span>
@@ -1283,7 +1283,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                             setLoginIdentifierInput('abebe.bikila');
                             setLoginPasswordInput('kasma1234');
                           }}
-                          className="px-2.5 py-1.5 bg-white dark:bg-[#10192D] text-gray-700 dark:text-slate-300 rounded-lg text-[10px] font-mono font-bold border border-gray-200 dark:border-slate-700/80 hover:border-[#0052FF] cursor-pointer flex items-center justify-between transition-all"
+                          className="px-2.5 py-1.5 bg-white dark:bg-[#10192D] text-gray-700 dark:text-slate-300 rounded-lg text-[11px] font-mono font-bold border border-gray-200 dark:border-slate-700/80 hover:border-[#0052FF] cursor-pointer flex items-center justify-between transition-all"
                         >
                           <span>abebe.bikila</span>
                           <span className="text-[11px] text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 px-1.5 py-0.2 rounded font-sans">Username</span>
@@ -1295,7 +1295,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                             setLoginIdentifierInput('+251911223344');
                             setLoginPasswordInput('kasma1234');
                           }}
-                          className="px-2.5 py-1.5 bg-white dark:bg-[#10192D] text-gray-700 dark:text-slate-300 rounded-lg text-[10px] font-mono font-bold border border-gray-200 dark:border-slate-700/80 hover:border-[#0052FF] cursor-pointer flex items-center justify-between transition-all"
+                          className="px-2.5 py-1.5 bg-white dark:bg-[#10192D] text-gray-700 dark:text-slate-300 rounded-lg text-[11px] font-mono font-bold border border-gray-200 dark:border-slate-700/80 hover:border-[#0052FF] cursor-pointer flex items-center justify-between transition-all"
                         >
                           <span>+251911223344</span>
                           <span className="text-[11px] text-[#0052FF] dark:text-[#F5A623] bg-blue-50 dark:bg-blue-950 px-1.5 py-0.2 rounded font-sans">Phone</span>
@@ -1339,7 +1339,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   </div>
 
                   {/* Step Progress Tracker */}
-                  <div className="grid grid-cols-2 gap-2 text-center text-[10px] font-extrabold">
+                  <div className="grid grid-cols-2 gap-2 text-center text-[11px] font-extrabold">
                     <div className={`py-1.5 rounded-lg border flex items-center justify-center gap-1 ${
                       !recoveryOtpSent 
                         ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-800' 
@@ -1489,7 +1489,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                         {/* Password Strength Meter */}
                         {newPasswordInput && (
                           <div className="space-y-1 pt-1">
-                            <div className="flex items-center justify-between text-[10px] font-bold">
+                            <div className="flex items-center justify-between text-[11px] font-bold">
                               <span className="text-gray-500">Strength:</span>
                               <span className={getPasswordStrength(newPasswordInput).score === 3 ? 'text-[#0052FF] dark:text-[#F5A623]' : 'text-amber-500'}>
                                 {getPasswordStrength(newPasswordInput).label}
@@ -1698,7 +1698,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   </form>
 
                   {/* Trust footer */}
-                  <div className="pt-3 flex items-center justify-between text-[10px] text-gray-400 dark:text-slate-500 border-t border-gray-100 dark:border-slate-800/90">
+                  <div className="pt-3 flex items-center justify-between text-[11px] text-gray-400 dark:text-slate-500 border-t border-gray-100 dark:border-slate-800/90">
                     <span className="flex items-center gap-1">
                       <ShieldCheck className="w-3.5 h-3.5 text-[#0052FF] dark:text-[#F5A623]" />
                       Zero-Spam Guarantee
@@ -1730,11 +1730,11 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   <div className="space-y-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <h3 className="text-base font-black text-white truncate">{customerName}</h3>
-                      <span className={`text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full border ${tierInfo.badgeColor}`}>
+                      <span className={`text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full border ${tierInfo.badgeColor}`}>
                         {tierInfo.nameEn}
                       </span>
                       {isTelegramWebApp() ? (
-                        <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30 flex items-center gap-1">
+                        <span className="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30 flex items-center gap-1">
                           <span>✈️ Telegram Synced</span>
                         </span>
                       ) : (
@@ -1742,7 +1742,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                           href={getTelegramMiniAppDirectUrl()}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#229ED9]/20 hover:bg-[#229ED9]/30 text-sky-300 border border-sky-400/30 flex items-center gap-1 transition-colors"
+                          className="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#229ED9]/20 hover:bg-[#229ED9]/30 text-sky-300 border border-sky-400/30 flex items-center gap-1 transition-colors"
                           title="Open as Telegram Mini App"
                         >
                           <span>✈️ Open in Telegram</span>
@@ -1780,47 +1780,47 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
               {/* Quick Metrics Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="p-3.5 bg-gray-50 dark:bg-[#142038]/60 rounded-xl border border-gray-200 dark:border-slate-800/90 space-y-1">
-                  <span className="text-[10px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1">
+                  <span className="text-[11px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1">
                     <Sparkles className="w-3 h-3 text-amber-500" />
                     <span>{language === 'en' ? 'AddisBay Points' : 'የአዲስባይ ነጥቦች'}</span>
                   </span>
                   <p className="text-lg font-black text-gray-900 dark:text-white font-mono">
                     {kasmaPoints.toLocaleString()} <span className="text-xs text-amber-500 font-bold">PTS</span>
                   </p>
-                  <p className="text-[10px] text-[#0052FF] dark:text-[#F5A623] font-medium">≈ {(kasmaPoints * 0.1).toFixed(0)} ETB Value</p>
+                  <p className="text-[11px] text-[#0052FF] dark:text-[#F5A623] font-medium">≈ {(kasmaPoints * 0.1).toFixed(0)} ETB Value</p>
                 </div>
 
                 <div className="p-3.5 bg-gray-50 dark:bg-[#142038]/60 rounded-xl border border-gray-200 dark:border-slate-800/90 space-y-1">
-                  <span className="text-[10px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1">
+                  <span className="text-[11px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1">
                     <Trophy className="w-3 h-3 text-blue-500" />
                     <span>{language === 'en' ? 'Discount Tier' : 'የቅናሽ ደረጃ'}</span>
                   </span>
                   <p className="text-sm font-black text-gray-900 dark:text-white truncate">
                     {tierInfo.currentTier} VIP
                   </p>
-                  <p className="text-[10px] text-gray-500 dark:text-slate-400 font-medium truncate">{tierInfo.progressPct}% to Next Level</p>
+                  <p className="text-[11px] text-gray-500 dark:text-slate-400 font-medium truncate">{tierInfo.progressPct}% to Next Level</p>
                 </div>
 
                 <div className="p-3.5 bg-gray-50 dark:bg-[#142038]/60 rounded-xl border border-gray-200 dark:border-slate-800/90 space-y-1">
-                  <span className="text-[10px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1">
+                  <span className="text-[11px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1">
                     <MapPin className="w-3 h-3 text-[#0052FF] dark:text-[#F5A623]" />
                     <span>{language === 'en' ? 'Destinations' : 'አድራሻዎች'}</span>
                   </span>
                   <p className="text-lg font-black text-gray-900 dark:text-white font-mono">
                     {addresses.length}
                   </p>
-                  <p className="text-[10px] text-gray-500 dark:text-slate-400 font-medium">Addis Ababa Saved</p>
+                  <p className="text-[11px] text-gray-500 dark:text-slate-400 font-medium">Addis Ababa Saved</p>
                 </div>
 
                 <div className="p-3.5 bg-gray-50 dark:bg-[#142038]/60 rounded-xl border border-gray-200 dark:border-slate-800/90 space-y-1">
-                  <span className="text-[10px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1">
+                  <span className="text-[11px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1">
                     <ShieldCheck className="w-3 h-3 text-blue-500" />
                     <span>{language === 'en' ? 'Payment Methods' : 'የክፍያ መንገዶች'}</span>
                   </span>
                   <p className="text-lg font-black text-gray-900 dark:text-white font-mono">
                     {paymentMethods.length}
                   </p>
-                  <p className="text-[10px] text-gray-500 dark:text-slate-400 font-medium">AES-256 Encrypted</p>
+                  <p className="text-[11px] text-gray-500 dark:text-slate-400 font-medium">AES-256 Encrypted</p>
                 </div>
               </div>
 
@@ -1927,7 +1927,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                             {language === 'en' ? 'Order Reference' : 'የትዕዛዝ መለያ'}: #{selectedOrder.id}
                           </span>
                           {selectedOrder.id === 'ORD-8842-ETB' && (
-                            <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                            <span className="text-[11px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
                               {language === 'en' ? 'Demo Live Tracking' : 'የሙከራ መከታተያ'}
                             </span>
                           )}
@@ -1941,7 +1941,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                         <span className="text-sm font-black text-[#0052FF] dark:text-blue-400 font-mono block">
                           {selectedOrder.total.toLocaleString()} ETB
                         </span>
-                        <p className="text-[10px] text-gray-500 dark:text-slate-400 font-medium font-mono">
+                        <p className="text-[11px] text-gray-500 dark:text-slate-400 font-medium font-mono">
                           Method: {selectedOrder.paymentMethod}
                         </p>
                       </div>
@@ -1971,7 +1971,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                               <p className="text-xs font-bold text-gray-900 dark:text-white truncate">
                                 {language === 'en' ? item.product.nameEn : item.product.nameAm}
                               </p>
-                              <p className="text-[10px] text-gray-500 dark:text-slate-400 font-mono">
+                              <p className="text-[11px] text-gray-500 dark:text-slate-400 font-mono">
                                 Qty: {item.quantity} • {item.variantName}
                               </p>
                             </div>
@@ -2089,7 +2089,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                               {addr.label}
                             </span>
                             {addr.isDefault && (
-                              <span className="text-[10px] font-black text-white bg-[#0052FF] px-2.5 py-0.5 rounded-full shadow-2xs flex items-center gap-1">
+                              <span className="text-[11px] font-black text-white bg-[#0052FF] px-2.5 py-0.5 rounded-full shadow-2xs flex items-center gap-1">
                                 ★ SELECTED DEFAULT
                               </span>
                             )}
@@ -2172,7 +2172,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                               {pm.type}
                             </span>
                             {pm.isDefault && (
-                              <span className="text-[10px] font-bold text-[#0052FF] dark:text-[#F5A623] bg-blue-50 dark:bg-blue-950 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/80">
+                              <span className="text-[11px] font-bold text-[#0052FF] dark:text-[#F5A623] bg-blue-50 dark:bg-blue-950 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700/80">
                                 Default
                               </span>
                             )}
@@ -2321,7 +2321,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
               </div>
 
               <div className="space-y-1">
-                <label className="text-[10px] text-gray-500">Contact Person Name</label>
+                <label className="text-[11px] text-gray-500">Contact Person Name</label>
                 <input
                   type="text"
                   value={addrFullName}
@@ -2333,7 +2333,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
               <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-1">
-                  <label className="text-[10px] text-gray-500">Phone Number</label>
+                  <label className="text-[11px] text-gray-500">Phone Number</label>
                   <input
                     type="text"
                     value={addrPhone}
@@ -2344,7 +2344,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] text-gray-500">{language === 'en' ? 'City / Region / Country' : 'ከተማ / ክልል / አገር'}</label>
+                  <label className="text-[11px] text-gray-500">{language === 'en' ? 'City / Region / Country' : 'ከተማ / ክልል / አገር'}</label>
                   <input
                     type="text"
                     value={addrSubCity}
@@ -2357,7 +2357,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
               </div>
 
               <div className="space-y-1">
-                <label className="text-[10px] text-gray-500">Woreda / Area</label>
+                <label className="text-[11px] text-gray-500">Woreda / Area</label>
                 <input
                   type="text"
                   value={addrWoreda}
@@ -2368,7 +2368,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
               </div>
 
               <div className="space-y-1">
-                <label className="text-[10px] text-gray-500">Street / Landmark Address</label>
+                <label className="text-[11px] text-gray-500">Street / Landmark Address</label>
                 <textarea
                   value={addrStreet}
                   onChange={(e) => setAddrStreet(e.target.value)}
@@ -2408,7 +2408,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
             <form onSubmit={handleCreatePaymentMethod} className="space-y-3 text-xs font-bold">
               <div className="space-y-1">
-                <label className="text-[10px] text-gray-500">Provider</label>
+                <label className="text-[11px] text-gray-500">Provider</label>
                 <select
                   value={pmType}
                   onChange={(e) => setPmType(e.target.value as any)}
@@ -2422,7 +2422,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
               </div>
 
               <div className="space-y-1">
-                <label className="text-[10px] text-gray-500">Account Label</label>
+                <label className="text-[11px] text-gray-500">Account Label</label>
                 <input
                   type="text"
                   value={pmTitle}
@@ -2434,7 +2434,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
               </div>
 
               <div className="space-y-1">
-                <label className="text-[10px] text-gray-500">Account / Mobile Number</label>
+                <label className="text-[11px] text-gray-500">Account / Mobile Number</label>
                 <input
                   type="text"
                   value={pmAccountInput}

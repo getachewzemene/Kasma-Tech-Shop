@@ -309,15 +309,15 @@ export default function DashboardTab({
         <div className="bg-zinc-950 text-white p-3 border border-zinc-800 rounded-xl shadow-xl max-w-[240px] text-xs space-y-2 font-sans">
           <div className="flex justify-between items-center border-b border-zinc-800 pb-1 gap-4">
             <p className="font-extrabold text-[#C5A059]">{data.day} • {data.timeSlot.split(' ')[0]}</p>
-            <span className="bg-[#0052FF]/20 text-[#0052FF] px-2 py-0.5 rounded text-[10px] font-mono font-black">
+            <span className="bg-[#0052FF]/20 text-[#0052FF] px-2 py-0.5 rounded text-[11px] font-mono font-black">
               {data.value}%
             </span>
           </div>
           <div className="space-y-1">
-            <p className="text-[10px] text-gray-400">
+            <p className="text-[11px] text-gray-400">
               {language === 'en' ? 'Turnover Rate' : 'የዝውውር ፍጥነት'}: <span className="text-white font-extrabold">{data.value}%</span>
             </p>
-            <p className="text-[10px] text-gray-400">
+            <p className="text-[11px] text-gray-400">
               {language === 'en' ? 'Orders (Slot)' : 'ትዕዛዞች (ሰዓት)'}: <span className="text-white font-bold">{data.ordersCount}</span>
             </p>
           </div>
@@ -344,7 +344,7 @@ export default function DashboardTab({
           <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[#0052FF]/10 to-transparent rounded-full blur-2xl group-hover:scale-125 transition-transform duration-500 pointer-events-none" />
           <div className="space-y-1">
             <div className="flex justify-between items-center gap-1">
-              <span className="text-[11px] sm:text-[10px] font-black text-gray-400 uppercase tracking-widest truncate">
+              <span className="text-[11px] font-black text-gray-400 uppercase tracking-widest truncate">
                 {language === 'en' ? 'Escrow Wallet' : 'የነጋዴው የሂሳብ ቀሪ'}
               </span>
               <span className="p-1 sm:p-1.5 bg-zinc-900 border border-zinc-800 rounded-lg text-blue-400 shrink-0">
@@ -352,11 +352,11 @@ export default function DashboardTab({
               </span>
             </div>
             <h3 className="text-lg sm:text-2xl font-black font-mono tracking-tight text-white pt-1 truncate">
-              {currentMerchant.balance.toLocaleString()} <span className="text-[10px] sm:text-xs text-gray-400 font-sans font-medium">ETB</span>
+              {currentMerchant.balance.toLocaleString()} <span className="text-[11px] sm:text-xs text-gray-400 font-sans font-medium">ETB</span>
             </h3>
           </div>
           <div className="flex items-center justify-between border-t border-zinc-800/60 pt-2.5 mt-2 gap-1">
-            <span className="text-[11px] sm:text-[11px] text-gray-450 font-bold flex items-center gap-1 truncate">
+            <span className="text-[11px] text-gray-450 font-bold flex items-center gap-1 truncate">
               <span className="w-1.5 h-1.5 bg-[#0052FF] dark:bg-[#F5A623] rounded-full animate-pulse shrink-0" />
               <span className="truncate">{language === 'en' ? 'Settled' : 'ተረጋገጠ'}</span>
             </span>
@@ -373,7 +373,7 @@ export default function DashboardTab({
         <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 p-3.5 sm:p-5 rounded-xl sm:rounded-2xl shadow-xs flex flex-col justify-between min-h-[130px] sm:min-h-[140px]">
           <div className="space-y-1">
             <div className="flex justify-between items-center gap-1">
-              <span className="text-[11px] sm:text-[10px] font-bold text-gray-400 uppercase tracking-widest truncate">
+              <span className="text-[11px] font-bold text-gray-400 uppercase tracking-widest truncate">
                 {language === 'en' ? 'Catalog Health' : 'የካታሎግ ሁኔታ'}
               </span>
               <span className="p-1 sm:p-1.5 bg-gray-50 dark:bg-[#16223A] border border-slate-200 dark:border-slate-800/90 dark:border-slate-700/80/60 rounded-lg text-[#0052FF] shrink-0">
@@ -391,7 +391,7 @@ export default function DashboardTab({
                 style={{ width: `${merchantProducts.length > 0 ? (merchantProducts.filter(p => p.status === 'APPROVED').length / merchantProducts.length) * 100 : 0}%` }}
               />
             </div>
-            <div className="flex justify-between text-[11px] sm:text-[11px] text-gray-400 font-bold uppercase gap-1">
+            <div className="flex justify-between text-[11px] text-gray-400 font-bold uppercase gap-1">
               <span className="truncate">{language === 'en' ? 'Approved' : 'የፀደቁ'}</span>
               <span className="text-gray-900 dark:text-white font-mono shrink-0">
                 {merchantProducts.length > 0 ? Math.round((merchantProducts.filter(p => p.status === 'APPROVED').length / merchantProducts.length) * 100) : 0}%
@@ -404,7 +404,7 @@ export default function DashboardTab({
         <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 p-3.5 sm:p-5 rounded-xl sm:rounded-2xl shadow-xs flex flex-col justify-between min-h-[130px] sm:min-h-[140px]">
           <div className="space-y-1">
             <div className="flex justify-between items-center gap-1">
-              <span className="text-[11px] sm:text-[10px] font-bold text-gray-400 uppercase tracking-widest truncate">
+              <span className="text-[11px] font-bold text-gray-400 uppercase tracking-widest truncate">
                 {language === 'en' ? 'SKU Inventory' : 'የክምችት መጠን'}
               </span>
               <span className="p-1 sm:p-1.5 bg-gray-50 dark:bg-[#16223A] border border-slate-200 dark:border-slate-800/90 dark:border-slate-700/80/60 rounded-lg text-[#C5A059] shrink-0">
@@ -412,11 +412,11 @@ export default function DashboardTab({
               </span>
             </div>
             <h3 className="text-lg sm:text-2xl font-black font-mono tracking-tight text-gray-900 dark:text-white pt-1 truncate">
-              {totalStockItems} <span className="text-[10px] sm:text-xs text-gray-500 dark:text-slate-400 font-sans font-medium">units</span>
+              {totalStockItems} <span className="text-[11px] sm:text-xs text-gray-500 dark:text-slate-400 font-sans font-medium">units</span>
             </h3>
           </div>
           <div className="flex items-center justify-between border-t border-gray-100 dark:border-slate-800/90/60 pt-2.5 mt-2 gap-1">
-            <span className="text-[11px] sm:text-[11px] text-gray-400 font-medium truncate">
+            <span className="text-[11px] text-gray-400 font-medium truncate">
               {language === 'en' ? 'Avg.' : 'አማካይ፡'} <strong className="text-gray-700 dark:text-slate-300 font-mono">{merchantProducts.length > 0 ? Math.round(totalStockItems / merchantProducts.length) : 0}</strong>/item
             </span>
             <button 
@@ -433,7 +433,7 @@ export default function DashboardTab({
           <div className="bg-red-50/40 dark:bg-red-950/10 border border-red-100 dark:border-red-950/40 p-3.5 sm:p-5 rounded-xl sm:rounded-2xl shadow-xs flex flex-col justify-between min-h-[130px] sm:min-h-[140px] animate-pulse">
             <div className="space-y-1">
               <div className="flex justify-between items-center gap-1">
-                <span className="text-[11px] sm:text-[10px] font-black text-red-700 dark:text-red-400 uppercase tracking-widest truncate">
+                <span className="text-[11px] font-black text-red-700 dark:text-red-400 uppercase tracking-widest truncate">
                   {language === 'en' ? 'Urgent Alerts' : 'ማስጠንቀቂያዎች'}
                 </span>
                 <span className="p-1 sm:p-1.5 bg-red-100 dark:bg-red-950 rounded-lg text-red-600 dark:text-red-400 shrink-0">
@@ -483,7 +483,7 @@ export default function DashboardTab({
           <div className="bg-blue-50/70 dark:bg-[#16223A] border border-blue-100 dark:border-blue-950/40 p-3.5 sm:p-5 rounded-xl sm:rounded-2xl shadow-xs flex flex-col justify-between min-h-[130px] sm:min-h-[140px]">
             <div className="space-y-1">
               <div className="flex justify-between items-center gap-1">
-                <span className="text-[11px] sm:text-[10px] font-black text-[#0052FF] dark:text-[#F5A623] uppercase tracking-widest truncate">
+                <span className="text-[11px] font-black text-[#0052FF] dark:text-[#F5A623] uppercase tracking-widest truncate">
                   {language === 'en' ? 'Warehouse SLA' : 'የመጋዘን ሁኔታ'}
                 </span>
                 <span className="p-1 sm:p-1.5 bg-blue-100 dark:bg-blue-950 rounded-lg text-[#0052FF] dark:text-[#F5A623] shrink-0">
@@ -494,7 +494,7 @@ export default function DashboardTab({
                 {language === 'en' ? '100% Healthy' : '100% ጤናማ'}
               </h3>
             </div>
-            <div className="border-t border-blue-100/60 dark:border-blue-950/30 pt-2.5 mt-2 text-[11px] sm:text-[11px] text-[#0052FF] dark:text-[#F5A623] font-medium truncate">
+            <div className="border-t border-blue-100/60 dark:border-blue-950/30 pt-2.5 mt-2 text-[11px] text-[#0052FF] dark:text-[#F5A623] font-medium truncate">
               ✓ {language === 'en' ? 'All quantities optimal.' : 'ሁሉም ክምችቶች ተስማሚ ናቸው።'}
             </div>
           </div>
@@ -553,7 +553,7 @@ export default function DashboardTab({
             <p className="text-xs font-bold text-gray-800 dark:text-slate-200 mt-1 truncate">
               {currentMerchant.building || 'Edna Mall / Medhanialem Center'}, {currentMerchant.shopNumber || 'Shop #204'}, {currentMerchant.subCity || 'Bole'} ({currentMerchant.woreda || 'Woreda 03'})
             </p>
-            <p className="text-[10px] text-gray-500 dark:text-slate-400 mt-0.5 flex items-center gap-2 flex-wrap">
+            <p className="text-[11px] text-gray-500 dark:text-slate-400 mt-0.5 flex items-center gap-2 flex-wrap">
               <span className="flex items-center gap-1">
                 <Clock className="w-3 h-3 text-blue-500" />
                 <span>{currentMerchant.openingHours || 'Mon - Sat: 9:00 AM - 8:00 PM'}</span>
@@ -593,7 +593,7 @@ export default function DashboardTab({
                 ? 'Scan customer QR warranty passes or lookup serial numbers to verify validity and log repairs/replacements.' 
                 : 'የደንበኛ QR ዋስትናዎችን ይቃኙ ወይም የሲሪያል ቁጥሮችን በመፈተሽ ጥገናዎችን/መተኪያዎችን ይመዝግቡ።'}
             </p>
-            <p className="text-[10px] text-gray-500 dark:text-slate-400 mt-0.5 flex items-center gap-2">
+            <p className="text-[11px] text-gray-500 dark:text-slate-400 mt-0.5 flex items-center gap-2">
               <span>Bole Medhanealem Official Warranty Center</span>
               <span>•</span>
               <span>Cryptographic Tamper-Proof ET-WAR Verification</span>
@@ -661,7 +661,7 @@ export default function DashboardTab({
         {/* Stats Summary Panel inside Charts */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="bg-gray-50/50 dark:bg-[#142038]/30 border border-gray-100 dark:border-slate-800/90 p-4 rounded-xl">
-            <p className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-wider">
+            <p className="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-wider">
               {language === 'en' ? '7-Day Revenue' : 'የ7 ቀን አጠቃላይ ገቢ'}
             </p>
             <p className="text-xl font-extrabold text-[#0052FF] dark:text-white mt-1.5 font-mono">
@@ -674,7 +674,7 @@ export default function DashboardTab({
           </div>
 
           <div className="bg-gray-50/50 dark:bg-[#142038]/30 border border-gray-100 dark:border-slate-800/90 p-4 rounded-xl">
-            <p className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-wider">
+            <p className="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-wider">
               {language === 'en' ? 'Avg. Daily Turnover' : 'አማካይ የእቃ ክምችት ዝውውር'}
             </p>
             <p className="text-xl font-extrabold text-[#C5A059] mt-1.5 font-mono">
@@ -686,7 +686,7 @@ export default function DashboardTab({
           </div>
 
           <div className="bg-gray-50/50 dark:bg-[#142038]/30 border border-gray-100 dark:border-slate-800/90 p-4 rounded-xl">
-            <p className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-wider">
+            <p className="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-wider">
               {language === 'en' ? 'Total Volume Sold' : 'በድምሩ የተሸጡ እቃዎች'}
             </p>
             <p className="text-xl font-extrabold text-gray-900 dark:text-white mt-1.5 font-mono">
@@ -803,7 +803,7 @@ export default function DashboardTab({
                   : 'ያለፉት 30 ቀናት የእለት ተእለት የትዕዛዝ መጠን እና የገቢ ሁኔታ መከታተያ'}
               </p>
             </div>
-            <span className="bg-[#0052FF]/10 dark:bg-[#16223A] text-[#0052FF] dark:text-slate-300 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md border border-[#0052FF]/10 dark:border-slate-700/80">
+            <span className="bg-[#0052FF]/10 dark:bg-[#16223A] text-[#0052FF] dark:text-slate-300 text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md border border-[#0052FF]/10 dark:border-slate-700/80">
               {language === 'en' ? 'Last 30 Days' : 'ያለፉት 30 ቀናት'}
             </span>
           </div>
@@ -812,7 +812,7 @@ export default function DashboardTab({
         {/* 30-Day Grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="bg-gray-50/50 dark:bg-[#142038]/30 border border-gray-100 dark:border-slate-800/90 p-4 rounded-xl">
-            <p className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-wider">
+            <p className="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-wider">
               {language === 'en' ? '30-Day Revenue' : 'የ30 ቀን ጠቅላላ ገቢ'}
             </p>
             <p className="text-lg font-extrabold text-[#0052FF] dark:text-white mt-1 font-mono">
@@ -827,7 +827,7 @@ export default function DashboardTab({
           </div>
 
           <div className="bg-gray-50/50 dark:bg-[#142038]/30 border border-gray-100 dark:border-slate-800/90 p-4 rounded-xl">
-            <p className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-wider">
+            <p className="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-wider">
               {language === 'en' ? '30-Day Orders' : 'የ30 ቀን ጠቅላላ ትዕዛዞች'}
             </p>
             <p className="text-lg font-extrabold text-[#C5A059] mt-1 font-mono">
@@ -842,7 +842,7 @@ export default function DashboardTab({
           </div>
 
           <div className="bg-gray-50/50 dark:bg-[#142038]/30 border border-gray-100 dark:border-slate-800/90 p-4 rounded-xl">
-            <p className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-wider">
+            <p className="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-wider">
               {language === 'en' ? '30-Day Units Sold' : 'የተሸጡ እቃዎች ብዛት'}
             </p>
             <p className="text-lg font-extrabold text-gray-900 dark:text-white mt-1 font-mono">
@@ -857,7 +857,7 @@ export default function DashboardTab({
           </div>
 
           <div className="bg-gray-50/50 dark:bg-[#142038]/30 border border-gray-100 dark:border-slate-800/90 p-4 rounded-xl">
-            <p className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-wider">
+            <p className="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-wider">
               {language === 'en' ? 'Avg Ticket Value' : 'አማካይ የትዕዛዝ ዋጋ'}
             </p>
             <p className="text-lg font-extrabold text-[#0052FF] dark:text-[#F5A623] mt-1 font-mono">
@@ -877,7 +877,7 @@ export default function DashboardTab({
                 <span className="w-2 h-2 rounded-full bg-[#0052FF] animate-pulse" />
                 {language === 'en' ? 'Daily Revenue (30 Days)' : 'የእለት ገቢ ሁኔታ (30 ቀናት)'}
               </h4>
-              <span className="text-[10px] font-mono text-gray-400">{language === 'en' ? 'Line View' : 'መስመር እይታ'}</span>
+              <span className="text-[11px] font-mono text-gray-400">{language === 'en' ? 'Line View' : 'መስመር እይታ'}</span>
             </div>
             <div className="h-[220px] w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -935,7 +935,7 @@ export default function DashboardTab({
                 <span className="w-2 h-2 rounded-full bg-[#C5A059]" />
                 {language === 'en' ? 'Daily Orders (30 Days)' : 'የእለት የትዕዛዝ መጠን (30 ቀናት)'}
               </h4>
-              <span className="text-[10px] font-mono text-gray-400">{language === 'en' ? 'Bar View' : 'ባር እይታ'}</span>
+              <span className="text-[11px] font-mono text-gray-400">{language === 'en' ? 'Bar View' : 'ባር እይታ'}</span>
             </div>
             <div className="h-[220px] w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -1028,7 +1028,7 @@ export default function DashboardTab({
         </div>
 
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-gray-100 dark:border-slate-800/90/80 pt-4">
-          <div className="flex flex-wrap items-center gap-4 text-[10px] text-gray-400 font-bold uppercase tracking-wider">
+          <div className="flex flex-wrap items-center gap-4 text-[11px] text-gray-400 font-bold uppercase tracking-wider">
             <span>{language === 'en' ? 'Turnover Density:' : 'የዝውውር ጥግግት፡'}</span>
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-1">
@@ -1054,7 +1054,7 @@ export default function DashboardTab({
             </div>
           </div>
           
-          <div className="text-[10px] text-gray-500 dark:text-slate-400 font-medium italic">
+          <div className="text-[11px] text-gray-500 dark:text-slate-400 font-medium italic">
             {language === 'en' 
               ? '💡 Pro-tip: Schedule restock deliveries 24 hours prior to peak windows.'
               : '💡 ጠቃሚ ምክር፡ ከፍተኛ የዝውውር ሰዓት ከመድረሱ 24 ሰዓት በፊት ክምችት ያቅርቡ።'}
@@ -1073,7 +1073,7 @@ export default function DashboardTab({
             </h4>
             <button 
               onClick={() => onNavigateToTab('CATALOG')}
-              className="text-[10px] font-bold text-[#0052FF] hover:underline uppercase"
+              className="text-[11px] font-bold text-[#0052FF] hover:underline uppercase"
             >
               {language === 'en' ? 'Manage Catalog' : 'ካታሎግ ማዕከል'} →
             </button>
@@ -1083,13 +1083,13 @@ export default function DashboardTab({
               <div key={p.id} className="flex justify-between items-center text-xs p-3 bg-gray-50/50 dark:bg-[#142038]/20 border border-gray-100 dark:border-slate-800/90/60 rounded-xl">
                 <div>
                   <p className="font-bold text-gray-900 dark:text-white">{language === 'en' ? p.nameEn : p.nameAm}</p>
-                  <p className="text-[10px] text-gray-400 dark:text-slate-500 mt-0.5">
+                  <p className="text-[11px] text-gray-400 dark:text-slate-500 mt-0.5">
                     {p.price.toLocaleString()} ETB • Status: <span className={`font-black uppercase text-[11px] px-1.5 py-0.5 rounded ${p.status === 'APPROVED' ? 'bg-blue-50/70 dark:bg-[#16223A] text-[#0052FF] dark:text-[#F5A623]' : 'bg-amber-50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400'}`}>{p.status}</span>
                   </p>
                 </div>
                 <div className="text-right">
                   <p className="font-extrabold text-gray-900 dark:text-white font-mono">{p.variants.reduce((s,v)=>s+v.onHand, 0)} items</p>
-                  <p className="text-[10px] text-gray-400 dark:text-slate-500">SKUs: {p.variants.length}</p>
+                  <p className="text-[11px] text-gray-400 dark:text-slate-500">SKUs: {p.variants.length}</p>
                 </div>
               </div>
             ))}
@@ -1107,12 +1107,12 @@ export default function DashboardTab({
             </h4>
             <button 
               onClick={() => onNavigateToTab('STOCK')}
-              className="text-[10px] font-bold text-[#C5A059] hover:underline uppercase"
+              className="text-[11px] font-bold text-[#C5A059] hover:underline uppercase"
             >
               {language === 'en' ? 'Full Log Ledger' : 'ሙሉ ምዝግብ እይታ'} →
             </button>
           </div>
-          <div className="space-y-2 max-h-60 overflow-y-auto pr-1 font-mono text-[10px]">
+          <div className="space-y-2 max-h-60 overflow-y-auto pr-1 font-mono text-[11px]">
             {activeStockLogs.map(log => (
               <div key={log.id} className="p-3 border-l-2 border-[#C5A059] bg-gray-50/50 dark:bg-[#142038]/20 rounded-r-xl space-y-1">
                 <div className="flex justify-between text-gray-450 text-[11px] font-bold">

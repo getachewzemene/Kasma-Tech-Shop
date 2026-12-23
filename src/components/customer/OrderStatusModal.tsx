@@ -313,7 +313,7 @@ export const OrderStatusModal: React.FC<OrderStatusModalProps> = ({
                         <div className="flex gap-3">
                           <span className="text-base leading-none shrink-0">⚠️</span>
                           <div>
-                            <p className="font-extrabold uppercase tracking-wide text-[10px] mb-0.5">
+                            <p className="font-extrabold uppercase tracking-wide text-[11px] mb-0.5">
                               {language === 'en' ? 'Offline Cache Active' : 'ከመስመር ውጭ ካሽ ገቢር ነው'}
                             </p>
                             <p>
@@ -347,7 +347,7 @@ export const OrderStatusModal: React.FC<OrderStatusModalProps> = ({
                     {/* Live Delivery Dispatch Status Widget */}
                     <div className="space-y-3">
                       <div className="flex justify-between items-center">
-                        <h4 className="text-[10px] uppercase font-black text-gray-400 tracking-wider flex items-center gap-1.5">
+                        <h4 className="text-[11px] uppercase font-black text-gray-400 tracking-wider flex items-center gap-1.5">
                           <Truck className="w-4 h-4 text-[#0052FF]" />
                           <span>
                             {language === 'en' ? 'Live Courier Dispatch Status' : 'የቀጥታ መልዕክተኞች ሁኔታ'}
@@ -569,7 +569,7 @@ export const OrderStatusModal: React.FC<OrderStatusModalProps> = ({
                             <p className="font-bold text-gray-950 dark:text-white">
                               {language === 'en' ? item.product.nameEn : item.product.nameAm}
                             </p>
-                            <p className="text-[10px] text-gray-400 font-mono">
+                            <p className="text-[11px] text-gray-400 font-mono">
                               {item.variantName} • {item.sku}
                             </p>
                           </div>
@@ -578,7 +578,7 @@ export const OrderStatusModal: React.FC<OrderStatusModalProps> = ({
                           <p className="font-mono font-extrabold text-gray-900 dark:text-white">
                             {(item.price * item.quantity).toLocaleString()} ETB
                           </p>
-                          <p className="text-[10px] text-gray-400">Qty: {item.quantity}</p>
+                          <p className="text-[11px] text-gray-400">Qty: {item.quantity}</p>
                         </div>
                       </div>
                     ))}

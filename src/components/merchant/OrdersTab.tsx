@@ -298,7 +298,7 @@ export default function OrdersTab({
                     <span className="font-mono font-black text-sm text-gray-950 dark:text-white">
                       #{order.id}
                     </span>
-                    <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
+                    <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider ${
                       isDelivered 
                         ? 'bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300'
                         : isShipped
@@ -314,7 +314,7 @@ export default function OrdersTab({
                         : order.status}
                     </span>
                     {order.dispatchRequested && (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-orange-100 dark:bg-orange-950/80 text-orange-800 dark:text-orange-300 border border-orange-200 dark:border-orange-800/60">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-orange-100 dark:bg-orange-950/80 text-orange-800 dark:text-orange-300 border border-orange-200 dark:border-orange-800/60">
                         <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-ping"></span>
                         <span>{language === 'en' ? 'Fleet Pinged' : 'መልዕክተኛ ተጠርቷል'}</span>
                       </span>
@@ -329,7 +329,7 @@ export default function OrdersTab({
                           const w = window.open('');
                           w?.document.write(`<title>Payment Receipt #${order.id}</title><img src="${order.paymentReceipt}" style="max-width:100%;height:auto;margin:auto;display:block;" />`);
                         }}
-                        className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 dark:bg-blue-950/80 text-blue-800 dark:text-blue-300 border border-blue-200 hover:bg-blue-200 cursor-pointer flex items-center gap-1"
+                        className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 dark:bg-blue-950/80 text-blue-800 dark:text-blue-300 border border-blue-200 hover:bg-blue-200 cursor-pointer flex items-center gap-1"
                         title="View Attached Bank Receipt"
                       >
                         <span>🧾 {language === 'en' ? 'View Bank Receipt' : 'ደረሰኝ ተመልከት'}</span>
@@ -379,7 +379,7 @@ export default function OrdersTab({
                         </span>
                         <span className="font-medium text-gray-800 dark:text-slate-200 block truncate">{order.dispatchPickupAddress}</span>
                         {order.dispatchPickupCoordinates && (
-                          <span className="text-[10px] text-gray-400 font-mono block">
+                          <span className="text-[11px] text-gray-400 font-mono block">
                             GPS: {order.dispatchPickupCoordinates.lat.toFixed(4)}, {order.dispatchPickupCoordinates.lng.toFixed(4)}
                           </span>
                         )}
@@ -389,7 +389,7 @@ export default function OrdersTab({
 
                   {/* Purchased Items List */}
                   <div className="space-y-2">
-                    <p className="font-bold text-gray-500 uppercase tracking-wider text-[10px]">
+                    <p className="font-bold text-gray-500 uppercase tracking-wider text-[11px]">
                       {language === 'en' ? 'Store Items in Order' : 'የተገዙ እቃዎች'}
                     </p>
                     <div className="space-y-1.5">
@@ -399,7 +399,7 @@ export default function OrdersTab({
                             <p className="font-bold text-gray-900 dark:text-slate-100 line-clamp-1">
                               {item.product.nameEn}
                             </p>
-                            <p className="text-[10px] text-gray-400">
+                            <p className="text-[11px] text-gray-400">
                               {item.variantName || 'Standard'} • Qty: {item.quantity}
                             </p>
                           </div>
@@ -708,7 +708,7 @@ export default function OrdersTab({
                       {[currentMerchant.building, currentMerchant.shopNumber, currentMerchant.subCity, currentMerchant.woreda].filter(Boolean).join(', ') || currentMerchant.locationAddress || 'Bole, Addis Ababa'}
                     </p>
                     {currentMerchant.landmark && (
-                      <p className="text-[10px] text-gray-500 dark:text-slate-400">
+                      <p className="text-[11px] text-gray-500 dark:text-slate-400">
                         🏛️ Landmark: {currentMerchant.landmark}
                       </p>
                     )}
@@ -730,7 +730,7 @@ export default function OrdersTab({
                       <Truck className="w-4 h-4 text-blue-600" />
                       <span>{language === 'en' ? '2. Customer Dropoff Point' : '2. የማድረሻ አድራሻ እና ክፍያ'}</span>
                     </span>
-                    <span className="font-mono font-bold text-blue-700 dark:text-blue-300 text-[10px]">
+                    <span className="font-mono font-bold text-blue-700 dark:text-blue-300 text-[11px]">
                       Courier Payout: {(selectedOrderForDispatch.shippingFee || 150).toLocaleString()} ETB
                     </span>
                   </div>
@@ -741,7 +741,7 @@ export default function OrdersTab({
                       📍 {selectedOrderForDispatch.shippingAddress} {selectedOrderForDispatch.subCity ? `(${selectedOrderForDispatch.subCity})` : ''}
                     </p>
                     {selectedOrderForDispatch.landmark && (
-                      <p className="text-[10px] text-gray-500 dark:text-slate-400">
+                      <p className="text-[11px] text-gray-500 dark:text-slate-400">
                         🏛️ Customer Landmark: {selectedOrderForDispatch.landmark}
                       </p>
                     )}

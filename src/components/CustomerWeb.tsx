@@ -2311,7 +2311,7 @@ export default function CustomerWeb({
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 bg-amber-500/20 text-amber-900 dark:text-amber-300 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1 bg-amber-500/20 text-amber-900 dark:text-amber-300 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider">
               <Database className="w-3 h-3 text-amber-600 dark:text-amber-400" /> IndexedDB Catalog Cache
             </span>
           </div>
@@ -2338,7 +2338,7 @@ export default function CustomerWeb({
             <div className="absolute top-1/2 right-[10%] -translate-y-1/2 w-80 h-80 rounded-full bg-blue-400/25 filter blur-3xl pointer-events-none" />
             <div className="max-w-xl space-y-3 text-left relative z-10">
               <h1 className="text-2xl sm:text-4xl font-bold tracking-tight leading-tight font-sans">
-                {language === 'en' ? 'Welcome to Kasma Shop' : 'እንኳን ወደ ካስማ ሾፕ በደህና መጡ'}
+                {language === 'en' ? 'Welcome to AddisBay' : 'እንኳን ወደ አዲስባይ ሾፕ በደህና መጡ'}
               </h1>
               <p className="text-xs sm:text-sm text-blue-100">
                 {language === 'en' ? 'Premium high-fidelity gaming headsets, gadgets, smartphones, and secure checkout.' : 'ምርጥ ጥራት ያላቸው የጌሚንግ ማዳመጫዎች፣ ዘመናዊ ስልኮች እና አስተማማኝ ግብይት።'}
@@ -2836,7 +2836,7 @@ export default function CustomerWeb({
                 <h4 className="text-xs font-black text-gray-950 dark:text-white uppercase tracking-wider">
                   {language === 'en' ? 'Product Comparison' : 'ምርቶች ማነጻጸሪያ'}
                 </h4>
-                <p className="text-[10px] font-bold text-gray-400 dark:text-slate-400">
+                <p className="text-[11px] font-bold text-gray-400 dark:text-slate-400">
                   {language === 'en'
                     ? `${comparedProductIds.length} of 3 items selected`
                     : `${comparedProductIds.length} ከ 3 ምርቶች ተመርጠዋል`}
@@ -2865,13 +2865,13 @@ export default function CustomerWeb({
             <div className="flex gap-2.5 ml-auto shrink-0 items-center">
               <button
                 onClick={() => setComparedProductIds([])}
-                className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-450 transition-colors cursor-pointer"
+                className="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-450 transition-colors cursor-pointer"
               >
                 {language === 'en' ? 'Clear' : 'አጽዳ'}
               </button>
               <button
                 onClick={() => setIsCompareModalOpen(true)}
-                className="bg-black dark:bg-white text-white dark:text-black hover:bg-zinc-900 dark:hover:bg-zinc-100 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer shadow-xs flex items-center gap-1.5"
+                className="bg-black dark:bg-white text-white dark:text-black hover:bg-zinc-900 dark:hover:bg-zinc-100 px-4 py-2 rounded-xl text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer shadow-xs flex items-center gap-1.5"
               >
                 <span>{language === 'en' ? 'Compare' : 'አነጻጽር'}</span>
                 <ArrowRight className="w-3 h-3" />
@@ -2955,7 +2955,7 @@ export default function CustomerWeb({
               {activeSocialProof.item}
             </div>
 
-            <div className="text-[10px] text-gray-400 dark:text-slate-400 font-mono font-medium leading-none">
+            <div className="text-[11px] text-gray-400 dark:text-slate-400 font-mono font-medium leading-none">
               {activeSocialProof.timeAgo}
             </div>
           </motion.div>
@@ -3053,7 +3053,7 @@ export default function CustomerWeb({
               )}
 
               {/* Hover Tooltip Capsule */}
-              <div className="absolute right-full mr-2.5 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 bg-gray-950/90 dark:bg-[#16223A]/90 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-lg whitespace-nowrap shadow-xl border border-white/10 flex items-center gap-1.5">
+              <div className="absolute right-full mr-2.5 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 bg-gray-950/90 dark:bg-[#16223A]/90 backdrop-blur-md text-white text-[11px] font-bold px-2.5 py-1 rounded-lg whitespace-nowrap shadow-xl border border-white/10 flex items-center gap-1.5">
                 <span>{language === 'en' ? 'WhatsApp Support' : 'የዋትስአፕ ድጋፍ'}</span>
                 {cart && cart.length > 0 && (
                   <span className="bg-blue-500/30 text-blue-300 text-[11px] px-1 py-0.5 rounded-md font-mono">

@@ -168,13 +168,13 @@ export const MerchantTelegramQrLogin: React.FC<MerchantTelegramQrLoginProps> = (
             <p className="font-extrabold text-[12px] leading-snug">
               {isEn ? 'Telegram QR Auth' : 'በቴሌግራም QR ኮድ ግባ'}
             </p>
-            <p className="text-[10px] text-sky-600 dark:text-sky-400 font-medium">
+            <p className="text-[11px] text-sky-600 dark:text-sky-400 font-medium">
               {isEn ? 'Instant passwordless sign-in for verified stores' : 'ያለ ማለፊያ ቃል በቴሌግራም መለያዎ በደቂቃ ይግቡ'}
             </p>
           </div>
         </div>
 
-        <span className="inline-flex items-center gap-1 bg-slate-100 dark:bg-[#16223A] text-[#0B1D33] dark:text-slate-100 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider border border-slate-200 dark:border-slate-700/80">
+        <span className="inline-flex items-center gap-1 bg-slate-100 dark:bg-[#16223A] text-[#0B1D33] dark:text-slate-100 px-2 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider border border-slate-200 dark:border-slate-700/80">
           <ShieldCheck className="w-3 h-3 text-blue-600" />
           <span>{isEn ? '2FA Secure' : '2FA ጥበቃ'}</span>
         </span>
@@ -386,7 +386,7 @@ export const MerchantTelegramQrLogin: React.FC<MerchantTelegramQrLoginProps> = (
           {import.meta.env.DEV && (
             <div className="space-y-2 pt-1">
               <div className="text-left space-y-1">
-                <label className="block text-[10px] font-black uppercase text-zinc-400">
+                <label className="block text-[11px] font-black uppercase text-zinc-400">
                   {isEn ? 'Select Merchant to Simulate Scan:' : 'የሚቃኝ ነጋዴ ይምረጡ:'}
                 </label>
                 <select
@@ -449,7 +449,7 @@ export const MerchantTelegramQrLogin: React.FC<MerchantTelegramQrLoginProps> = (
                   >
                     <div>
                       <p className="text-xs font-bold">{m.storeName}</p>
-                      <p className="text-[10px] text-gray-500 font-mono">
+                      <p className="text-[11px] text-gray-500 font-mono">
                         {m.telegramUsername || m.email} • Owner: {m.ownerName}
                       </p>
                     </div>

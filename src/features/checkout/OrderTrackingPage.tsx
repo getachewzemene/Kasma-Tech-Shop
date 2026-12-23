@@ -293,13 +293,13 @@ export const OrderTrackingPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={copyOrderId}
-                  className="p-1 rounded-md text-gray-400 hover:text-gray-700 dark:hover:text-slate-200 text-[10px] flex items-center gap-1 cursor-pointer"
+                  className="p-1 rounded-md text-gray-400 hover:text-gray-700 dark:hover:text-slate-200 text-[11px] flex items-center gap-1 cursor-pointer"
                   title="Copy Order ID"
                 >
                   <Copy className="w-3 h-3" />
                   <span>{copiedId ? (language === 'en' ? 'Copied' : 'ተቀድቷል') : ''}</span>
                 </button>
-                <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
+                <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider ${
                   activeOrder.status === 'DELIVERED'
                     ? 'bg-slate-100 dark:bg-[#16223A] text-slate-700 dark:text-slate-200'
                     : activeOrder.status === 'SHIPPED'
@@ -391,7 +391,7 @@ export const OrderTrackingPage: React.FC = () => {
                             ? (language === 'en' ? '✓ Handover Complete & Escrow Released' : '✓ እቃው ተረክቧል & ክፍያ ተለቋል')
                             : (language === 'en' ? '🔐 4-Digit Handover PIN & Escrow Protection' : '🔐 ባለ 4-አሃዝ የእቃ ማስረከቢያ ፒን')}
                         </span>
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                        <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${
                           isEscrowReleased
                             ? 'bg-[#0052FF] dark:bg-[#F5A623]/20 text-blue-300 border-blue-500/30'
                             : 'bg-amber-500/20 text-amber-300 border-amber-500/30'
@@ -537,7 +537,7 @@ export const OrderTrackingPage: React.FC = () => {
                     <h3 className="text-xs font-bold text-gray-900 dark:text-slate-100">
                       {language === 'en' ? 'Physical Inspection & Escrow Release' : 'የእቃ ፍተሻ & የእምነት ሂሳብ መልቀቂያ'}
                     </h3>
-                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                    <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
                       (activeOrder.escrowStatus === 'RELEASED_TO_MERCHANT' || activeOrder.status === 'DELIVERED')
                         ? 'bg-slate-100 dark:bg-[#16223A] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80'
                         : 'bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-800'
@@ -607,7 +607,7 @@ export const OrderTrackingPage: React.FC = () => {
                         {language === 'en' ? 'Verified Post-Delivery Review & Rating' : 'የተረጋገጠ የገዢ ደረጃ እና አስተያየት'}
                       </h3>
                       {activeOrder.reviewed && (
-                        <span className="text-[10px] bg-slate-100 dark:bg-[#16223A] text-slate-700 dark:text-slate-200 font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+                        <span className="text-[11px] bg-slate-100 dark:bg-[#16223A] text-slate-700 dark:text-slate-200 font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" />
                           <span>{language === 'en' ? 'Reviewed' : 'ተገምግሟል'}</span>
                         </span>
@@ -659,7 +659,7 @@ export const OrderTrackingPage: React.FC = () => {
                           "{rev.comment.split('\n')[0]}"
                         </span>
                       </div>
-                      <span className="text-[10px] text-gray-400">
+                      <span className="text-[11px] text-gray-400">
                         {new Date(rev.createdAt).toLocaleDateString()}
                       </span>
                     </div>
@@ -683,7 +683,7 @@ export const OrderTrackingPage: React.FC = () => {
 
             {activeOrder.coordinates && (
               <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
-                <span className="text-[10px] font-mono px-2 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-300 border border-blue-200 dark:border-blue-900/40">
+                <span className="text-[11px] font-mono px-2 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-300 border border-blue-200 dark:border-blue-900/40">
                   {activeOrder.coordinates.lat.toFixed(4)}°N, {activeOrder.coordinates.lng.toFixed(4)}°E
                 </span>
                 <a
@@ -735,7 +735,7 @@ export const OrderTrackingPage: React.FC = () => {
                           {itemWarranty.serialNumber}
                         </span>
                         {itemWarranty.imei && (
-                          <span className="text-[10px] text-blue-600 dark:text-blue-400 font-semibold hidden sm:inline">
+                          <span className="text-[11px] text-blue-600 dark:text-blue-400 font-semibold hidden sm:inline">
                             • IMEI Ready
                           </span>
                         )}
@@ -783,7 +783,7 @@ export const OrderTrackingPage: React.FC = () => {
                       {language === 'en' ? 'Active Warranty Claims' : 'የገቢር ዋስትና ጥያቄዎች'}
                     </h4>
                   </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-200 dark:bg-amber-900 text-amber-800 dark:text-amber-200">
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-200 dark:bg-amber-900 text-amber-800 dark:text-amber-200">
                     {activeOrder.warrantyClaims.length} {language === 'en' ? 'Claim(s)' : 'ጥያቄ'}
                   </span>
                 </div>
@@ -793,14 +793,14 @@ export const OrderTrackingPage: React.FC = () => {
                     <div key={claim.id} className="p-3 rounded-xl bg-white/90 dark:bg-[#10192D]/90 border border-amber-200/60 dark:border-amber-900/40 text-xs space-y-1">
                       <div className="flex items-center justify-between">
                         <span className="font-mono font-bold text-gray-900 dark:text-slate-100">{claim.id}</span>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300 uppercase">
+                        <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300 uppercase">
                           {claim.status}
                         </span>
                       </div>
                       <p className="text-[11px] text-gray-600 dark:text-slate-300">
                         {claim.issueType} • {claim.serviceMethod === 'COURIER_PICKUP' ? '🛵 Free Courier Pickup' : '🏢 Bole Hub Walk-in'}
                       </p>
-                      <p className="text-[10px] text-gray-400 italic">
+                      <p className="text-[11px] text-gray-400 italic">
                         "{claim.description}"
                       </p>
                     </div>

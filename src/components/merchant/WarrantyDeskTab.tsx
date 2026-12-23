@@ -246,7 +246,7 @@ export default function WarrantyDeskTab({
                 {language === 'en' ? 'Addis Ababa Bole Hub QR Pass Camera Viewfinder' : 'የዋስትና ሰነድ QR ኮድ መቃኛ'}
               </h3>
             </div>
-            <span className="flex items-center gap-1.5 text-[10px] bg-[#0052FF] dark:bg-[#F5A623]/20 text-blue-400 font-bold px-2 py-0.5 rounded-full">
+            <span className="flex items-center gap-1.5 text-[11px] bg-[#0052FF] dark:bg-[#F5A623]/20 text-blue-400 font-bold px-2 py-0.5 rounded-full">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-ping" />
               <span>{language === 'en' ? 'Optical Sensor Active' : 'ስካነር ዝግጁ ነው'}</span>
             </span>
@@ -260,7 +260,7 @@ export default function WarrantyDeskTab({
             <p className="text-xs font-semibold text-zinc-300">
               {language === 'en' ? 'Point customer smartphone QR pass towards camera' : 'የደንበኛውን ስልክ QR ኮድ ወደ ካሜራው ያቅርቡ'}
             </p>
-            <p className="text-[10px] text-zinc-500 mt-1">
+            <p className="text-[11px] text-zinc-500 mt-1">
               Supports official Kasma Care Tamper-Evident QR Seals & Certificates
             </p>
 
@@ -273,7 +273,7 @@ export default function WarrantyDeskTab({
                   setLookupQuery(demo);
                   handlePerformLookup(demo);
                 }}
-                className="px-2.5 py-1 rounded-lg bg-[#0052FF] hover:bg-blue-600 text-white text-[10px] font-bold cursor-pointer"
+                className="px-2.5 py-1 rounded-lg bg-[#0052FF] hover:bg-blue-600 text-white text-[11px] font-bold cursor-pointer"
               >
                 ⚡ {language === 'en' ? 'Simulate QR Scan (Apple MacBook)' : 'የአፕል ዋስትና ናሙና ቅኝት'}
               </button>
@@ -325,7 +325,7 @@ export default function WarrantyDeskTab({
                 setLookupQuery(s.serial);
                 handlePerformLookup(s.serial);
               }}
-              className="px-2 py-0.5 rounded-md bg-gray-100 dark:bg-[#16223A] hover:bg-blue-50 dark:hover:bg-blue-950/40 text-gray-700 dark:text-slate-300 font-mono text-[10px] font-bold border border-gray-200 dark:border-slate-700/80 cursor-pointer transition-colors"
+              className="px-2 py-0.5 rounded-md bg-gray-100 dark:bg-[#16223A] hover:bg-blue-50 dark:hover:bg-blue-950/40 text-gray-700 dark:text-slate-300 font-mono text-[11px] font-bold border border-gray-200 dark:border-slate-700/80 cursor-pointer transition-colors"
             >
               {s.serial} ({s.name.slice(0, 14)}...)
             </button>
@@ -344,7 +344,7 @@ export default function WarrantyDeskTab({
               <div className="flex items-start justify-between gap-3 border-b border-gray-100 dark:border-slate-800/90 pb-4">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
+                    <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider ${
                       activeWarranty.status === 'ACTIVE'
                         ? 'bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300'
                         : activeWarranty.status === 'CLAIM_PENDING'
@@ -355,7 +355,7 @@ export default function WarrantyDeskTab({
                     }`}>
                       {coverage?.statusLabelEn || activeWarranty.status}
                     </span>
-                    <span className="text-[10px] font-bold text-gray-400">
+                    <span className="text-[11px] font-bold text-gray-400">
                       {activeWarranty.coverageType === 'FULL_HARDWARE_REPLACEMENT' ? '★ Full Replacement Tier' : '✓ Parts & Labor'}
                     </span>
                   </div>
@@ -395,7 +395,7 @@ export default function WarrantyDeskTab({
                       style={{ width: `${coverage.percentageRemaining}%` }}
                     />
                   </div>
-                  <div className="flex justify-between items-center text-[10px] text-gray-400 pt-0.5">
+                  <div className="flex justify-between items-center text-[11px] text-gray-400 pt-0.5">
                     <span>Issued: {new Date(activeWarranty.issueDate).toLocaleDateString()}</span>
                     <span>Expires: {new Date(activeWarranty.expiryDate).toLocaleDateString()} ({activeWarranty.warrantyMonths}M)</span>
                   </div>
@@ -405,7 +405,7 @@ export default function WarrantyDeskTab({
               {/* Hardware Identifiers & Serial Numbers */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div className="p-3 rounded-xl bg-gray-50 dark:bg-[#0B1222] border border-gray-100 dark:border-zinc-850 space-y-1">
-                  <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">
+                  <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider block">
                     Serial Number (S/N)
                   </span>
                   <span className="font-mono font-black text-xs text-gray-900 dark:text-slate-100 block truncate">
@@ -414,7 +414,7 @@ export default function WarrantyDeskTab({
                 </div>
 
                 <div className="p-3 rounded-xl bg-gray-50 dark:bg-[#0B1222] border border-gray-100 dark:border-zinc-850 space-y-1">
-                  <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">
+                  <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider block">
                     Cellular IMEI / Hardware ID
                   </span>
                   <span className="font-mono font-black text-xs text-gray-900 dark:text-slate-100 block truncate">
@@ -425,7 +425,7 @@ export default function WarrantyDeskTab({
 
               {/* Customer & Origin Order Info */}
               <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-[#0B1222] border border-gray-100 dark:border-zinc-850 space-y-2 text-xs">
-                <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">
+                <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider block">
                   Registered Customer & Purchase Details
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-gray-800 dark:text-slate-200">
@@ -472,7 +472,7 @@ export default function WarrantyDeskTab({
                     {language === 'en' ? 'Device Service & Repair History' : 'የዚህ እቃ የጥገና እና የይገባኛል ታሪክ'}
                   </h4>
                 </div>
-                <span className="text-[10px] font-bold text-gray-400">
+                <span className="text-[11px] font-bold text-gray-400">
                   {existingClaims.length} {language === 'en' ? 'Record(s)' : 'ምዝገባዎች'}
                 </span>
               </div>
@@ -505,13 +505,13 @@ export default function WarrantyDeskTab({
                       "{claim.resolutionNotes || claim.description}"
                     </p>
 
-                    <div className="flex items-center justify-between text-[10px] text-gray-400 pt-1 border-t border-gray-200/50 dark:border-slate-800/90/50">
+                    <div className="flex items-center justify-between text-[11px] text-gray-400 pt-1 border-t border-gray-200/50 dark:border-slate-800/90/50">
                       <span>Tech: {claim.technicianName || 'Kasma Care Tech'}</span>
                       <span>{new Date(claim.updatedAt || claim.createdAt).toLocaleDateString()}</span>
                     </div>
 
                     {claim.replacementSerial && (
-                      <div className="text-[10px] font-mono text-blue-600 dark:text-blue-400 font-bold">
+                      <div className="text-[11px] font-mono text-blue-600 dark:text-blue-400 font-bold">
                         Replacement S/N: {claim.replacementSerial}
                       </div>
                     )}
@@ -553,7 +553,7 @@ export default function WarrantyDeskTab({
                     }`}
                   >
                     <span>🔧 Repair Device</span>
-                    <span className="block text-[10px] font-normal opacity-80">Repaired under warranty</span>
+                    <span className="block text-[11px] font-normal opacity-80">Repaired under warranty</span>
                   </button>
 
                   <button
@@ -566,7 +566,7 @@ export default function WarrantyDeskTab({
                     }`}
                   >
                     <span>🔄 Replace Unit</span>
-                    <span className="block text-[10px] font-normal opacity-80">Issue new serialized device</span>
+                    <span className="block text-[11px] font-normal opacity-80">Issue new serialized device</span>
                   </button>
 
                   <button
@@ -579,7 +579,7 @@ export default function WarrantyDeskTab({
                     }`}
                   >
                     <span>⏳ Diagnostics</span>
-                    <span className="block text-[10px] font-normal opacity-80">Bench testing in progress</span>
+                    <span className="block text-[11px] font-normal opacity-80">Bench testing in progress</span>
                   </button>
 
                   <button
@@ -592,7 +592,7 @@ export default function WarrantyDeskTab({
                     }`}
                   >
                     <span>✗ Void / Reject</span>
-                    <span className="block text-[10px] font-normal opacity-80">Water/impact damage</span>
+                    <span className="block text-[11px] font-normal opacity-80">Water/impact damage</span>
                   </button>
                 </div>
               </div>
@@ -611,7 +611,7 @@ export default function WarrantyDeskTab({
                     onChange={(e) => setReplacementSerial(e.target.value.toUpperCase())}
                     className="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#10192D] border border-blue-300 dark:border-blue-800 text-xs font-mono font-bold outline-none focus:border-[#0052FF]"
                   />
-                  <p className="text-[10px] text-blue-700 dark:text-blue-400">
+                  <p className="text-[11px] text-blue-700 dark:text-blue-400">
                     The digital warranty certificate will be updated to track this replacement hardware serial.
                   </p>
                 </div>

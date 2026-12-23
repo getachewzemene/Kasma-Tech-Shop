@@ -87,7 +87,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
                 <h3 className="font-black text-sm text-gray-900 dark:text-slate-100 tracking-tight">
                   KASMA CARE™ DIGITAL PASS
                 </h3>
-                <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950/80 text-[#0052FF] dark:text-blue-300">
+                <span className="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950/80 text-[#0052FF] dark:text-blue-300">
                   {language === 'en' ? 'Verified' : 'የተረጋገጠ'}
                 </span>
               </div>
@@ -121,7 +121,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="space-y-1 max-w-[280px]">
-                <span className="text-[10px] font-bold tracking-widest uppercase text-blue-400 flex items-center gap-1.5">
+                <span className="text-[11px] font-bold tracking-widest uppercase text-blue-400 flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5" />
                   <span>{language === 'en' ? coverage.statusLabelEn : coverage.statusLabelAm}</span>
                 </span>
@@ -173,7 +173,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
                 />
               </div>
 
-              <div className="flex justify-between text-[10px] text-zinc-400 font-mono">
+              <div className="flex justify-between text-[11px] text-zinc-400 font-mono">
                 <span>{new Date(warranty.issueDate).toLocaleDateString()}</span>
                 <span>{new Date(warranty.expiryDate).toLocaleDateString()}</span>
               </div>
@@ -191,7 +191,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
               {/* Serial Number */}
               <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-[#0B1222] border border-gray-200 dark:border-slate-800/90 space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+                  <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">
                     {language === 'en' ? 'Serial Number (S/N)' : 'መለያ ቁጥር (S/N)'}
                   </span>
                   <button
@@ -220,7 +220,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
               {warranty.imei ? (
                 <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-[#0B1222] border border-gray-200 dark:border-slate-800/90 space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+                    <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">
                       {language === 'en' ? 'Cellular IMEI 1' : 'ሴሉላር IMEI 1'}
                     </span>
                     <button
@@ -246,7 +246,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
                 </div>
               ) : (
                 <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-[#0B1222] border border-gray-200 dark:border-slate-800/90 space-y-1">
-                  <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+                  <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">
                     {language === 'en' ? 'Merchant Source' : 'የነጋዴው ምንጭ'}
                   </span>
                   <p className="font-bold text-xs text-gray-900 dark:text-slate-100 truncate">
@@ -265,7 +265,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
               <div className="flex items-center gap-2.5 min-w-0">
                 <Lock className="w-4 h-4 text-[#0052FF] shrink-0" />
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold text-blue-900 dark:text-blue-300 uppercase tracking-wider">
+                  <p className="text-[11px] font-bold text-blue-900 dark:text-blue-300 uppercase tracking-wider">
                     {language === 'en' ? 'Cryptographic Tamper-Proof Seal' : 'የማይቀየር የደህንነት ማረጋገጫ ቁጥር'}
                   </p>
                   <p className="text-[11px] font-mono font-bold text-gray-800 dark:text-slate-200 truncate select-all">
@@ -318,7 +318,7 @@ export const DigitalWarrantyPassModal: React.FC<DigitalWarrantyPassModalProps> =
               </li>
             </ul>
 
-            <div className="pt-2 border-t border-gray-200 dark:border-slate-800/90 flex items-center justify-between text-[10px] text-gray-500">
+            <div className="pt-2 border-t border-gray-200 dark:border-slate-800/90 flex items-center justify-between text-[11px] text-gray-500">
               <span className="flex items-center gap-1">
                 <Phone className="w-3 h-3 text-[#0052FF]" />
                 <span>+251 91 123 4567</span>

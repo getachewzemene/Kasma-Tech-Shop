@@ -558,7 +558,7 @@ export default function StockTab({
                   <h3 className="text-sm font-extrabold text-gray-900 dark:text-white uppercase tracking-wider">
                     {language === 'en' ? '🚨 Low-Stock Telegram Alerts & Quick Restock' : '🚨 የዝቅተኛ ክምችት የቴሌግራም ማንቂያ እና ፈጣን ማሟያ'}
                   </h3>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-red-500 text-white animate-pulse">
+                  <span className="px-2 py-0.5 rounded-full text-[11px] font-black bg-red-500 text-white animate-pulse">
                     {lowStockItems.length} {language === 'en' ? 'SKUs Critical' : 'ወሳኝ እቃዎች'}
                   </span>
                 </div>
@@ -606,13 +606,13 @@ export default function StockTab({
                         <h4 className="font-bold text-xs text-gray-900 dark:text-white truncate">
                           {language === 'en' ? item.product.nameEn : item.product.nameAm}
                         </h4>
-                        <p className="text-[10px] text-gray-400 font-mono">
+                        <p className="text-[11px] text-gray-400 font-mono">
                           SKU: {item.variant.sku}
                         </p>
                       </div>
                     </div>
 
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase shrink-0 ${
+                    <span className={`px-2 py-0.5 rounded-full text-[11px] font-black uppercase shrink-0 ${
                       item.isOutOfStock 
                         ? 'bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20' 
                         : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20'
@@ -633,7 +633,7 @@ export default function StockTab({
                       type="button"
                       onClick={() => handleSendTelegramStockAlert(item.product, item.variant, item.threshold)}
                       disabled={isDispatching}
-                      className={`flex-1 py-1.5 px-2 rounded-lg text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1 transition-all cursor-pointer ${
+                      className={`flex-1 py-1.5 px-2 rounded-lg text-[11px] font-black uppercase tracking-wider flex items-center justify-center gap-1 transition-all cursor-pointer ${
                         isDispatched
                           ? 'bg-[#0052FF] dark:bg-[#F5A623]/15 text-[#0052FF] dark:text-[#F5A623] border border-blue-500/30'
                           : 'bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-300 border border-sky-200 dark:border-sky-800 hover:bg-sky-100'
@@ -653,7 +653,7 @@ export default function StockTab({
                     <button
                       type="button"
                       onClick={() => handleQuickRestock(item.product.id, item.variant.sku, 5)}
-                      className="py-1.5 px-2 bg-gray-100 hover:bg-gray-200 dark:bg-[#16223A] dark:hover:bg-[#1E2D4A] text-gray-900 dark:text-white rounded-lg text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer"
+                      className="py-1.5 px-2 bg-gray-100 hover:bg-gray-200 dark:bg-[#16223A] dark:hover:bg-[#1E2D4A] text-gray-900 dark:text-white rounded-lg text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer"
                       title="Quick add 5 units to inventory"
                     >
                       +5
@@ -662,7 +662,7 @@ export default function StockTab({
                     <button
                       type="button"
                       onClick={() => handleQuickRestock(item.product.id, item.variant.sku, 10)}
-                      className="py-1.5 px-2 bg-[#0052FF] hover:bg-blue-600 text-white rounded-lg text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer shadow-xs"
+                      className="py-1.5 px-2 bg-[#0052FF] hover:bg-blue-600 text-white rounded-lg text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer shadow-xs"
                       title="Quick add 10 units to inventory"
                     >
                       +10
@@ -769,7 +769,7 @@ export default function StockTab({
             <form onSubmit={handleSingleAdjustmentSubmit} className="space-y-4 pt-1">
               
               <div className="space-y-1.5">
-                <label className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">
+                <label className="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">
                   {language === 'en' ? 'Select Product' : 'ምርቱን ይምረጡ'}
                 </label>
                 <select
@@ -790,7 +790,7 @@ export default function StockTab({
               {activeProduct && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">
+                    <label className="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">
                       {language === 'en' ? 'Select SKU Variant' : 'የእቃውን አይነት/SKU ይምረጡ'}
                     </label>
                     <select
@@ -808,7 +808,7 @@ export default function StockTab({
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest flex justify-between">
+                    <label className="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest flex justify-between">
                       <span>{language === 'en' ? 'Quantity Delta Offset' : 'የመጠን ለውጥ'}</span>
                       <span className="text-[11px] font-mono text-gray-450">{language === 'en' ? 'Use negative value to reduce' : 'ለመቀነስ በቅነሳ (-) ምልክት ያስገቡ'}</span>
                     </label>
@@ -825,7 +825,7 @@ export default function StockTab({
               )}
 
               <div className="space-y-1.5">
-                <label className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">
+                <label className="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">
                   {language === 'en' ? 'Audit Log Reason / Notes' : 'ምክንያት / ማስታወሻ'}
                 </label>
                 <textarea
@@ -886,7 +886,7 @@ export default function StockTab({
                   <div key={item.variant.sku} className={`flex justify-between items-center p-3 text-xs rounded-xl border transition-all ${isLow ? 'bg-red-50/20 border-red-200 dark:bg-red-950/20 dark:border-red-900/40' : 'bg-gray-50/40 border-gray-100 dark:bg-[#142038]/10 dark:border-slate-800/90/40'}`}>
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <p className="font-mono text-[10px] font-bold text-[#0052FF] dark:text-blue-400">{item.variant.sku}</p>
+                        <p className="font-mono text-[11px] font-bold text-[#0052FF] dark:text-blue-400">{item.variant.sku}</p>
                         {isLow && (
                           <span className="bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/60 text-[11px] font-black px-1.5 py-0.2 rounded uppercase tracking-wider flex items-center gap-0.5 animate-pulse">
                             <AlertTriangle className="w-3.5 h-3.5" />
@@ -994,7 +994,7 @@ export default function StockTab({
                               </span>
                             )}
                           </div>
-                          <p className="text-[10px] text-gray-400 dark:text-slate-500 leading-none mt-1">{language === 'en' ? item.product.nameEn : item.product.nameAm}</p>
+                          <p className="text-[11px] text-gray-400 dark:text-slate-500 leading-none mt-1">{language === 'en' ? item.product.nameEn : item.product.nameAm}</p>
                         </td>
                         <td className="px-4 py-3 text-center font-mono font-bold text-gray-900 dark:text-white">{item.variant.onHand}</td>
                         <td className="px-4 py-3 text-center font-mono text-gray-400">{item.variant.reserved}</td>
@@ -1014,7 +1014,7 @@ export default function StockTab({
                               }`}
                             />
                             {isNonZero && (
-                              <span className={`text-[10px] font-bold font-mono px-1.5 py-0.5 rounded-md ${
+                              <span className={`text-[11px] font-bold font-mono px-1.5 py-0.5 rounded-md ${
                                 changeNum > 0 ? 'bg-blue-100 text-blue-800' : 'bg-red-100 text-red-800'
                               }`}>
                                 {changeNum > 0 ? '↑' : '↓'} {Math.round(item.variant.onHand + changeNum)}
@@ -1055,7 +1055,7 @@ export default function StockTab({
               <button
                 type="button"
                 onClick={handleLoadCSVSample}
-                className="text-[10px] font-black border border-gray-200 dark:border-slate-700/80 text-[#0052FF] dark:text-blue-400 hover:bg-gray-50 dark:hover:bg-[#16223A] px-3 py-1.5 rounded-lg cursor-pointer"
+                className="text-[11px] font-black border border-gray-200 dark:border-slate-700/80 text-[#0052FF] dark:text-blue-400 hover:bg-gray-50 dark:hover:bg-[#16223A] px-3 py-1.5 rounded-lg cursor-pointer"
               >
                 {language === 'en' ? 'Load Demo CSV Table' : 'የሙከራ CSV ሰንጠረዥ ጫን'}
               </button>
@@ -1064,7 +1064,7 @@ export default function StockTab({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-1">
               <div className="lg:col-span-8 space-y-4">
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest flex justify-between">
+                  <label className="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest flex justify-between">
                     <span>CSV Code Plaintext</span>
                     <span className="text-[11px] text-gray-450 font-mono">Format: sku,quantity_offset</span>
                   </label>
@@ -1079,7 +1079,7 @@ export default function StockTab({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">
+                    <label className="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest">
                       {language === 'en' ? 'Consolidated Ledger Note' : 'የአጠቃላይ ምዝግብ ማስታወሻ'}
                     </label>
                     <input
@@ -1119,7 +1119,7 @@ export default function StockTab({
                   </div>
                 ) : (
                   <div className="border border-dashed border-gray-200 dark:border-slate-800/90 rounded-xl p-6 text-center text-xs text-gray-400 space-y-1 bg-gray-50/20 dark:bg-[#142038]/5">
-                    <p className="font-bold uppercase tracking-wider text-[10px]">{language === 'en' ? 'Verification Status' : 'የማረጋገጫ ሁኔታ'}</p>
+                    <p className="font-bold uppercase tracking-wider text-[11px]">{language === 'en' ? 'Verification Status' : 'የማረጋገጫ ሁኔታ'}</p>
                     <p>{language === 'en' ? 'No batch upload processed yet.' : 'ምንም የቡድን ሰነድ አልተጫነም።'}</p>
                   </div>
                 )}
@@ -1173,13 +1173,13 @@ export default function StockTab({
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800/90">
                 {filteredLogs.map(log => (
                   <tr key={log.id} className="hover:bg-gray-50/50 dark:hover:bg-zinc-850/10 transition-colors">
-                    <td className="px-4 py-3 text-[10px] text-gray-400 font-semibold">{new Date(log.timestamp).toLocaleString(language === 'en' ? 'en-US' : 'am-ET')}</td>
+                    <td className="px-4 py-3 text-[11px] text-gray-400 font-semibold">{new Date(log.timestamp).toLocaleString(language === 'en' ? 'en-US' : 'am-ET')}</td>
                     <td className="px-4 py-3 font-bold text-[#0052FF] dark:text-blue-400">{log.sku}</td>
                     <td className="px-4 py-3 font-sans text-gray-900 dark:text-slate-200 font-bold truncate max-w-[150px]">{log.productName}</td>
                     <td className="px-4 py-3 text-center font-bold text-gray-450">{log.previousQty}</td>
                     <td className="px-4 py-3 text-center font-bold text-gray-850 dark:text-white">{log.newQty}</td>
                     <td className="px-4 py-3 text-center">
-                      <span className={`font-black font-mono text-[10px] px-2 py-0.5 rounded-full ${
+                      <span className={`font-black font-mono text-[11px] px-2 py-0.5 rounded-full ${
                         log.difference > 0 
                           ? 'bg-blue-50 text-blue-800 dark:bg-blue-950/20 dark:text-blue-400' 
                           : 'bg-red-50 text-red-800 dark:bg-red-950/20 dark:text-red-400'
@@ -1224,7 +1224,7 @@ export default function StockTab({
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#0052FF] dark:bg-[#F5A623]"></span>
                 </span>
-                <span className="text-[10px] font-mono font-bold text-gray-500 dark:text-slate-400 uppercase tracking-widest">
+                <span className="text-[11px] font-mono font-bold text-gray-500 dark:text-slate-400 uppercase tracking-widest">
                   {language === 'en' ? 'ML Model v2.4 Active' : 'ኤምኤል ሞዴል v2.4 ንቁ'}
                 </span>
               </div>
@@ -1259,7 +1259,7 @@ export default function StockTab({
                       onChange={e => setLeadTime(Number(e.target.value))}
                       className="w-full accent-[#0052FF]"
                     />
-                    <p className="text-[10px] text-gray-400 leading-tight">
+                    <p className="text-[11px] text-gray-400 leading-tight">
                       {language === 'en' 
                         ? 'Expected days from placing order with Bole Hub wholesalers until physical receiving.' 
                         : 'የግዢ ትዕዛዝ ከተላለፈበት ጊዜ ጀምሮ እቃው መጋዘን እስኪደርስ የሚፈጅበት ቀናት።'}
@@ -1275,7 +1275,7 @@ export default function StockTab({
                           key={sl}
                           type="button"
                           onClick={() => setServiceLevel(sl)}
-                          className={`py-1.5 px-2 rounded-lg font-black text-[10px] border transition-all cursor-pointer ${
+                          className={`py-1.5 px-2 rounded-lg font-black text-[11px] border transition-all cursor-pointer ${
                             serviceLevel === sl
                               ? 'bg-black dark:bg-white text-white dark:text-black border-black dark:border-white'
                               : 'bg-transparent border-gray-200 dark:border-slate-800/90 text-gray-500 hover:text-black hover:border-black'
@@ -1285,7 +1285,7 @@ export default function StockTab({
                         </button>
                       ))}
                     </div>
-                    <p className="text-[10px] text-gray-400 leading-tight">
+                    <p className="text-[11px] text-gray-400 leading-tight">
                       {language === 'en'
                         ? `A higher service level creates larger safety stock buffers (Z-Score: ${serviceLevel === 90 ? '1.28' : serviceLevel === 95 ? '1.65' : '2.33'}).`
                         : `ከፍተኛ የጥበቃ ደረጃ ትልቅ የደህንነት ክምችት እንዲኖር ያደርጋል።`}
@@ -1370,8 +1370,8 @@ export default function StockTab({
 
                   {predictions.length === 0 && !isPredictLoading && (
                     <div className="text-center py-12 text-gray-400">
-                      <p className="font-bold uppercase tracking-wider text-[10px]">{language === 'en' ? 'No Analysis Loaded' : 'ትንበያ አልተጫነም'}</p>
-                      <p className="text-[10px] mt-1">{language === 'en' ? 'Click "Analyze & Run Models" to calculate recommendations.' : 'ትንበያዎችን ለማስላት "አካሂድ" የሚለውን ይጫኑ።'}</p>
+                      <p className="font-bold uppercase tracking-wider text-[11px]">{language === 'en' ? 'No Analysis Loaded' : 'ትንበያ አልተጫነም'}</p>
+                      <p className="text-[11px] mt-1">{language === 'en' ? 'Click "Analyze & Run Models" to calculate recommendations.' : 'ትንበያዎችን ለማስላት "አካሂድ" የሚለውን ይጫኑ።'}</p>
                     </div>
                   )}
                 </div>
@@ -1389,10 +1389,10 @@ export default function StockTab({
                   <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-xs">
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="bg-[#0052FF]/10 text-[#0052FF] dark:bg-blue-950/20 dark:text-blue-400 text-[10px] font-black font-mono px-2 py-0.5 rounded-md uppercase">
+                        <span className="bg-[#0052FF]/10 text-[#0052FF] dark:bg-blue-950/20 dark:text-blue-400 text-[11px] font-black font-mono px-2 py-0.5 rounded-md uppercase">
                           {activePrediction.brand}
                         </span>
-                        <span className="bg-blue-100 text-blue-800 dark:bg-blue-950/20 dark:text-blue-400 text-[10px] font-black font-mono px-2 py-0.5 rounded-md uppercase">
+                        <span className="bg-blue-100 text-blue-800 dark:bg-blue-950/20 dark:text-blue-400 text-[11px] font-black font-mono px-2 py-0.5 rounded-md uppercase">
                           {activePrediction.category}
                         </span>
                       </div>
@@ -1404,7 +1404,7 @@ export default function StockTab({
                       </p>
                     </div>
                     <div className="text-left sm:text-right shrink-0">
-                      <p className="text-[10px] text-gray-400 dark:text-slate-500 font-bold uppercase tracking-widest">{language === 'en' ? 'Projected stockout' : 'ክምችት የሚያልቅበት ጊዜ'}</p>
+                      <p className="text-[11px] text-gray-400 dark:text-slate-500 font-bold uppercase tracking-widest">{language === 'en' ? 'Projected stockout' : 'ክምችት የሚያልቅበት ጊዜ'}</p>
                       <p className={`font-black font-mono text-xl leading-none mt-1 ${activePrediction.daysUntilStockout <= 10 ? 'text-red-600 dark:text-red-400 animate-pulse' : 'text-gray-900 dark:text-white'}`}>
                         {activePrediction.daysUntilStockout === 999 ? '90+ ' : `${activePrediction.daysUntilStockout} `}
                         <span className="text-xs font-bold font-sans text-gray-400">{language === 'en' ? 'days left' : 'ቀናት ቀሩት'}</span>
@@ -1424,7 +1424,7 @@ export default function StockTab({
                         <span className="text-[11px] font-mono font-bold uppercase tracking-wider">{language === 'en' ? 'Velocity' : 'ፍጥነት'}</span>
                       </div>
                       <p className="font-mono font-black text-lg text-gray-900 dark:text-white mt-1.5">{activePrediction.averageDailyVelocity} <span className="text-xs font-bold font-sans text-gray-400">/day</span></p>
-                      <p className="text-[10px] text-gray-400 dark:text-slate-500 mt-1 leading-tight">{language === 'en' ? 'Average daily units sold.' : 'አማካይ የዕለት ሽያጭ መጠን።'}</p>
+                      <p className="text-[11px] text-gray-400 dark:text-slate-500 mt-1 leading-tight">{language === 'en' ? 'Average daily units sold.' : 'አማካይ የዕለት ሽያጭ መጠን።'}</p>
                     </div>
 
                     <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-4 shadow-xs">
@@ -1433,7 +1433,7 @@ export default function StockTab({
                         <span className="text-[11px] font-mono font-bold uppercase tracking-wider">{language === 'en' ? 'Safety Stock' : 'ደህንነት ክምችት'}</span>
                       </div>
                       <p className="font-mono font-black text-lg text-[#0052FF] dark:text-[#F5A623] mt-1.5">{activePrediction.calculatedSafetyStock} <span className="text-xs font-bold font-sans text-gray-400">pcs</span></p>
-                      <p className="text-[10px] text-gray-400 dark:text-slate-500 mt-1 leading-tight">{language === 'en' ? 'Buffer for transit delays.' : 'ለሎጂስቲክስ መዘግየት መጠባበቂያ።'}</p>
+                      <p className="text-[11px] text-gray-400 dark:text-slate-500 mt-1 leading-tight">{language === 'en' ? 'Buffer for transit delays.' : 'ለሎጂስቲክስ መዘግየት መጠባበቂያ።'}</p>
                     </div>
 
                     <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-4 shadow-xs">
@@ -1442,7 +1442,7 @@ export default function StockTab({
                         <span className="text-[11px] font-mono font-bold uppercase tracking-wider">{language === 'en' ? 'Reorder Point' : 'የማዘዣ ነጥብ (ROP)'}</span>
                       </div>
                       <p className="font-mono font-black text-lg text-blue-600 dark:text-blue-400 mt-1.5">{activePrediction.recommendedReorderPoint} <span className="text-xs font-bold font-sans text-gray-400">pcs</span></p>
-                      <p className="text-[10px] text-gray-400 dark:text-slate-500 mt-1 leading-tight">{language === 'en' ? 'Reorder alert trigger limit.' : 'ትዕዛዝ ለማዘዝ ማስጠንቀቂያ ደረጃ።'}</p>
+                      <p className="text-[11px] text-gray-400 dark:text-slate-500 mt-1 leading-tight">{language === 'en' ? 'Reorder alert trigger limit.' : 'ትዕዛዝ ለማዘዝ ማስጠንቀቂያ ደረጃ።'}</p>
                     </div>
 
                     <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-4 shadow-xs">
@@ -1451,7 +1451,7 @@ export default function StockTab({
                         <span className="text-[11px] font-mono font-bold uppercase tracking-wider">{language === 'en' ? 'Peak Day Demand' : 'ከፍተኛ የዕለት ፍላጎት'}</span>
                       </div>
                       <p className="font-mono font-black text-lg text-amber-600 dark:text-amber-400 mt-1.5">{activePrediction.peakDailyDemand} <span className="text-xs font-bold font-sans text-gray-400">pcs</span></p>
-                      <p className="text-[10px] text-gray-400 dark:text-slate-500 mt-1 leading-tight">{language === 'en' ? 'Max recorded sales in a day.' : 'በአንድ ቀን ከፍተኛ የሽያጭ መጠን።'}</p>
+                      <p className="text-[11px] text-gray-400 dark:text-slate-500 mt-1 leading-tight">{language === 'en' ? 'Max recorded sales in a day.' : 'በአንድ ቀን ከፍተኛ የሽያጭ መጠን።'}</p>
                     </div>
 
                   </div>
@@ -1563,7 +1563,7 @@ export default function StockTab({
                       </ResponsiveContainer>
                     </div>
 
-                    <div className="flex flex-wrap justify-between gap-4 text-[10px] text-gray-400 bg-gray-50/50 dark:bg-[#142038]/10 p-3 rounded-xl border border-gray-100 dark:border-slate-800/90">
+                    <div className="flex flex-wrap justify-between gap-4 text-[11px] text-gray-400 bg-gray-50/50 dark:bg-[#142038]/10 p-3 rounded-xl border border-gray-100 dark:border-slate-800/90">
                       <div className="flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#ef4444]"></span>
                         <span>{language === 'en' ? `Reorder Point (ROP): ${activePrediction.recommendedReorderPoint} units` : `የማዘዣ ነጥብ፡ ${activePrediction.recommendedReorderPoint} እቃዎች`}</span>
@@ -1614,7 +1614,7 @@ export default function StockTab({
                           <div className="h-3.5 bg-blue-50 dark:bg-[#16223A]/80 rounded-md w-5/6 animate-pulse"></div>
                           <div className="flex items-center gap-2 pt-2">
                             <span className="inline-block w-3 h-3 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></span>
-                            <span className="text-[10px] text-blue-500 font-mono font-bold uppercase tracking-wider animate-pulse">
+                            <span className="text-[11px] text-blue-500 font-mono font-bold uppercase tracking-wider animate-pulse">
                               Consulting Addis Ababa logistics SLA models...
                             </span>
                           </div>
@@ -1641,7 +1641,7 @@ export default function StockTab({
                     {activePrediction.currentStock <= activePrediction.recommendedReorderPoint && (
                       <div className="flex items-center gap-2 p-3 bg-red-500/10 border border-red-200/50 rounded-xl">
                         <AlertTriangle className="w-4 h-4 text-red-500 shrink-0" />
-                        <p className="text-[10px] text-red-800 dark:text-red-400 font-bold uppercase tracking-wider">
+                        <p className="text-[11px] text-red-800 dark:text-red-400 font-bold uppercase tracking-wider">
                           {language === 'en' 
                             ? 'Warning: Active inventory level is BELOW the calculated critical reorder point!' 
                             : 'ማስጠንቀቂያ፡ በእጅዎ ያለው የምርት መጠን ከተሰላው ዝቅተኛ ደረጃ በታች ነው!'}
@@ -1746,7 +1746,7 @@ export default function StockTab({
                 <h5 className="font-extrabold text-xs text-gray-900 dark:text-white uppercase tracking-wider">
                   {language === 'en' ? 'Printable QR Stock Labels' : 'ሊታተሙ የሚችሉ የQR መለያዎች'}
                 </h5>
-                <span className="text-[10px] bg-blue-50 dark:bg-blue-950/20 text-[#0052FF] font-black border border-blue-150 px-2.5 py-1 rounded uppercase tracking-wider">
+                <span className="text-[11px] bg-blue-50 dark:bg-blue-950/20 text-[#0052FF] font-black border border-blue-150 px-2.5 py-1 rounded uppercase tracking-wider">
                   {allVariants.length} {language === 'en' ? 'Active SKUs' : 'ንቁ SKUዎች'}
                 </span>
               </div>
@@ -1781,18 +1781,18 @@ export default function StockTab({
 
                         {/* Product/SKU stats */}
                         <div className="min-w-0 flex-1 space-y-1">
-                          <p className="text-[10px] font-mono font-black text-[#0052FF] dark:text-blue-400">
+                          <p className="text-[11px] font-mono font-black text-[#0052FF] dark:text-blue-400">
                             {item.variant.sku}
                           </p>
                           <h6 className="font-extrabold text-xs text-gray-900 dark:text-white leading-tight truncate">
                             {language === 'en' ? item.product.nameEn : item.product.nameAm}
                           </h6>
-                          <p className="text-[10px] text-gray-400 dark:text-slate-500 font-bold truncate">
+                          <p className="text-[11px] text-gray-400 dark:text-slate-500 font-bold truncate">
                             {item.variant.name}
                           </p>
 
                           <div className="pt-1.5 flex items-center justify-between gap-2">
-                            <span className={`text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded-md ${
+                            <span className={`text-[11px] font-mono font-extrabold px-1.5 py-0.5 rounded-md ${
                               isLow ? 'bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300' : 'bg-gray-100 dark:bg-[#16223A] text-gray-700 dark:text-gray-300'
                             }`}>
                               {item.variant.onHand} {language === 'en' ? 'on hand' : 'በእጅ ያለ'}
@@ -1811,7 +1811,7 @@ export default function StockTab({
                         <button
                           type="button"
                           onClick={() => setSelectedPrintVariant(item)}
-                          className="flex-1 py-1.5 bg-white border border-slate-200 dark:border-slate-700/80 dark:border-slate-700/80 hover:bg-gray-50 dark:hover:bg-[#16223A] text-gray-700 dark:text-gray-300 font-bold text-[10px] rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer"
+                          className="flex-1 py-1.5 bg-white border border-slate-200 dark:border-slate-700/80 dark:border-slate-700/80 hover:bg-gray-50 dark:hover:bg-[#16223A] text-gray-700 dark:text-gray-300 font-bold text-[11px] rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer"
                         >
                           <Printer className="w-3 h-3 animate-pulse" />
                           <span>{language === 'en' ? 'Print Label' : 'መለያ አትም'}</span>
@@ -1841,7 +1841,7 @@ export default function StockTab({
                             setScanAdjustQty(0);
                             setTimeout(() => setScanSuccess(false), 800);
                           }}
-                          className="py-1.5 px-3 bg-black hover:bg-zinc-800 text-white dark:bg-white dark:hover:bg-zinc-100 dark:text-zinc-900 font-bold text-[10px] rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer"
+                          className="py-1.5 px-3 bg-black hover:bg-zinc-800 text-white dark:bg-white dark:hover:bg-zinc-100 dark:text-zinc-900 font-bold text-[11px] rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer"
                         >
                           <Camera className="w-3 h-3 text-[#0052FF]" />
                           <span>{language === 'en' ? 'Simulate Scan' : 'ስካን አድርግ'}</span>
@@ -1897,7 +1897,7 @@ export default function StockTab({
                         SKU LOCKED: {activeScanSku}
                       </p>
                     ) : (
-                      <p className="font-mono text-[10px] text-zinc-450">
+                      <p className="font-mono text-[11px] text-zinc-450">
                         {language === 'en' ? 'Position printed QR code label' : 'የታተመውን QR መለያ ያስቀምጡ'}
                       </p>
                     )}
@@ -1906,7 +1906,7 @@ export default function StockTab({
 
                 {/* Simulated Tray Selector */}
                 <div className="space-y-2">
-                  <span className="text-[10px] font-mono font-bold tracking-widest uppercase text-zinc-500 block">
+                  <span className="text-[11px] font-mono font-bold tracking-widest uppercase text-zinc-500 block">
                     {language === 'en' ? 'Simulation Quick Scan Selector' : 'የማስመሰያ ፈጣን ስካን መምረጫ'}
                   </span>
                   <div className="grid grid-cols-2 gap-2 max-h-36 overflow-y-auto bg-zinc-900/60 p-2 rounded-xl border border-zinc-805">
@@ -1937,7 +1937,7 @@ export default function StockTab({
                           setScanAdjustQty(0);
                           setTimeout(() => setScanSuccess(false), 800);
                         }}
-                        className={`py-1.5 px-2.5 rounded-lg border transition-all text-left text-[10px] font-mono truncate cursor-pointer ${
+                        className={`py-1.5 px-2.5 rounded-lg border transition-all text-left text-[11px] font-mono truncate cursor-pointer ${
                           activeScanSku === item.variant.sku
                             ? 'border-blue-500 bg-blue-950/20 text-blue-400'
                             : 'border-zinc-800 hover:border-zinc-700 bg-zinc-900 text-zinc-400 hover:text-white'
@@ -2001,11 +2001,11 @@ export default function StockTab({
                     >
                       <div className="flex justify-between items-start border-b border-zinc-800 pb-2">
                         <div>
-                          <p className="text-[10px] font-mono font-bold text-[#0052FF]">{scannedVariant.variant.sku}</p>
+                          <p className="text-[11px] font-mono font-bold text-[#0052FF]">{scannedVariant.variant.sku}</p>
                           <h6 className="font-bold text-xs text-white leading-tight mt-0.5">
                             {language === 'en' ? scannedVariant.product.nameEn : scannedVariant.product.nameAm}
                           </h6>
-                          <p className="text-[10px] text-zinc-500 font-medium">{scannedVariant.variant.name}</p>
+                          <p className="text-[11px] text-zinc-500 font-medium">{scannedVariant.variant.name}</p>
                         </div>
                         <span className="text-xs font-bold text-[#C5A059] font-mono shrink-0">
                           {scannedVariant.variant.onHand} {language === 'en' ? 'on-hand' : 'በእጅ ያለ'}
@@ -2067,7 +2067,7 @@ export default function StockTab({
                           required
                           value={scanAdjustReason}
                           onChange={(e) => setScanAdjustReason(e.target.value)}
-                          className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-[10px] text-zinc-300 focus:outline-none focus:border-zinc-700"
+                          className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-[11px] text-zinc-300 focus:outline-none focus:border-zinc-700"
                         />
                       </div>
 
@@ -2091,12 +2091,12 @@ export default function StockTab({
 
               {/* Scans Session History */}
               <div className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 space-y-3.5 shadow-xs">
-                <span className="text-[10px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest block">
+                <span className="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest block">
                   {language === 'en' ? 'Scan-and-Adjust Session History' : 'የስካን እና ማስተካከያ ታሪክ'}
                 </span>
                 <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
                   {recentScans.map((log, index) => (
-                    <div key={index} className="flex justify-between items-center text-[10px] border-b border-gray-50 dark:border-zinc-850 pb-2">
+                    <div key={index} className="flex justify-between items-center text-[11px] border-b border-gray-50 dark:border-zinc-850 pb-2">
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
                           <span className="font-mono font-extrabold text-[#0052FF]">{log.sku}</span>
@@ -2168,7 +2168,7 @@ export default function StockTab({
                   <h5 className="font-extrabold text-sm text-zinc-950 leading-tight">
                     {selectedPrintVariant.product.nameEn}
                   </h5>
-                  <p className="text-[10px] font-bold text-zinc-600 mt-1">
+                  <p className="text-[11px] font-bold text-zinc-600 mt-1">
                     {selectedPrintVariant.variant.name}
                   </p>
                 </div>
@@ -2187,7 +2187,7 @@ export default function StockTab({
                   <p className="font-mono text-[11px] font-black tracking-widest text-zinc-900">
                     SKU: {selectedPrintVariant.variant.sku}
                   </p>
-                  <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">
+                  <p className="text-[11px] font-bold text-gray-500 uppercase tracking-widest">
                     Price: {selectedPrintVariant.product.price.toLocaleString()} ETB
                   </p>
                 </div>

@@ -57,22 +57,22 @@ export const PriceRangeSlider: React.FC<PriceRangeSliderProps> = ({
       {/* Current Range Label & Formatted Readout */}
       <div className="flex items-center justify-between gap-3">
         <div className="flex-1 bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-xl p-2 text-center shadow-2xs">
-          <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
+          <span className="text-[11px] uppercase font-bold text-slate-400 block tracking-wider">
             {language === 'en' ? 'Min Price' : 'ዝቅተኛ ዋጋ'}
           </span>
           <span className="font-mono font-black text-xs sm:text-sm text-slate-900 dark:text-white">
-            {localMin.toLocaleString()} <span className="text-[10px] font-bold text-slate-500">ETB</span>
+            {localMin.toLocaleString()} <span className="text-[11px] font-bold text-slate-500">ETB</span>
           </span>
         </div>
 
         <span className="text-slate-400 font-bold text-xs">—</span>
 
         <div className="flex-1 bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-xl p-2 text-center shadow-2xs">
-          <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
+          <span className="text-[11px] uppercase font-bold text-slate-400 block tracking-wider">
             {language === 'en' ? 'Max Price' : 'ከፍተኛ ዋጋ'}
           </span>
           <span className="font-mono font-black text-xs sm:text-sm text-slate-900 dark:text-white">
-            {localMax.toLocaleString()} <span className="text-[10px] font-bold text-slate-500">ETB</span>
+            {localMax.toLocaleString()} <span className="text-[11px] font-bold text-slate-500">ETB</span>
           </span>
         </div>
       </div>

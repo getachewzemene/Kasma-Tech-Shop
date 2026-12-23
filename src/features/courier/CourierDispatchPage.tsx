@@ -227,11 +227,11 @@ export const CourierDispatchPage: React.FC = () => {
                   <h1 className="text-sm font-black text-white truncate">
                     {language === 'en' ? driver.name : driver.nameAm}
                   </h1>
-                  <span className="text-[10px] font-mono bg-blue-500/20 text-blue-300 px-1.5 py-0.2 rounded border border-blue-500/30 shrink-0">
+                  <span className="text-[11px] font-mono bg-blue-500/20 text-blue-300 px-1.5 py-0.2 rounded border border-blue-500/30 shrink-0">
                     {driver.vehiclePlate}
                   </span>
                 </div>
-                <p className="text-[10px] text-slate-400 truncate">
+                <p className="text-[11px] text-slate-400 truncate">
                   {language === 'en' ? 'Addis Express Motorbike Dispatch' : 'የአዲስ አበባ ፈጣን የሞተር ሳይክል ስርጭት'}
                 </p>
               </div>
@@ -295,14 +295,14 @@ export const CourierDispatchPage: React.FC = () => {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           {/* Active Stops */}
           <div className="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
               {language === 'en' ? 'Active Stops' : 'ቀሪ ማድረሻዎች'}
             </span>
             <div className="flex items-baseline gap-1 mt-1">
               <span className="text-xl sm:text-2xl font-black text-white">
                 {metrics.activeCount}
               </span>
-              <span className="text-[10px] text-slate-500 font-bold">
+              <span className="text-[11px] text-slate-500 font-bold">
                 / {allStops.length}
               </span>
             </div>
@@ -310,40 +310,40 @@ export const CourierDispatchPage: React.FC = () => {
 
           {/* Route Distance */}
           <div className="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
               {language === 'en' ? 'Est. Route' : 'የጉዞ ርቀት'}
             </span>
             <div className="flex items-baseline gap-1 mt-1">
               <span className="text-xl sm:text-2xl font-black text-blue-400">
                 {metrics.totalDistanceKm}
               </span>
-              <span className="text-[10px] text-slate-400 font-bold">km</span>
+              <span className="text-[11px] text-slate-400 font-bold">km</span>
             </div>
           </div>
 
           {/* COD Cash to Collect */}
           <div className="p-3.5 rounded-2xl bg-gradient-to-br from-amber-500/15 via-slate-900 to-slate-900 border border-amber-500/30">
-            <span className="text-[10px] font-bold text-amber-300 uppercase tracking-wider block">
+            <span className="text-[11px] font-bold text-amber-300 uppercase tracking-wider block">
               {language === 'en' ? 'COD Cash to Collect' : 'የሚሰበሰብ ጥሬ ገንዘብ'}
             </span>
             <div className="flex items-baseline gap-1 mt-1">
               <span className="text-lg sm:text-xl font-black text-amber-400 truncate">
                 {metrics.totalCodToCollect.toLocaleString()}
               </span>
-              <span className="text-[10px] text-amber-300 font-bold">ETB</span>
+              <span className="text-[11px] text-amber-300 font-bold">ETB</span>
             </div>
           </div>
 
           {/* Delivered Count */}
           <div className="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
               {language === 'en' ? 'Completed Today' : 'የደረሱ ትዕዛዞች'}
             </span>
             <div className="flex items-baseline gap-1 mt-1">
               <span className="text-xl sm:text-2xl font-black text-blue-400">
                 {metrics.deliveredCount}
               </span>
-              <span className="text-[10px] text-blue-400/80 font-bold">
+              <span className="text-[11px] text-blue-400/80 font-bold">
                 {language === 'en' ? 'Delivered' : 'የደረሱ'}
               </span>
             </div>
@@ -354,7 +354,7 @@ export const CourierDispatchPage: React.FC = () => {
         <div className="space-y-2.5">
           {/* View Mode Segmented Switch (Mobile-first responsive switcher) */}
           <div className="flex items-center justify-between gap-2 bg-slate-900/90 p-1.5 rounded-2xl border border-slate-800">
-            <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider pl-2 hidden sm:inline">
+            <span className="text-[11px] font-black text-slate-400 uppercase tracking-wider pl-2 hidden sm:inline">
               {language === 'en' ? 'Display View' : 'የእይታ ሁነታ'}
             </span>
             <div className="grid grid-cols-3 gap-1 w-full sm:w-auto">
@@ -503,7 +503,7 @@ export const CourierDispatchPage: React.FC = () => {
             {/* Quick Stop Swiper when in MAP_FOCUS */}
             {viewMode === 'MAP_FOCUS' && (
               <div className="pt-2">
-                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1.5">
+                <p className="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-1.5">
                   {language === 'en' ? 'Tap stop to focus on map' : 'በካርታው ላይ ለመመልከት ማድረሻ ይምረጡ'}
                 </p>
                 <div className="overflow-x-auto pb-1 scrollbar-none flex items-center gap-2">
@@ -519,7 +519,7 @@ export const CourierDispatchPage: React.FC = () => {
                             : 'bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700'
                         }`}
                       >
-                        <span className={`w-6 h-6 rounded-lg text-[10px] font-black flex items-center justify-center shrink-0 ${
+                        <span className={`w-6 h-6 rounded-lg text-[11px] font-black flex items-center justify-center shrink-0 ${
                           s.status === 'DELIVERED'
                             ? 'bg-blue-500 text-white'
                             : s.status === 'IN_TRANSIT'
@@ -530,7 +530,7 @@ export const CourierDispatchPage: React.FC = () => {
                         </span>
                         <div className="min-w-0">
                           <p className="text-xs font-bold truncate max-w-[120px]">{s.order.customerName}</p>
-                          <p className="text-[10px] text-slate-400 truncate max-w-[120px]">
+                          <p className="text-[11px] text-slate-400 truncate max-w-[120px]">
                             {language === 'en' ? s.landmark.nameEn.split('/')[0] : s.landmark.nameAm.split('/')[0]}
                           </p>
                         </div>
@@ -553,7 +553,7 @@ export const CourierDispatchPage: React.FC = () => {
                 {language === 'en' ? `Delivery Run Stops (${filteredStops.length})` : `የማድረሻ ዝርዝሮች (${filteredStops.length})`}
               </h2>
             </div>
-            <span className="text-[10px] text-slate-500 font-mono">
+            <span className="text-[11px] text-slate-500 font-mono">
               {language === 'en' ? 'Tap card for full details' : 'ለሙሉ ዝርዝር ይጫኑ'}
             </span>
           </div>
@@ -619,7 +619,7 @@ export const CourierDispatchPage: React.FC = () => {
                     </span>
                   )}
                 </div>
-                <p className="text-[10px] text-slate-400 truncate">
+                <p className="text-[11px] text-slate-400 truncate">
                   📍 {language === 'en' ? activeStop.landmark.nameEn : activeStop.landmark.nameAm}
                 </p>
               </div>
@@ -636,7 +636,7 @@ export const CourierDispatchPage: React.FC = () => {
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
-              <span className="text-[10px] font-mono text-slate-400 px-0.5">
+              <span className="text-[11px] font-mono text-slate-400 px-0.5">
                 {activeStopIndex + 1}/{allStops.length}
               </span>
               <button

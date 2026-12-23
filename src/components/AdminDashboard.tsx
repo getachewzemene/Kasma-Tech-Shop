@@ -1053,7 +1053,7 @@ export default function AdminDashboard({
                   <div className="opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 pointer-events-none absolute left-14 top-1/2 -translate-y-1/2 bg-slate-900 border border-slate-700/90 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-2xl z-50 whitespace-nowrap transition-all duration-150 flex items-center gap-2">
                     <span>{language === 'en' ? item.label : item.am}</span>
                     {hasBadge && (
-                      <span className="bg-indigo-500/40 text-indigo-200 text-[10px] font-mono px-1.5 py-0.2 rounded-md">
+                      <span className="bg-indigo-500/40 text-indigo-200 text-[11px] font-mono px-1.5 py-0.2 rounded-md">
                         {badgeValue}
                       </span>
                     )}
@@ -1080,7 +1080,7 @@ export default function AdminDashboard({
                   </div>
                 </div>
                 {hasBadge && (
-                  <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${isActive ? 'bg-indigo-500/30 text-indigo-100 border border-indigo-400/30' : 'bg-slate-800 text-slate-400 border border-slate-700/50'}`}>
+                  <span className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-full ${isActive ? 'bg-indigo-500/30 text-indigo-100 border border-indigo-400/30' : 'bg-slate-800 text-slate-400 border border-slate-700/50'}`}>
                     {badgeValue}
                   </span>
                 )}
@@ -1264,7 +1264,7 @@ export default function AdminDashboard({
                     </div>
                   </div>
                   <div className="flex items-center gap-2 mt-4 text-[11px] text-[#0052FF] dark:text-[#F5A623] font-medium">
-                    <span className="bg-slate-100 dark:bg-[#16223A] text-[#0B1D33] dark:text-slate-100 px-2 py-0.5 rounded-md font-mono font-bold text-[10px]">+14.2%</span>
+                    <span className="bg-slate-100 dark:bg-[#16223A] text-[#0B1D33] dark:text-slate-100 px-2 py-0.5 rounded-md font-mono font-bold text-[11px]">+14.2%</span>
                     <span>vs 30-day baseline</span>
                   </div>
                 </div>
@@ -1280,7 +1280,7 @@ export default function AdminDashboard({
                     </div>
                   </div>
                   <div className="flex items-center gap-2 mt-4 text-[11px] text-slate-600 dark:text-slate-400 font-medium">
-                    <span className="bg-indigo-100/80 dark:bg-indigo-950/80 text-indigo-800 dark:text-indigo-300 px-2 py-0.5 rounded-md font-mono font-bold text-[10px]">100%</span>
+                    <span className="bg-indigo-100/80 dark:bg-indigo-950/80 text-indigo-800 dark:text-indigo-300 px-2 py-0.5 rounded-md font-mono font-bold text-[11px]">100%</span>
                     <span>Reserved in clearing accounts</span>
                   </div>
                 </div>
@@ -1296,7 +1296,7 @@ export default function AdminDashboard({
                     </div>
                   </div>
                   <div className="flex items-center gap-2 mt-4 text-[11px] text-amber-700 dark:text-amber-400 font-medium">
-                    <span className="bg-amber-100/80 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 px-2 py-0.5 rounded-md font-mono font-bold text-[10px]">98.8%</span>
+                    <span className="bg-amber-100/80 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 px-2 py-0.5 rounded-md font-mono font-bold text-[11px]">98.8%</span>
                     <span>Dispatched within SLA</span>
                   </div>
                 </div>
@@ -1312,7 +1312,7 @@ export default function AdminDashboard({
                     </div>
                   </div>
                   <div className="flex items-center gap-2 mt-4 text-[11px] text-rose-700 dark:text-rose-400 font-medium">
-                    <span className="bg-rose-100/80 dark:bg-rose-950/80 text-rose-800 dark:text-rose-300 px-2 py-0.5 rounded-md font-mono font-bold text-[10px]">Action</span>
+                    <span className="bg-rose-100/80 dark:bg-rose-950/80 text-rose-800 dark:text-rose-300 px-2 py-0.5 rounded-md font-mono font-bold text-[11px]">Action</span>
                     <span>Needs administrative review</span>
                   </div>
                 </div>
@@ -1633,11 +1633,11 @@ export default function AdminDashboard({
                             <div className="flex items-center justify-between flex-wrap gap-2">
                               <div className="flex items-center gap-1.5">
                                 <Sparkles className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
-                                <span className="text-[10px] font-extrabold uppercase tracking-wider text-zinc-800">
+                                <span className="text-[11px] font-extrabold uppercase tracking-wider text-zinc-800">
                                   Automated SEO Score Audit
                                 </span>
                               </div>
-                              <div className="flex items-center gap-2 font-mono text-[10px]">
+                              <div className="flex items-center gap-2 font-mono text-[11px]">
                                 <span className="text-gray-500">Readiness:</span>
                                 <span className={`font-black px-2 py-0.5 rounded ${seoScore.score >= 80 ? 'bg-blue-100 text-blue-800' : seoScore.score >= 65 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'
                                   }`}>
@@ -1673,7 +1673,7 @@ export default function AdminDashboard({
                             </div>
 
                             {/* 4 Core Pillars */}
-                            <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-[10px]">
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-[11px]">
                               {/* Descriptions */}
                               <div className={`p-2 rounded-lg border flex items-start gap-1.5 ${seoScore.breakdown.descriptions.pass ? 'bg-blue-50/60 border-blue-200 text-blue-900' : 'bg-rose-50/60 border-rose-200 text-rose-900'
                                 }`}>
@@ -1724,7 +1724,7 @@ export default function AdminDashboard({
                           </div>
 
                           {/* SKUs and financial numbers */}
-                          <div className="flex flex-wrap items-center justify-between gap-4 text-[10px] bg-zinc-50 p-3 rounded-xl border border-zinc-200/50 font-mono text-zinc-700">
+                          <div className="flex flex-wrap items-center justify-between gap-4 text-[11px] bg-zinc-50 p-3 rounded-xl border border-zinc-200/50 font-mono text-zinc-700">
                             <div className="flex flex-wrap gap-4">
                               <p><strong className="font-sans text-gray-450 uppercase text-[11px] font-bold block">Base Price</strong> {p.price.toLocaleString()} ETB</p>
                               <p><strong className="font-sans text-gray-450 uppercase text-[11px] font-bold block">Low Threshold</strong> {p.lowStockThreshold} Units</p>
@@ -1785,20 +1785,20 @@ export default function AdminDashboard({
                           {p.status === 'APPROVED' && (
                             <div className="text-center p-3.5 bg-blue-50 rounded-xl border border-blue-200 flex flex-col items-center justify-center">
                               <CheckCircle className="w-5 h-5 text-blue-600 mb-1" />
-                              <span className="text-[10px] font-bold uppercase text-blue-700">Approved & Live</span>
+                              <span className="text-[11px] font-bold uppercase text-blue-700">Approved & Live</span>
                             </div>
                           )}
 
                           {p.status === 'REJECTED' && (
                             <div className="text-center p-3.5 bg-red-50 rounded-xl border border-red-150 flex flex-col items-center justify-center">
                               <XCircle className="w-5 h-5 text-red-600 mb-1" />
-                              <span className="text-[10px] font-bold uppercase text-red-700">Audit Rejected</span>
+                              <span className="text-[11px] font-bold uppercase text-red-700">Audit Rejected</span>
                             </div>
                           )}
 
                           <button
                             onClick={() => setSelectedQrProduct(p)}
-                            className="bg-indigo-50 hover:bg-indigo-100 text-[#0052FF] dark:text-[#F5A623] border border-blue-150 font-bold text-[10px] uppercase tracking-wide px-3 py-2 rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer mt-auto"
+                            className="bg-indigo-50 hover:bg-indigo-100 text-[#0052FF] dark:text-[#F5A623] border border-blue-150 font-bold text-[11px] uppercase tracking-wide px-3 py-2 rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer mt-auto"
                           >
                             <QrCode className="w-3.5 h-3.5" /> Generate QR
                           </button>
@@ -1967,11 +1967,11 @@ export default function AdminDashboard({
                             </div>
                             <div>
                               <strong className="text-[11px] uppercase tracking-wider text-gray-400 block mb-0.5">Verification & Compliance</strong>
-                              <p className="text-zinc-800">TIN Checked: <span className="font-mono bg-zinc-100 px-1 py-0.2 rounded text-[10px] text-zinc-700 font-bold">TIN-482019438</span></p>
+                              <p className="text-zinc-800">TIN Checked: <span className="font-mono bg-zinc-100 px-1 py-0.2 rounded text-[11px] text-zinc-700 font-bold">TIN-482019438</span></p>
                               {m.kycDocument && (
                                 <button
                                   onClick={() => setSelectedKycMerchant(m)}
-                                  className="text-indigo-600 hover:underline flex items-center gap-1 font-bold text-[10px] mt-0.5 uppercase cursor-pointer"
+                                  className="text-indigo-600 hover:underline flex items-center gap-1 font-bold text-[11px] mt-0.5 uppercase cursor-pointer"
                                 >
                                   <FileText className="w-3.5 h-3.5 text-amber-500" /> Inspect Credentials Document
                                 </button>
@@ -2058,7 +2058,7 @@ export default function AdminDashboard({
                               {payout.status}
                             </span>
                           </div>
-                          <div className="text-[10px] text-gray-500 mt-1.5 space-y-0.5">
+                          <div className="text-[11px] text-gray-500 mt-1.5 space-y-0.5">
                             <p><strong>Merchant Store:</strong> {payout.storeName} • <strong>Routing Account Number:</strong> <span className="font-mono text-zinc-900 font-bold">{payout.accountNumber}</span></p>
                             <p className="text-[11px] text-gray-400">Created: {new Date(payout.createdAt).toLocaleString(language === 'en' ? 'en-US' : 'am-ET')}</p>
                           </div>
@@ -2068,7 +2068,7 @@ export default function AdminDashboard({
                           <button
                             disabled={isProcessingPayoutId !== null}
                             onClick={() => handlePayoutAuthorization(payout.merchantId, payout.id, payout.amount)}
-                            className="bg-black hover:bg-zinc-800 text-white text-[10px] font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition-all shadow-xs cursor-pointer disabled:opacity-50"
+                            className="bg-black hover:bg-zinc-800 text-white text-[11px] font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition-all shadow-xs cursor-pointer disabled:opacity-50"
                           >
                             {isProcessingPayoutId === payout.id ? (
                               <>
@@ -2085,7 +2085,7 @@ export default function AdminDashboard({
                         )}
 
                         {payout.status === 'COMPLETED' && (
-                          <div className="flex items-center gap-1.5 p-2 bg-blue-50 rounded-xl border border-blue-200 text-blue-700 font-bold text-[10px] uppercase font-mono">
+                          <div className="flex items-center gap-1.5 p-2 bg-blue-50 rounded-xl border border-blue-200 text-blue-700 font-bold text-[11px] uppercase font-mono">
                             <CheckCircle className="w-4 h-4 text-blue-600" />
                             <span>Cleared & Completed</span>
                           </div>
@@ -2097,7 +2097,7 @@ export default function AdminDashboard({
                     <div className="py-12 text-center border border-dashed border-slate-200 dark:border-slate-800/90 rounded-2xl bg-zinc-50/10">
                       <CheckCircle className="w-6 h-6 text-zinc-300 mx-auto mb-2" />
                       <p className="text-xs text-gray-500 font-bold uppercase tracking-wider">Clearance Ledger Empty</p>
-                      <p className="text-[10px] text-gray-400 mt-0.5">There are no outstanding escrow payout requests registered on CBE clearance channels.</p>
+                      <p className="text-[11px] text-gray-400 mt-0.5">There are no outstanding escrow payout requests registered on CBE clearance channels.</p>
                     </div>
                   )}
                 </div>
@@ -2131,12 +2131,12 @@ export default function AdminDashboard({
                       </div>
 
                       <div className="text-center border-b border-amber-600/30 pb-2.5">
-                        <span className="text-[10px] font-extrabold text-amber-800 uppercase tracking-widest block">FEDERAL DEMOCRATIC REPUBLIC OF ETHIOPIA</span>
+                        <span className="text-[11px] font-extrabold text-amber-800 uppercase tracking-widest block">FEDERAL DEMOCRATIC REPUBLIC OF ETHIOPIA</span>
                         <span className="text-[11px] font-bold text-gray-500 block uppercase mt-0.5">MINISTRY OF TRADE & INDUSTRY</span>
                         <span className="text-xs font-black text-amber-950 block mt-1.5 uppercase tracking-wide">COMMERCIAL TRADE LICENSE CERTIFICATE</span>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-3.5 text-[10px] text-zinc-800 font-sans leading-relaxed">
+                      <div className="grid grid-cols-2 gap-3.5 text-[11px] text-zinc-800 font-sans leading-relaxed">
                         <div>
                           <span className="text-gray-450 block uppercase text-[11px] font-bold">Registered Store Name</span>
                           <strong className="text-zinc-900 uppercase text-[11px]">{selectedKycMerchant.storeName}</strong>
@@ -2275,7 +2275,7 @@ export default function AdminDashboard({
                               {order.status}
                             </span>
                           </div>
-                          <p className="text-[10px] text-gray-400">Timestamp: {new Date(order.createdAt).toLocaleString(language === 'en' ? 'en-US' : 'am-ET')}</p>
+                          <p className="text-[11px] text-gray-400">Timestamp: {new Date(order.createdAt).toLocaleString(language === 'en' ? 'en-US' : 'am-ET')}</p>
                         </div>
 
                         <div className="flex items-center gap-2 font-mono">
@@ -2303,7 +2303,7 @@ export default function AdminDashboard({
                         <div>
                           <strong className="text-[11px] uppercase tracking-wider text-gray-400 block mb-0.5">Payment & Receipt Verification</strong>
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${order.paymentMethod === 'COD'
+                            <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${order.paymentMethod === 'COD'
                               ? 'bg-amber-100 text-amber-800 border border-amber-200'
                               : 'bg-blue-100 text-blue-800 border border-blue-200'
                               }`}>
@@ -2325,7 +2325,7 @@ export default function AdminDashboard({
                                     </body>
                                   `);
                                 }}
-                                className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200 hover:bg-blue-200 cursor-pointer flex items-center gap-1"
+                                className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800 border border-blue-200 hover:bg-blue-200 cursor-pointer flex items-center gap-1"
                                 title="View customer-uploaded transfer receipt"
                               >
                                 <span>🧾 View Receipt</span>
@@ -2336,7 +2336,7 @@ export default function AdminDashboard({
                             {order.paymentReference ? `Ref: ${order.paymentReference}` : (order.paymentId ? `TXN: ${order.paymentId}` : 'No Ref Provided')}
                           </p>
                           {order.discountCode && (
-                            <p className="text-[10px] text-blue-600 font-bold uppercase mt-1">Discount Code: {order.discountCode} (-{order.discountAmount} ETB)</p>
+                            <p className="text-[11px] text-blue-600 font-bold uppercase mt-1">Discount Code: {order.discountCode} (-{order.discountAmount} ETB)</p>
                           )}
                         </div>
                       </div>
@@ -2349,7 +2349,7 @@ export default function AdminDashboard({
                             <div key={index} className="flex justify-between items-center text-zinc-700">
                               <span className="font-sans">
                                 {language === 'en' ? item.product.nameEn : item.product.nameAm}
-                                <span className="text-[10px] text-gray-400 ml-1 font-mono">({item.variantName})</span>
+                                <span className="text-[11px] text-gray-400 ml-1 font-mono">({item.variantName})</span>
                                 <span className="text-zinc-450 ml-1.5 font-bold">x{item.quantity}</span>
                               </span>
                               <span className="font-mono font-bold text-black">{item.price.toLocaleString()} ETB</span>
@@ -2362,11 +2362,11 @@ export default function AdminDashboard({
                       {onUpdateOrderStatus && (
                         <div className="p-3 bg-sky-50/40 rounded-xl border border-sky-200/70 space-y-2.5 text-xs">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="text-[10px] font-black uppercase tracking-wider text-sky-900 flex items-center gap-1.5">
+                            <span className="text-[11px] font-black uppercase tracking-wider text-sky-900 flex items-center gap-1.5">
                               <span>🛵</span>
                               <span>Manual Courier Assignment &amp; Telegram Dispatch</span>
                             </span>
-                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${order.courierName
+                            <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${order.courierName
                               ? 'bg-blue-100 text-blue-800 border border-blue-200'
                               : 'bg-amber-100 text-amber-800 border border-amber-200'
                               }`}>
@@ -2597,7 +2597,7 @@ export default function AdminDashboard({
                 {/* Metric 1 */}
                 <div className="bg-white p-5 rounded-2xl border border-slate-200 dark:border-slate-800/90 shadow-xs space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">
+                    <span className="text-[11px] font-mono font-bold text-gray-400 uppercase tracking-widest">
                       {language === 'en' ? 'Total Customers' : 'ጠቅላላ ደንበኞች'}
                     </span>
                     <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
@@ -2616,7 +2616,7 @@ export default function AdminDashboard({
                 {/* Metric 2 */}
                 <div className="bg-white p-5 rounded-2xl border border-slate-200 dark:border-slate-800/90 shadow-xs space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">
+                    <span className="text-[11px] font-mono font-bold text-gray-400 uppercase tracking-widest">
                       {language === 'en' ? 'VIP & Gold Loyalty' : 'የቪአይፒ እና ወርቅ አባላት'}
                     </span>
                     <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
@@ -2636,7 +2636,7 @@ export default function AdminDashboard({
                 {/* Metric 3 */}
                 <div className="bg-white p-5 rounded-2xl border border-slate-200 dark:border-slate-800/90 shadow-xs space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">
+                    <span className="text-[11px] font-mono font-bold text-gray-400 uppercase tracking-widest">
                       {language === 'en' ? 'Total CRM Lifetime Value' : 'ጠቅላላ የደንበኛ ግዢ'}
                     </span>
                     <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
@@ -2656,7 +2656,7 @@ export default function AdminDashboard({
                 {/* Metric 4 */}
                 <div className="bg-white p-5 rounded-2xl border border-slate-200 dark:border-slate-800/90 shadow-xs space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">
+                    <span className="text-[11px] font-mono font-bold text-gray-400 uppercase tracking-widest">
                       {language === 'en' ? 'Support SLA Status' : 'የደንበኛ አገልግሎት ሰዓት'}
                     </span>
                     <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
@@ -2719,7 +2719,7 @@ export default function AdminDashboard({
                 <div className="overflow-x-auto rounded-xl border border-gray-200/80 shadow-2xs">
                   <table className="w-full text-left border-collapse min-w-[880px]">
                     <thead>
-                      <tr className="bg-gray-50/80 border-b border-gray-200 text-[10px] font-mono uppercase tracking-wider text-gray-500 whitespace-nowrap">
+                      <tr className="bg-gray-50/80 border-b border-gray-200 text-[11px] font-mono uppercase tracking-wider text-gray-500 whitespace-nowrap">
                         <th className="py-3 px-4 font-bold">{language === 'en' ? 'Customer Profile' : 'የደንበኛ መረጃ'}</th>
                         <th className="py-3 px-4 font-bold">{language === 'en' ? 'Location & Phone' : 'አድራሻ እና ስልክ'}</th>
                         <th className="py-3 px-4 font-bold">{language === 'en' ? 'Loyalty Tier' : 'ደረጃ'}</th>
@@ -2774,7 +2774,7 @@ export default function AdminDashboard({
 
                             {/* Loyalty Tier */}
                             <td className="py-3.5 px-4 whitespace-nowrap">
-                              <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black uppercase ${cust.loyaltyTier === 'VIP Platinum'
+                              <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-black uppercase ${cust.loyaltyTier === 'VIP Platinum'
                                 ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-2xs'
                                 : cust.loyaltyTier === 'Gold'
                                   ? 'bg-amber-100 text-amber-900 border border-amber-300'
@@ -2789,7 +2789,7 @@ export default function AdminDashboard({
 
                             {/* Preferred Payment */}
                             <td className="py-3.5 px-4 whitespace-nowrap">
-                              <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold font-mono ${cust.preferredPayment === 'TELEBIRR'
+                              <span className={`px-2 py-0.5 rounded-md text-[11px] font-bold font-mono ${cust.preferredPayment === 'TELEBIRR'
                                 ? 'bg-blue-50 text-blue-700 border border-blue-200'
                                 : cust.preferredPayment === 'CHAPA'
                                   ? 'bg-blue-50 text-blue-700 border border-blue-200'
@@ -2802,7 +2802,7 @@ export default function AdminDashboard({
                             {/* Orders & Spend */}
                             <td className="py-3.5 px-4 text-right whitespace-nowrap">
                               <p className="font-black text-gray-950">{cust.totalSpend.toLocaleString()} ETB</p>
-                              <p className="text-[10px] text-gray-500 font-bold">{cust.totalOrders} {language === 'en' ? 'orders' : 'ትዕዛዞች'}</p>
+                              <p className="text-[11px] text-gray-500 font-bold">{cust.totalOrders} {language === 'en' ? 'orders' : 'ትዕዛዞች'}</p>
                             </td>
 
                             {/* Kasma Loyalty Points */}
@@ -2814,7 +2814,7 @@ export default function AdminDashboard({
 
                             {/* Status */}
                             <td className="py-3.5 px-4 text-center whitespace-nowrap">
-                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${cust.status === 'ACTIVE'
+                              <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${cust.status === 'ACTIVE'
                                 ? 'bg-blue-100 text-blue-800'
                                 : 'bg-rose-100 text-rose-800 animate-pulse'
                                 }`}>
@@ -2873,7 +2873,7 @@ export default function AdminDashboard({
                   {supportTickets.map((tkt) => (
                     <div key={tkt.id} className="border border-gray-200 rounded-2xl p-4 bg-gray-50/50 space-y-3 relative">
                       <div className="flex justify-between items-start">
-                        <span className="text-[10px] font-mono font-bold text-gray-400">{tkt.id}</span>
+                        <span className="text-[11px] font-mono font-bold text-gray-400">{tkt.id}</span>
                         <span className={`px-2 py-0.5 rounded-full text-[11px] font-extrabold ${tkt.status === 'RESOLVED' ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-900'
                           }`}>
                           {tkt.status}
@@ -2883,7 +2883,7 @@ export default function AdminDashboard({
                         <h6 className="font-extrabold text-xs text-gray-900">{tkt.customerName}</h6>
                         <p className="text-xs text-gray-600 mt-0.5">{tkt.issue}</p>
                       </div>
-                      <div className="flex justify-between items-center pt-2 border-t border-gray-200/70 text-[10px] text-gray-500 font-semibold">
+                      <div className="flex justify-between items-center pt-2 border-t border-gray-200/70 text-[11px] text-gray-500 font-semibold">
                         <span>{tkt.category}</span>
                         <button
                           type="button"
@@ -2941,7 +2941,7 @@ export default function AdminDashboard({
             </div>
 
             <div className="space-y-1">
-              <p className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest">
+              <p className="text-[11px] font-mono font-bold text-gray-400 uppercase tracking-widest">
                 {selectedQrProduct.brand}
               </p>
               <h5 className="font-extrabold text-base text-gray-950 leading-tight">
@@ -2970,9 +2970,9 @@ export default function AdminDashboard({
                         />
                       </div>
                       <div className="min-w-0 flex-1 space-y-0.5">
-                        <p className="text-[10px] font-mono font-black text-[#0052FF] dark:text-[#F5A623]">{v.sku}</p>
+                        <p className="text-[11px] font-mono font-black text-[#0052FF] dark:text-[#F5A623]">{v.sku}</p>
                         <h6 className="font-extrabold text-xs text-gray-900 leading-tight truncate">{v.name}</h6>
-                        <p className="text-[10px] text-gray-400 font-bold">
+                        <p className="text-[11px] text-gray-400 font-bold">
                           Stock: {v.onHand} units
                         </p>
                       </div>
@@ -2982,7 +2982,7 @@ export default function AdminDashboard({
                       <button
                         type="button"
                         onClick={() => setSelectedPrintVariant({ product: selectedQrProduct, variant: v })}
-                        className="flex-1 py-1.5 bg-white border border-slate-200 dark:border-slate-700/80 hover:bg-gray-50 text-gray-700 font-bold text-[10px] rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer"
+                        className="flex-1 py-1.5 bg-white border border-slate-200 dark:border-slate-700/80 hover:bg-gray-50 text-gray-700 font-bold text-[11px] rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer"
                       >
                         <Printer className="w-3 h-3" />
                         <span>Print Tag</span>
@@ -3007,7 +3007,7 @@ export default function AdminDashboard({
                           } catch (err) { }
                           alert(`Admin Simulation Beep: Verified SKU ${v.sku} barcode integrity.`);
                         }}
-                        className="py-1.5 px-3 bg-black text-white font-bold text-[10px] rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer"
+                        className="py-1.5 px-3 bg-black text-white font-bold text-[11px] rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer"
                       >
                         <span>Test Scan</span>
                       </button>
@@ -3059,7 +3059,7 @@ export default function AdminDashboard({
                 <h5 className="font-extrabold text-sm text-zinc-950 leading-tight">
                   {selectedPrintVariant.product.nameEn}
                 </h5>
-                <p className="text-[10px] font-bold text-zinc-600 mt-1">
+                <p className="text-[11px] font-bold text-zinc-600 mt-1">
                   {selectedPrintVariant.variant.name}
                 </p>
               </div>
@@ -3078,7 +3078,7 @@ export default function AdminDashboard({
                 <p className="font-mono text-[11px] font-black tracking-widest text-zinc-900">
                   SKU: {selectedPrintVariant.variant.sku}
                 </p>
-                <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">
+                <p className="text-[11px] font-bold text-gray-500 uppercase tracking-widest">
                   Price: {selectedPrintVariant.product.price.toLocaleString()} ETB
                 </p>
               </div>
@@ -3156,7 +3156,7 @@ export default function AdminDashboard({
                     <h4 className="font-extrabold text-lg text-gray-900 leading-tight">
                       {selectedCrmCustomer.name}
                     </h4>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-indigo-100 text-indigo-900">
+                    <span className="px-2 py-0.5 rounded-full text-[11px] font-black uppercase bg-indigo-100 text-indigo-900">
                       {selectedCrmCustomer.loyaltyTier}
                     </span>
                   </div>
@@ -3250,7 +3250,7 @@ export default function AdminDashboard({
                         setSelectedCrmCustomer(prev => prev ? { ...prev, pointsBalance: prev.pointsBalance + pts } : null);
                         showToast(language === 'en' ? `Awarded +${pts} points to ${selectedCrmCustomer.name}` : `ለ${selectedCrmCustomer.name} +${pts} ነጥብ ተሰጥቷል!`, 'success');
                       }}
-                      className="px-2.5 py-1 bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-[10px] font-black rounded-lg cursor-pointer transition-all"
+                      className="px-2.5 py-1 bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-[11px] font-black rounded-lg cursor-pointer transition-all"
                     >
                       +{pts} ⭐
                     </button>
@@ -3270,17 +3270,17 @@ export default function AdminDashboard({
                     <div key={ord.id} className="p-3 bg-gray-50 border border-gray-200 rounded-xl flex justify-between items-center text-xs">
                       <div>
                         <span className="font-mono font-bold text-indigo-600">{ord.id}</span>
-                        <p className="text-[10px] text-gray-500">{new Date(ord.createdAt).toLocaleDateString()}</p>
+                        <p className="text-[11px] text-gray-500">{new Date(ord.createdAt).toLocaleDateString()}</p>
                       </div>
                       <div className="text-right">
                         <span className="font-black text-gray-900">{ord.total.toLocaleString()} ETB</span>
-                        <span className="block text-[10px] font-bold text-blue-600">{ord.status}</span>
+                        <span className="block text-[11px] font-bold text-blue-600">{ord.status}</span>
                       </div>
                     </div>
                   ))
                 ) : (
                   <div className="p-4 bg-gray-50 rounded-xl text-center text-xs text-gray-500 font-medium">
-                    {language === 'en' ? 'Demonstration user profile registered on Kasma Enterprise Network.' : 'በካስማ መረብ የተመዘገበ ደንበኛ።'}
+                    {language === 'en' ? 'Demonstration user profile registered on Kasma Enterprise Network.' : 'በአዲስባይ መረብ የተመዘገበ ደንበኛ።'}
                   </div>
                 )}
               </div>
@@ -3473,7 +3473,7 @@ export default function AdminDashboard({
 
               {/* English Description Comparison */}
               <div className="space-y-1.5">
-                <label className="text-[10px] font-extrabold uppercase tracking-wider text-zinc-700 flex items-center justify-between">
+                <label className="text-[11px] font-extrabold uppercase tracking-wider text-zinc-700 flex items-center justify-between">
                   <span>English Catalog Description</span>
                   <span className="text-blue-600 font-normal">Gemini Keyword-Rich Copy</span>
                 </label>
@@ -3497,7 +3497,7 @@ export default function AdminDashboard({
 
               {/* Amharic Description Comparison */}
               <div className="space-y-1.5">
-                <label className="text-[10px] font-extrabold uppercase tracking-wider text-zinc-700 flex items-center justify-between">
+                <label className="text-[11px] font-extrabold uppercase tracking-wider text-zinc-700 flex items-center justify-between">
                   <span>Amharic Translation (አማርኛ)</span>
                   <span className="text-blue-600 font-normal">Ethiopian Localized Indexing</span>
                 </label>
@@ -3531,12 +3531,12 @@ export default function AdminDashboard({
 
               {/* Search Keywords & Tags */}
               <div className="space-y-1.5">
-                <label className="text-[10px] font-extrabold uppercase tracking-wider text-zinc-700 block">
+                <label className="text-[11px] font-extrabold uppercase tracking-wider text-zinc-700 block">
                   Generated SEO Tags & Keywords
                 </label>
                 <div className="flex flex-wrap gap-1.5 p-3 bg-gray-50 border border-gray-200 rounded-xl">
                   {quickFixModalData.result.tags.map((tag, idx) => (
-                    <span key={idx} className="bg-white border border-indigo-200 text-indigo-800 text-[10px] font-bold font-mono px-2.5 py-1 rounded-lg shadow-2xs flex items-center gap-1">
+                    <span key={idx} className="bg-white border border-indigo-200 text-indigo-800 text-[11px] font-bold font-mono px-2.5 py-1 rounded-lg shadow-2xs flex items-center gap-1">
                       <Tag className="w-3.5 h-3.5 text-indigo-500" />
                       {tag}
                     </span>
@@ -3547,7 +3547,7 @@ export default function AdminDashboard({
               {/* Gemini SEO Rationale & Tips */}
               {quickFixModalData.result.seoTips.length > 0 && (
                 <div className="p-3 bg-amber-50/90 border border-amber-200 rounded-xl space-y-1 text-xs">
-                  <span className="font-extrabold text-amber-900 text-[10px] uppercase flex items-center gap-1">
+                  <span className="font-extrabold text-amber-900 text-[11px] uppercase flex items-center gap-1">
                     <Bot className="w-3.5 h-3.5 text-amber-600" /> Gemini AI Search Engine Rationale
                   </span>
                   <ul className="list-disc list-inside text-amber-950 text-[11px] space-y-0.5 pl-1">

@@ -149,7 +149,7 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
               </p>
             </div>
             <div className="pt-2">
-              <span className="text-[10px] font-mono text-blue-300 bg-blue-950/60 px-3 py-1 rounded-full border border-blue-500/40">
+              <span className="text-[11px] font-mono text-blue-300 bg-blue-950/60 px-3 py-1 rounded-full border border-blue-500/40">
                 Order #{stop.order.id} • Handover Complete ✓
               </span>
             </div>
@@ -187,7 +187,7 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
                 <div className="flex items-center gap-2.5">
                   <Lock className="w-4 h-4 text-blue-400 shrink-0" />
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
+                    <span className="text-[11px] uppercase font-bold text-slate-400 block tracking-wider">
                       {language === 'en' ? 'Kasma Protected Escrow' : 'በካስማ እግድ የተያዘ ሂሳብ'}
                     </span>
                     <span className="text-xs sm:text-sm font-black text-white">
@@ -215,7 +215,7 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
                   <button
                     type="button"
                     onClick={handleSelectAllInspection}
-                    className="text-[10px] text-amber-400 hover:text-amber-300 font-bold cursor-pointer"
+                    className="text-[11px] text-amber-400 hover:text-amber-300 font-bold cursor-pointer"
                   >
                     {isInspectionComplete 
                       ? (language === 'en' ? 'Deselect All' : 'ሁሉንም አትምረጥ') 
@@ -223,7 +223,7 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
                   </button>
                 </div>
 
-                <p className="text-[10px] text-slate-400 leading-relaxed">
+                <p className="text-[11px] text-slate-400 leading-relaxed">
                   {language === 'en'
                     ? 'Verify physical condition with the customer in Addis Ababa before requesting their PIN:'
                     : 'ሚስጥር ቁጥሩን ከመቀበልዎ በፊት ከደንበኛው ጋር በአካል ይፈትሹ፡'}
@@ -242,7 +242,7 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
                       <span className="font-bold text-white block">
                         {language === 'en' ? 'Box Seal & Serial Number' : 'የእቃው ማሸጊያ እና ሰሪያል ቁጥር'}
                       </span>
-                      <span className="text-[10px] text-slate-400">
+                      <span className="text-[11px] text-slate-400">
                         {language === 'en' 
                           ? 'Packaging is intact; hardware serial matches customer invoice.'
                           : 'ማሸጊያው ያልተበረዘ መሆኑ እና ሰሪያል ቁጥሩ ከደረሰኙ ጋር መመሳሰሉ ተረጋግጧል።'}
@@ -262,7 +262,7 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
                       <span className="font-bold text-white block">
                         {language === 'en' ? 'Power-On & Screen Inspection' : 'የስራ ሁኔታና የስክሪን ምርመራ'}
                       </span>
-                      <span className="text-[10px] text-slate-400">
+                      <span className="text-[11px] text-slate-400">
                         {language === 'en'
                           ? 'Device powers on; screen has no physical cracks or display defects.'
                           : 'መሳሪያው በትክክል ይበራል፤ ስክሪኑ ምንም መሰበር ወይም ብልሽት የለበትም።'}
@@ -282,7 +282,7 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
                       <span className="font-bold text-white block">
                         {language === 'en' ? 'Official Warranty Pass & Accessories' : 'ኦፊሴላዊ የዋስትና ሰነድ & መለዋወጫዎች'}
                       </span>
-                      <span className="text-[10px] text-slate-400">
+                      <span className="text-[11px] text-slate-400">
                         {language === 'en'
                           ? 'Charger, accessories, and Kasma digital warranty card included.'
                           : 'ቻርጀር፣ ገመድ እና የካስማ ዋስትና ሰነድ ሙሉ በሙሉ ተረክቧል።'}
@@ -306,7 +306,7 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
                     <span>{language === 'en' ? 'Step 2: 4-Digit Handover PIN' : 'ደረጃ 2፡ ባለ 4-አሃዝ የማስረከቢያ ፒን'}</span>
                   </div>
                   {isPinMatch ? (
-                    <span className="text-[10px] font-black text-blue-400 bg-[#0052FF] dark:bg-[#F5A623]/20 px-2 py-0.5 rounded-full border border-blue-500/30 flex items-center gap-1">
+                    <span className="text-[11px] font-black text-blue-400 bg-[#0052FF] dark:bg-[#F5A623]/20 px-2 py-0.5 rounded-full border border-blue-500/30 flex items-center gap-1">
                       <Check className="w-3 h-3" />
                       <span>{language === 'en' ? 'PIN Verified' : 'ፒን ተረጋግጧል'}</span>
                     </span>
@@ -317,7 +317,7 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
                   )}
                 </div>
 
-                <p className="text-[10px] text-slate-400 leading-tight">
+                <p className="text-[11px] text-slate-400 leading-tight">
                   {language === 'en'
                     ? 'Ask the buyer for the 4-digit PIN displayed on their Kasma order tracking screen or confirmation SMS:'
                     : 'ደንበኛው በትዕዛዝ መከታተያ ገጻቸው ወይም በኤስኤምኤስ የተቀበሉትን 4-አሃዝ ሚስጥር ቁጥር ያስገቡ፡'}
@@ -363,7 +363,7 @@ export const DeliveryCompletionModal: React.FC<DeliveryCompletionModalProps> = (
                     </span>
                   </div>
                 ) : (
-                  <div className="flex items-center justify-between text-[10px] text-slate-500 font-mono px-1">
+                  <div className="flex items-center justify-between text-[11px] text-slate-500 font-mono px-1">
                     <span>{enteredPin.length}/4 digits</span>
                     <span>Expected on customer order #{stop.order.id}</span>
                   </div>

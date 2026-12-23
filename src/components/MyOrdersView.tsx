@@ -242,7 +242,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                   {allOrders.length} {language === 'en' ? 'Total' : 'በጠቅላላ'}
                 </span>
               </div>
-              <p className="text-[10px] sm:text-[11px] text-zinc-400 font-medium truncate">
+              <p className="text-[11px] text-zinc-400 font-medium truncate">
                 {language === 'en' 
                   ? 'Track live deliveries, view receipts, and manage purchases.' 
                   : 'የቀጥታ ስርጭት መከታተያ፣ ደረሰኞችን እና የቀደሙ ትዕዛዞችዎን ይመልከቱ።'}
@@ -330,7 +330,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
 
             {/* Sort selection */}
             <div className="flex items-center gap-1.5 self-end sm:self-auto shrink-0">
-              <span className="text-[10px] font-extrabold uppercase text-gray-400 tracking-wider whitespace-nowrap">
+              <span className="text-[11px] font-extrabold uppercase text-gray-400 tracking-wider whitespace-nowrap">
                 {language === 'en' ? 'Sort:' : 'ተከታተል:'}
               </span>
               <select
@@ -583,7 +583,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                               alt={item.product.nameEn}
                               className="w-8 h-8 object-cover rounded-lg bg-gray-100 dark:bg-[#16223A]"
                             />
-                            <div className="text-[10px] pr-1">
+                            <div className="text-[11px] pr-1">
                               <p className="font-extrabold text-gray-900 dark:text-white truncate max-w-[110px]">
                                 {language === 'en' ? item.product.nameEn : item.product.nameAm}
                               </p>
@@ -714,7 +714,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                                       <h5 className="font-extrabold text-xs text-gray-950 dark:text-white truncate">
                                         {language === 'en' ? item.product.nameEn : item.product.nameAm}
                                       </h5>
-                                      <p className="text-[10px] text-gray-400 font-mono flex items-center gap-2">
+                                      <p className="text-[11px] text-gray-400 font-mono flex items-center gap-2">
                                         <span>SKU: {item.sku}</span>
                                         <span>•</span>
                                         <span>Variant: {item.variantName}</span>
@@ -726,7 +726,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                                     <p className="font-mono font-extrabold text-xs text-gray-950 dark:text-white">
                                       {(item.price * item.quantity).toLocaleString()} ETB
                                     </p>
-                                    <p className="text-[10px] text-gray-400 font-mono">
+                                    <p className="text-[11px] text-gray-400 font-mono">
                                       {item.quantity} x {item.price.toLocaleString()} ETB
                                     </p>
                                   </div>
@@ -810,7 +810,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                                 <div className="pt-2">
                                   <button
                                     onClick={() => handleStatusAdvance(ord)}
-                                    className="w-full py-2 bg-zinc-900 hover:bg-black text-white dark:bg-[#16223A] dark:hover:bg-[#1E2D4A] text-[10px] font-black uppercase tracking-wider rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                                    className="w-full py-2 bg-zinc-900 hover:bg-black text-white dark:bg-[#16223A] dark:hover:bg-[#1E2D4A] text-[11px] font-black uppercase tracking-wider rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5"
                                   >
                                     <Sparkles className="w-3 h-3 text-amber-400" />
                                     <span>{language === 'en' ? 'Simulate Next Status Step' : 'ቀጣዩን ደረጃ አስመስል'}</span>
@@ -829,7 +829,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                           
                           {/* Tracking Mode Selection Bar */}
                           <div className="p-2.5 bg-white dark:bg-[#10192D] rounded-2xl border border-slate-200 dark:border-slate-800/90 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
-                            <span className="text-[10px] font-black uppercase text-gray-500 dark:text-slate-400 tracking-wider flex items-center gap-1.5">
+                            <span className="text-[11px] font-black uppercase text-gray-500 dark:text-slate-400 tracking-wider flex items-center gap-1.5">
                               <Truck className="w-4 h-4 text-[#0052FF]" />
                               <span>{language === 'en' ? 'Tracking View Options:' : 'የመከታተያ እይታዎች:'}</span>
                             </span>
@@ -838,7 +838,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => setTrackingViewMode('SPLIT')}
-                                className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase transition-all cursor-pointer ${
+                                className={`px-2.5 py-1 rounded-lg text-[11px] font-black uppercase transition-all cursor-pointer ${
                                   trackingViewMode === 'SPLIT'
                                     ? 'bg-[#0052FF] text-white shadow-xs'
                                     : 'text-gray-600 dark:text-slate-300 hover:text-black dark:hover:text-white'
@@ -849,7 +849,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => setTrackingViewMode('TIMELINE')}
-                                className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase transition-all cursor-pointer ${
+                                className={`px-2.5 py-1 rounded-lg text-[11px] font-black uppercase transition-all cursor-pointer ${
                                   trackingViewMode === 'TIMELINE'
                                     ? 'bg-[#0052FF] text-white shadow-xs'
                                     : 'text-gray-600 dark:text-slate-300 hover:text-black dark:hover:text-white'
@@ -860,7 +860,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => setTrackingViewMode('MAP')}
-                                className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase transition-all cursor-pointer ${
+                                className={`px-2.5 py-1 rounded-lg text-[11px] font-black uppercase transition-all cursor-pointer ${
                                   trackingViewMode === 'MAP'
                                     ? 'bg-[#0052FF] text-white shadow-xs'
                                     : 'text-gray-600 dark:text-slate-300 hover:text-black dark:hover:text-white'
@@ -896,7 +896,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                             {(trackingViewMode === 'SPLIT' || trackingViewMode === 'MAP') && (
                               <div className="space-y-2.5">
                                 <div className="flex justify-between items-center bg-white dark:bg-[#10192D] p-2.5 rounded-2xl border border-slate-200 dark:border-slate-800/90">
-                                  <h4 className="text-[10px] uppercase font-black text-gray-700 dark:text-slate-200 tracking-wider flex items-center gap-1.5">
+                                  <h4 className="text-[11px] uppercase font-black text-gray-700 dark:text-slate-200 tracking-wider flex items-center gap-1.5">
                                     <Truck className="w-4 h-4 text-[#0052FF]" />
                                     <span>{language === 'en' ? 'Courier Dispatch Status' : 'የመልዕክተኛ ሁኔታ'}</span>
                                   </h4>
@@ -961,7 +961,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                                       {language === 'en' ? 'Verified Post-Delivery Review' : 'የተረጋገጠ የገዢ ደረጃ እና አስተያየት'}
                                     </h4>
                                     {ord.reviewed && (
-                                      <span className="text-[10px] bg-slate-100 dark:bg-[#16223A] text-slate-700 dark:text-slate-200 font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+                                      <span className="text-[11px] bg-slate-100 dark:bg-[#16223A] text-slate-700 dark:text-slate-200 font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
                                         <CheckCircle2 className="w-3 h-3" />
                                         <span>{language === 'en' ? 'Verified' : 'የተረጋገጠ'}</span>
                                       </span>
@@ -1013,7 +1013,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                                             ))}
                                             <span className="font-bold text-xs ml-1 text-gray-900 dark:text-white">{rev.rating}/5</span>
                                           </div>
-                                          <span className="text-[10px] text-gray-400 font-mono">
+                                          <span className="text-[11px] text-gray-400 font-mono">
                                             {new Date(rev.createdAt).toLocaleDateString()}
                                           </span>
                                         </div>
@@ -1060,7 +1060,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                                 <FileBadge className="w-3.5 h-3.5 text-[#0052FF]" />
                                 <span>{language === 'en' ? 'Hardware Serials & Tamper-Proof Passes' : 'የእቃዎች መለያ ቁጥር እና የዋስትና ሰነዶች'}</span>
                               </h4>
-                              <span className="text-[10px] font-mono text-blue-600 bg-blue-50/70 dark:bg-[#16223A] px-2 py-0.5 rounded-full font-bold">
+                              <span className="text-[11px] font-mono text-blue-600 bg-blue-50/70 dark:bg-[#16223A] px-2 py-0.5 rounded-full font-bold">
                                 {language === 'en' ? 'Bole Hub Guaranteed' : 'በቦሌ ማዕከል የተረጋገጠ'}
                               </span>
                             </div>
@@ -1132,14 +1132,14 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-2 border-t border-gray-200 dark:border-slate-800/90">
                                       <div className="space-y-1">
                                         <div className="flex items-center justify-between">
-                                          <span className="text-[10px] text-gray-400 font-bold uppercase">Official S/N:</span>
+                                          <span className="text-[11px] text-gray-400 font-bold uppercase">Official S/N:</span>
                                           <span className="font-mono font-bold text-gray-900 dark:text-slate-100 bg-white dark:bg-[#10192D] px-2 py-0.5 rounded border border-gray-200 dark:border-slate-800/90">
                                             {itemWarranty.serialNumber}
                                           </span>
                                         </div>
                                         {itemWarranty.imei && (
                                           <div className="flex items-center justify-between">
-                                            <span className="text-[10px] text-gray-400 font-bold uppercase">Cellular IMEI:</span>
+                                            <span className="text-[11px] text-gray-400 font-bold uppercase">Cellular IMEI:</span>
                                             <span className="font-mono font-bold text-gray-900 dark:text-slate-100">
                                               {itemWarranty.imei}
                                             </span>
@@ -1148,7 +1148,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                                       </div>
 
                                       <div className="space-y-1">
-                                        <div className="flex justify-between text-[10px]">
+                                        <div className="flex justify-between text-[11px]">
                                           <span className="text-gray-400 uppercase font-bold">Coverage Status:</span>
                                           <span className="font-bold text-[#0052FF] dark:text-[#F5A623]">
                                             {coverage.daysRemaining} days left ({itemWarranty.warrantyMonths}M)
@@ -1180,9 +1180,9 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                                       <div>
                                         <span className="font-mono font-bold text-gray-900 dark:text-slate-100">{claim.id}</span>
                                         <span className="text-[11px] text-gray-500 ml-2">({claim.issueType})</span>
-                                        <p className="text-[10px] text-gray-400 italic">"{claim.description}"</p>
+                                        <p className="text-[11px] text-gray-400 italic">"{claim.description}"</p>
                                       </div>
-                                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-200 text-amber-800 dark:bg-amber-900 dark:text-amber-200 uppercase">
+                                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-200 text-amber-800 dark:bg-amber-900 dark:text-amber-200 uppercase">
                                         {claim.status}
                                       </span>
                                     </div>
@@ -1210,7 +1210,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
             <span className="truncate">
               {language === 'en' 
                 ? 'All purchases are backed by Kasma 100% Escrow Buyer Protection.' 
-                : 'ሁሉም ግዢዎች በካስማ 100% የእምነት ዋስትና የተጠበቁ ናቸው።'}
+                : 'ሁሉም ግዢዎች በአዲስባይ 100% የእምነት ዋስትና የተጠበቁ ናቸው።'}
             </span>
           </div>
 
@@ -1242,7 +1242,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                 <ShoppingBag className="w-6 h-6" />
                 <span>KASMA COMMERCE</span>
               </div>
-              <p className="text-[10px] text-gray-500 uppercase tracking-widest font-extrabold">
+              <p className="text-[11px] text-gray-500 uppercase tracking-widest font-extrabold">
                 {language === 'en' ? 'Official E-Commerce Tax Invoice & Receipt' : 'የገበያ ደረሰኝ እና የግብር ማረጋገጫ'}
               </p>
               <p className="text-[11px] font-mono text-gray-400">
@@ -1274,7 +1274,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
 
             {/* Buyer Details */}
             <div className="space-y-1 text-xs">
-              <span className="text-[10px] text-gray-400 uppercase font-black tracking-wider block">Customer Details</span>
+              <span className="text-[11px] text-gray-400 uppercase font-black tracking-wider block">Customer Details</span>
               <p className="font-bold text-gray-900">{selectedReceiptOrder.customerName} ({selectedReceiptOrder.customerPhone})</p>
               <p className="text-gray-600 font-medium">{selectedReceiptOrder.shippingAddress}</p>
               
@@ -1291,7 +1291,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
 
             {/* Line items table */}
             <div className="space-y-2 border-t border-b border-gray-200 py-3 text-xs">
-              <div className="flex justify-between font-black text-[10px] text-gray-400 uppercase">
+              <div className="flex justify-between font-black text-[11px] text-gray-400 uppercase">
                 <span>Item</span>
                 <span>Total</span>
               </div>
@@ -1300,7 +1300,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                 <div key={i} className="flex justify-between items-center text-xs">
                   <div>
                     <p className="font-bold text-gray-900">{item.product.nameEn}</p>
-                    <p className="text-[10px] text-gray-400 font-mono">{item.quantity} x {item.price.toLocaleString()} ETB ({item.variantName})</p>
+                    <p className="text-[11px] text-gray-400 font-mono">{item.quantity} x {item.price.toLocaleString()} ETB ({item.variantName})</p>
                   </div>
                   <span className="font-mono font-bold text-gray-900">
                     {(item.price * item.quantity).toLocaleString()} ETB

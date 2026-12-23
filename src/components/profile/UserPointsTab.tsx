@@ -41,7 +41,7 @@ export const UserPointsTab: React.FC<UserPointsTabProps> = ({
           <div className="space-y-0.5">
             <h4 className="text-xs font-bold text-gray-950 dark:text-white flex items-center gap-1.5">
               <span>{language === 'en' ? 'Daily Check-In Reward' : 'የዕለታዊ መግቢያ ጉርሻ'}</span>
-              <span className="text-[10px] font-mono font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.2 rounded">+50 PTS</span>
+              <span className="text-[11px] font-mono font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.2 rounded">+50 PTS</span>
             </h4>
             <p className="text-[11px] text-gray-500 dark:text-slate-400 font-medium">
               {language === 'en' ? 'Claim +50 Kasma Points every 24 hours just for opening the store!' : 'በየቀኑ መተግበሪያውን በመክፈት +50 ነጥብ ያግኙ!'}
@@ -122,7 +122,7 @@ export const UserPointsTab: React.FC<UserPointsTabProps> = ({
                     {rw.pointsCost} PTS
                   </span>
                   <h5 className="font-bold text-xs text-gray-900 dark:text-white">{rw.titleEn}</h5>
-                  <p className="text-[10px] font-mono font-bold text-blue-600 dark:text-blue-400">
+                  <p className="text-[11px] font-mono font-bold text-blue-600 dark:text-blue-400">
                     {rw.type === 'FREE_SHIPPING' ? 'FREE EXPRESS SHIPPING' : `-${rw.discountValue} ETB DISCOUNT`}
                   </p>
                 </div>
@@ -157,7 +157,7 @@ export const UserPointsTab: React.FC<UserPointsTabProps> = ({
               <div key={log.id} className="py-2 flex items-center justify-between text-xs">
                 <div>
                   <p className="font-bold text-gray-900 dark:text-slate-100">{log.titleEn}</p>
-                  <p className="text-[10px] text-gray-400 font-mono">{new Date(log.timestamp).toLocaleDateString()}</p>
+                  <p className="text-[11px] text-gray-400 font-mono">{new Date(log.timestamp).toLocaleDateString()}</p>
                 </div>
                 <span className={`font-mono font-bold ${log.points > 0 ? 'text-blue-600 dark:text-blue-400' : 'text-rose-500'}`}>
                   {log.points > 0 ? `+${log.points}` : log.points} PTS

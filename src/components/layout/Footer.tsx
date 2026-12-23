@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
 import { renderSocialIcon, getIconBadgeBg } from '../SocialFooterSection';
@@ -520,7 +520,7 @@ export const Footer: React.FC = () => {
                 <ShieldCheck className="w-4.5 h-4.5 text-[#0052FF] dark:text-[#F5A623] shrink-0" />
                 <span>{language === 'en' ? 'Secured Escrow Payments' : 'የተረጋገጡ የክፍያ ዋስትና መንገዶች'}</span>
               </div>
-              <span className="text-[10px] sm:text-xs font-bold text-[#0B1D33] dark:text-[#F5A623] bg-slate-100 dark:bg-[#16223A] px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-700/80 shrink-0">
+              <span className="text-[11px] sm:text-xs font-bold text-[#0B1D33] dark:text-[#F5A623] bg-slate-100 dark:bg-[#16223A] px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-700/80 shrink-0">
                 100% Escrow
               </span>
             </div>
@@ -595,7 +595,7 @@ export const Footer: React.FC = () => {
                 <Share2 className="w-4 h-4 text-[#0052FF] dark:text-[#F5A623] shrink-0" />
                 <span>{language === 'en' ? 'Official Channels' : 'ይከተሉን / ማህበራዊ ሚዲያ'}</span>
               </div>
-              <span className="text-[10px] sm:text-xs font-mono font-bold text-blue-700 dark:text-blue-400 bg-blue-100/70 dark:bg-blue-950/60 px-2.5 py-0.5 rounded-full border border-blue-300/40 dark:border-blue-800/40 shrink-0">
+              <span className="text-[11px] sm:text-xs font-mono font-bold text-blue-700 dark:text-blue-400 bg-blue-100/70 dark:bg-blue-950/60 px-2.5 py-0.5 rounded-full border border-blue-300/40 dark:border-blue-800/40 shrink-0">
                 {SOCIAL_PLATFORMS_CONFIG.length} Channels
               </span>
             </div>

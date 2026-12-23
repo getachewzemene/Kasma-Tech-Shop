@@ -1,4 +1,4 @@
-import React, { useState, useRef, useMemo } from 'react';
+﻿import React, { useState, useRef, useMemo } from 'react';
 import { Product, Variant, Merchant } from '../../types';
 import { INITIAL_CATEGORIES } from '../../mockData';
 import {
@@ -513,7 +513,7 @@ export default function CsvProductImportModal({
               <div>
                 <h3 className="text-lg font-black text-gray-900 dark:text-white tracking-tight flex items-center gap-2">
                   <span>{language === 'en' ? 'Batch Product CSV Import' : 'የእቃ መረጃ በCSV መመዝገቢያ'}</span>
-                  <span className="bg-blue-100 dark:bg-blue-950/50 text-[#0052FF] dark:text-blue-400 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border border-blue-200 dark:border-blue-900">
+                  <span className="bg-blue-100 dark:bg-blue-950/50 text-[#0052FF] dark:text-blue-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-blue-200 dark:border-blue-900">
                     Bulk Upload
                   </span>
                 </h3>
@@ -747,12 +747,12 @@ export default function CsvProductImportModal({
 
                             <td className="p-3">
                               {hasErrors ? (
-                                <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-rose-600 dark:text-rose-400 bg-rose-100 dark:bg-rose-950/50 px-2 py-0.5 rounded-md border border-rose-200 dark:border-rose-900">
+                                <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-rose-600 dark:text-rose-400 bg-rose-100 dark:bg-rose-950/50 px-2 py-0.5 rounded-md border border-rose-200 dark:border-rose-900">
                                   <AlertTriangle className="w-3 h-3" />
                                   <span>{row.errors[0]}</span>
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-[#0052FF] dark:text-[#F5A623] bg-slate-100 dark:bg-[#16223A] px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700/80">
+                                <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#0052FF] dark:text-[#F5A623] bg-slate-100 dark:bg-[#16223A] px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700/80">
                                   <CheckCircle2 className="w-3 h-3" />
                                   <span>Valid</span>
                                 </span>
@@ -780,7 +780,7 @@ export default function CsvProductImportModal({
                               ) : (
                                 <div>
                                   <p>{row.nameEn}</p>
-                                  <p className="text-[10px] text-gray-400 font-normal">{row.nameAm}</p>
+                                  <p className="text-[11px] text-gray-400 font-normal">{row.nameAm}</p>
                                 </div>
                               )}
                             </td>

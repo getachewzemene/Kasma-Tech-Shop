@@ -111,7 +111,7 @@ export const SideBySideSpecComparisonSection: React.FC<SideBySideSpecComparisonS
               />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-black uppercase text-blue-600 dark:text-blue-400 block tracking-wider">
+              <span className="text-[11px] font-black uppercase text-blue-600 dark:text-blue-400 block tracking-wider">
                 {language === 'en' ? 'This Device (Selected)' : 'ይህ እቃ'}
               </span>
               <h4 className="text-xs sm:text-sm font-black text-gray-900 dark:text-white truncate">
@@ -166,7 +166,7 @@ export const SideBySideSpecComparisonSection: React.FC<SideBySideSpecComparisonS
               />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-black uppercase text-blue-600 dark:text-blue-400 block tracking-wider">
+              <span className="text-[11px] font-black uppercase text-blue-600 dark:text-blue-400 block tracking-wider">
                 {language === 'en' ? 'Alternative Rival' : 'ተፎካካሪ ምርት'}
               </span>
               <h4 className="text-xs sm:text-sm font-black text-gray-900 dark:text-white truncate">

@@ -1589,7 +1589,7 @@ const nominateFlashDeal = useCallback(async (merchantId: string, nominationData:
     showToast(
       language === 'en'
         ? `🔥 Product successfully nominated for Kasma Flash Deals (${nominationData.discountPct}% OFF)!`
-        : `🔥 ምርቱ በተሳካ ሁኔታ ለካስማ ፈጣን ቅናሽ (${nominationData.discountPct}% ቅናሽ) ተመርጧል!`,
+        : `🔥 ምርቱ በተሳካ ሁኔታ ለአዲስባይ ፈጣን ቅናሽ (${nominationData.discountPct}% ቅናሽ) ተመርጧል!`,
       'success'
     );
     return { success: true, flashDeal: data.flashDeal };

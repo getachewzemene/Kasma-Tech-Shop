@@ -65,7 +65,7 @@ export const SyncStatusButton: React.FC<SyncStatusButtonProps> = ({ className = 
         </span>
       )}
       {offlineOrders.length > 0 && (
-        <span className="bg-rose-500 text-white text-[10px] font-mono font-black px-1.5 rounded-full">
+        <span className="bg-rose-500 text-white text-[11px] font-mono font-black px-1.5 rounded-full">
           {offlineOrders.length}
         </span>
       )}

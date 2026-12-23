@@ -175,7 +175,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
               {/* Primary Order Overview */}
               <div className="bg-blue-50/60 dark:bg-blue-950/30 rounded-2xl p-3 border border-blue-200/60 dark:border-blue-900/40 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black uppercase tracking-wider text-[#0052FF] dark:text-blue-400 flex items-center gap-1.5">
+                  <span className="text-[11px] font-black uppercase tracking-wider text-[#0052FF] dark:text-blue-400 flex items-center gap-1.5">
                     <Package className="w-3.5 h-3.5" />
                     <span>{language === 'en' ? 'Primary Order Items' : 'ዋና የተመረጡ እቃዎች'} ({cart.reduce((a, b) => a + b.quantity, 0)})</span>
                   </span>
@@ -197,7 +197,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
               </div>
 
               <div className="flex items-center justify-between border-b border-gray-100 dark:border-slate-800/90 pb-2">
-                <h4 className="font-bold text-gray-900 dark:text-slate-200 text-[10px] uppercase tracking-widest flex items-center gap-1.5">
+                <h4 className="font-bold text-gray-900 dark:text-slate-200 text-[11px] uppercase tracking-widest flex items-center gap-1.5">
                   <MapPin className="w-3.5 h-3.5 text-[#0052FF]" />
                   <span>{language === 'en' ? '1. Recipient & Ethiopian Delivery Address' : '1. የተቀባይ እና የአድራሻ መረጃ'}</span>
                 </h4>
@@ -341,7 +341,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                     <span className="text-xs font-black text-gray-900 dark:text-white block leading-tight">
                       {language === 'en' ? 'Secured Escrow Checkout Protection' : 'የተረጋገጠ የካስማ ኤስክሮው ክፍያ ዋስትና'}
                     </span>
-                    <span className="text-[10px] text-gray-500 dark:text-slate-400 block leading-tight mt-0.5">
+                    <span className="text-[11px] text-gray-500 dark:text-slate-400 block leading-tight mt-0.5">
                       {language === 'en' ? 'Funds held in escrow custody until doorstep inspection & courier PIN code entry' : 'እቃው ደጃፍዎ ደርሶ በፒን እስኪረጋገጥ ክፍያዎ በባንክ ዋስትና ይቆያል'}
                     </span>
                   </div>
@@ -354,7 +354,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
               </div>
 
               {/* Section 2: Integrated Payment Methods */}
-              <h4 className="font-bold text-gray-900 dark:text-slate-200 text-[10px] border-b border-gray-100 dark:border-slate-800/90 pb-2 uppercase tracking-widest pt-2">
+              <h4 className="font-bold text-gray-900 dark:text-slate-200 text-[11px] border-b border-gray-100 dark:border-slate-800/90 pb-2 uppercase tracking-widest pt-2">
                 {language === 'en' ? '2. Select Payment Method (MVP 1)' : '2. የክፍያ መንገድ ይምረጡ'}
               </h4>
 
@@ -467,7 +467,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                         <h5 className="font-black text-xs text-sky-950 dark:text-sky-200">
                           {language === 'en' ? 'Direct Merchant Deal & Instant Approval' : 'የነጋዴ ቀጥታ ስምምነት እና ማረጋገጫ'}
                         </h5>
-                        <p className="text-[10px] text-sky-800/80 dark:text-sky-300/80">
+                        <p className="text-[11px] text-sky-800/80 dark:text-sky-300/80">
                           {language === 'en'
                             ? `Connect directly with ${cart[0]?.product?.merchantName || 'Kasma Electronics Hub'} on Telegram or WhatsApp to agree on COD delivery.`
                             : `የእጅ በእጅ ክፍያ ዝርዝር ከነጋዴው ጋር በቴሌግራም ወይም በዋትስአፕ በቀጥታ ይስማሙ።`}
@@ -639,7 +639,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                               </h4>
                               <span className="bg-white/20 text-white text-[11px] px-1.5 py-0.5 rounded-md font-mono font-bold">API CONNECTED</span>
                             </div>
-                            <p className="text-[10px] text-white/80">
+                            <p className="text-[11px] text-white/80">
                               {paymentMethod === 'TELEBIRR'
                                 ? (language === 'en' ? 'Scan with ethio telecom telebirr SuperApp' : 'በቴሌብር ሞባይል አፕ ስካን ያድርጉ')
                                 : paymentMethod === 'CBE_BIRR'
@@ -657,7 +657,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
 
                     <div className="bg-gray-50/70 dark:bg-[#16223A]/50 border border-gray-200/80 dark:border-slate-700/80/70 rounded-3xl p-5 text-center space-y-4 relative overflow-hidden">
                       <div className="bg-white dark:bg-[#10192D] p-3 rounded-2xl border border-gray-200/80 dark:border-slate-800/90 space-y-2 shadow-2xs">
-                        <div className="flex items-center justify-between text-[10px] font-black uppercase text-gray-400 tracking-wider">
+                        <div className="flex items-center justify-between text-[11px] font-black uppercase text-gray-400 tracking-wider">
                           <span>{language === 'en' ? 'Active Gateway Rails' : 'ገቢር የክፍያ መንገዶች'}</span>
                           <span className="text-emerald-600 font-bold flex items-center gap-1">
                             <ShieldCheck className="w-3.5 h-3.5" />
@@ -670,7 +670,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                             ? 'bg-[#004C61]/10 border-[#004C61] ring-1 ring-[#004C61]/30 text-[#004C61] font-black'
                             : 'bg-gray-50 dark:bg-[#16223A] border-gray-200 dark:border-slate-700/80 text-gray-600 dark:text-slate-400 opacity-70'
                             }`}>
-                            <div className="w-5 h-5 rounded-lg bg-gradient-to-br from-[#003B4A] via-[#005B73] to-[#00A3E0] text-white font-mono font-black text-[10px] flex items-center justify-center shrink-0 border border-white/20">
+                            <div className="w-5 h-5 rounded-lg bg-gradient-to-br from-[#003B4A] via-[#005B73] to-[#00A3E0] text-white font-mono font-black text-[11px] flex items-center justify-center shrink-0 border border-white/20">
                               <span className="text-[#FFD23F] font-black">t</span>
                               <span className="text-white font-black">b</span>
                             </div>
@@ -693,7 +693,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                             ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-600 ring-1 ring-emerald-600/30 text-emerald-800 dark:text-emerald-300 font-black'
                             : 'bg-gray-50 dark:bg-[#16223A] border-gray-200 dark:border-slate-700/80 text-gray-600 dark:text-slate-400 opacity-70'
                             }`}>
-                            <div className="w-5 h-5 rounded-lg bg-gradient-to-br from-emerald-800 via-teal-700 to-emerald-500 text-white font-mono font-black text-[10px] flex items-center justify-center shrink-0 border border-white/20">
+                            <div className="w-5 h-5 rounded-lg bg-gradient-to-br from-emerald-800 via-teal-700 to-emerald-500 text-white font-mono font-black text-[11px] flex items-center justify-center shrink-0 border border-white/20">
                               <span className="text-[#00FF9D] tracking-tighter font-black">Ch</span>
                             </div>
                             <span className="text-[11px] font-extrabold tracking-tight">Chapa</span>
@@ -725,11 +725,11 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                           <div className="w-9 h-9 bg-white rounded-full shadow-md border-2 border-gray-800 flex items-center justify-center p-1">
                             {paymentMethod === 'TELEBIRR' ? (
-                              <span className="text-[10px] font-black text-[#004C61] tracking-tighter">tb</span>
+                              <span className="text-[11px] font-black text-[#004C61] tracking-tighter">tb</span>
                             ) : paymentMethod === 'CBE_BIRR' ? (
                               <span className="text-[11px] font-black text-purple-900 tracking-tighter">CBE</span>
                             ) : (
-                              <span className="text-[10px] font-black text-emerald-700 tracking-tighter">Ch</span>
+                              <span className="text-[11px] font-black text-emerald-700 tracking-tighter">Ch</span>
                             )}
                           </div>
                         </div>
@@ -774,7 +774,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                             );
                             setTimeout(() => setCopiedQrLink(false), 2500);
                           }}
-                          className="px-3.5 py-1.5 bg-white dark:bg-[#16223A] border border-gray-200 dark:border-slate-700/80 hover:bg-gray-100 text-gray-700 dark:text-slate-200 text-[10px] font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                          className="px-3.5 py-1.5 bg-white dark:bg-[#16223A] border border-gray-200 dark:border-slate-700/80 hover:bg-gray-100 text-gray-700 dark:text-slate-200 text-[11px] font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
                         >
                           {copiedQrLink ? (
                             <>
@@ -800,7 +800,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                                 'info'
                               );
                             }}
-                            className="px-3.5 py-1.5 bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800 text-purple-900 dark:text-purple-300 text-[10px] font-mono font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                            className="px-3.5 py-1.5 bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800 text-purple-900 dark:text-purple-300 text-[11px] font-mono font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
                           >
                             <Phone className="w-3.5 h-3.5 text-purple-600" />
                             <span>Dial {paymentMethod === 'TELEBIRR' ? '*127#' : '*847#'}</span>
@@ -817,7 +817,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                                 : `https://checkout.chapa.co/pay/ch_tx_${qrReferenceTx}?amount=${cartTotal}`);
                             window.open(link, '_blank');
                           }}
-                          className="px-3.5 py-1.5 bg-white dark:bg-[#16223A] border border-gray-200 dark:border-slate-700/80 hover:bg-gray-100 text-gray-700 dark:text-slate-200 text-[10px] font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                          className="px-3.5 py-1.5 bg-white dark:bg-[#16223A] border border-gray-200 dark:border-slate-700/80 hover:bg-gray-100 text-gray-700 dark:text-slate-200 text-[11px] font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
                         >
                           <ExternalLink className="w-3.5 h-3.5 text-gray-500" />
                           <span>{language === 'en' ? 'Open App Checkout' : 'በአፕሊኬሽን ክፈት'}</span>
@@ -912,7 +912,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                             <h4 className="font-black text-sm text-white">
                               {language === 'en' ? 'Direct Ethiopian Bank Transfer' : 'የኢትዮጵያ የባንክ ሂሳቦች'}
                             </h4>
-                            <p className="text-[10px] text-blue-200">
+                            <p className="text-[11px] text-blue-200">
                               {language === 'en' ? 'Transfer via CBE Mobile, CBE Birr, BoA, or Telebirr' : 'በባንክ አፕ ወይም በቴሌብር በቀጥታ ይክፈሉ'}
                             </p>
                           </div>
@@ -980,7 +980,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                           <span className="font-mono font-black text-sm text-gray-900 dark:text-white">
                             {BUSINESS_BANK_ACCOUNTS[selectedBank].accountNumber}
                           </span>
-                          <span className="text-[10px] text-gray-500 dark:text-slate-400 block">
+                          <span className="text-[11px] text-gray-500 dark:text-slate-400 block">
                             Account Holder: <strong className="text-gray-800 dark:text-slate-200">{BUSINESS_BANK_ACCOUNTS[selectedBank].accountHolder}</strong>
                           </span>
                         </div>
@@ -991,7 +991,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                             navigator.clipboard.writeText(acc);
                             showToast(language === 'en' ? `Account #${acc} copied to clipboard!` : `የሂሳብ ቁጥር ${acc} ተቀድቷል!`, 'success');
                           }}
-                          className="px-3 py-1.5 rounded-xl bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-700/80 text-gray-700 dark:text-slate-200 hover:bg-gray-100 text-[10px] font-bold flex items-center gap-1 cursor-pointer shadow-2xs"
+                          className="px-3 py-1.5 rounded-xl bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-700/80 text-gray-700 dark:text-slate-200 hover:bg-gray-100 text-[11px] font-bold flex items-center gap-1 cursor-pointer shadow-2xs"
                         >
                           <Copy className="w-3.5 h-3.5 text-gray-500" />
                           <span>{language === 'en' ? (selectedBank === 'TELEBIRR' ? 'Copy Phone #' : 'Copy Account #') : 'ቁጥሩን ቅዳ'}</span>
@@ -1000,7 +1000,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                     </div>
 
                     <div className="space-y-2">
-                      <label className="text-[10px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-widest flex items-center justify-between">
+                      <label className="text-[11px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-widest flex items-center justify-between">
                         <span className="flex items-center gap-1.5">
                           <Upload className="w-3.5 h-3.5 text-blue-600" />
                           <span>{language === 'en' ? 'Upload Payment Screenshot / Transfer Slip *' : 'የክፍያ ደረሰኝ ስክሪንሾት ይጫኑ *'}</span>
@@ -1033,7 +1033,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                               <p className="font-bold text-xs text-emerald-950 dark:text-emerald-200 truncate">
                                 {paymentScreenshotName || 'payment_receipt.png'}
                               </p>
-                              <p className="text-[10px] text-emerald-700 dark:text-emerald-400">
+                              <p className="text-[11px] text-emerald-700 dark:text-emerald-400">
                                 {language === 'en' ? 'Screenshot verified & ready for review' : 'ደረሰኙ ለፍተሻ ተዘጋጅቷል'}
                               </p>
                             </div>
@@ -1042,7 +1042,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                             <button
                               type="button"
                               onClick={() => document.getElementById('payment-screenshot-file-input')?.click()}
-                              className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#10192D] border border-emerald-300 text-[10px] font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 cursor-pointer"
+                              className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#10192D] border border-emerald-300 text-[11px] font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 cursor-pointer"
                             >
                               {language === 'en' ? 'Change' : 'ቀይር'}
                             </button>
@@ -1071,7 +1071,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                             <p className="text-xs font-bold text-gray-800 dark:text-slate-200">
                               {language === 'en' ? 'Click to upload payment screenshot (JPEG/PNG)' : 'የደረሰኝ ስክሪንሾት ለመጫን እዚህ ይጫኑ'}
                             </p>
-                            <p className="text-[10px] text-gray-400">
+                            <p className="text-[11px] text-gray-400">
                               {language === 'en' ? 'Take a screenshot of your CBE / Telebirr confirmation SMS or app' : 'ከስልክዎ ወይም ከአፕሊኬሽኑ የተገኘውን ማረጋገጫ ያያይዙ'}
                             </p>
                           </div>
@@ -1084,13 +1084,13 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                             type="button"
                             id="demo-attach-screenshot-btn"
                             onClick={handleUseDemoScreenshot}
-                            className="text-[10px] font-bold text-[#0052FF] hover:underline flex items-center gap-1 cursor-pointer"
+                            className="text-[11px] font-bold text-[#0052FF] hover:underline flex items-center gap-1 cursor-pointer"
                           >
                             <Sparkles className="w-3 h-3 text-amber-500" />
                             <span>{language === 'en' ? '⚡ 1-Click Attach Sample Receipt (Demo)' : '⚡ የናሙና ደረሰኝ በ1-ጠቅታ አያይዝ'}</span>
                           </button>
                         ) : (
-                          <span className="text-[10px] font-medium text-amber-600 dark:text-amber-400">
+                          <span className="text-[11px] font-medium text-amber-600 dark:text-amber-400">
                             {language === 'en' ? 'Admin verifies transfer slips before dispatch' : 'ከመላኩ በፊት ደረሰኝ በአስተዳዳሪ ይረጋገጣል'}
                           </span>
                         )}
@@ -1099,7 +1099,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-[10px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-widest">
+                      <label className="text-[11px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-widest">
                         {language === 'en' ? 'Bank Transfer Reference / Transaction ID' : 'የባንክ መለያ ቁጥር (Transaction Ref)'}
                       </label>
                       <input
@@ -1181,7 +1181,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                 📱 <span className="font-bold text-black">Telebirr SMS OTP Sent!</span> We have dispatched a 6-digit verification code to <span className="font-mono font-bold text-black">{customerPhone}</span>.
               </div>
               <div className="space-y-1 text-left max-w-xs mx-auto">
-                <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest block text-center mb-1">
+                <label className="text-[11px] font-bold text-gray-400 uppercase tracking-widest block text-center mb-1">
                   Enter 6-Digit Telebirr OTP
                 </label>
                 <input
@@ -1235,14 +1235,14 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
 
               {lastPlacedOrderId && (
                 <div className="bg-kasma-blue/5 dark:bg-kasma-blue/10 border border-kasma-blue/15 rounded-2xl p-4 text-center space-y-2">
-                  <p className="text-[10px] uppercase font-bold text-gray-400 tracking-wider">
+                  <p className="text-[11px] uppercase font-bold text-gray-400 tracking-wider">
                     {language === 'en' ? 'Your Order Reference' : 'የእርስዎ ትዕዛዝ ቁጥር'}
                   </p>
                   <p className="text-xl font-mono font-black text-kasma-blue tracking-widest">{lastPlacedOrderId}</p>
                   <div className="no-print-action flex flex-wrap items-center justify-center gap-2 pt-1">
                     <button
                       onClick={() => window.print()}
-                      className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[10px] uppercase tracking-wider rounded-lg transition-all cursor-pointer inline-flex items-center gap-1.5 shadow-xs"
+                      className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] uppercase tracking-wider rounded-lg transition-all cursor-pointer inline-flex items-center gap-1.5 shadow-xs"
                       title={language === 'en' ? 'Print Official Order Receipt' : 'የገበያ ደረሰኝ አትም'}
                     >
                       <Printer className="w-3.5 h-3.5" />
@@ -1257,7 +1257,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                         setIsCheckoutOpen(false);
                         setIsOrderStatusOpen(true);
                       }}
-                      className="px-4 py-1.5 bg-[#0052FF] text-white hover:bg-[#003ecf] font-extrabold text-[10px] uppercase tracking-wider rounded-lg transition-all cursor-pointer inline-flex items-center gap-1.5"
+                      className="px-4 py-1.5 bg-[#0052FF] text-white hover:bg-[#003ecf] font-extrabold text-[11px] uppercase tracking-wider rounded-lg transition-all cursor-pointer inline-flex items-center gap-1.5"
                     >
                       <Truck className="w-3.5 h-3.5" />
                       <span>{language === 'en' ? 'Track Shipment' : 'ጭነቱን ይከታተሉ'}</span>
@@ -1267,7 +1267,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                         setIsCheckoutOpen(false);
                         setIsMyOrdersOpen(true);
                       }}
-                      className="px-4 py-1.5 bg-gray-900 text-white hover:bg-black font-extrabold text-[10px] uppercase tracking-wider rounded-lg transition-all cursor-pointer inline-flex items-center gap-1.5"
+                      className="px-4 py-1.5 bg-gray-900 text-white hover:bg-black font-extrabold text-[11px] uppercase tracking-wider rounded-lg transition-all cursor-pointer inline-flex items-center gap-1.5"
                     >
                       <Package className="w-3.5 h-3.5 text-amber-400" />
                       <span>{language === 'en' ? 'View My Orders' : 'የእኔን ትዕዛዞች ይመልከቱ'}</span>
@@ -1292,7 +1292,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                       </h4>
                     </div>
                   </div>
-                  <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                  <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
                     {lastPlacedOrder?.deliveryPersonnel || lastPlacedOrder?.courierName
                       ? (language === 'en' ? '⚡ DISPATCH EN ROUTE' : '⚡ በመንገድ ላይ')
                       : (language === 'en' ? '📲 ADMIN NOTIFIED' : '📲 አስተዳዳሪ ተነግሯል')}
@@ -1345,7 +1345,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                         <img loading="lazy" decoding="async" src={item.product?.image} alt="" className="w-8 h-8 rounded-lg object-cover bg-white shrink-0 border border-gray-200 dark:border-slate-800/90" />
                         <div className="min-w-0">
                           <p className="font-bold text-gray-900 dark:text-white truncate text-[11px]">{item.product?.nameEn}</p>
-                          <p className="text-[10px] text-gray-400">Qty: {item.quantity} • {item.variantName}</p>
+                          <p className="text-[11px] text-gray-400">Qty: {item.quantity} • {item.variantName}</p>
                         </div>
                       </div>
                       <span className="font-mono font-bold text-gray-900 dark:text-slate-200 text-xs shrink-0">
@@ -1364,31 +1364,31 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
               {/* Delivery Dispatched Multi-Channel Status Badges */}
               <div id="dispatch-notifications-status-card" className="no-print-action grid grid-cols-1 sm:grid-cols-3 gap-2 text-left">
                 <div className="p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200/60 dark:border-blue-900/40 space-y-1">
-                  <div className="flex items-center gap-1.5 text-blue-700 dark:text-blue-300 font-bold text-[10px] uppercase">
+                  <div className="flex items-center gap-1.5 text-blue-700 dark:text-blue-300 font-bold text-[11px] uppercase">
                     <span>📧</span>
                     <span>{language === 'en' ? 'Email Dispatched' : 'ኢሜይል ተልኳል'}</span>
                   </div>
-                  <p className="text-[10px] text-gray-600 dark:text-slate-400 truncate">
+                  <p className="text-[11px] text-gray-600 dark:text-slate-400 truncate">
                     {customerEmail || 'abebe@gmail.com'}
                   </p>
                 </div>
 
                 <div className="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-900/40 space-y-1">
-                  <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300 font-bold text-[10px] uppercase">
+                  <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300 font-bold text-[11px] uppercase">
                     <span>📱</span>
                     <span>{language === 'en' ? 'SMS Dispatched' : 'ኤስኤምኤስ ተልኳል'}</span>
                   </div>
-                  <p className="text-[10px] text-gray-600 dark:text-slate-400 truncate">
+                  <p className="text-[11px] text-gray-600 dark:text-slate-400 truncate">
                     {customerPhone || '+251 91 122 3344'}
                   </p>
                 </div>
 
                 <div className="p-3 rounded-xl bg-sky-50/70 dark:bg-sky-950/40 border border-sky-200/60 dark:border-sky-900/40 space-y-1">
-                  <div className="flex items-center gap-1.5 text-sky-700 dark:text-sky-300 font-bold text-[10px] uppercase">
+                  <div className="flex items-center gap-1.5 text-sky-700 dark:text-sky-300 font-bold text-[11px] uppercase">
                     <span>✈️</span>
                     <span>{language === 'en' ? 'Telegram / WhatsApp' : 'ቴሌግራም/ዋትስአፕ'}</span>
                   </div>
-                  <p className="text-[10px] text-gray-600 dark:text-slate-400 truncate">
+                  <p className="text-[11px] text-gray-600 dark:text-slate-400 truncate">
                     @KasmaShopBot Alert
                   </p>
                 </div>

@@ -143,7 +143,7 @@ export const ShareCartModal: React.FC<ShareCartModalProps> = ({
                 className="flex flex-col items-center justify-center p-3 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 hover:bg-blue-100 dark:hover:bg-blue-900/40 border border-blue-200/60 dark:border-blue-900/40 transition-all text-blue-600 dark:text-blue-400 cursor-pointer group"
               >
                 <Send className="w-5 h-5 mb-1 group-hover:scale-110 transition-transform" />
-                <span className="text-[10px] font-extrabold">{language === 'en' ? 'Telegram' : 'ቴሌግራም'}</span>
+                <span className="text-[11px] font-extrabold">{language === 'en' ? 'Telegram' : 'ቴሌግራም'}</span>
               </a>
 
               <a
@@ -153,7 +153,7 @@ export const ShareCartModal: React.FC<ShareCartModalProps> = ({
                 className="flex flex-col items-center justify-center p-3 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 hover:bg-blue-100 dark:hover:bg-blue-900/40 border border-blue-200/60 dark:border-blue-900/40 transition-all text-blue-600 dark:text-blue-400 cursor-pointer group"
               >
                 <MessageCircle className="w-5 h-5 mb-1 group-hover:scale-110 transition-transform" />
-                <span className="text-[10px] font-extrabold">{language === 'en' ? 'WhatsApp' : 'ዋትስአፕ'}</span>
+                <span className="text-[11px] font-extrabold">{language === 'en' ? 'WhatsApp' : 'ዋትስአፕ'}</span>
               </a>
 
               <button
@@ -162,13 +162,13 @@ export const ShareCartModal: React.FC<ShareCartModalProps> = ({
                 className="flex flex-col items-center justify-center p-3 rounded-2xl bg-gray-50 dark:bg-[#16223A] hover:bg-gray-100 dark:hover:bg-zinc-750 border border-gray-200 dark:border-slate-700/80 transition-all text-gray-700 dark:text-slate-200 cursor-pointer group"
               >
                 <Share2 className="w-5 h-5 mb-1 group-hover:scale-110 transition-transform" />
-                <span className="text-[10px] font-extrabold">{language === 'en' ? 'Native Share' : 'ማጋሪያ'}</span>
+                <span className="text-[11px] font-extrabold">{language === 'en' ? 'Native Share' : 'ማጋሪያ'}</span>
               </button>
             </div>
 
             {/* Items Summary list preview */}
             <div className="bg-gray-50 dark:bg-[#0B1222] p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800/90/80 space-y-2 max-h-40 overflow-y-auto scrollbar-thin">
-              <div className="flex justify-between items-center text-[10px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-slate-500">
+              <div className="flex justify-between items-center text-[11px] font-extrabold uppercase tracking-wider text-gray-400 dark:text-slate-500">
                 <span>{language === 'en' ? 'Cart Preview' : 'የጋሪ እቃዎች'}</span>
                 <span className="font-mono">{cart.reduce((a, b) => a + (b.price * b.quantity), 0).toLocaleString()} ETB</span>
               </div>
@@ -178,7 +178,7 @@ export const ShareCartModal: React.FC<ShareCartModalProps> = ({
                     <div className="flex items-center gap-2 min-w-0 pr-2">
                       <img loading="lazy" decoding="async" src={item.product.image} alt={item.product.nameEn} className="w-7 h-7 object-cover rounded-lg shrink-0 border border-gray-200 dark:border-slate-800/90" />
                       <span className="font-bold text-gray-900 dark:text-slate-200 truncate">{language === 'en' ? item.product.nameEn : item.product.nameAm}</span>
-                      <span className="text-[10px] text-gray-400">x{item.quantity}</span>
+                      <span className="text-[11px] text-gray-400">x{item.quantity}</span>
                     </div>
                     <span className="font-mono font-bold text-[#0052FF] shrink-0">{(item.price * item.quantity).toLocaleString()} ETB</span>
                   </div>

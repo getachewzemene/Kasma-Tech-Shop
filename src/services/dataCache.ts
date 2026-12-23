@@ -1,5 +1,5 @@
-/**
- * Kasma Tech Shop - High Performance Data Cache & SWR Synchronization Service
+﻿/**
+ * AddisBay - High Performance Data Cache & SWR Synchronization Service
  * 
  * Provides:
  * 1. Multi-tier caching (RAM Memory -> LocalStorage -> IndexedDB)

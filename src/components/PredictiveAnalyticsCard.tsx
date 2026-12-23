@@ -270,7 +270,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
             title="Re-run predictive modeling on latest ledger data"
           >
             <RefreshCw className={`w-3 h-3 text-indigo-500 ${isRefreshing ? 'animate-spin' : ''}`} />
-            <span className="text-[10px]">{language === 'en' ? 'Run Simulation' : 'አዲስ አስላ'}</span>
+            <span className="text-[11px]">{language === 'en' ? 'Run Simulation' : 'አዲስ አስላ'}</span>
           </button>
         </div>
       </div>
@@ -306,7 +306,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
             
             {/* Left Side: 10 Categories List */}
             <div className="lg:col-span-5 space-y-2 max-h-[420px] overflow-y-auto pr-1">
-              <div className="flex justify-between items-center text-[10px] font-bold text-gray-400 uppercase tracking-widest px-2 pb-1">
+              <div className="flex justify-between items-center text-[11px] font-bold text-gray-400 uppercase tracking-widest px-2 pb-1">
                 <span>{language === 'en' ? 'Category' : 'የእቃው ዘርፍ'}</span>
                 <span>{language === 'en' ? 'Projection' : 'የሚጠበቀው ሽያጭ'}</span>
               </div>
@@ -333,7 +333,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
                           <span className="text-xs font-bold block text-zinc-900">
                             {language === 'en' ? forecast.nameEn : forecast.nameAm}
                           </span>
-                          <span className="text-[10px] text-gray-400 font-mono">
+                          <span className="text-[11px] text-gray-400 font-mono">
                             {language === 'en' ? 'Historical: ' : 'የበፊቱ: '}
                             {forecast.historicalSales[2]} units
                           </span>
@@ -470,7 +470,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
               <Brain className="w-5 h-5 text-indigo-400 shrink-0 mt-0.5 animate-pulse" />
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-400">
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-indigo-400">
                     {language === 'en' ? 'Global Marketplace Demand Insight' : 'አጠቃላይ የገበያ ሁኔታ ትንበያ'}
                   </span>
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
@@ -490,7 +490,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
             
             {/* Left Side: 5 Electronic Products List */}
             <div className="lg:col-span-5 space-y-2 max-h-[420px] overflow-y-auto pr-1">
-              <div className="flex justify-between items-center text-[10px] font-bold text-gray-400 uppercase tracking-widest px-2 pb-1">
+              <div className="flex justify-between items-center text-[11px] font-bold text-gray-400 uppercase tracking-widest px-2 pb-1">
                 <span>{language === 'en' ? 'Electronic Product' : 'የኤሌክትሮኒክስ እቃ'}</span>
                 <span>{language === 'en' ? 'Volatility Index' : 'የዋጋ መዋዠቅ ጠቋሚ'}</span>
               </div>
@@ -518,7 +518,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
                           <span className="text-xs font-bold block text-zinc-900">
                             {language === 'en' ? product.nameEn : product.nameAm}
                           </span>
-                          <span className="text-[10px] text-gray-400 font-mono">
+                          <span className="text-[11px] text-gray-400 font-mono">
                             {language === 'en' ? 'Current Price: ' : 'ያሁኑ ዋጋ: '}
                             {product.currentPrice.toLocaleString()} ETB
                           </span>
@@ -661,7 +661,7 @@ export default function PredictiveAnalyticsCard({ language }: PredictiveAnalytic
               <Brain className="w-5 h-5 text-indigo-400 shrink-0 mt-0.5 animate-pulse" />
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-400">
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-indigo-400">
                     {language === 'en' ? 'Macro-Economic Pricing Dynamics & Forex Report' : 'አጠቃላይ የገበያ ሁኔታ እና የምንዛሬ ተመን መግለጫ'}
                   </span>
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping" />

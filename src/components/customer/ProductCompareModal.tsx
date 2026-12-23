@@ -69,7 +69,7 @@ export const ProductCompareModal: React.FC<ProductCompareModalProps> = ({
           <table className="w-full text-left border-collapse min-w-[700px]">
             <thead>
               <tr className="bg-gray-50 dark:bg-[#142038]/50 border-b border-slate-200 dark:border-slate-800/90">
-                <th className="p-4 text-[10px] font-black uppercase text-gray-400 dark:text-slate-500 tracking-wider w-1/4">
+                <th className="p-4 text-[11px] font-black uppercase text-gray-400 dark:text-slate-500 tracking-wider w-1/4">
                   {language === 'en' ? 'Feature Specification' : 'የምርት ዝርዝር መግለጫ'}
                 </th>
                 {[0, 1, 2].map((index) => {
@@ -81,7 +81,7 @@ export const ProductCompareModal: React.FC<ProductCompareModalProps> = ({
                         <div className="space-y-3 relative group">
                           <button
                             onClick={() => setComparedProductIds(comparedProductIds.filter((id) => id !== prod.id))}
-                            className="absolute -top-2 -right-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-full w-6 h-6 flex items-center justify-center text-[10px] font-black border border-rose-200 cursor-pointer shadow-sm z-10"
+                            className="absolute -top-2 -right-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-full w-6 h-6 flex items-center justify-center text-[11px] font-black border border-rose-200 cursor-pointer shadow-sm z-10"
                             title="Remove item"
                           >
                             ✕
@@ -104,7 +104,7 @@ export const ProductCompareModal: React.FC<ProductCompareModalProps> = ({
                       ) : (
                         <div className="h-full flex flex-col items-center justify-center p-4 text-center border-2 border-dashed border-gray-200 dark:border-slate-800/90 rounded-2xl min-h-[140px] space-y-2">
                           <span className="text-xl text-gray-300">📦</span>
-                          <p className="text-[10px] text-gray-400 font-extrabold uppercase tracking-wider">
+                          <p className="text-[11px] text-gray-400 font-extrabold uppercase tracking-wider">
                             {language === 'en' ? 'Empty Slot' : 'ባዶ ቦታ'}
                           </p>
                           <select
@@ -114,7 +114,7 @@ export const ProductCompareModal: React.FC<ProductCompareModalProps> = ({
                                 setComparedProductIds([...comparedProductIds, val]);
                               }
                             }}
-                            className="bg-gray-50 dark:bg-[#142038] border border-gray-200 dark:border-slate-800/90 rounded-lg px-2 py-1 text-[10px] font-bold text-gray-600 dark:text-slate-400 focus:outline-none w-full"
+                            className="bg-gray-50 dark:bg-[#142038] border border-gray-200 dark:border-slate-800/90 rounded-lg px-2 py-1 text-[11px] font-bold text-gray-600 dark:text-slate-400 focus:outline-none w-full"
                             value=""
                           >
                             <option value="">{language === 'en' ? '+ Choose Product' : '+ ምርት ይምረጡ'}</option>
@@ -136,7 +136,7 @@ export const ProductCompareModal: React.FC<ProductCompareModalProps> = ({
             <tbody className="text-xs text-gray-700 dark:text-slate-300 divide-y divide-slate-200 dark:divide-slate-800/90">
               {/* Category */}
               <tr>
-                <td className="p-4 font-extrabold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-[10px]">
+                <td className="p-4 font-extrabold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-[11px]">
                   {language === 'en' ? 'Category' : 'ምድብ'}
                 </td>
                 {[0, 1, 2].map((index) => {
@@ -155,7 +155,7 @@ export const ProductCompareModal: React.FC<ProductCompareModalProps> = ({
 
               {/* Brand */}
               <tr>
-                <td className="p-4 font-extrabold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-[10px]">
+                <td className="p-4 font-extrabold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-[11px]">
                   {language === 'en' ? 'Brand' : 'ብራንድ'}
                 </td>
                 {[0, 1, 2].map((index) => {
@@ -171,7 +171,7 @@ export const ProductCompareModal: React.FC<ProductCompareModalProps> = ({
 
               {/* Merchant Store */}
               <tr>
-                <td className="p-4 font-extrabold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-[10px]">
+                <td className="p-4 font-extrabold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-[11px]">
                   {language === 'en' ? 'Seller / Merchant' : 'ሻጭ / ነጋዴ'}
                 </td>
                 {[0, 1, 2].map((index) => {
@@ -187,7 +187,7 @@ export const ProductCompareModal: React.FC<ProductCompareModalProps> = ({
 
               {/* Rating Info */}
               <tr>
-                <td className="p-4 font-extrabold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-[10px]">
+                <td className="p-4 font-extrabold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-[11px]">
                   {language === 'en' ? 'Customer Rating' : 'የደንበኞች ደረጃ'}
                 </td>
                 {[0, 1, 2].map((index) => {
@@ -218,7 +218,7 @@ export const ProductCompareModal: React.FC<ProductCompareModalProps> = ({
 
               {/* Stock Availability */}
               <tr>
-                <td className="p-4 font-extrabold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-[10px]">
+                <td className="p-4 font-extrabold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-[11px]">
                   {language === 'en' ? 'In-Stock Status' : 'የክምችት ሁኔታ'}
                 </td>
                 {[0, 1, 2].map((index) => {
@@ -245,7 +245,7 @@ export const ProductCompareModal: React.FC<ProductCompareModalProps> = ({
 
               {/* Key Features */}
               <tr>
-                <td className="p-4 font-extrabold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-[10px]">
+                <td className="p-4 font-extrabold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-[11px]">
                   {language === 'en' ? 'Key Features' : 'ዋና ዋና ባህሪያት'}
                 </td>
                 {[0, 1, 2].map((index) => {
@@ -268,7 +268,7 @@ export const ProductCompareModal: React.FC<ProductCompareModalProps> = ({
 
               {/* Technical Specifications */}
               <tr>
-                <td className="p-4 font-extrabold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-[10px]">
+                <td className="p-4 font-extrabold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-[11px]">
                   {language === 'en' ? 'Technical Specs' : 'ቴክኒካዊ መግለጫዎች'}
                 </td>
                 {[0, 1, 2].map((index) => {
@@ -295,7 +295,7 @@ export const ProductCompareModal: React.FC<ProductCompareModalProps> = ({
 
               {/* Variants */}
               <tr>
-                <td className="p-4 font-extrabold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-[10px]">
+                <td className="p-4 font-extrabold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-[11px]">
                   {language === 'en' ? 'Available Variants' : 'የሚገኙ አይነቶች'}
                 </td>
                 {[0, 1, 2].map((index) => {
@@ -305,7 +305,7 @@ export const ProductCompareModal: React.FC<ProductCompareModalProps> = ({
                   return (
                     <td key={index} className="p-4 border-l border-slate-200 dark:border-slate-800/90 space-y-2 align-top">
                       {prod.variants.map((v) => (
-                        <div key={v.sku} className="text-[10px] bg-gray-50 dark:bg-[#142038] p-2 rounded-xl border border-gray-100 dark:border-slate-800/90/80 flex items-center justify-between font-medium gap-2">
+                        <div key={v.sku} className="text-[11px] bg-gray-50 dark:bg-[#142038] p-2 rounded-xl border border-gray-100 dark:border-slate-800/90/80 flex items-center justify-between font-medium gap-2">
                           <div className="min-w-0 flex-1">
                             <span className="block truncate font-bold text-gray-900 dark:text-white leading-tight">{v.name}</span>
                             <span className="block text-[11px] font-mono text-gray-400 mt-0.5">
@@ -330,7 +330,7 @@ export const ProductCompareModal: React.FC<ProductCompareModalProps> = ({
 
               {/* Descriptions */}
               <tr>
-                <td className="p-4 font-extrabold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-[10px]">
+                <td className="p-4 font-extrabold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-[11px]">
                   {language === 'en' ? 'Product Description' : 'የምርት መግለጫ'}
                 </td>
                 {[0, 1, 2].map((index) => {
@@ -347,7 +347,7 @@ export const ProductCompareModal: React.FC<ProductCompareModalProps> = ({
 
               {/* Action Buttons */}
               <tr className="bg-gray-50/50 dark:bg-[#142038]/20">
-                <td className="p-4 font-extrabold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-[10px]">
+                <td className="p-4 font-extrabold text-gray-400 dark:text-slate-500 uppercase tracking-wider text-[11px]">
                   {language === 'en' ? 'Quick Actions' : 'ፈጣን ተግባራት'}
                 </td>
                 {[0, 1, 2].map((index) => {
@@ -361,7 +361,7 @@ export const ProductCompareModal: React.FC<ProductCompareModalProps> = ({
                           onClose();
                           handleOpenProduct(prod);
                         }}
-                        className="w-full bg-white dark:bg-[#16223A] hover:bg-gray-50 dark:hover:bg-zinc-750 text-gray-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 dark:border-slate-700/80 font-extrabold uppercase text-[10px] tracking-wider py-2.5 px-3 rounded-xl text-center cursor-pointer transition-all flex items-center justify-center gap-1.5 shadow-xs"
+                        className="w-full bg-white dark:bg-[#16223A] hover:bg-gray-50 dark:hover:bg-zinc-750 text-gray-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 dark:border-slate-700/80 font-extrabold uppercase text-[11px] tracking-wider py-2.5 px-3 rounded-xl text-center cursor-pointer transition-all flex items-center justify-center gap-1.5 shadow-xs"
                       >
                         <Eye className="w-3.5 h-3.5 text-[#0052FF]" />
                         <span>{language === 'en' ? 'Quick View' : 'ፈጣን እይታ'}</span>
@@ -374,7 +374,7 @@ export const ProductCompareModal: React.FC<ProductCompareModalProps> = ({
                             addToCart(prod, defaultVariant, 1);
                           }
                         }}
-                        className="w-full bg-black dark:bg-white hover:bg-zinc-900 dark:hover:bg-zinc-100 text-white dark:text-black font-extrabold uppercase text-[10px] tracking-wider py-2.5 px-3 rounded-xl text-center cursor-pointer transition-all flex items-center justify-center gap-1.5 shadow-xs"
+                        className="w-full bg-black dark:bg-white hover:bg-zinc-900 dark:hover:bg-zinc-100 text-white dark:text-black font-extrabold uppercase text-[11px] tracking-wider py-2.5 px-3 rounded-xl text-center cursor-pointer transition-all flex items-center justify-center gap-1.5 shadow-xs"
                       >
                         <ShoppingCart className="w-3.5 h-3.5 text-amber-500" />
                         <span>{language === 'en' ? 'Add Default' : 'ቅርጫት ውስጥ አስገባ'}</span>
