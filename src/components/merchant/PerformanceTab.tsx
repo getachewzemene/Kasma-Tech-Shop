@@ -780,7 +780,7 @@ export default function PerformanceTab({
                       }`}>
                         {idx + 1}
                       </span>
-                      <img 
+                      <img loading="lazy" decoding="async" 
                         src={item.image} 
                         alt={item.nameEn} 
                         className="w-9 h-9 rounded-xl object-cover border border-gray-200 dark:border-slate-800/90 shrink-0" 

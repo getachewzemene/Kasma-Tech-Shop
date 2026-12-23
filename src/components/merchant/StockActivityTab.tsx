@@ -829,7 +829,7 @@ export default function StockActivityTab({
                     <td className="py-3.5 px-3">
                       <div className="flex items-center gap-2.5">
                         {matchingVariant?.image ? (
-                          <img 
+                          <img loading="lazy" decoding="async" 
                             src={matchingVariant.image} 
                             alt={log.productName} 
                             className="w-8 h-8 rounded-lg object-cover border border-gray-200 dark:border-slate-800/90 shrink-0" 

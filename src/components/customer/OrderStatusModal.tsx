@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Truck, Package, RefreshCw } from 'lucide-react';
 import { Order } from '../../types';
 import { OrderTrackingVisualizer } from '../OrderTrackingVisualizer';
@@ -560,7 +560,7 @@ export const OrderStatusModal: React.FC<OrderStatusModalProps> = ({
                         className="p-3.5 flex items-center justify-between text-xs hover:bg-gray-50/50 dark:hover:bg-zinc-850/50 transition-colors"
                       >
                         <div className="flex items-center gap-3">
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={item.product.image}
                             alt={item.product.nameEn}
                             className="w-10 h-10 rounded-xl object-cover border border-gray-100 dark:border-slate-800/90 shrink-0"

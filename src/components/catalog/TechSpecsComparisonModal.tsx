@@ -377,7 +377,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
                 <>
                   <div className="flex flex-col sm:flex-row gap-3.5 items-center">
                     <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-700/80 shrink-0">
-                      <img 
+                      <img loading="lazy" decoding="async" 
                         src={productA.image} 
                         alt={productA.nameEn} 
                         className="w-full h-full object-cover" 
@@ -452,7 +452,7 @@ export const TechSpecsComparisonModal: React.FC<TechSpecsComparisonModalProps> =
                 <>
                   <div className="flex flex-col sm:flex-row gap-3.5 items-center">
                     <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-700/80 shrink-0">
-                      <img 
+                      <img loading="lazy" decoding="async" 
                         src={productB.image} 
                         alt={productB.nameEn} 
                         className="w-full h-full object-cover" 

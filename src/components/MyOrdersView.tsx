@@ -578,7 +578,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                       <div className="flex items-center gap-2 overflow-x-auto py-1 scrollbar-none">
                         {ord.items.map((item, idx) => (
                           <div key={idx} className="flex items-center gap-2 bg-white dark:bg-[#10192D] p-1.5 rounded-xl border border-slate-200 dark:border-slate-800/90 shrink-0">
-                            <img
+                            <img loading="lazy" decoding="async"
                               src={item.product.image}
                               alt={item.product.nameEn}
                               className="w-8 h-8 object-cover rounded-lg bg-gray-100 dark:bg-[#16223A]"
@@ -705,7 +705,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                               {ord.items.map((item, idx) => (
                                 <div key={idx} className="py-3 flex items-center justify-between gap-4 first:pt-0 last:pb-0">
                                   <div className="flex items-center gap-3 min-w-0">
-                                    <img
+                                    <img loading="lazy" decoding="async"
                                       src={item.product.image}
                                       alt={item.product.nameEn}
                                       className="w-12 h-12 object-cover rounded-xl bg-gray-100 dark:bg-[#16223A] border border-gray-100 dark:border-slate-800/90 shrink-0"
@@ -1077,7 +1077,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                                   <div key={idx} className="p-4 rounded-2xl bg-gray-50/70 dark:bg-[#0B1222]/60 border border-gray-200 dark:border-slate-800/90 space-y-3">
                                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                       <div className="flex items-center gap-3">
-                                        <img
+                                        <img loading="lazy" decoding="async"
                                           src={item.product.image}
                                           alt={item.product.nameEn}
                                           className="w-12 h-12 object-cover rounded-xl bg-white dark:bg-[#16223A] border border-gray-200 dark:border-slate-800/90 shrink-0"

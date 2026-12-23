@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import {
   Package, MapPin, Info, Truck, ShieldCheck, Building2, Send, MessageCircle,
   RefreshCw, CreditCard, QrCode, Smartphone, CheckCircle2, Copy, Phone,
@@ -186,7 +186,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                 <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
                   {cart.map((it) => (
                     <div key={it.sku} className="flex items-center gap-1.5 bg-white dark:bg-[#10192D] px-2 py-1 rounded-xl border border-slate-200 dark:border-slate-800/90 shrink-0 shadow-2xs">
-                      <img src={it.product.image} alt={it.product.nameEn} className="w-6 h-6 object-cover rounded-md" />
+                      <img loading="lazy" decoding="async" src={it.product.image} alt={it.product.nameEn} className="w-6 h-6 object-cover rounded-md" />
                       <div className="text-[11px] max-w-[120px] truncate">
                         <span className="font-bold text-gray-900 dark:text-white truncate block">{language === 'en' ? it.product.nameEn : it.product.nameAm}</span>
                         <span className="text-gray-400 font-mono">x{it.quantity} • {(it.price * it.quantity).toLocaleString()} ETB</span>
@@ -1024,7 +1024,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                       {paymentScreenshot ? (
                         <div className="p-3 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 flex items-center justify-between gap-3">
                           <div className="flex items-center gap-3 min-w-0">
-                            <img
+                            <img loading="lazy" decoding="async"
                               src={paymentScreenshot}
                               alt="Payment Screenshot Preview"
                               className="w-14 h-14 object-cover rounded-xl border border-emerald-200 dark:border-emerald-800 shadow-2xs shrink-0 bg-white"
@@ -1342,7 +1342,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                   {(lastPlacedOrder?.items || cart).map((item, idx) => (
                     <div key={idx} className="py-2 flex items-center justify-between text-xs gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <img src={item.product?.image} alt="" className="w-8 h-8 rounded-lg object-cover bg-white shrink-0 border border-gray-200 dark:border-slate-800/90" />
+                        <img loading="lazy" decoding="async" src={item.product?.image} alt="" className="w-8 h-8 rounded-lg object-cover bg-white shrink-0 border border-gray-200 dark:border-slate-800/90" />
                         <div className="min-w-0">
                           <p className="font-bold text-gray-900 dark:text-white truncate text-[11px]">{item.product?.nameEn}</p>
                           <p className="text-[10px] text-gray-400">Qty: {item.quantity} • {item.variantName}</p>

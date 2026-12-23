@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { 
   Download, 
   X, 
@@ -226,7 +226,7 @@ export const PwaInstallPrompt: React.FC<PwaInstallPromptProps> = ({ language = '
             {/* App Branding & Highlights */}
             <div className="flex items-center gap-3 w-full sm:w-auto">
               <div className="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0052FF] to-blue-700 p-0.5 shadow-lg shadow-blue-500/20 shrink-0">
-                <img 
+                <img loading="lazy" decoding="async" 
                   src="/icon-192.png" 
                   alt="AddisBay App" 
                   className="w-full h-full object-cover rounded-[14px]"

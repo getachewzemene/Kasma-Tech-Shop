@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Product, Variant, CartItem, PromoCode } from '../../types';
 import { ShoppingCart, Share2, Package, Sparkles, Truck, ChevronRight } from 'lucide-react';
 import { LazyImage } from '../LazyImage';
@@ -393,7 +393,7 @@ export const CartModal: React.FC<CartModalProps> = ({
                             className="flex items-center justify-between p-2 rounded-xl border border-slate-200 dark:border-slate-800/90 bg-gray-50/50 dark:bg-[#0B1222]/60 hover:bg-gray-100/70 dark:hover:bg-zinc-850/70 transition-all gap-2"
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
-                              <img
+                              <img loading="lazy" decoding="async"
                                 src={product.image}
                                 alt={product.nameEn}
                                 referrerPolicy="no-referrer"

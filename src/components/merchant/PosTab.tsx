@@ -289,7 +289,7 @@ export default function PosTab({
                 className="bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-800/90 rounded-2xl p-3.5 flex flex-col gap-2.5 shadow-2xs"
               >
                 <div className="flex items-center gap-3">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={product.image}
                     alt={product.nameEn}
                     className="w-12 h-12 rounded-xl object-cover bg-slate-100 dark:bg-[#16223A] shrink-0"

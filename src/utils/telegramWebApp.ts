@@ -130,7 +130,9 @@ export function initTelegramWebApp(): (TelegramWebApp & { user?: TelegramWebAppU
 
   const tg = window.Telegram?.WebApp;
   if (!tg) {
-    console.log('[Telegram SDK] WebApp SDK script running in standard browser context.');
+    if (import.meta.env.DEV) {
+      console.log('[Telegram SDK] WebApp SDK script running in standard browser context.');
+    }
     return null;
   }
 
@@ -148,7 +150,9 @@ export function initTelegramWebApp(): (TelegramWebApp & { user?: TelegramWebAppU
     // Prevent accidental swipe-down dismissals while scrolling drawers/modals
     setTelegramVerticalSwipesDisabled(true);
 
-    console.log(`[Telegram SDK] Initialized inside Telegram v${tg.version} (${tg.platform})`);
+    if (import.meta.env.DEV) {
+      console.log(`[Telegram SDK] Initialized inside Telegram v${tg.version} (${tg.platform})`);
+    }
     
     // Attach user convenience reference
     const user = tg.initDataUnsafe?.user;

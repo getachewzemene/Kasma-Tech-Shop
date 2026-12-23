@@ -894,7 +894,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                 <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0" />
                               </div>
                               <div className="w-full aspect-square rounded-lg sm:rounded-xl overflow-hidden bg-gray-50 dark:bg-[#142038] border border-gray-100 dark:border-slate-800/90 mb-2 sm:mb-3">
-                                <img
+                                <img loading="lazy" decoding="async"
                                   src={selectedProduct.image}
                                   alt={selectedProduct.nameEn}
                                   referrerPolicy="no-referrer"
@@ -946,7 +946,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                   </div>
 
                                   <div className="w-full aspect-square rounded-lg sm:rounded-xl overflow-hidden bg-gray-50 dark:bg-[#142038] border border-gray-100 dark:border-slate-800/90 mb-2 sm:mb-3">
-                                    <img
+                                    <img loading="lazy" decoding="async"
                                       src={p.image}
                                       alt={p.nameEn}
                                       referrerPolicy="no-referrer"
@@ -1169,7 +1169,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                                         className="w-14 h-14 rounded-xl overflow-hidden border border-gray-200 dark:border-slate-700/80 hover:scale-105 transition-all shadow-2xs group relative cursor-pointer"
                                         title={language === 'en' ? 'Click to view photo' : 'ፎቶውን ለማየት ጠቅ ያድርጉ'}
                                       >
-                                        <img src={photoUrl} alt="Review unboxing photo" className="w-full h-full object-cover" />
+                                        <img loading="lazy" decoding="async" src={photoUrl} alt="Review unboxing photo" className="w-full h-full object-cover" />
                                         <span className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white text-[10px] font-bold transition-opacity">
                                           🔍
                                         </span>
@@ -1371,7 +1371,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                             {reviewPhotoUrl && (
                               <div className="flex items-center gap-2 pt-1">
                                 <div className="w-14 h-14 rounded-xl overflow-hidden border-2 border-blue-500 shadow-2xs relative shrink-0">
-                                  <img src={reviewPhotoUrl} alt="Preview" className="w-full h-full object-cover" />
+                                  <img loading="lazy" decoding="async" src={reviewPhotoUrl} alt="Preview" className="w-full h-full object-cover" />
                                   <button
                                     type="button"
                                     onClick={() => setReviewPhotoUrl('')}
@@ -1442,7 +1442,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               </button>
             </div>
             <div className="max-h-[70vh] flex items-center justify-center bg-black/5 dark:bg-black/40 p-2">
-              <img
+              <img loading="lazy" decoding="async"
                 src={activeReviewPhotoModal}
                 alt="Customer unboxing photo"
                 className="max-h-[65vh] max-w-full object-contain rounded-xl"

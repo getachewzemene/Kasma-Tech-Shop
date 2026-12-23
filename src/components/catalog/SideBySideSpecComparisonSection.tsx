@@ -104,7 +104,7 @@ export const SideBySideSpecComparisonSection: React.FC<SideBySideSpecComparisonS
         <div className="p-5 rounded-2xl bg-blue-50/40 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-900/40 space-y-4">
           <div className="flex items-center gap-3">
             <div className="w-14 h-14 rounded-xl overflow-hidden bg-white dark:bg-[#16223A] border border-gray-200 dark:border-slate-700/80 shrink-0">
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={currentProduct.image} 
                 alt={currentProduct.nameEn} 
                 className="w-full h-full object-cover" 
@@ -159,7 +159,7 @@ export const SideBySideSpecComparisonSection: React.FC<SideBySideSpecComparisonS
         <div className="p-5 rounded-2xl bg-gray-50/70 dark:bg-[#16223A]/40 border border-gray-200 dark:border-zinc-750 space-y-4">
           <div className="flex items-center gap-3">
             <div className="w-14 h-14 rounded-xl overflow-hidden bg-white dark:bg-[#16223A] border border-gray-200 dark:border-slate-700/80 shrink-0">
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={rivalProduct.image} 
                 alt={rivalProduct.nameEn} 
                 className="w-full h-full object-cover" 

@@ -1,6 +1,5 @@
-﻿import React, { useState, useEffect, useMemo } from 'react';
+import React, { Suspense, useState, useEffect, useMemo } from 'react';
 import { Product, Merchant, StockMovementLog, Order, FlashDealNomination } from '../types';
-import { jsPDF } from 'jspdf';
 import { 
   Store, 
   DollarSign, 
@@ -53,20 +52,20 @@ import {
   LowStockItemInfo 
 } from '../utils/whatsappNotifications';
 
-// Modular Imports
+// Modular Imports (secondary tabs lazy-loaded for faster mobile/3G portal startup)
 import DashboardTab from './merchant/DashboardTab';
-import OrdersTab from './merchant/OrdersTab';
-import CatalogTab from './merchant/CatalogTab';
-import StockTab from './merchant/StockTab';
-import PayoutTab from './merchant/PayoutTab';
-import KycTab from './merchant/KycTab';
-import ForecastTab from './merchant/ForecastTab';
-import PerformanceTab from './merchant/PerformanceTab';
-import StockActivityTab from './merchant/StockActivityTab';
-import StoreProfileTab from './merchant/StoreProfileTab';
-import WarrantyDeskTab from './merchant/WarrantyDeskTab';
-import FlashDealsTab from './merchant/FlashDealsTab';
-import PosTab from './merchant/PosTab';
+const OrdersTab = React.lazy(() => import('./merchant/OrdersTab'));
+const CatalogTab = React.lazy(() => import('./merchant/CatalogTab'));
+const StockTab = React.lazy(() => import('./merchant/StockTab'));
+const PayoutTab = React.lazy(() => import('./merchant/PayoutTab'));
+const KycTab = React.lazy(() => import('./merchant/KycTab'));
+const ForecastTab = React.lazy(() => import('./merchant/ForecastTab'));
+const PerformanceTab = React.lazy(() => import('./merchant/PerformanceTab'));
+const StockActivityTab = React.lazy(() => import('./merchant/StockActivityTab'));
+const StoreProfileTab = React.lazy(() => import('./merchant/StoreProfileTab'));
+const WarrantyDeskTab = React.lazy(() => import('./merchant/WarrantyDeskTab'));
+const FlashDealsTab = React.lazy(() => import('./merchant/FlashDealsTab'));
+const PosTab = React.lazy(() => import('./merchant/PosTab'));
 import { SyncStatusButton } from './common/SyncStatusButton';
 
 interface MerchantPortalProps {
@@ -281,8 +280,9 @@ export default function MerchantPortal({
     }
   }, [products, currentMerchant.id, language, prevTriggerKey, merchantProducts]);
 
-  // Downloadable report printing handler
-  const handleDownloadPDF = () => {
+  // Downloadable report printing handler (dynamically loads jsPDF on demand)
+  const handleDownloadPDF = async () => {
+    const { jsPDF } = await import('jspdf');
     const doc = new jsPDF({
       orientation: 'portrait',
       unit: 'mm',
@@ -1266,6 +1266,12 @@ export default function MerchantPortal({
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
             >
+              <Suspense fallback={
+                <div className="p-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#10192D] flex items-center justify-center gap-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  <RefreshCw className="w-4 h-4 animate-spin text-[#0052FF] dark:text-[#F5A623]" />
+                  <span>{language === 'en' ? 'Loading section…' : 'ክፍሉን በመጫን ላይ…'}</span>
+                </div>
+              }>
               {activeTab === 'DASHBOARD' && (
                 <DashboardTab
                   products={products}
@@ -1408,6 +1414,7 @@ export default function MerchantPortal({
                   showToast={showToast}
                 />
               )}
+              </Suspense>
             </motion.div>
           </AnimatePresence>
 

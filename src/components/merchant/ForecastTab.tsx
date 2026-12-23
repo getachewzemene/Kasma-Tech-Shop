@@ -491,7 +491,7 @@ export default function ForecastTab({
                       {/* Product & SKU */}
                       <td className="py-3.5 px-2">
                         <div className="flex items-center gap-3">
-                          <img 
+                          <img loading="lazy" decoding="async" 
                             src={item.image} 
                             alt={item.productNameEn} 
                             className="w-10 h-10 object-cover rounded-xl border border-slate-200 dark:border-slate-800/90 shrink-0"

@@ -1,4 +1,4 @@
-name: Kasma Tech Shop CI Gate
+name: AddisBay CI Gate
 
 on:
   push:

@@ -372,7 +372,7 @@ export const CourierStopCard: React.FC<CourierStopCardProps> = ({
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     {item.product.image ? (
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={item.product.image}
                         alt={item.product.nameEn}
                         className="w-8 h-8 rounded-lg object-cover shrink-0 border border-slate-700"

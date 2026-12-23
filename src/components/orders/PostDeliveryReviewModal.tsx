@@ -189,7 +189,7 @@ export const PostDeliveryReviewModal: React.FC<PostDeliveryReviewModalProps> = (
                             : 'border-gray-200 dark:border-slate-800/90 text-gray-600 dark:text-slate-300'
                         }`}
                       >
-                        <img src={item.product.image} alt="" className="w-7 h-7 rounded-lg object-cover" />
+                        <img loading="lazy" decoding="async" src={item.product.image} alt="" className="w-7 h-7 rounded-lg object-cover" />
                         <span className="truncate max-w-[140px] text-[11px]">{item.product.nameEn}</span>
                       </button>
                     ))}
@@ -200,7 +200,7 @@ export const PostDeliveryReviewModal: React.FC<PostDeliveryReviewModalProps> = (
               {/* Product Info Preview */}
               {activeItem && (
                 <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-[#142038]/60 border border-slate-200 dark:border-slate-800/90 flex items-center gap-3">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={activeItem.product.image}
                     alt=""
                     className="w-12 h-12 rounded-xl object-cover bg-white shrink-0"

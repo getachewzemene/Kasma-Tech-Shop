@@ -1556,7 +1556,7 @@ export default function AdminDashboard({
                       <div key={p.id} className="bg-white border border-slate-200 dark:border-slate-800/90 rounded-2xl p-5 shadow-xs hover:border-indigo-400 transition-colors flex flex-col md:flex-row gap-5">
 
                         <div className="w-24 h-24 md:w-32 md:h-32 rounded-xl overflow-hidden border border-gray-100 shrink-0 bg-gray-50 flex items-center justify-center relative">
-                          <img src={p.image} alt="" className="w-full h-full object-cover" />
+                          <img loading="lazy" decoding="async" src={p.image} alt="" className="w-full h-full object-cover" />
                           <span className={`absolute top-2 left-2 px-2 py-0.5 rounded-full text-[11px] font-bold font-mono ${p.status === 'PENDING_APPROVAL' ? 'bg-amber-100 text-amber-700' : p.status === 'APPROVED' ? 'bg-blue-100 text-blue-700' : 'bg-red-100 text-red-700'
                             }`}>
                             {p.status}
@@ -2320,7 +2320,7 @@ export default function AdminDashboard({
                                       <div style="text-align:center;padding:24px;max-width:600px;">
                                         <h3 style="margin-bottom:8px;">Kasma Order #${order.id} — Payment Receipt</h3>
                                         <p style="font-size:12px;color:#94a3b8;margin-bottom:16px;">Reference: ${order.paymentReference || 'N/A'} • Total: ${order.total.toLocaleString()} ETB</p>
-                                        <img src="${order.paymentReceipt}" style="max-width:100%;max-height:80vh;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,0.5);" />
+                                        <img loading="lazy" decoding="async" src="${order.paymentReceipt}" style="max-width:100%;max-height:80vh;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,0.5);" />
                                       </div>
                                     </body>
                                   `);
@@ -2962,7 +2962,7 @@ export default function AdminDashboard({
                   >
                     <div className="flex gap-3 text-left">
                       <div className="w-20 h-20 bg-white p-1.5 rounded-xl border border-gray-200 shrink-0 flex items-center justify-center relative group">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={qrUrl}
                           alt={`QR for ${v.sku}`}
                           className="w-full h-full object-contain"
@@ -3066,7 +3066,7 @@ export default function AdminDashboard({
 
               {/* QR Code */}
               <div className="w-36 h-36 bg-white p-3 rounded-2xl border-2 border-zinc-950 flex items-center justify-center">
-                <img
+                <img loading="lazy" decoding="async"
                   src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(selectedPrintVariant.variant.sku)}`}
                   alt="Printed Code"
                   className="w-full h-full object-contain"

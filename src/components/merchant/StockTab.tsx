@@ -597,7 +597,7 @@ export default function StockTab({
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={item.product.image}
                         alt={item.product.nameEn}
                         className="w-10 h-10 rounded-lg object-cover bg-gray-100 dark:bg-[#16223A] shrink-0 border border-slate-200 dark:border-slate-800/90"
@@ -1768,7 +1768,7 @@ export default function StockTab({
                       <div className="flex gap-3">
                         {/* QR Code Graphic representation */}
                         <div className="w-24 h-24 bg-white p-2 rounded-xl border border-gray-200 shrink-0 flex items-center justify-center relative group">
-                          <img 
+                          <img loading="lazy" decoding="async" 
                             src={qrUrl} 
                             alt={`QR for ${item.variant.sku}`} 
                             className="w-full h-full object-contain"
@@ -2175,7 +2175,7 @@ export default function StockTab({
 
                 {/* QR Code */}
                 <div className="w-36 h-36 bg-white p-3 rounded-2xl border-2 border-zinc-950 flex items-center justify-center">
-                  <img 
+                  <img loading="lazy" decoding="async" 
                     src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(selectedPrintVariant.variant.sku)}`} 
                     alt="Printed Code" 
                     className="w-full h-full object-contain"

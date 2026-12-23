@@ -706,7 +706,7 @@ export default function CatalogTab({
                         <td className="px-5 py-4">
                           <div className="flex items-center gap-3">
                             <div className="relative shrink-0">
-                              <img 
+                              <img loading="lazy" decoding="async" 
                                 src={p.image} 
                                 alt={p.nameEn} 
                                 className={`w-12 h-12 object-cover rounded-xl border ${
@@ -1355,7 +1355,7 @@ export default function CatalogTab({
                               : 'border-gray-200 dark:border-slate-800/90'
                           }`}
                         >
-                          <img src={img.url} alt={img.name} className="w-full h-12 object-cover rounded-lg" referrerPolicy="no-referrer" />
+                          <img loading="lazy" decoding="async" src={img.url} alt={img.name} className="w-full h-12 object-cover rounded-lg" referrerPolicy="no-referrer" />
                           <span className="truncate w-full text-center">{img.name}</span>
                         </button>
                       ))}
@@ -1372,7 +1372,7 @@ export default function CatalogTab({
                   </p>
                   <div className="bg-white dark:bg-[#10192D] border border-gray-100 dark:border-slate-800/90 rounded-xl overflow-hidden shadow-xs">
                     <div className="relative h-28 bg-gray-100 dark:bg-[#16223A]">
-                      <img 
+                      <img loading="lazy" decoding="async" 
                         src={image || 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=300&q=80'} 
                         alt="Preview" 
                         className="w-full h-full object-cover"
@@ -1571,7 +1571,7 @@ export default function CatalogTab({
                     >
                       <div className="flex gap-3 text-left">
                         <div className="w-20 h-20 bg-white p-1.5 rounded-xl border border-gray-200 shrink-0 flex items-center justify-center relative group">
-                          <img 
+                          <img loading="lazy" decoding="async" 
                             src={qrUrl} 
                             alt={`QR for ${v.sku}`} 
                             className="w-full h-full object-contain"
@@ -1692,7 +1692,7 @@ export default function CatalogTab({
 
                 {/* QR Code */}
                 <div className="w-36 h-36 bg-white p-3 rounded-2xl border-2 border-zinc-950 flex items-center justify-center">
-                  <img 
+                  <img loading="lazy" decoding="async" 
                     src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(selectedPrintVariant.variant.sku)}`} 
                     alt="Printed Code" 
                     className="w-full h-full object-contain"
@@ -1824,7 +1824,7 @@ export default function CatalogTab({
                     .filter(p => selectedProductIds.includes(p.id))
                     .map(p => (
                       <div key={p.id} className="flex items-center gap-1.5 bg-white dark:bg-[#16223A] px-2.5 py-1 rounded-xl border border-gray-200 dark:border-slate-700/80 shadow-2xs text-[11px] font-bold text-gray-800 dark:text-slate-200">
-                        <img src={p.image} alt={p.nameEn} className="w-4 h-4 rounded-md object-cover" />
+                        <img loading="lazy" decoding="async" src={p.image} alt={p.nameEn} className="w-4 h-4 rounded-md object-cover" />
                         <span className="max-w-[120px] truncate">{language === 'en' ? p.nameEn : p.nameAm}</span>
                         <span className="text-[10px] font-mono text-gray-400">({p.price.toLocaleString()} ETB)</span>
                       </div>
@@ -2189,7 +2189,7 @@ export default function CatalogTab({
                           return (
                             <tr key={p.id} className="bg-white dark:bg-[#10192D]">
                               <td className="p-3 font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                                <img src={p.image} alt="" className="w-6 h-6 rounded-md object-cover" />
+                                <img loading="lazy" decoding="async" src={p.image} alt="" className="w-6 h-6 rounded-md object-cover" />
                                 <span className="truncate max-w-xs">{language === 'en' ? p.nameEn : p.nameAm}</span>
                               </td>
                               <td className="p-3 text-center font-mono font-semibold text-gray-500">

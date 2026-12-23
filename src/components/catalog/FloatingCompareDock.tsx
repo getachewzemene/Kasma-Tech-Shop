@@ -59,7 +59,7 @@ export const FloatingCompareDock: React.FC = () => {
               className="relative group w-9 h-9 rounded-full border-2 border-white dark:border-slate-800/90 bg-white dark:bg-[#16223A] overflow-hidden shadow-xs shrink-0"
               title={language === 'en' ? p!.nameEn : p!.nameAm}
             >
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={p!.image} 
                 alt={p!.nameEn} 
                 className="w-full h-full object-cover" 

@@ -176,7 +176,7 @@ export const ShareCartModal: React.FC<ShareCartModalProps> = ({
                 {cart.map((item) => (
                   <div key={item.sku} className="flex items-center justify-between text-xs py-1 border-b border-slate-200 dark:border-slate-800/90/60 last:border-0">
                     <div className="flex items-center gap-2 min-w-0 pr-2">
-                      <img src={item.product.image} alt={item.product.nameEn} className="w-7 h-7 object-cover rounded-lg shrink-0 border border-gray-200 dark:border-slate-800/90" />
+                      <img loading="lazy" decoding="async" src={item.product.image} alt={item.product.nameEn} className="w-7 h-7 object-cover rounded-lg shrink-0 border border-gray-200 dark:border-slate-800/90" />
                       <span className="font-bold text-gray-900 dark:text-slate-200 truncate">{language === 'en' ? item.product.nameEn : item.product.nameAm}</span>
                       <span className="text-[10px] text-gray-400">x{item.quantity}</span>
                     </div>

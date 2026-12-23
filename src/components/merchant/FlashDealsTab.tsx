@@ -377,7 +377,7 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
                 {/* Card Body: Product Info & Pricing */}
                 <div className="p-3.5 sm:p-4 space-y-3">
                   <div className="flex gap-3 items-start">
-                    <img 
+                    <img loading="lazy" decoding="async" 
                       src={deal.productImage} 
                       alt={deal.productNameEn} 
                       className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover bg-gray-100 dark:bg-[#16223A] border border-slate-200 dark:border-slate-800/90 shrink-0 shadow-xs" 

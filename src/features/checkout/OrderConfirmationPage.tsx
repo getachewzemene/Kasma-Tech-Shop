@@ -327,7 +327,7 @@ ${itemsList}
             {order?.items.map((item, idx) => (
               <div key={idx} className="py-3 flex items-center justify-between text-xs gap-3">
                 <div className="flex items-center gap-3">
-                  <img src={item.product.image} alt="" className="w-10 h-10 rounded-xl object-cover bg-gray-100" />
+                  <img loading="lazy" decoding="async" src={item.product.image} alt="" className="w-10 h-10 rounded-xl object-cover bg-gray-100" />
                   <div>
                     <p className="font-bold text-gray-900 dark:text-slate-100">{item.product.nameEn}</p>
                     <p className="text-[10px] text-gray-400">Variant: {item.variantName} • Qty: {item.quantity}</p>

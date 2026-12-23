@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Share2, Copy, Check, X, Send, Facebook, MessageCircle, ExternalLink } from 'lucide-react';
 import { Product } from '../types';
 
@@ -115,7 +115,7 @@ export const ShareProductModal: React.FC<ShareProductModalProps> = ({
 
         {/* Product Preview Snippet */}
         <div className="flex items-center gap-3 p-2.5 bg-gray-50 dark:bg-[#142038] rounded-xl border border-gray-100 dark:border-slate-800/90">
-          <img src={product.image} alt={product.nameEn} className="w-12 h-12 object-cover rounded-lg shrink-0" />
+          <img loading="lazy" decoding="async" src={product.image} alt={product.nameEn} className="w-12 h-12 object-cover rounded-lg shrink-0" />
           <div className="min-w-0 flex-1">
             <h4 className="font-bold text-xs text-gray-900 dark:text-white truncate">
               {shareTitle}

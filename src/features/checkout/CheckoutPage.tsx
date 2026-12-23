@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { LazyImage } from '../../components/LazyImage';
 import { useNavigate, Link } from 'react-router-dom';
 import { useShop } from '../../context/ShopContext';
@@ -1295,7 +1295,7 @@ export const CheckoutPage: React.FC = () => {
                   {receiptFile && (
                     <div className="p-2.5 rounded-xl bg-white dark:bg-[#10192D] border border-slate-200 dark:border-slate-700/80 flex items-center justify-between text-xs">
                       <div className="flex items-center gap-2.5">
-                        <img src={receiptFile} alt="Receipt preview" className="w-10 h-10 object-cover rounded-lg border border-gray-200" />
+                        <img loading="lazy" decoding="async" src={receiptFile} alt="Receipt preview" className="w-10 h-10 object-cover rounded-lg border border-gray-200" />
                         <div>
                           <span className="font-bold text-gray-900 dark:text-slate-100 block text-xs">{receiptFileName}</span>
                           <span className="text-[10px] text-blue-600 font-bold">✓ {language === 'en' ? 'Receipt attached & ready' : 'ደረሰኝ ተያይዟል'}</span>

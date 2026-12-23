@@ -1962,7 +1962,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {selectedOrder.items.map((item, idx) => (
                           <div key={idx} className="flex items-center gap-2.5 p-2 rounded-xl bg-gray-50 dark:bg-[#142038]/60 border border-gray-200/60 dark:border-slate-800/90">
-                            <img 
+                            <img loading="lazy" decoding="async" 
                               src={item.product.image} 
                               alt={item.product.nameEn} 
                               className="w-10 h-10 object-cover rounded-lg shrink-0 border border-gray-200 dark:border-slate-700/80"
