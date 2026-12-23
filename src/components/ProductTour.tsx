@@ -50,8 +50,8 @@ export default function ProductTour({
     {
       id: 'welcome',
       targetId: 'tour-welcome-banner',
-      titleEn: 'Welcome to Kasma Shop',
-      titleAm: 'እንኳን ወደ ካስማ ሾፕ በደህና መጡ',
+      titleEn: 'Welcome to AddisBay',
+      titleAm: 'እንኳን ወደ አዲስባይ በደህና መጡ',
       subtitleEn: 'Hybrid Physical & Digital Marketplace',
       subtitleAm: 'የአካል መደብር እና የዲጂታል ገበያ ጥምረት',
       descriptionEn: 'Explore authentic electronics, laptops, and smartphones with instant Addis Ababa delivery, local bank escrow protections, and real-time stock verification.',

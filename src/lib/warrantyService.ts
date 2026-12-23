@@ -1,4 +1,4 @@
-import { jsPDF } from 'jspdf';
+﻿import { jsPDF } from 'jspdf';
 import { DigitalWarrantyPass, WarrantyClaim, Order, CartItem, Product } from '../types';
 
 /**
@@ -191,7 +191,7 @@ export function downloadDigitalWarrantyCertificatePDF(
   doc.setFontSize(8);
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(...slateGray);
-  doc.text('Kasma Tech Commerce PLC | Addis Ababa, Ethiopia | Authenticity Guarantee', pageWidth / 2, y, { align: 'center' });
+  doc.text('AddisBay Marketplace PLC | Addis Ababa, Ethiopia | Authenticity Guarantee', pageWidth / 2, y, { align: 'center' });
 
   // 3. Status Badge Pill
   y += 8;
@@ -302,7 +302,7 @@ export function downloadDigitalWarrantyCertificatePDF(
   const terms = [
     `1. Coverage Window: ${new Date(warranty.issueDate).toLocaleDateString()} through ${new Date(warranty.expiryDate).toLocaleDateString()} (${warranty.warrantyMonths} Months).`,
     '2. Scope: 100% Genuine factory defects, motherboard failures, screen defects, and internal component malfunctions.',
-    '3. Service Hub: Authorized diagnostics and repairs executed at Kasma Tech Hub (Bole Medhanealem) or manufacturer center.',
+    '3. Service Hub: Authorized diagnostics and repairs executed at AddisBay Hub (Bole Medhanealem) or manufacturer center.',
     '4. Door-to-Door Courier Pickup: Free courier handover for devices under active claim within Addis Ababa city limits.',
     '5. Exclusions: Accidental liquid immersion, unauthorized third-party opening, cracked chassis, or tampered serial labels.'
   ];

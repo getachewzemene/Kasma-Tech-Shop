@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Ethiopian SMS Gateway Service (AfroMessage & Ethio Telecom Integration)
  * Standardized for Ethiopian telecommunications (+251 9... Ethio Telecom, +251 7... Safaricom ET)
  */
@@ -243,7 +243,7 @@ export async function createAndSendOtp(phone: string): Promise<{
     createdAt: now,
   });
 
-  const smsText = `Your Kasma Shop verification code is: ${code}. Valid for 5 minutes. Do not share this code. / የካስማ ሾፕ ማረጋገጫ ኮድዎ ${code} ነው።`;
+  const smsText = `Your AddisBay verification code is: ${code}. Valid for 5 minutes. Do not share this code. / የአዲስባይ ማረጋገጫ ኮድዎ ${code} ነው።`;
   const dispatch = await sendSms(norm.e164, smsText);
 
   return {
@@ -304,7 +304,7 @@ export async function sendCodConfirmationSms(
   verificationPin: string,
   totalAmount: number
 ): Promise<SmsDispatchResult> {
-  const text = `Kasma Shop Order #${orderId} Confirmed! Amount to collect on delivery: ${totalAmount.toLocaleString()} ETB. Your Cash on Delivery PIN is: ${verificationPin}. Keep phone active for courier delivery in Addis Ababa.`;
+  const text = `AddisBay Order #${orderId} Confirmed! Amount to collect on delivery: ${totalAmount.toLocaleString()} ETB. Your Cash on Delivery PIN is: ${verificationPin}. Keep phone active for courier delivery in Addis Ababa.`;
   return sendSms(customerPhone, text);
 }
 
@@ -317,7 +317,7 @@ export async function sendOrderShippedSms(
   courierName: string,
   courierPhone: string
 ): Promise<SmsDispatchResult> {
-  const text = `🚀 Your Kasma Shop Order #${orderId} is out for delivery! Assigned Courier: ${courierName} (📞 ${courierPhone}). Track live: https://kasma.et/tracking/${orderId}`;
+  const text = `🚀 Your AddisBay Order #${orderId} is out for delivery! Assigned Courier: ${courierName} (📞 ${courierPhone}). Track live: https://kasma.et/tracking/${orderId}`;
   return sendSms(customerPhone, text);
 }
 
@@ -328,6 +328,6 @@ export async function sendOrderDeliveredSms(
   customerPhone: string,
   orderId: string
 ): Promise<SmsDispatchResult> {
-  const text = `✅ Your Kasma Shop Order #${orderId} has been successfully delivered! Thank you for shopping genuine technology with Kasma. Need support? Call +251911234567.`;
+  const text = `✅ Your AddisBay Order #${orderId} has been successfully delivered! Thank you for shopping genuine technology with Kasma. Need support? Call +251911234567.`;
   return sendSms(customerPhone, text);
 }

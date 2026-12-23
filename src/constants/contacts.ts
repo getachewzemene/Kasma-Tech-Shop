@@ -1,13 +1,15 @@
+﻿import { BUSINESS_BANK_ACCOUNTS } from './bankAccounts';
+
 /**
- * Kasma Tech Shop - Official Store & Support Contacts (V1 MVP)
+ * AddisBay - Official Store & Support Contacts (V1 MVP)
  * Configurable via Vite environment variables with production defaults for Addis Ababa, Ethiopia.
  */
 
 export const KASMA_CONTACTS = {
   // Brand details
-  storeNameEn: 'Kasma Tech Shop',
-  storeNameAm: 'ካስማ ቴክ ሾፕ',
-  companyLegalName: 'Kasma Tech Shop Enterprise PLC',
+  storeNameEn: 'AddisBay',
+  storeNameAm: 'አዲስባይ',
+  companyLegalName: 'AddisBay Marketplace PLC',
   taxIdentificationNumber: 'TIN-0098418291',
 
   // Customer Support & Sales
@@ -37,32 +39,44 @@ export const KASMA_CONTACTS = {
 };
 
 /**
- * Official Kasma Bank Accounts for Manual Bank Wire & Telebirr Transfer
+ * Official Bank Accounts & Telebirr Number (single source of truth from env-driven bankAccounts.ts)
  */
 export const KASMA_BANK_ACCOUNTS = [
   {
     id: 'CBE',
-    nameEn: 'Commercial Bank of Ethiopia (CBE)',
+    nameEn: BUSINESS_BANK_ACCOUNTS.CBE.bankName,
     nameAm: 'የኢትዮጵያ ንግድ ባንክ (CBE)',
-    account: '1000 1234 56789',
-    holder: 'Kasma Tech Shop Enterprise PLC',
+    account: BUSINESS_BANK_ACCOUNTS.CBE.accountNumber,
+    holder: BUSINESS_BANK_ACCOUNTS.CBE.accountHolder,
+    isConfigured: BUSINESS_BANK_ACCOUNTS.CBE.isConfigured,
     badge: 'Fastest Local Clear'
   },
   {
-    id: 'TELEBIRR',
-    nameEn: 'Telebirr SuperApp / Wallet',
-    nameAm: 'ቴሌብር (Telebirr)',
-    account: '0942 006 699',
-    holder: 'Kasma Tech Shop Enterprise',
-    badge: 'Instant Verification'
+    id: 'BOA',
+    nameEn: BUSINESS_BANK_ACCOUNTS.BOA.bankName,
+    nameAm: 'አቢሲኒያ ባንክ (Abyssinia)',
+    account: BUSINESS_BANK_ACCOUNTS.BOA.accountNumber,
+    holder: BUSINESS_BANK_ACCOUNTS.BOA.accountHolder,
+    isConfigured: BUSINESS_BANK_ACCOUNTS.BOA.isConfigured,
+    badge: 'Direct Wire'
   },
   {
     id: 'AWASH',
-    nameEn: 'Awash Bank',
+    nameEn: BUSINESS_BANK_ACCOUNTS.AWASH.bankName,
     nameAm: 'አዋሽ ባንክ (Awash Bank)',
-    account: '0130 4567 89012',
-    holder: 'Kasma Tech Shop Enterprise PLC',
+    account: BUSINESS_BANK_ACCOUNTS.AWASH.accountNumber,
+    holder: BUSINESS_BANK_ACCOUNTS.AWASH.accountHolder,
+    isConfigured: BUSINESS_BANK_ACCOUNTS.AWASH.isConfigured,
     badge: 'Direct Wire'
+  },
+  {
+    id: 'TELEBIRR',
+    nameEn: BUSINESS_BANK_ACCOUNTS.TELEBIRR.bankName,
+    nameAm: 'ቴሌብር (Telebirr)',
+    account: BUSINESS_BANK_ACCOUNTS.TELEBIRR.accountNumber,
+    holder: BUSINESS_BANK_ACCOUNTS.TELEBIRR.accountHolder,
+    isConfigured: BUSINESS_BANK_ACCOUNTS.TELEBIRR.isConfigured,
+    badge: 'Phone Transfer'
   }
 ];
 

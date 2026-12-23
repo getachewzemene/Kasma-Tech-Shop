@@ -151,7 +151,7 @@ export function OrderTrackingVisualizer({
       timeEn: order ? new Date(order.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '10:30 AM',
       timeAm: '10:30 ጥዋት',
       locationEn: 'Kasma Online Gateway, Addis Ababa',
-      locationAm: 'ካስማ የመስመር ላይ መድረክ፣ አዲስ አበባ',
+      locationAm: 'አዲስባይ የመስመር ላይ መድረክ፣ አዲስ አበባ',
       detailsEn: [
         'Order payload securely generated with reference ID',
         'Digital receipt & Telebirr/Chapa payment authorization verified',
@@ -174,7 +174,7 @@ export function OrderTrackingVisualizer({
       timeEn: 'Est. +15 Mins',
       timeAm: '+15 ደቂቃ',
       locationEn: 'Kasma Fulfillment Depot, Bole, Addis Ababa',
-      locationAm: 'ካስማ ማዕከላዊ መጋዘን፣ ቦሌ፣ አዲስ አበባ',
+      locationAm: 'አዲስባይ ማዕከላዊ መጋዘን፣ ቦሌ፣ አዲስ አበባ',
       detailsEn: [
         'Serial numbers & warranty stickers registered',
         'Anti-tamper packaging applied with Kasma seal',
@@ -192,7 +192,7 @@ export function OrderTrackingVisualizer({
       titleEn: 'Shipped',
       titleAm: 'ተልኳል',
       subtitleEn: 'Out for Express Delivery with Courier',
-      subtitleAm: 'በካስማ ኤክስፕረስ መልዕክተኛ በጉዞ ላይ',
+      subtitleAm: 'በአዲስባይ ኤክስፕረስ መልዕክተኛ በጉዞ ላይ',
       icon: Truck,
       timeEn: 'In Transit Now',
       timeAm: 'አሁን በጉዞ ላይ',
@@ -204,7 +204,7 @@ export function OrderTrackingVisualizer({
         'Direct phone call verification before final arrival'
       ],
       detailsAm: [
-        'የካስማ ኤክስፕረስ መልዕክተኛ ተሰማርቷል',
+        'የአዲስባይ ኤክስፕረስ መልዕክተኛ ተሰማርቷል',
         'የጂፒኤስ የቦታ መከታተያ ገቢር ነው',
         'እቃው ከመርሰሱ በፊት በስልክ ይደወላል'
       ]

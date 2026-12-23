@@ -37,6 +37,7 @@ import {
   Send
 } from 'lucide-react';
 import { KASMA_BANK_ACCOUNTS } from '../../constants/contacts';
+import type { SupportedBankId } from '../../constants/bankAccounts';
 
 export const CheckoutPage: React.FC = () => {
   const navigate = useNavigate();
@@ -74,7 +75,7 @@ export const CheckoutPage: React.FC = () => {
   const [gateNotes, setGateNotes] = useState('');
   const [specificAddress, setSpecificAddress] = useState('');
   const [paymentMethod, setPaymentMethod] = useState<'COD' | 'BANK_TRANSFER'>('COD');
-  const [selectedBank, setSelectedBank] = useState<'CBE' | 'TELEBIRR' | 'AWASH'>('CBE');
+  const [selectedBank, setSelectedBank] = useState<SupportedBankId>('CBE');
   const [receiptFile, setReceiptFile] = useState<string | null>(null);
   const [receiptFileName, setReceiptFileName] = useState<string>('');
   const [paymentReference, setPaymentReference] = useState<string>('');
@@ -1201,29 +1202,38 @@ export const CheckoutPage: React.FC = () => {
                   </div>
 
                   {/* Account Selection Pills */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {KASMA_ACCOUNTS.map((acc) => (
                       <div
                         key={acc.id}
-                        onClick={() => setSelectedBank(acc.id as any)}
+                        onClick={() => setSelectedBank(acc.id as SupportedBankId)}
                         className={`p-3 rounded-xl border text-left cursor-pointer transition-all ${selectedBank === acc.id
                           ? 'border-blue-600 bg-white dark:bg-[#10192D] shadow-xs ring-1 ring-blue-500'
                           : 'border-slate-200 dark:border-slate-700/80 bg-white/60 dark:bg-[#10192D]/40 hover:bg-white dark:hover:bg-[#10192D]'
                           }`}
                       >
-                        <span className="font-bold text-[11px] text-gray-900 dark:text-slate-100 block">
-                          {language === 'en' ? acc.nameEn : acc.nameAm}
-                        </span>
-                        <div className="flex items-center justify-between mt-1.5 font-mono text-xs font-bold text-slate-700 dark:text-slate-200">
-                          <span>{acc.account}</span>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-bold text-[11px] text-gray-900 dark:text-slate-100 block">
+                            {language === 'en' ? acc.nameEn : acc.nameAm}
+                          </span>
+                          {!acc.isConfigured && (
+                            <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400 bg-amber-100 dark:bg-amber-950/60 px-1.5 py-0.5 rounded shrink-0">
+                              {language === 'en' ? 'Set in env' : 'ያልተዋቀረ'}
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex items-center justify-between mt-1.5 font-mono text-xs font-bold text-slate-700 dark:text-slate-200 gap-2">
+                          <span className="truncate">{acc.account}</span>
                           <button
                             type="button"
+                            disabled={!acc.isConfigured}
                             onClick={(e) => {
                               e.stopPropagation();
+                              if (!acc.isConfigured) return;
                               handleCopyAccount(acc.account, acc.nameEn);
                             }}
-                            className="p-1 rounded hover:bg-blue-100 dark:hover:bg-blue-900 text-gray-500 hover:text-blue-700 cursor-pointer"
-                            title="Copy account number"
+                            className="p-1 rounded hover:bg-blue-100 dark:hover:bg-blue-900 text-gray-500 hover:text-blue-700 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
+                            title={acc.isConfigured ? (acc.id === 'TELEBIRR' ? 'Copy phone number' : 'Copy account number') : 'Account not configured in environment variables'}
                           >
                             {copiedBankAcc === acc.account ? (
                               <Check className="w-3.5 h-3.5 text-blue-600" />
@@ -1232,7 +1242,7 @@ export const CheckoutPage: React.FC = () => {
                             )}
                           </button>
                         </div>
-                        <span className="text-[10px] text-gray-400 block mt-0.5 truncate">{acc.holder}</span>
+                        <span className="text-[11px] text-gray-400 block mt-0.5 truncate">{acc.holder}</span>
                       </div>
                     ))}
                   </div>

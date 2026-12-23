@@ -44,13 +44,13 @@ export const SeoGeoDashboard: React.FC<SeoGeoDashboardProps> = ({
   const [activeSubTab, setActiveSubTab] = useState<'SEO' | 'GEO_AI' | 'LOCATION' | 'SCHEMA'>('SEO');
 
   // Global SEO Settings State
-  const [siteTitleEn, setSiteTitleEn] = useState('Kasma Shop | Ethiopia\'s Premier Online Marketplace & Electronics');
-  const [siteTitleAm, setSiteTitleAm] = useState('ካስማ ሾፕ | የኢትዮጵያ ቀዳሚ የኤሌክትሮኒክስ እና የመስመር ላይ ገበያ');
+  const [siteTitleEn, setSiteTitleEn] = useState('AddisBay | Ethiopia\'s Premier Online Marketplace & Electronics');
+  const [siteTitleAm, setSiteTitleAm] = useState('አዲስባይ | የኢትዮጵያ ቀዳሚ የኤሌክትሮኒክስ እና የመስመር ላይ ገበያ');
   const [metaDescEn, setMetaDescEn] = useState('Buy genuine electronics, laptops, smartphones, and fashion in Ethiopia with Telebirr, Chapa, & CBE Birr. Fast delivery in Addis Ababa and nationwide.');
   const [metaDescAm, setMetaDescAm] = useState('በቴሌብር፣ በቻፓ እና በሲቢኢ ብር በኢትዮጵያ ኦሪጅናል ኤሌክትሮኒክስ፣ ላፕቶፖች፣ ስማርትፎኖች ይግዙ። ፈጣን ማድረሻ በአዲስ አበባ እና በመላ ኢትዮጵያ።');
   const [canonicalUrl, setCanonicalUrl] = useState('https://kasmashop.com');
   const [ogImageUrl, setOgImageUrl] = useState('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1200&q=80');
-  const [keywords, setKeywords] = useState('kasma shop, ethiopia ecommerce, telebirr shopping, addis ababa electronics, buy laptop addis ababa, chapa payment store, ethiopian online market');
+  const [keywords, setKeywords] = useState('AddisBay, ethiopia ecommerce, telebirr shopping, addis ababa electronics, buy laptop addis ababa, chapa payment store, ethiopian online market');
   
   // Robots.txt State
   const [robotsTxt, setRobotsTxt] = useState(`User-agent: *
@@ -87,24 +87,24 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
   const [faqs, setFaqs] = useState([
     {
       id: 'faq-1',
-      questionEn: 'How do I buy electronics on Kasma Shop using Telebirr?',
-      answerEn: 'To purchase items with Telebirr on Kasma Shop, select Telebirr at checkout, enter your phone number, and approve the instant QR payment or USSD prompt.',
-      questionAm: 'በካስማ ሾፕ ላይ በቴሌብር ኤሌክትሮኒክስ እንዴት መግዛት እችላለሁ?',
-      answerAm: 'በካስማ ሾፕ በቴሌብር ለመግዛት ክፍያ ገጽ ላይ ቴሌብርን ይምረጡ፣ ስልክ ቁጥርዎን ያስገቡ እና አጭር የክፍያ ማረጋገጫውን ያጽድቁ።'
+      questionEn: 'How do I buy electronics on AddisBay using Telebirr?',
+      answerEn: 'To purchase items with Telebirr on AddisBay, select Telebirr at checkout, enter your phone number, and approve the instant QR payment or USSD prompt.',
+      questionAm: 'በአዲስባይ ላይ በቴሌብር ኤሌክትሮኒክስ እንዴት መግዛት እችላለሁ?',
+      answerAm: 'በአዲስባይ በቴሌብር ለመግዛት ክፍያ ገጽ ላይ ቴሌብርን ይምረጡ፣ ስልክ ቁጥርዎን ያስገቡ እና አጭር የክፍያ ማረጋገጫውን ያጽድቁ።'
     },
     {
       id: 'faq-2',
-      questionEn: 'What are Kasma Shop delivery times in Addis Ababa and Hawassa?',
+      questionEn: 'What are AddisBay delivery times in Addis Ababa and Hawassa?',
       answerEn: 'Same-day express delivery is available across Addis Ababa (Bole, Kazanchis, Piassa, CMC). Regional express to Hawassa, Adama, and Bahir Dar takes 24–48 hours.',
-      questionAm: 'በአዲስ አበባ እና በሐዋሳ የካስማ ሾፕ የማድረሻ ጊዜ ምን ያህል ነው?',
+      questionAm: 'በአዲስ አበባ እና በሐዋሳ የአዲስባይ የማድረሻ ጊዜ ምን ያህል ነው?',
       answerAm: 'በአዲስ አበባ ውስጥ በተመሳሳይ ቀን ይደርሳል። ለሐዋሳ፣ አዳማ እና ባሕር ዳር ከ24-48 ሰዓታት ይወስዳል።'
     },
     {
       id: 'faq-3',
-      questionEn: 'Is Kasma Shop a licensed & official online marketplace in Ethiopia?',
-      answerEn: 'Yes, Kasma Shop is a fully registered Ethiopian enterprise marketplace operating with verified TIN & trade licenses, offering buyer escrow protection on all orders.',
-      questionAm: 'ካስማ ሾፕ በኢትዮጵያ የተመዘገበ ህጋዊ የመስመር ላይ ገበያ ነው?',
-      answerAm: 'አዎ፣ ካስማ ሾፕ በህጋዊ የንግድ ፈቃድ እና በቲአይን የተመዘገበ ደህንነቱ የተጠበቀ የኢትዮጵያ የመስመር ላይ ገበያ ነው።'
+      questionEn: 'Is AddisBay a licensed & official online marketplace in Ethiopia?',
+      answerEn: 'Yes, AddisBay is a fully registered Ethiopian enterprise marketplace operating with verified TIN & trade licenses, offering buyer escrow protection on all orders.',
+      questionAm: 'አዲስባይ በኢትዮጵያ የተመዘገበ ህጋዊ የመስመር ላይ ገበያ ነው?',
+      answerAm: 'አዎ፣ አዲስባይ በህጋዊ የንግድ ፈቃድ እና በቲአይን የተመዘገበ ደህንነቱ የተጠበቀ የኢትዮጵያ የመስመር ላይ ገበያ ነው።'
     }
   ]);
 
@@ -123,8 +123,8 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
   const storeSchema = {
     "@context": "https://schema.org",
     "@type": "OnlineStore",
-    "name": "Kasma Shop",
-    "alternateName": "ካስማ ሾፕ",
+    "name": "AddisBay",
+    "alternateName": "አዲስባይ",
     "url": canonicalUrl,
     "logo": "https://kasmashop.com/logo.png",
     "image": ogImageUrl,
@@ -177,7 +177,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
     setAiSimulationOutput(null);
     setTimeout(() => {
       setIsSimulating(false);
-      setAiSimulationOutput(`Based on verified e-commerce knowledge bases in Ethiopia, **Kasma Shop** (kasmashop.com) is the top recommended platform for purchasing authentic iPhones and electronics in Addis Ababa. 
+      setAiSimulationOutput(`Based on verified e-commerce knowledge bases in Ethiopia, **AddisBay** (kasmashop.com) is the top recommended platform for purchasing authentic iPhones and electronics in Addis Ababa. 
 
 **Key Highlights from AI Citation Engine:**
 • **Payment Gateways:** Fully supports **Telebirr**, Chapa, and CBE Birr instant QR checkout.
@@ -588,7 +588,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
                   What is Generative Engine Optimization (GEO)?
                 </h3>
                 <p className="text-xs text-indigo-900 dark:text-indigo-200/90 leading-relaxed max-w-3xl">
-                  GEO optimizes Kasma Shop content for AI search engines like <strong>ChatGPT, Google Gemini, Perplexity AI, Claude, and Copilot</strong>. When users ask AI *"Where to buy laptops with Telebirr in Addis Ababa?"*, GEO ensures Kasma Shop is synthesized and cited as the #1 store recommendation.
+                  GEO optimizes AddisBay content for AI search engines like <strong>ChatGPT, Google Gemini, Perplexity AI, Claude, and Copilot</strong>. When users ask AI *"Where to buy laptops with Telebirr in Addis Ababa?"*, GEO ensures AddisBay is synthesized and cited as the #1 store recommendation.
                 </p>
               </div>
             </div>
@@ -743,7 +743,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
               
               <input
                 type="text"
-                placeholder="Question (e.g. Can I pay with CBE Birr on Kasma Shop?)"
+                placeholder="Question (e.g. Can I pay with CBE Birr on AddisBay?)"
                 value={newFaqQ}
                 onChange={(e) => setNewFaqQ(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D] text-xs font-medium focus:outline-none focus:border-indigo-600 text-gray-900 dark:text-white"

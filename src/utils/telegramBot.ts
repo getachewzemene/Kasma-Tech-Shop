@@ -1,4 +1,4 @@
-import { Order, Product, TelegramUserSettings, TelegramMessageLog } from '../types';
+﻿import { Order, Product, TelegramUserSettings, TelegramMessageLog } from '../types';
 
 const STORAGE_KEY_SETTINGS = 'kasma_telegram_settings';
 const STORAGE_KEY_LOGS = 'kasma_telegram_logs';
@@ -61,7 +61,7 @@ export function getTelegramLogs(): TelegramMessageLog[] {
       id: 'log-1',
       type: 'ORDER_CONFIRMATION',
       title: '📦 Order Confirmation #ORD-8921',
-      formattedText: `<b>🎉 KASMA SHOP - ORDER CONFIRMED!</b>\n\n<b>Order ID:</b> #ORD-8921\n<b>Customer:</b> Getachew Zeleke (@ethio_shopper)\n<b>Total Amount:</b> ETB 45,900.00\n<b>Payment:</b> Telebirr (Verified ✅)\n\n<b>Items:</b>\n• Samsung Galaxy S24 Ultra (x1) - ETB 45,000\n• Kasma Armor Shield Case (x1) - ETB 900\n\n<b>Delivery Address:</b> Bole Subcity, Woreda 03, Addis Ababa\n<b>ETA:</b> Today by 5:30 PM`,
+      formattedText: `<b>🎉 AddisBay - ORDER CONFIRMED!</b>\n\n<b>Order ID:</b> #ORD-8921\n<b>Customer:</b> Getachew Zeleke (@ethio_shopper)\n<b>Total Amount:</b> ETB 45,900.00\n<b>Payment:</b> Telebirr (Verified ✅)\n\n<b>Items:</b>\n• Samsung Galaxy S24 Ultra (x1) - ETB 45,000\n• Kasma Armor Shield Case (x1) - ETB 900\n\n<b>Delivery Address:</b> Bole Subcity, Woreda 03, Addis Ababa\n<b>ETA:</b> Today by 5:30 PM`,
       buttons: [
         { label: '📦 Track Package', actionUrl: '#/orders' },
         { label: '📄 Invoice PDF', actionUrl: '#/invoice' }
@@ -163,8 +163,8 @@ export async function sendTelegramOrderConfirmation(
     .join('\n');
 
   const text = isEn
-    ? `<b>🎉 KASMA SHOP - ORDER CONFIRMED</b>\n\n<b>Order ID:</b> #${order.id}\n<b>Customer:</b> ${order.customerName} (${settings.telegramUsername || order.customerPhone})\n<b>Payment Method:</b> ${order.paymentMethod}\n<b>Total Paid:</b> ETB ${order.total.toLocaleString()}\n\n<b>Purchased Items:</b>\n${itemsList}\n\n<b>Delivery Address:</b> ${order.shippingAddress}\n<b>Estimated Delivery:</b> Within 24 Hours`
-    : `<b>🎉 ካስማ ሾፕ - ትዕዛዝዎ ተረጋግጧል</b>\n\n<b>የትዕዛዝ ቁጥር:</b> #${order.id}\n<b>ደንበኛ:</b> ${order.customerName}\n<b>ክፍያ ዓይነት:</b> ${order.paymentMethod}\n<b>ጠቅላላ ክፍያ:</b> ETB ${order.total.toLocaleString()}\n\n<b>የተገዙ እቃዎች:</b>\n${itemsList}\n\n<b>የማድረሻ አድራሻ:</b> ${order.shippingAddress}`;
+    ? `<b>🎉 AddisBay - ORDER CONFIRMED</b>\n\n<b>Order ID:</b> #${order.id}\n<b>Customer:</b> ${order.customerName} (${settings.telegramUsername || order.customerPhone})\n<b>Payment Method:</b> ${order.paymentMethod}\n<b>Total Paid:</b> ETB ${order.total.toLocaleString()}\n\n<b>Purchased Items:</b>\n${itemsList}\n\n<b>Delivery Address:</b> ${order.shippingAddress}\n<b>Estimated Delivery:</b> Within 24 Hours`
+    : `<b>🎉 አዲስባይ - ትዕዛዝዎ ተረጋግጧል</b>\n\n<b>የትዕዛዝ ቁጥር:</b> #${order.id}\n<b>ደንበኛ:</b> ${order.customerName}\n<b>ክፍያ ዓይነት:</b> ${order.paymentMethod}\n<b>ጠቅላላ ክፍያ:</b> ETB ${order.total.toLocaleString()}\n\n<b>የተገዙ እቃዎች:</b>\n${itemsList}\n\n<b>የማድረሻ አድራሻ:</b> ${order.shippingAddress}`;
 
   await dispatchTelegramNotification(
     title,
@@ -233,7 +233,7 @@ export async function sendTelegramShippingUpdate(
   const title = `${statusEmoji} Order #${orderId} - ${statusTextEn}`;
   const text = isEn
     ? `<b>${statusEmoji} KASMA MERCHANT TELEGRAM NOTIFICATION</b>\n\n<b>Order ID:</b> #${orderId}\n<b>Status:</b> <b>${statusTextEn}</b>\n<b>Customer:</b> ${customerName}\n<b>Destination:</b> ${address}${itemsListText}\n<b>Update Note:</b> ${detailMessage}\n<b>Timestamp:</b> ${new Date().toLocaleString()}`
-    : `<b>${statusEmoji} የካስማ ነጋዴ ቴሌግራም ማሳወቂያ</b>\n\n<b>የትዕዛዝ ቁጥር:</b> #${orderId}\n<b>ሁኔታ:</b> <b>${statusTextAm}</b>\n<b>ደንበኛ:</b> ${customerName}\n<b>መድረሻ:</b> ${address}${itemsListText}\n<b>መረጃ:</b> ${detailMessage}`;
+    : `<b>${statusEmoji} የአዲስባይ ነጋዴ ቴሌግራም ማሳወቂያ</b>\n\n<b>የትዕዛዝ ቁጥር:</b> #${orderId}\n<b>ሁኔታ:</b> <b>${statusTextAm}</b>\n<b>ደንበኛ:</b> ${customerName}\n<b>መድረሻ:</b> ${address}${itemsListText}\n<b>መረጃ:</b> ${detailMessage}`;
 
   // Dispatch to system log stream / bot
   await dispatchTelegramNotification(
@@ -391,7 +391,7 @@ export async function sendTelegramTestAlert(type: 'ORDER' | 'SHIPPING' | 'PRICE'
       isEn ? '📦 TEST: Order Confirmation #ORD-TEST99' : '📦 ሙከራ: የትዕዛዝ ማረጋገጫ',
       isEn
         ? '<b>🎉 TEST TELEGRAM ORDER NOTIFICATION</b>\n\nThis is a simulated instant Telegram order confirmation message from @KasmaShopBot!\n\n<b>Order ID:</b> #ORD-TEST99\n<b>Status:</b> VERIFIED ✅\n<b>Total:</b> ETB 12,500'
-        : '<b>🎉 የቴሌግራም የሙከራ መልዕክት</b>\n\nይህ ከካስማ ሾፕ የተላከ የሙከራ ማረጋገጫ መልዕክት ነው!',
+        : '<b>🎉 የቴሌግራም የሙከራ መልዕክት</b>\n\nይህ ከአዲስባይ የተላከ የሙከራ ማረጋገጫ መልዕክት ነው!',
       'ORDER_CONFIRMATION',
       [{ label: '📦 View Order', actionUrl: '#/orders' }]
     );

@@ -1,5 +1,5 @@
-/**
- * Kasma Shop - WhatsApp Low Stock Notification Engine
+﻿/**
+ * AddisBay - WhatsApp Low Stock Notification Engine
  * Utility for formatting and dispatching automated low-stock alerts to merchants, admins, or suppliers via WhatsApp.
  */
 
@@ -37,7 +37,7 @@ export const generateWhatsAppLowStockUrl = (
   const phone = formatPhoneForWhatsApp(recipientPhone || item.merchantPhone);
 
   const text = language === 'en'
-    ? `🚨 *KASMA SHOP - LOW STOCK ALERT* 🚨\n\n` +
+    ? `🚨 *AddisBay - LOW STOCK ALERT* 🚨\n\n` +
       `🏬 *Store:* ${item.storeName || 'Kasma Merchant Partner'}\n` +
       `📦 *Product:* ${item.productName}\n` +
       `🏷️ *SKU Code:* ${item.sku}\n` +
@@ -45,14 +45,14 @@ export const generateWhatsAppLowStockUrl = (
       `⚠️ *Min. Threshold:* ${item.threshold} pcs\n\n` +
       `Urgent action required: Quantity has dipped below safety levels. Please confirm restock dispatch.\n\n` +
       `🌐 *Managed via Kasma Inventory Engine*`
-    : `🚨 *ካስማ ሾፕ - ዝቅተኛ የአክሲዮን ማስጠንቀቂያ* 🚨\n\n` +
-      `🏬 *መደብር:* ${item.storeName || 'የካስማ ነጋዴ'}\n` +
+    : `🚨 *አዲስባይ - ዝቅተኛ የአክሲዮን ማስጠንቀቂያ* 🚨\n\n` +
+      `🏬 *መደብር:* ${item.storeName || 'የአዲስባይ ነጋዴ'}\n` +
       `📦 *ምርት:* ${item.productName}\n` +
       `🏷️ *SKU ኮድ:* ${item.sku}\n` +
       `📊 *አሁን ያለው ክምችት:* ${item.onHand} ፍሬ\n` +
       `⚠️ *አነስተኛ ገደብ:* ${item.threshold} ፍሬ\n\n` +
       `አስቸኳይ እርምጃ፡ የክምችት መጠን ከደህንነት ገደብ በታች ወርዷል። እባክዎ ተጨማሪ ክምችት ያዝዙ።\n\n` +
-      `🌐 *በካስማ መቆጣጠሪያ የተላከ*`;
+      `🌐 *በአዲስባይ መቆጣጠሪያ የተላከ*`;
 
   return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 };
@@ -83,20 +83,20 @@ export const generateBulkWhatsAppLowStockUrl = (
   const overflowNote = items.length > 15 ? `\n\n_...and ${items.length - 15} more low stock SKUs._` : '';
 
   const text = language === 'en'
-    ? `🚨 *KASMA SHOP - BULK LOW STOCK REPORT* 🚨\n` +
+    ? `🚨 *AddisBay - BULK LOW STOCK REPORT* 🚨\n` +
       `🏬 *Store:* ${storeName}\n` +
       `📅 *Date:* ${nowStr}\n\n` +
       `Below are the ${items.length} SKU(s) currently below safety inventory threshold:\n\n` +
       `${itemListFormatted}${overflowNote}\n\n` +
       `⚠️ Please initiate supplier restock dispatch for the listed items.\n\n` +
       `📱 *Kasma Inventory Management Engine*`
-    : `🚨 *ካስማ ሾፕ - የአክሲዮን እጥረት ሪፖርት* 🚨\n` +
+    : `🚨 *አዲስባይ - የአክሲዮን እጥረት ሪፖርት* 🚨\n` +
       `🏬 *መደብር:* ${storeName}\n` +
       `📅 *ቀን:* ${nowStr}\n\n` +
       `ዝቅተኛ የክምችት መጠን ያላቸው ${items.length} እቃዎች ዝርዝር:\n\n` +
       `${itemListFormatted}${overflowNote}\n\n` +
       `⚠️ እባክዎ ለተዘረዘሩት እቃዎች አቅርቦት ይላኩ።\n\n` +
-      `📱 *ካስማ መቆጣጠሪያ ስርዓት*`;
+      `📱 *አዲስባይ መቆጣጠሪያ ስርዓት*`;
 
   return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 };
@@ -161,12 +161,12 @@ export const generateWhatsAppCustomerWelcomeUrl = (
 
     const text = language === 'en'
       ? `👋 *Welcome to Kasma Customer Support!*\n\n` +
-        `${contextPrefix}Hello Kasma Team! I am reaching out from Kasma Shop. Here are the items currently in my active shopping cart (${totalCount} item${totalCount > 1 ? 's' : ''}):\n\n` +
+        `${contextPrefix}Hello Kasma Team! I am reaching out from AddisBay. Here are the items currently in my active shopping cart (${totalCount} item${totalCount > 1 ? 's' : ''}):\n\n` +
         `${itemListFormatted}\n\n` +
         `💰 *Estimated Total:* *${totalETB.toLocaleString()} ETB*\n\n` +
         `I would like assistance with item availability, delivery options, or completing my order. Thank you!`
-      : `👋 *እንኳን ወደ ካስማ ደንበኞች ድጋፍ በደህና መጡ!*\n\n` +
-        `${contextPrefix}ሰላም የካስማ ቡድን! በካስማ ሾፕ ላይ በጋሪዬ የያዝኳቸው ${totalCount} እቃዎች ዝርዝር የሚከተለው ነው:\n\n` +
+      : `👋 *እንኳን ወደ አዲስባይ ደንበኞች ድጋፍ በደህና መጡ!*\n\n` +
+        `${contextPrefix}ሰላም የአዲስባይ ቡድን! በአዲስባይ ላይ በጋሪዬ የያዝኳቸው ${totalCount} እቃዎች ዝርዝር የሚከተለው ነው:\n\n` +
         `${itemListFormatted}\n\n` +
         `💰 *ጠቅላላ የጋሪ ዋጋ:* *${totalETB.toLocaleString()} ETB*\n\n` +
         `እባክዎ የምርቶቹን መኖር፣ የማድረሻ ሁኔታ ወይም የክፍያ ሂደቱን እንድጨርስ ይረዱኝ። አመሰግናለሁ!`;
@@ -175,9 +175,9 @@ export const generateWhatsAppCustomerWelcomeUrl = (
   } else {
     const text = language === 'en'
       ? `👋 *Welcome to Kasma Customer Support!*\n\n` +
-        `Hello Kasma Sales & Support Team! I'm browsing Kasma Shop and would like to ask a question regarding your products, prices, or delivery services. Thank you!`
-      : `👋 *እንኳን ወደ ካስማ ደንበኞች ድጋፍ በደህና መጡ!*\n\n` +
-        `ሰላም የካስማ የሽያጭ እና ድጋፍ ቡድን! በካስማ ሾፕ እየጎበኘሁ ነው፤ ስለ እቃዎች፣ ዋጋዎች ወይም የማድረሻ አገልግሎቶች መጠየቅ እፈልጋለሁ። አመሰግናለሁ!`;
+        `Hello Kasma Sales & Support Team! I'm browsing AddisBay and would like to ask a question regarding your products, prices, or delivery services. Thank you!`
+      : `👋 *እንኳን ወደ አዲስባይ ደንበኞች ድጋፍ በደህና መጡ!*\n\n` +
+        `ሰላም የአዲስባይ የሽያጭ እና ድጋፍ ቡድን! በአዲስባይ እየጎበኘሁ ነው፤ ስለ እቃዎች፣ ዋጋዎች ወይም የማድረሻ አገልግሎቶች መጠየቅ እፈልጋለሁ። አመሰግናለሁ!`;
 
     return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
   }

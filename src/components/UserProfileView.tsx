@@ -342,13 +342,13 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
         nameEn: 'Platinum VIP Member',
         nameAm: 'ፕላቲነም ቪ.አይ.ፒ አባል',
         badgeColor: 'bg-zinc-900 text-amber-300 border-amber-500/40',
-        perksEn: 'Free priority shipping on all orders • 10% Kasma Points cashback • Dedicated support',
+        perksEn: 'Free priority shipping on all orders • 10% AddisBay Points cashback • Dedicated support',
         perksAm: 'ነፃ ፈጣን ማጓጓዣ • 10% ነጥብ ተመላሽ • ልዩ ድጋፍ',
         progressPct: 100,
         nextTierPts: 0,
         nextTierNameEn: 'Maximum Tier Achieved',
         nextTierNameAm: 'ከፍተኛው ደረጃ ደርሰዋል',
-        nextTierPerksEn: 'You enjoy maximum privileges across Kasma Shop!',
+        nextTierPerksEn: 'You enjoy maximum privileges across AddisBay!',
         nextTierPerksAm: 'በሁሉም ግዢዎች ላይ ከፍተኛ ጥቅሞችን ያገኛሉ!',
         spendNeededETB: 0
       };
@@ -359,7 +359,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
         nameEn: 'Gold VIP Member',
         nameAm: 'ወርቅ ቪ.አይ.ፒ አባል',
         badgeColor: 'bg-amber-500 text-slate-950 border-amber-300',
-        perksEn: 'Free shipping over 2,000 ETB • 5% Kasma Points cashback • Early flash sales',
+        perksEn: 'Free shipping over 2,000 ETB • 5% AddisBay Points cashback • Early flash sales',
         perksAm: 'ነፃ ማጓጓዣ ከ2000 ብር በላይ • 5% ነጥብ ተመላሽ • ቀደምት ቅናሾች',
         progressPct: Math.min(100, Math.round(((kasmaPoints - 1200) / 1800) * 100)),
         nextTierPts: nextPts,
@@ -376,7 +376,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
         nameEn: 'Silver Club Member',
         nameAm: 'ብር ክለብ አባል',
         badgeColor: 'bg-slate-200 dark:bg-[#1E2D4A] text-slate-800 dark:text-slate-100 border-slate-300',
-        perksEn: '3% Kasma Points cashback • Standard order tracking priority',
+        perksEn: '3% AddisBay Points cashback • Standard order tracking priority',
         perksAm: '3% ነጥብ ተመላሽ • ቅድሚያ የሚሰጠው ትዕዛዝ',
         progressPct: Math.min(100, Math.round(((kasmaPoints - 500) / 700) * 100)),
         nextTierPts: nextPts,
@@ -394,7 +394,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
         nameAm: 'ብሮንዝ መነሻ አባል',
         badgeColor: 'bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border-amber-300',
         perksEn: 'Earn 1 Kasma Point for every 10 ETB spent',
-        perksAm: 'በየ 10 ብር ግዢ 1 የካስማ ነጥብ ያግኙ',
+        perksAm: 'በየ 10 ብር ግዢ 1 የአዲስባይ ነጥብ ያግኙ',
         progressPct: Math.min(100, Math.round((kasmaPoints / 500) * 100)),
         nextTierPts: nextPts,
         nextTierNameEn: 'Silver Club Member',
@@ -506,7 +506,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
       }
       onLogin(data.user?.phone || otpPhoneInput.trim(), data.user?.name || customerName);
       showToast(
-        language === 'en' ? 'Verified phone successfully! Signed in to Kasma.' : 'ስልክዎ ተረጋግጧል! ወደ ካስማ ገብተዋል።',
+        language === 'en' ? 'Verified phone successfully! Signed in to Kasma.' : 'ስልክዎ ተረጋግጧል! ወደ አዲስባይ ገብተዋል።',
         'success'
       );
     } catch (err: any) {
@@ -825,7 +825,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
       'BONUS'
     );
     showToast(
-      language === 'en' ? '🎉 +50 Kasma Points claimed for daily check-in!' : '🎉 +50 የካስማ ነጥቦች ለዛሬው መግቢያ ተሰጥተዎታል!',
+      language === 'en' ? '🎉 +50 AddisBay Points claimed for daily check-in!' : '🎉 +50 የአዲስባይ ነጥቦች ለዛሬው መግቢያ ተሰጥተዎታል!',
       'success'
     );
   };
@@ -890,7 +890,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                 <p className="text-[10px] text-gray-500 dark:text-slate-400 font-medium truncate">
                   {isLoggedIn 
                     ? `${customerPhone} • ${tierInfo.nameEn}` 
-                    : (language === 'en' ? 'Access your Kasma profile & orders' : 'ወደ ካስማ መለያዎ ይግቡ')}
+                    : (language === 'en' ? 'Access your AddisBay profile & orders' : 'ወደ አዲስባይ መለያዎ ይግቡ')}
                 </p>
               </div>
             </div>
@@ -987,7 +987,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   <div>
                     <h3 className="text-lg font-black text-gray-950 dark:text-white tracking-tight flex items-center gap-2">
                       <LogIn className="w-5 h-5 text-[#0052FF]" />
-                      <span>{language === 'en' ? 'Sign In to Kasma' : 'ወደ ካስማ ይግቡ'}</span>
+                      <span>{language === 'en' ? 'Sign In to AddisBay' : 'ወደ አዲስባይ ይግቡ'}</span>
                     </h3>
                     <p className="text-xs text-gray-500 dark:text-slate-400 mt-1 font-medium">
                       {language === 'en' 
@@ -1782,7 +1782,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                 <div className="p-3.5 bg-gray-50 dark:bg-[#142038]/60 rounded-xl border border-gray-200 dark:border-slate-800/90 space-y-1">
                   <span className="text-[10px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1">
                     <Sparkles className="w-3 h-3 text-amber-500" />
-                    <span>{language === 'en' ? 'Kasma Points' : 'የካስማ ነጥቦች'}</span>
+                    <span>{language === 'en' ? 'AddisBay Points' : 'የአዲስባይ ነጥቦች'}</span>
                   </span>
                   <p className="text-lg font-black text-gray-900 dark:text-white font-mono">
                     {kasmaPoints.toLocaleString()} <span className="text-xs text-amber-500 font-bold">PTS</span>
@@ -1828,7 +1828,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
               <div className="flex items-center gap-1.5 border-b border-gray-200 dark:border-slate-800/90 overflow-x-auto pb-2 scrollbar-none">
                 {[
                   { id: 'TRACKING', labelEn: 'Track Order', labelAm: 'ትዕዛዝ መከታተያ', icon: Truck, count: displayOrders.length, badge: (orders && orders.length > 0) ? 'LIVE' : 'DEMO' },
-                  { id: 'POINTS', labelEn: 'Rewards & Perks', labelAm: 'የካስማ ነጥቦች', icon: Sparkles, badge: `${kasmaPoints} PTS` },
+                  { id: 'POINTS', labelEn: 'Rewards & Perks', labelAm: 'የአዲስባይ ነጥቦች', icon: Sparkles, badge: `${kasmaPoints} PTS` },
                   { id: 'ADDRESSES', labelEn: 'Saved Destinations', labelAm: 'የመድረሻ አድራሻዎች', icon: MapPin, count: addresses.length },
                   { id: 'PAYMENTS', labelEn: 'Payment Options', labelAm: 'የክፍያ መንገዶች', icon: CreditCard, count: paymentMethods.length },
                   { id: 'PROFILE', labelEn: 'Account Settings', labelAm: 'የግል መረጃ', icon: User },

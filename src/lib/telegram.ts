@@ -1,4 +1,4 @@
-import { Order, Product, Variant } from '../types';
+﻿import { Order, Product, Variant } from '../types';
 
 export interface TelegramInlineButton {
   text: string;
@@ -282,7 +282,7 @@ export async function sendFulfillmentTelegramUpdate(
   } else if (event === 'DELIVERED') {
     emoji = '✅';
     title = 'ORDER DELIVERED & COMPLETED';
-    note = `Order #${order.id} was successfully delivered and accepted. Warranty coverage is now active. Thank you for shopping with Kasma Tech!`;
+    note = `Order #${order.id} was successfully delivered and accepted. Warranty coverage is now active. Thank you for shopping with AddisBay!`;
   }
 
   const text = 
@@ -351,7 +351,7 @@ export async function sendLowStockAlertToTelegram(
   const buttons: TelegramInlineButton[][] = [
     [
       { text: '⚡ Restock in Merchant Portal', url: merchantPortalLink },
-      { text: '🔍 View on Kasma Shop', url: productCatalogLink }
+      { text: '🔍 View on AddisBay', url: productCatalogLink }
     ]
   ];
 
