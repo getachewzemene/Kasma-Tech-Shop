@@ -47,8 +47,8 @@ interface CheckoutGatewayModalProps {
   qrReferenceTx: string;
   copiedQrLink: boolean;
   setCopiedQrLink: (v: boolean) => void;
-  selectedBank: 'CBE' | 'BOA' | 'AWASH';
-  setSelectedBank: (b: 'CBE' | 'BOA' | 'AWASH') => void;
+  selectedBank: 'CBE' | 'BOA' | 'AWASH' | 'TELEBIRR';
+  setSelectedBank: (b: 'CBE' | 'BOA' | 'AWASH' | 'TELEBIRR') => void;
   paymentScreenshot: string | null;
   setPaymentScreenshot: (v: string | null) => void;
   paymentScreenshotName: string;
@@ -414,7 +414,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                     {language === 'en' ? 'Screenshot Upload' : 'ደረሰኝ ስክሪንሾት መላክ'}
                   </span>
                   <span className="text-[11px] text-gray-500 dark:text-slate-400 font-medium">
-                    {language === 'en' ? 'Bank Transfer • Attach Slip' : 'የባንክ ዝውውር • ደረሰኝ ያያይዙ'}
+                    {language === 'en' ? 'Banks / Telebirr • Slip' : 'ባንክ / ቴሌብር • ደረሰኝ'}
                   </span>
                 </button>
 
@@ -924,16 +924,16 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-2">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                       <button
                         type="button"
                         onClick={() => setSelectedBank('CBE')}
                         className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer ${selectedBank === 'CBE'
-                          ? 'border-purple-600 bg-purple-50 dark:bg-purple-950/50 ring-2 ring-purple-500/30'
+                          ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/50 ring-2 ring-blue-500/30'
                           : 'border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D]'
                           }`}
                       >
-                        <span className="font-black text-xs text-purple-900 dark:text-purple-300 block">CBE</span>
+                        <span className="font-black text-xs text-[#0B1D33] dark:text-white block">CBE</span>
                         <span className="text-[11px] text-gray-500 dark:text-slate-400">Commercial Bank</span>
                       </button>
                       <button
@@ -957,6 +957,17 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                       >
                         <span className="font-black text-xs text-blue-900 dark:text-blue-300 block">Awash</span>
                         <span className="text-[11px] text-gray-500 dark:text-slate-400">Awash Bank</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedBank('TELEBIRR')}
+                        className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer ${selectedBank === 'TELEBIRR'
+                          ? 'border-[#0052FF] bg-blue-50 dark:bg-blue-950/50 ring-2 ring-[#0052FF]/30'
+                          : 'border-gray-200 dark:border-slate-800/90 bg-white dark:bg-[#10192D]'
+                          }`}
+                      >
+                        <span className="font-black text-xs text-[#0052FF] dark:text-[#F5A623] block">Telebirr</span>
+                        <span className="text-[11px] text-gray-500 dark:text-slate-400">Phone Transfer</span>
                       </button>
                     </div>
 
@@ -983,7 +994,7 @@ const MVP1_ENABLE_ONLINE_GATEWAYS = false;
                           className="px-3 py-1.5 rounded-xl bg-white dark:bg-[#10192D] border border-gray-200 dark:border-slate-700/80 text-gray-700 dark:text-slate-200 hover:bg-gray-100 text-[10px] font-bold flex items-center gap-1 cursor-pointer shadow-2xs"
                         >
                           <Copy className="w-3.5 h-3.5 text-gray-500" />
-                          <span>{language === 'en' ? 'Copy Account #' : 'ቁጥሩን ቅዳ'}</span>
+                          <span>{language === 'en' ? (selectedBank === 'TELEBIRR' ? 'Copy Phone #' : 'Copy Account #') : 'ቁጥሩን ቅዳ'}</span>
                         </button>
                       </div>
                     </div>

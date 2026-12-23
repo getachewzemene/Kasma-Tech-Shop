@@ -1,4 +1,4 @@
-export type SupportedBankId = 'CBE' | 'BOA' | 'AWASH';
+export type SupportedBankId = 'CBE' | 'BOA' | 'AWASH' | 'TELEBIRR';
 
 export interface BusinessBankAccount {
   id: SupportedBankId;
@@ -11,7 +11,7 @@ export interface BusinessBankAccount {
 
 const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
 
-const ACCOUNT_HOLDER = env.VITE_BANK_ACCOUNT_HOLDER?.trim() || 'Kasma Tech Shop Enterprise';
+const ACCOUNT_HOLDER = env.VITE_BANK_ACCOUNT_HOLDER?.trim() || 'AddisBay Enterprise';
 
 export const BUSINESS_BANK_ACCOUNTS: Record<SupportedBankId, BusinessBankAccount> = {
   CBE: {
@@ -37,5 +37,13 @@ export const BUSINESS_BANK_ACCOUNTS: Record<SupportedBankId, BusinessBankAccount
     accountNumber: env.VITE_AWASH_ACCOUNT?.trim() || 'SET_VITE_AWASH_ACCOUNT_IN_ENV',
     accountHolder: ACCOUNT_HOLDER,
     isConfigured: Boolean(env.VITE_AWASH_ACCOUNT?.trim()),
+  },
+  TELEBIRR: {
+    id: 'TELEBIRR',
+    bankName: 'Telebirr Number (Manual Transfer)',
+    shortName: 'Telebirr',
+    accountNumber: env.VITE_TELEBIRR_NUMBER?.trim() || 'SET_VITE_TELEBIRR_NUMBER_IN_ENV',
+    accountHolder: ACCOUNT_HOLDER,
+    isConfigured: Boolean(env.VITE_TELEBIRR_NUMBER?.trim()),
   },
 };

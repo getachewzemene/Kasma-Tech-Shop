@@ -467,7 +467,7 @@ export default function CustomerWeb({
   const [paymentScreenshot, setPaymentScreenshot] = useState<string | null>(null);
   const [paymentScreenshotName, setPaymentScreenshotName] = useState<string>('');
   const [bankReference, setBankReference] = useState<string>('');
-  const [selectedBank, setSelectedBank] = useState<'CBE' | 'BOA' | 'AWASH'>('CBE');
+  const [selectedBank, setSelectedBank] = useState<'CBE' | 'BOA' | 'AWASH' | 'TELEBIRR'>('CBE');
   const [merchantTelegramConfirmed, setMerchantTelegramConfirmed] = useState(false);
   const [lastPlacedOrder, setLastPlacedOrder] = useState<Order | null>(null);
 

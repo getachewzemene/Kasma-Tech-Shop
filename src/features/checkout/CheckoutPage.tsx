@@ -1171,7 +1171,7 @@ export const CheckoutPage: React.FC = () => {
                     <div className="flex items-center justify-between">
                       <span className="font-black text-sm text-gray-900 dark:text-slate-100 flex items-center gap-1.5">
                         <span>🏦</span>
-                        <span>{language === 'en' ? 'Bank Transfer (Screenshot Upload)' : 'የባንክ ዝውውር (ስክሪንሾት መላክ)'}</span>
+                        <span>{language === 'en' ? 'Bank Transfer / Telebirr (Screenshot)' : 'የባንክ ዝውውር / ቴሌብር (ስክሪንሾት)'}</span>
                       </span>
                       <span className="text-[11px] font-bold bg-blue-100 dark:bg-blue-900 text-[#0B1D33] dark:text-slate-100 px-2 py-0.5 rounded-full">
                         {language === 'en' ? 'Receipt Upload' : 'ደረሰኝ ማያያዣ'}
@@ -1179,8 +1179,8 @@ export const CheckoutPage: React.FC = () => {
                     </div>
                     <p className="text-[11px] text-gray-500 dark:text-slate-400 mt-1">
                       {language === 'en'
-                        ? 'Transfer to our bank account and upload your payment screenshot.'
-                        : 'ወደ ባንክ አካውንታችን ልከው የክፍያ ደረሰኝ ስክሪንሾት ያያይዙ።'}
+                        ? 'Transfer to our local bank account (CBE / Awash) or Telebirr number and upload your payment screenshot.'
+                        : 'ወደ ባንክ አካውንታችን (CBE / አዋሽ) ወይም ቴሌብር ቁጥራችን ልከው የክፍያ ደረሰኝ ስክሪንሾት ያያይዙ።'}
                     </p>
                   </div>
                 </button>
