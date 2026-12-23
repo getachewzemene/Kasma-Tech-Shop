@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { 
   Flame, 
   Zap, 
@@ -453,7 +453,7 @@ export const FlashDealsTab: React.FC<FlashDealsTabProps> = ({
                   <a
                     href="/#featured-deals-section"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="text-[11px] font-bold text-orange-600 dark:text-orange-400 hover:text-orange-700 flex items-center gap-1 cursor-pointer transition-colors"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />

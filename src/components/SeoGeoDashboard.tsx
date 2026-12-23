@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { 
   Globe, 
   Search, 
@@ -562,7 +562,7 @@ Sitemap: https://kasmashop.com/sitemap.xml`);
                 </div>
                 <div className="flex justify-between py-1.5">
                   <span className="text-gray-500">Sitemap URL</span>
-                  <a href={`${canonicalUrl}/sitemap.xml`} target="_blank" rel="noreferrer" className="font-mono font-bold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
+                  <a href={`${canonicalUrl}/sitemap.xml`} target="_blank" rel="noopener noreferrer" className="font-mono font-bold text-[#0052FF] dark:text-[#F5A623] hover:underline flex items-center gap-1">
                     <span>/sitemap.xml</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>

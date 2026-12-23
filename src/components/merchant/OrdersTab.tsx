@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Order, Merchant } from '../../types';
 import { 
   Package, 
@@ -327,7 +327,7 @@ export default function OrdersTab({
                         type="button"
                         onClick={() => {
                           const w = window.open('');
-                          w?.document.write(`<title>Payment Receipt #${order.id}</title><img src="${order.paymentReceipt}" style="max-width:100%;height:auto;margin:auto;display:block;" />`);
+                          w?.document.write(`<title>Payment Receipt #${order.id}</title><img alt="Payment Receipt" src="${order.paymentReceipt}" style="max-width:100%;height:auto;margin:auto;display:block;" />`);
                         }}
                         className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 dark:bg-blue-950/80 text-blue-800 dark:text-blue-300 border border-blue-200 hover:bg-blue-200 cursor-pointer flex items-center gap-1"
                         title="View Attached Bank Receipt"
